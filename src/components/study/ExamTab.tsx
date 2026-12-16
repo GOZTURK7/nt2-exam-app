@@ -40,7 +40,7 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
   const startTimeRef = useRef<number>(0);
   const idbUrlRef = useRef<string | null>(null);
 
-  const { audioUrl, error, start, stop, reset, cleanup } = useAudioRecorder();
+  const { audioUrl, error, prepare, start, stop, reset, cleanup } = useAudioRecorder();
 
   // Keep a stable ref to `start` so prep-phase rAF can call it without stale closure
   const startRef = useRef(start);
@@ -137,6 +137,10 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
       setIdbUrl(null);
     }
     if (prepDuration > 0) {
+      // Open the mic now, inside the tap gesture — iOS blocks getUserMedia
+      // when it is first called later from a timer.
+      const ok = await prepare();
+      if (!ok) return;
       setPrepLeft(prepDuration);
       setSimState('preparing');
     } else {
@@ -320,7 +324,9 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
         <div className="w-full flex items-start gap-2 bg-cyber-card border border-cyber-orange/50 rounded-xl p-3">
           <AlertCircle size={15} className="text-cyber-orange shrink-0 mt-0.5" />
           <p className="text-xs text-cyber-orange leading-relaxed">
-            {t('errors.audioPermission')}
+            {error === 'NotAllowedError' || error === 'mic'
+              ? t('errors.audioPermission')
+              : `${t('errors.audioGeneric')} (${error})`}
           </p>
         </div>
       )}

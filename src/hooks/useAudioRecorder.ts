@@ -6,6 +6,8 @@ interface UseAudioRecorder {
   recordingState: RecordingState;
   audioUrl: string | null;
   error: string | null;
+  /** Acquire the mic stream. Call directly from a user gesture (iOS Safari). */
+  prepare: () => Promise<boolean>;
   start: () => Promise<boolean>;
   stop: () => void;
   reset: () => void;
@@ -22,6 +24,39 @@ export function useAudioRecorder(): UseAudioRecorder {
   const chunksRef = useRef<Blob[]>([]);
   const urlRef = useRef<string | null>(null);
 
+  const acquireStream = async (): Promise<MediaStream> => {
+    const existing = streamRef.current;
+    if (existing && existing.getAudioTracks().some((t) => t.readyState === 'live')) {
+      return existing;
+    }
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw Object.assign(new Error('getUserMedia unavailable'), { name: 'Unsupported' });
+    }
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    streamRef.current = stream;
+    return stream;
+  };
+
+  const fail = (e: unknown) => {
+    const name = e instanceof Error ? e.name : 'Unknown';
+    console.error('[useAudioRecorder]', e);
+    setError(name);
+    setRecordingState('idle');
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current = null;
+    return false;
+  };
+
+  const prepare = useCallback(async (): Promise<boolean> => {
+    setError(null);
+    try {
+      await acquireStream();
+      return true;
+    } catch (e) {
+      return fail(e);
+    }
+  }, []);
+
   const start = useCallback(async (): Promise<boolean> => {
     setError(null);
     setAudioUrl(null);
@@ -32,8 +67,10 @@ export function useAudioRecorder(): UseAudioRecorder {
     chunksRef.current = [];
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      streamRef.current = stream;
+      if (typeof MediaRecorder === 'undefined') {
+        throw Object.assign(new Error('MediaRecorder unavailable'), { name: 'Unsupported' });
+      }
+      const stream = await acquireStream();
       const recorder = new MediaRecorder(stream);
       mediaRecorderRef.current = recorder;
 
@@ -42,20 +79,21 @@ export function useAudioRecorder(): UseAudioRecorder {
       };
 
       recorder.onstop = () => {
-        const blob = new Blob(chunksRef.current, { type: 'audio/webm' });
+        // Use the browser's real format (iOS Safari records audio/mp4, not webm)
+        const type = recorder.mimeType || chunksRef.current[0]?.type || 'audio/mp4';
+        const blob = new Blob(chunksRef.current, { type });
         const url = URL.createObjectURL(blob);
         urlRef.current = url;
         setAudioUrl(url);
         stream.getTracks().forEach((t) => t.stop());
+        if (streamRef.current === stream) streamRef.current = null;
       };
 
       recorder.start();
       setRecordingState('recording');
       return true;
-    } catch {
-      setError('mic');
-      setRecordingState('idle');
-      return false;
+    } catch (e) {
+      return fail(e);
     }
   }, []);
 
@@ -67,6 +105,10 @@ export function useAudioRecorder(): UseAudioRecorder {
   }, []);
 
   const reset = useCallback(() => {
+    if (mediaRecorderRef.current?.state !== 'recording') {
+      streamRef.current?.getTracks().forEach((t) => t.stop());
+      streamRef.current = null;
+    }
     if (urlRef.current) {
       URL.revokeObjectURL(urlRef.current);
       urlRef.current = null;
@@ -88,5 +130,5 @@ export function useAudioRecorder(): UseAudioRecorder {
     setError(null);
   }, []);
 
-  return { recordingState, audioUrl, error, start, stop, reset, cleanup };
+  return { recordingState, audioUrl, error, prepare, start, stop, reset, cleanup };
 }

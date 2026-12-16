@@ -82,6 +82,7 @@
     "network": "Bağlantı hatası. İnternet bağlantınızı kontrol edin.",
     "notFound": "İçerik bulunamadı.",
     "audioPermission": "Mikrofon erişimi reddedildi. Lütfen tarayıcı ayarlarından izin verin.",
+    "audioGeneric": "Kayıt başlatılamadı. Tarayıcın ses kaydını desteklemiyor olabilir.",
     "audioRecord": "Ses kaydı başlatılamadı."
   },
   "spreken": {
