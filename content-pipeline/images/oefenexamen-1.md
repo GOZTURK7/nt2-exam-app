@@ -4,7 +4,7 @@
 
 ## Nasıl çalışılır
 
-1. **Her görev için ChatGPT'de yeni bir sohbet aç.** Aynı görevin resimleri (a, b, c) aynı sohbette sırayla üretilsin ki karakterler ve ortam tutarlı kalsın.
+1. **Her görev için ChatGPT'de yeni bir sohbet aç.** Aynı görevin resimleri (a, b, c) aynı sohbette sırayla üretilsin ki karakterler ve ortam tutarlı kalsın. Bir görevi yeniden ürettirirken de yeni sohbet aç: eski resimler yenilerini kendine benzetir.
 2. Prompt'u kopyala, yapıştır, resmi indir.
 3. Dosyayı **koduyla** kaydet: `content-pipeline/inbox/oefenexamen-1/<kod>.png` (örnek: `05b.png`). png, jpg veya webp olabilir.
 4. Hepsi bitince Claude'a söyle ya da kendin çalıştır: `npm run images:import oefenexamen-1`
@@ -21,7 +21,7 @@ _U werkt op een groot kantoor. Uw bedrijf heeft recentelijk de kantoorruimte vol
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Nieuwe kantoortuin"): U werkt op een groot kantoor. Uw bedrijf heeft recentelijk de kantoorruimte volledig verbouwd. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Situation (Dutch exam task "Nieuwe kantoortuin"): U werkt op een groot kantoor. Uw bedrijf heeft recentelijk de kantoorruimte volledig verbouwd.
 Picture: Moderne open kantoorruimte met planten, flexplekken en koffiebar
 Do not put any text, letters or numbers in the image.
 ```
@@ -36,7 +36,7 @@ _U bent arbo-deskundige bij een groot bedrijf. Een medewerker komt bij u met kla
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Oogoefening"): U bent arbo-deskundige bij een groot bedrijf. Een medewerker komt bij u met klachten over vermoeide ogen door veel beeldschermwerk. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 1 of 2 in a short picture story (Dutch exam task "Oogoefening"). Show only this moment:
 Picture: Ogen strak dichtknijpen
 Do not put any text, letters or numbers in the image.
 ```
@@ -45,10 +45,10 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Oogoefening"): U bent arbo-deskundige bij een groot bedrijf. Een medewerker komt bij u met klachten over vermoeide ogen door veel beeldschermwerk. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 2 of 2 in a short picture story (Dutch exam task "Oogoefening"). Show only this moment:
 Picture: Ver weg kijken uit het raam
 Do not put any text, letters or numbers in the image.
-Keep the same characters, setting and style as the previous picture in this chat.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
 ```
 
 ---
@@ -61,7 +61,7 @@ _U werkt op een kantoor in het centrum van de stad. Voor de ingang worden dageli
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Fietsparkeren"): U werkt op een kantoor in het centrum van de stad. Voor de ingang worden dagelijks fietsen geparkeerd, waardoor de doorgang geblokkeerd wordt. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 1 of 2 in a short picture story (Dutch exam task "Fietsparkeren"). Show only this moment:
 Picture: Fietsen overal voor de deur
 Do not put any text, letters or numbers in the image.
 ```
@@ -70,10 +70,10 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Fietsparkeren"): U werkt op een kantoor in het centrum van de stad. Voor de ingang worden dagelijks fietsen geparkeerd, waardoor de doorgang geblokkeerd wordt. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 2 of 2 in a short picture story (Dutch exam task "Fietsparkeren"). Show only this moment:
 Picture: Bord "Fietsen verboden" met pijlen naar fietsenstalling
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
-Keep the same characters, setting and style as the previous picture in this chat.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
 ```
 
 ---
@@ -86,7 +86,7 @@ _Uw bedrijf heeft besloten duurzamer te gaan werken. Als onderdeel daarvan wordt
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Carpoolen"): Uw bedrijf heeft besloten duurzamer te gaan werken. Als onderdeel daarvan wordt een nieuw carpoolprogramma geïntroduceerd. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 1 of 3 in a short picture story (Dutch exam task "Carpoolen"). Show only this moment:
 Picture: Gezellig samen in de auto
 Do not put any text, letters or numbers in the image.
 ```
@@ -95,20 +95,20 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Carpoolen"): Uw bedrijf heeft besloten duurzamer te gaan werken. Als onderdeel daarvan wordt een nieuw carpoolprogramma geïntroduceerd. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 2 of 3 in a short picture story (Dutch exam task "Carpoolen"). Show only this moment:
 Picture: Besparen op benzinekosten
 Do not put any text, letters or numbers in the image.
-Keep the same characters, setting and style as the previous picture in this chat.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
 ```
 
 ### `05c` — Plaatje 3: Beter voor het milieu (minder uitstoot)
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Carpoolen"): Uw bedrijf heeft besloten duurzamer te gaan werken. Als onderdeel daarvan wordt een nieuw carpoolprogramma geïntroduceerd. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 3 of 3 in a short picture story (Dutch exam task "Carpoolen"). Show only this moment:
 Picture: Beter voor het milieu (minder uitstoot)
 Do not put any text, letters or numbers in the image.
-Keep the same characters, setting and style as the previous picture in this chat.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
 ```
 
 ---
@@ -121,7 +121,7 @@ _U bent buiten geweest en heeft gezien wat er met de fiets van uw buurman is geb
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Lekkage fiets"): U bent buiten geweest en heeft gezien wat er met de fiets van uw buurman is gebeurd. Uw buurman vraagt ernaar. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 1 of 3 in a short picture story (Dutch exam task "Lekkage fiets"). Show only this moment:
 Picture: Iemand fietst over straat
 Do not put any text, letters or numbers in the image.
 ```
@@ -130,20 +130,20 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Lekkage fiets"): U bent buiten geweest en heeft gezien wat er met de fiets van uw buurman is gebeurd. Uw buurman vraagt ernaar. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 2 of 3 in a short picture story (Dutch exam task "Lekkage fiets"). Show only this moment:
 Picture: De fiets rijdt over gebroken glas
 Do not put any text, letters or numbers in the image.
-Keep the same characters, setting and style as the previous picture in this chat.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
 ```
 
 ### `07c` — Plaatje 3: De band is leeg en de persoon moet lopen
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Lekkage fiets"): U bent buiten geweest en heeft gezien wat er met de fiets van uw buurman is gebeurd. Uw buurman vraagt ernaar. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 3 of 3 in a short picture story (Dutch exam task "Lekkage fiets"). Show only this moment:
 Picture: De band is leeg en de persoon moet lopen
 Do not put any text, letters or numbers in the image.
-Keep the same characters, setting and style as the previous picture in this chat.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
 ```
 
 ---
@@ -156,7 +156,7 @@ _U bent inspecteur en controleert kantoorpanden op werkomstandigheden. U heeft e
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Privacy kantoor"): U bent inspecteur en controleert kantoorpanden op werkomstandigheden. U heeft een controle uitgevoerd bij een kantoor en drie privacyproblemen geconstateerd. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 1 of 3 in a short picture story (Dutch exam task "Privacy kantoor"). Show only this moment:
 Picture: Vergaderruimte zonder deuren
 Do not put any text, letters or numbers in the image.
 ```
@@ -165,20 +165,20 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Privacy kantoor"): U bent inspecteur en controleert kantoorpanden op werkomstandigheden. U heeft een controle uitgevoerd bij een kantoor en drie privacyproblemen geconstateerd. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 2 of 3 in a short picture story (Dutch exam task "Privacy kantoor"). Show only this moment:
 Picture: Computers met schermen richting het raam
 Do not put any text, letters or numbers in the image.
-Keep the same characters, setting and style as the previous picture in this chat.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
 ```
 
 ### `09c` — Plaatje 3: Open kasten met vertrouwelijke documenten
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Privacy kantoor"): U bent inspecteur en controleert kantoorpanden op werkomstandigheden. U heeft een controle uitgevoerd bij een kantoor en drie privacyproblemen geconstateerd. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 3 of 3 in a short picture story (Dutch exam task "Privacy kantoor"). Show only this moment:
 Picture: Open kasten met vertrouwelijke documenten
 Do not put any text, letters or numbers in the image.
-Keep the same characters, setting and style as the previous picture in this chat.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
 ```
 
 ---
@@ -191,7 +191,7 @@ _U werkt bij de personeelsafdeling van een groot bedrijf. U organiseert de intro
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Introductiedag"): U werkt bij de personeelsafdeling van een groot bedrijf. U organiseert de introductiedag voor nieuwe medewerkers. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 1 of 3 in a short picture story (Dutch exam task "Introductiedag"). Show only this moment:
 Picture: Presentatie van de directeur
 Do not put any text, letters or numbers in the image.
 ```
@@ -200,20 +200,20 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Introductiedag"): U werkt bij de personeelsafdeling van een groot bedrijf. U organiseert de introductiedag voor nieuwe medewerkers. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 2 of 3 in a short picture story (Dutch exam task "Introductiedag"). Show only this moment:
 Picture: Rondleiding door het magazijn
 Do not put any text, letters or numbers in the image.
-Keep the same characters, setting and style as the previous picture in this chat.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
 ```
 
 ### `10c` — Plaatje 3 (13:00): Gezamenlijke lunch in de kantine
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Introductiedag"): U werkt bij de personeelsafdeling van een groot bedrijf. U organiseert de introductiedag voor nieuwe medewerkers. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Picture 3 of 3 in a short picture story (Dutch exam task "Introductiedag"). Show only this moment:
 Picture: Gezamenlijke lunch in de kantine
 Do not put any text, letters or numbers in the image.
-Keep the same characters, setting and style as the previous picture in this chat.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
 ```
 
 ---
@@ -226,7 +226,7 @@ _U volgt een opleiding Maatschappelijk Werk. U presenteert de resultaten van een
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Context only (Dutch exam task "Ouderen en internet"): U volgt een opleiding Maatschappelijk Werk. U presenteert de resultaten van een onderzoek over ouderen en internetgebruik. Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.
+Situation (Dutch exam task "Ouderen en internet"): U volgt een opleiding Maatschappelijk Werk. U presenteert de resultaten van een onderzoek over ouderen en internetgebruik.
 Picture: Grafiek: Online winkelen ouderen: 20% (10 jaar geleden) → 70% (nu). Beeldbellen: 10% → 60%.
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 ```

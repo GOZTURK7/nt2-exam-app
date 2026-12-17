@@ -39,7 +39,7 @@ const codes = {};
 let md = `# Resim listesi — ${set.label}\n\n`;
 md += `> Bu dosya otomatik üretildi: \`npm run images:prompts ${set.key}\`. Elle düzenleme, yeniden üret.\n\n`;
 md += `## Nasıl çalışılır\n\n`;
-md += `1. **Her görev için ChatGPT'de yeni bir sohbet aç.** Aynı görevin resimleri (a, b, c) aynı sohbette sırayla üretilsin ki karakterler ve ortam tutarlı kalsın.\n`;
+md += `1. **Her görev için ChatGPT'de yeni bir sohbet aç.** Aynı görevin resimleri (a, b, c) aynı sohbette sırayla üretilsin ki karakterler ve ortam tutarlı kalsın. Bir görevi yeniden ürettirirken de yeni sohbet aç: eski resimler yenilerini kendine benzetir.\n`;
 md += `2. Prompt'u kopyala, yapıştır, resmi indir.\n`;
 md += `3. Dosyayı **koduyla** kaydet: \`content-pipeline/inbox/${set.key}/<kod>.png\` (örnek: \`05b.png\`). png, jpg veya webp olabilir.\n`;
 md += `4. Hepsi bitince Claude'a söyle ya da kendin çalıştır: \`npm run images:import ${set.key}\`\n\n`;
@@ -54,16 +54,19 @@ set.tasks.forEach((t, ti) => {
     const code = pictureCode(ti, ii);
     const hasText = TEXT_HINT.test(stripPrefix(label));
     codes[code] = { taskId: t.id, file: assetName(t.id, ii) };
+    // In a picture story the situation is usually a conversation *about* the pictures. ChatGPT drew
+    // that conversation instead of the story (Oefenexamen 1 #7), even when told not to, so series
+    // get no situation at all: only their own moment.
+    const n = t.imageLabels.length;
     const parts = [
       STYLE,
-      // The situation is often a conversation about the pictures; ChatGPT drew that conversation
-      // instead of the picture (Oefenexamen 1 #7), so it is marked as context only.
-      `Context only (Dutch exam task "${t.topic}"): ${situation(t.instructionNl)} ` +
-        'Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.',
+      n > 1
+        ? `Picture ${ii + 1} of ${n} in a short picture story (Dutch exam task "${t.topic}"). Show only this moment:`
+        : `Situation (Dutch exam task "${t.topic}"): ${situation(t.instructionNl)}`,
       `Picture: ${stripPrefix(label)}`,
       hasText ? WITH_TEXT : NO_TEXT,
     ];
-    if (ii > 0) parts.push('Keep the same characters, setting and style as the previous picture in this chat.');
+    if (ii > 0) parts.push('Same characters, setting and style as the previous picture in this chat; only the moment changes.');
     md += `### ${hasText ? '⚠ ' : ''}\`${code}\` — ${label}\n\n`;
     md += '```text\n' + parts.join('\n') + '\n```\n\n';
     count++;
