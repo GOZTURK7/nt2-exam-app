@@ -835,7 +835,7 @@ export const examTasks2024: ExamSimTask[] = [
     deel: 'Deel 2',
     topic: 'Geld ophalen voor milieu – actie',
     instructionNl:
-      'U organiseert een geldinzamelingsactie voor een milieudoelen. U vraagt collega\'s om mee te doen. Gebruik alle plaatjes.',
+      'U organiseert een geldinzamelingsactie voor een milieudoel. U vraagt collega\'s om mee te doen. Gebruik alle plaatjes.',
     imageUrls: [],
     imageLabels: [
       'Plaatje 1: Poster met slogan "Teken voor een groen schoolplein" en QR-code',

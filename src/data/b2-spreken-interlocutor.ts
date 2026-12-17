@@ -133,4 +133,66 @@ export const interlocutorLines: Record<string, InterlocutorLine> = {
     voice: 'm',
     status: 'draft',
   },
+
+  // ─── Examen 2024 ───────────────────────────────────────────────────────────
+  exam_b2_2024_01: {
+    text: 'Goedemiddag. Ik wil graag rijlessen nemen, maar ik loop nu met een kruk door een knieblessure. Kan dat eigenlijk wel?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2024_02: {
+    text: 'Ik hoorde dat je ’s avonds college volgt naast je werk. Hoe bevalt dat? Zou je het anderen aanraden?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2024_03: {
+    text: 'Met Van Dijk. Ik hoor dat er iets mis is gegaan met de bezorging van vanochtend. Wat is er precies gebeurd?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2024_04: {
+    text: 'Goede presentatie! Maar hoe ga jij eigenlijk om met moeilijke vragen uit het publiek?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2024_05: {
+    text: 'Wat ziet je kamer er mooi uit! Ik wil mijn kamer ook verven. Hoe heb je dat aangepakt?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2024_06: {
+    text: 'Ik hoorde dat Lisa haar tas in Antwerpen is vergeten. Wat is er gebeurd?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2024_07: {
+    text: 'Ik woon hier nog maar net. Hoe kan ik een OV-chipkaart aanvragen?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2024_08: {
+    text: 'Ik twijfel of ik mee wil doen aan de uitwisseling met Italië. Waarom zou ik meegaan?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2024_09: {
+    text: 'Goedemiddag, cursuscentrum De Brug, u spreekt met Ellen. Waarmee kan ik u helpen?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2024_10: {
+    text: 'Ik weet echt niet of ik naar de hogeschool of naar de universiteit moet. Wat raad jij me aan?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2024_11: {
+    text: 'Ik zag je mail over de inzamelingsactie voor het milieu. Wat is het plan precies?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2024_12: {
+    text: 'Heb je gehoord dat de maximumsnelheid op de snelweg misschien naar honderd gaat? Wat vind jij daarvan?',
+    voice: 'm',
+    status: 'draft',
+  },
 };
