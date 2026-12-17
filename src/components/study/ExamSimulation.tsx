@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { b2SprekenSimSets } from '../../data/b2-spreken-sim';
 import { examYears } from '../../data/b2-spreken-exam-tasks';
+import { withMedia } from '../../data/simMedia';
 import { useAudioRecorder } from '../../hooks/useAudioRecorder';
 import { useProgressStore } from '../../store/useProgressStore';
 import type { ExamSimTask, SimDeel } from '../../types';
@@ -34,8 +35,8 @@ interface YearOption {
 }
 
 const YEAR_OPTIONS: YearOption[] = [
-  ...b2SprekenSimSets.map((s) => ({ key: s.id, label: s.label, tasks: s.tasks })),
-  ...examYears.map((y) => ({ key: y.year, label: String(y.year), tasks: y.tasks })),
+  ...b2SprekenSimSets.map((s) => ({ key: s.id, label: s.label, tasks: s.tasks.map(withMedia) })),
+  ...examYears.map((y) => ({ key: y.year, label: String(y.year), tasks: y.tasks.map(withMedia) })),
 ];
 
 export default function ExamSimulation({ onClose }: Props) {

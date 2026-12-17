@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "content:check": "node --no-warnings scripts/content-check.mjs",
+    "images:prompts": "node --no-warnings scripts/media/export-image-prompts.mjs",
+    "images:import": "node --no-warnings scripts/media/import-images.mjs"
   },
   "dependencies": {
     "i18next": "^23.11.5",
@@ -22,6 +25,7 @@
     "@vitejs/plugin-react": "^4.3.2",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.13",
     "typescript": "^5.5.3",
     "vite": "^5.4.8"

@@ -1,7 +1,7 @@
 # NT2 Staatsexamen – Proje Bağlamı
 
 ## Proje Nedir
-NT2 Staatsexamen Programma II (B2) sınav hazırlık uygulaması. Şu an kişisel kullanım için yapıldı, sınav sonrası (25 Haziran 2026) herkese açık ürüne dönüştürülecek.
+NT2 Staatsexamen Programma II (B2) sınav hazırlık uygulaması. Kişisel kullanım için yapıldı (sınav 25 Haziran 2026'da geçti); herkese açık ürüne dönüştürülecek, ama önce spreken modülü tamamlanacak (bkz. FAZ 0).
 
 ## Tech Stack
 - **Frontend:** React 18 + Vite + TypeScript
@@ -16,12 +16,15 @@ NT2 Staatsexamen Programma II (B2) sınav hazırlık uygulaması. Şu an kişise
 src/
   components/
     dashboard/     ← Ana ekran, skill kartları, gün listesi
-    study/         ← FlashcardTab, ExamTab (timer + kayıt), StudyScreen
+    study/         ← FlashcardTab, ExamTab (timer + kayıt), ExamSimulation (deneme setleri), StudyScreen
     layout/        ← AppBar, BottomNav
     ui/            ← Paylaşılan UI bileşenleri
   data/
     content.ts              ← ExamContent ana nesnesi (import hub)
     extracted-b2-spreken.ts ← B2 spreken: Word[] + Phrase[] (330 kelime)
+    b2-spreken-sim.ts       ← Deneme setleri (Deneme 1, Deel 3 Oefening, Deneme 2)
+    b2-spreken-exam-tasks.ts← Examen 2021–2025 görevleri
+    simMedia.ts             ← Üretilmiş resimleri dosya adından görevlere bağlar (withMedia)
     {level}-{skill}.ts      ← Yeni içerik dosyaları bu formatta eklenir
   hooks/           ← useAudioRecorder
   i18n/locales/    ← en.json, tr.json
@@ -29,6 +32,11 @@ src/
   services/        ← audioService.ts (IndexedDB)
   store/           ← useProgressStore.ts
   types/           ← index.ts (tüm interface'ler)
+  assets/sim/      ← Üretilmiş görev resimleri: {taskId}_{n}.webp
+scripts/           ← Tekrarlanan işler için script'ler (bkz. Medya Pipeline)
+content-pipeline/
+  images/          ← Set başına resim prompt listesi (.md) + kod eşlemesi (.codes.json)
+  inbox/           ← (git'e girmez) İçe aktarılmayı bekleyen ham resim/ses dosyaları
 .claude/
   commands/
     add-content.md ← /add-content slash command (içerik girişi için)
@@ -49,7 +57,7 @@ ExamTask       { id, type, instructionTranslations: {nl,tr,en}, durationSeconds?
 ## İçerik Durumu
 | Level | Skill | Durum |
 |-------|-------|-------|
-| B2 | spreken | Tamamlandı — 330 kelime, 123 kalıp (tr+en+examples), 13 sim görevi |
+| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). 8 sim seti / 97 görev / 141 resim — **resim ve ses eksik** (`npm run content:check`) |
 | B2 | schrijven | Boş |
 | B2 | lezen | Boş |
 | B2 | luisteren | Boş |
@@ -81,7 +89,35 @@ Yeni içerik eklemek için: `/add-content` slash command'ı kullan.
 - **Audio URL lifecycle:** `idbUrlRef` ile IDB URL'leri yönetilir, unmount'ta revoke edilir
 - **Zustand persist:** `useProgressStore` localStorage'a yazar
 
-## Ürün Yol Haritası (Sınav Sonrası)
+## Medya Pipeline (resim + ses)
+Kural: veri dosyaları elle düzenlenmez; medya dosya adıyla görevlere bağlanır.
+- `npm run content:check` → set başına resim durumu (sonra ses de eklenecek)
+- `npm run images:prompts <set>` → `content-pipeline/images/<set>.md` (ChatGPT prompt listesi, kodlarıyla)
+- Kullanıcı resimleri `content-pipeline/inbox/<set>/<kod>.png` olarak kaydeder (kod örn. `05b` = 5. görev, 2. resim)
+- `npm run images:import <set>` → sharp ile 1200px webp'ye çevirip `src/assets/sim/{taskId}_{n}.webp` yazar
+- `src/data/simMedia.ts` bu dosyaları `import.meta.glob` ile bulur, picsum/SVG'nin yerine koyar
+- Set anahtarları: `deneme-1`, `deel-3-oefening`, `deneme-2`, `examen-2021` … `examen-2025`
+- Ses (planlı): `public`/assets altında `{taskId}_instr.mp3` + `{taskId}_prompt.mp3`; TTS sağlayıcısı script'te tek yerde değişir
+
+## Kararlar & Kontrol Noktaları
+Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
+- **2026-12-17 — Önce spreken tamamlanacak**, ürün fazları (FAZ 1+) ondan sonra.
+- **2026-12-17 — Resimler:** önce ChatGPT'de elle pilot (`deneme-2`, 16 resim). Stil tutarlıysa diğer setler; ürün aşamasında API ile toplu üretim düşünülebilir. Tek sabit stil prompt'u kullanılır (`scripts/media/export-image-prompts.mjs` → `STYLE`).
+- **2026-12-17 — Yazılı resimler (⚠):** tahta/afiş/rakam içeren resimlerde yapay zekâ yazıyı bozabilir. Pilotta denenecek; bozuksa yazı uygulamada resmin üstüne konacak.
+- **2026-12-17 — Ses:** ilk etapta kalite değil çalışırlık önemli → ücretsiz TTS (edge-tts, Azure ile aynı nl-NL sesler, hesap gerektirmez). Ürün aşamasında resmi Azure Speech veya ElevenLabs'e geçilecek; sağlayıcı tek script'te olduğu için geçiş kolay.
+- **2026-12-17 — Karşı taraf repliği ("U hoort eerst de collega…")** verilerde yok; ses üretiminden önce Claude taslak yazar, kullanıcı onaylar.
+- **2026-12-17 — Çalışma yöntemi:** tekrarlanan mekanik işler → `scripts/` + `npm run` komutları; muhakeme gerektiren iş akışları → skill (`.claude/commands` dokundukça `.claude/skills`'e taşınır); alt ajanlar yalnızca büyük bağımsız işlerde. Büyük işler ayrı dalda, Vercel preview ile telefonda test → main.
+- **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil.
+
+## Ürün Yol Haritası
+
+### FAZ 0 — Spreken tamamlama (ŞU AN)
+- [x] Medya altyapısı: `simMedia.ts`, `content:check`, `images:prompts`, `images:import`
+- [ ] Resim pilotu: `deneme-2` (ChatGPT) → stil/yazı kararı
+- [ ] Kalan setlerin resimleri (toplam 141; 2025'teki geçici SVG'ler de değişecek)
+- [ ] Veri modeline karşı taraf repliği (`promptNl`) + ses alanları; replik taslakları (Claude) → onay
+- [ ] TTS script'i (edge-tts) + ses dosyaları; `content:check`'e ses sütunu
+- [ ] Simülasyon akışı: görev metni okunur → replik çalınır → hazırlık → kayıt (iOS: ses çalma + mikrofon ilk dokunuşta açılsın, `prepare()`)
 
 ### FAZ 1 — Task Type Sistemi + Supabase Şeması
 T1-T10 task taxonomy, `ExamStructureTemplate` tipi, Supabase tabloları:
@@ -98,5 +134,6 @@ Task-type modülleri, mock exam mode, score history, weak point tracking
 
 **Tahmini:** ~15 oturum, ~240k token, 6-7 hafta
 
-## Sınav
-25 Haziran 2026 — sınav öncesi uygulamada büyük değişiklik yapma.
+## Sınav & Yayın
+- Sınav 25 Haziran 2026'da yapıldı; "büyük değişiklik yapma" kısıtı kalktı.
+- Canlı site: https://nt2-exam-app.vercel.app — `main`'e her push otomatik yayına çıkar. Büyük işler ayrı dalda yapılır, Vercel preview'da (telefonda) test edilir, sonra main'e alınır. Not: preview linkleri Vercel girişi ister (Deployment Protection: Standard); telefonda Vercel hesabıyla giriş yapılmalı.
