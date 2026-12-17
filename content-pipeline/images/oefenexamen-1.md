@@ -20,7 +20,7 @@ _U werkt op een groot kantoor. Uw bedrijf heeft recentelijk de kantoorruimte vol
 ### `01a` — Moderne open kantoorruimte met planten, flexplekken en koffiebar
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Nieuwe kantoortuin"): U werkt op een groot kantoor. Uw bedrijf heeft recentelijk de kantoorruimte volledig verbouwd.
 Picture: Moderne open kantoorruimte met planten, flexplekken en koffiebar
 Do not put any text, letters or numbers in the image.
@@ -35,7 +35,7 @@ _U bent arbo-deskundige bij een groot bedrijf. Een medewerker komt bij u met kla
 ### `02a` — Plaatje 1: Ogen strak dichtknijpen
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Oogoefening"): U bent arbo-deskundige bij een groot bedrijf. Een medewerker komt bij u met klachten over vermoeide ogen door veel beeldschermwerk.
 Picture: Ogen strak dichtknijpen
 Do not put any text, letters or numbers in the image.
@@ -44,7 +44,7 @@ Do not put any text, letters or numbers in the image.
 ### `02b` — Plaatje 2: Ver weg kijken uit het raam
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Oogoefening"): U bent arbo-deskundige bij een groot bedrijf. Een medewerker komt bij u met klachten over vermoeide ogen door veel beeldschermwerk.
 Picture: Ver weg kijken uit het raam
 Do not put any text, letters or numbers in the image.
@@ -60,7 +60,7 @@ _U werkt op een kantoor in het centrum van de stad. Voor de ingang worden dageli
 ### `04a` — Plaatje 1 (Nu): Fietsen overal voor de deur
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Fietsparkeren"): U werkt op een kantoor in het centrum van de stad. Voor de ingang worden dagelijks fietsen geparkeerd, waardoor de doorgang geblokkeerd wordt.
 Picture: Fietsen overal voor de deur
 Do not put any text, letters or numbers in the image.
@@ -69,7 +69,7 @@ Do not put any text, letters or numbers in the image.
 ### ⚠ `04b` — Plaatje 2 (Voorstel): Bord "Fietsen verboden" met pijlen naar fietsenstalling
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Fietsparkeren"): U werkt op een kantoor in het centrum van de stad. Voor de ingang worden dagelijks fietsen geparkeerd, waardoor de doorgang geblokkeerd wordt.
 Picture: Bord "Fietsen verboden" met pijlen naar fietsenstalling
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
@@ -85,7 +85,7 @@ _Uw bedrijf heeft besloten duurzamer te gaan werken. Als onderdeel daarvan wordt
 ### `05a` — Plaatje 1: Gezellig samen in de auto
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Carpoolen"): Uw bedrijf heeft besloten duurzamer te gaan werken. Als onderdeel daarvan wordt een nieuw carpoolprogramma geïntroduceerd.
 Picture: Gezellig samen in de auto
 Do not put any text, letters or numbers in the image.
@@ -94,7 +94,7 @@ Do not put any text, letters or numbers in the image.
 ### `05b` — Plaatje 2: Besparen op benzinekosten
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Carpoolen"): Uw bedrijf heeft besloten duurzamer te gaan werken. Als onderdeel daarvan wordt een nieuw carpoolprogramma geïntroduceerd.
 Picture: Besparen op benzinekosten
 Do not put any text, letters or numbers in the image.
@@ -104,7 +104,7 @@ Keep the same characters, setting and style as the previous picture in this chat
 ### `05c` — Plaatje 3: Beter voor het milieu (minder uitstoot)
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Carpoolen"): Uw bedrijf heeft besloten duurzamer te gaan werken. Als onderdeel daarvan wordt een nieuw carpoolprogramma geïntroduceerd.
 Picture: Beter voor het milieu (minder uitstoot)
 Do not put any text, letters or numbers in the image.
@@ -120,7 +120,7 @@ _U bent buiten geweest en heeft gezien wat er met de fiets van uw buurman is geb
 ### `07a` — Plaatje 1: Iemand fietst over straat
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Lekkage fiets"): U bent buiten geweest en heeft gezien wat er met de fiets van uw buurman is gebeurd. Uw buurman vraagt ernaar.
 Picture: Iemand fietst over straat
 Do not put any text, letters or numbers in the image.
@@ -129,7 +129,7 @@ Do not put any text, letters or numbers in the image.
 ### `07b` — Plaatje 2: De fiets rijdt over gebroken glas
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Lekkage fiets"): U bent buiten geweest en heeft gezien wat er met de fiets van uw buurman is gebeurd. Uw buurman vraagt ernaar.
 Picture: De fiets rijdt over gebroken glas
 Do not put any text, letters or numbers in the image.
@@ -139,7 +139,7 @@ Keep the same characters, setting and style as the previous picture in this chat
 ### `07c` — Plaatje 3: De band is leeg en de persoon moet lopen
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Lekkage fiets"): U bent buiten geweest en heeft gezien wat er met de fiets van uw buurman is gebeurd. Uw buurman vraagt ernaar.
 Picture: De band is leeg en de persoon moet lopen
 Do not put any text, letters or numbers in the image.
@@ -155,7 +155,7 @@ _U bent inspecteur en controleert kantoorpanden op werkomstandigheden. U heeft e
 ### `09a` — Plaatje 1: Vergaderruimte zonder deuren
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Privacy kantoor"): U bent inspecteur en controleert kantoorpanden op werkomstandigheden. U heeft een controle uitgevoerd bij een kantoor en drie privacyproblemen geconstateerd.
 Picture: Vergaderruimte zonder deuren
 Do not put any text, letters or numbers in the image.
@@ -164,7 +164,7 @@ Do not put any text, letters or numbers in the image.
 ### `09b` — Plaatje 2: Computers met schermen richting het raam
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Privacy kantoor"): U bent inspecteur en controleert kantoorpanden op werkomstandigheden. U heeft een controle uitgevoerd bij een kantoor en drie privacyproblemen geconstateerd.
 Picture: Computers met schermen richting het raam
 Do not put any text, letters or numbers in the image.
@@ -174,7 +174,7 @@ Keep the same characters, setting and style as the previous picture in this chat
 ### `09c` — Plaatje 3: Open kasten met vertrouwelijke documenten
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Privacy kantoor"): U bent inspecteur en controleert kantoorpanden op werkomstandigheden. U heeft een controle uitgevoerd bij een kantoor en drie privacyproblemen geconstateerd.
 Picture: Open kasten met vertrouwelijke documenten
 Do not put any text, letters or numbers in the image.
@@ -190,7 +190,7 @@ _U werkt bij de personeelsafdeling van een groot bedrijf. U organiseert de intro
 ### `10a` — Plaatje 1 (09:00): Presentatie van de directeur
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Introductiedag"): U werkt bij de personeelsafdeling van een groot bedrijf. U organiseert de introductiedag voor nieuwe medewerkers.
 Picture: Presentatie van de directeur
 Do not put any text, letters or numbers in the image.
@@ -199,7 +199,7 @@ Do not put any text, letters or numbers in the image.
 ### `10b` — Plaatje 2 (11:00): Rondleiding door het magazijn
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Introductiedag"): U werkt bij de personeelsafdeling van een groot bedrijf. U organiseert de introductiedag voor nieuwe medewerkers.
 Picture: Rondleiding door het magazijn
 Do not put any text, letters or numbers in the image.
@@ -209,7 +209,7 @@ Keep the same characters, setting and style as the previous picture in this chat
 ### `10c` — Plaatje 3 (13:00): Gezamenlijke lunch in de kantine
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Introductiedag"): U werkt bij de personeelsafdeling van een groot bedrijf. U organiseert de introductiedag voor nieuwe medewerkers.
 Picture: Gezamenlijke lunch in de kantine
 Do not put any text, letters or numbers in the image.
@@ -225,7 +225,7 @@ _U volgt een opleiding Maatschappelijk Werk. U presenteert de resultaten van een
 ### ⚠ `13a` — Grafiek: Online winkelen ouderen: 20% (10 jaar geleden) → 70% (nu). Beeldbellen: 10% → 60%.
 
 ```text
-Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark.
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
 Situation (Dutch exam task "Ouderen en internet"): U volgt een opleiding Maatschappelijk Werk. U presenteert de resultaten van een onderzoek over ouderen en internetgebruik.
 Picture: Grafiek: Online winkelen ouderen: 20% (10 jaar geleden) → 70% (nu). Beeldbellen: 10% → 60%.
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.

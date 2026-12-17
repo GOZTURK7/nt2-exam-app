@@ -21,7 +21,8 @@ const set = await getSet(key);
 export const STYLE =
   'Simple, clear illustration like the pictures in a Dutch language exam: flat colours, ' +
   'clean dark outlines, plain light background, friendly everyday adults, no clutter. ' +
-  'Landscape format (3:2). One single scene, no panels, no frame, no watermark.';
+  'Landscape format (3:2). One single scene, no panels, no frame, no watermark. ' +
+  'No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).';
 
 const NO_TEXT = 'Do not put any text, letters or numbers in the image.';
 const WITH_TEXT =
