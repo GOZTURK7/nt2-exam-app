@@ -1,212 +1,254 @@
 # Spreken II (B2) — Değerlendirme Rubriği
 
 Bu doküman uygulamanın konuşma kayıtlarını nasıl puanlayacağını tanımlar (FAZ 0c).
-İki kısımdan oluşur:
 
-- **A. Resmî kurallar:** CvTE'nin yayımladığı metinden alınmıştır, değiştirilmez.
-- **B. Uygulamanın yorumu:** Resmî metin her puanın (0/1/2/3) neye karşılık geldiğini yayımlamıyor
-  (görev bazındaki *beoordelingsvoorschriften* yalnızca değerlendiricilere veriliyor). Bu boşluğu
-  resmî kurallara ve ERK (CEFR) B2 tanımlarına dayanarak biz dolduruyoruz. Bu kısım kalibrasyonla değişebilir.
+**Temel karar (kullanıcı, 2026-12-17):** Bütün setler, CvTE'nin yayımladığı
+*Openbaar examen 2025 Spreken II — Beoordelingsmodel* ile aynı şablonla puanlanır.
+Bu belge resmî; görev bazında puan tanımlarını ve puan → yetkinlik puanı tablosunu içeriyor.
+Önceki sürümde bu tanımları ERK B2'den kendimiz türetmiştik; bu sürüm onların yerine geçer.
 
 Uygulamanın verdiği puan **tahmindir, resmî puan değildir**; arayüzde böyle belirtilir.
 
 ---
 
-## A. Resmî kurallar
+## 1. Puan yapısı
 
-Kaynak: *Regeling beoordelingsnormen Staatsexamen Nt2* (CvTE-21.01023), Staatscourant 2022 nr. 408,
-Bijlage 2 — "Aanwijzingen voor de beoordeling Spreken". Sınav süresi değişikliği: Staatscourant 2022 nr. 34930.
+| Deel | Görev | Hazırlık / konuşma | Ölçütler (en çok) | Görev | Toplam |
+|------|-------|--------------------|-------------------|-------|--------|
+| 1 | 4 kısa | 5 sn / 20 sn | inhoud 1 + woord- en zinsvorming 1 + woordkeus 1 | 3 | 12 |
+| 2 | 8 orta | 15 sn / 30 sn | inhoud 3 + woord- en zinsvorming 3 + woordenschat 3 + uitspraak 3 + tempo 1 | 13 | 104 |
+| 3 | 1 uzun | 2 dk / 2 dk | inhoud 3 + woord- en zinsvorming 3 + coherentie 3 + woordenschat 3 + uitspraak 3 + tempo 1 | 16 | 16 |
+| | | | | | **132** |
 
-### A1. Sınavın yapısı (Spreken II)
+Ölçüt toplamları 2025 modeliyle birebir aynı:
+- inhoud 31, woordkeus 4, woordenschat 27, coherentie 3
+- woord- en zinsvorming 31, uitspraak 27, tempo 9
 
-| Deel | Görev | Hazırlık | Konuşma | Görev başına en çok puan |
-|------|-------|----------|---------|--------------------------|
-| 1 | 4 kısa görev (*korte spreekopdracht*) | 5 sn | 20 sn | 2 |
-| 2 | 8 orta görev (*middellange spreekopdracht*) | 15 sn | 30 sn | 9–13 (göreve göre değişir) |
-| 3 | 1 uzun görev (*lange spreekopdracht*) | 2 dk | 2 dk | 16 |
+Yönetmelik bir sınavda bazı ölçütlerin atlanmasına izin veriyor (kısa görev 2 veya 3, orta görev
+9–13 puan). 2025'te hepsi kullanılmış; biz de hepsini kullanıyoruz.
 
-Uygulamadaki 7 setin hepsi bu yapıya ve sürelere birebir uyuyor (kontrol edildi).
-Sınav bilgisayarda yapılır, cevaplar kaydedilir; gerçek bir karşılıklı konuşma yoktur.
+Uygulamanın 7 setinin hepsi bu yapıya ve sürelere birebir uyuyor.
 
-### A2. Ön koşul (*preconditie*): "Is de uiting te beoordelen?"
+## 2. Ön koşul (*preconditie*)
 
-Her cevap önce bu soruyla süzülür:
+- **1:** Cevap anlaşılır, Felemenkçe ve durumla *azıcık da olsa* ilgili.
+- **0:** Cevap durumun ya da görevin tamamen dışında. Örnek: resimlerde ofiste çöp kutusu boşaltan
+  biri varken adayın daktilo kursundan bahsetmesi. Aday hiç konuşmadıysa da 0.
+- 0 ise diğer ölçütler puanlanmaz ve görev toplama 0 ile girer. Ön koşul puanı toplama hiç katılmaz.
+- Resmî modelde puanlanmayan ölçüte "9" yazılır. Bizde bu "değerlendirilmedi" olarak gösterilir.
 
-- **Ja** — bağlama uygun, anlaşılır bir Felemenkçe tepki → puanlamaya geçilir.
-- **Nee** — bağlamla ilgili anlaşılır bir Felemenkçe tepki değil → 0 puan.
-- **Nee** — aday hiçbir şey söylemiyor → 0 puan.
-- **Nee** — teknik sorun → 0 puan.
+## 3. Deel 1 — kısa görev (her ölçüt 0/1)
 
-### A3. Görev türüne göre ölçütler
+- **`inhoud`:** 1 = istenen dil eyleminin açık bir örneği. Örnekler: "duidelijke beschrijving van de
+  ruimte", "duidelijke instructie", "duidelijke beargumenteerde mening", "duidelijk voorstel".
+  0 = açık değil.
+- **`woord- en zinsvorming`:** 1 = hiç hata yok ya da tek bir küçük hata. 0 = birden fazla küçük hata.
+  - Küçük hatalar yalnızca şunlar: artikel (*de/het*) ve ondan doğanlar ("een mooie huis",
+    "een kind die"), çoğul, küçültme eki.
+  - Diğer bütün hatalar küçük sayılmaz; tek biri bile 0 demektir. Bu bizim okumamız: resmî model
+    bunu açıkça yazmıyor, ama 1 için "geen of een enkele kleine fout" şartı koyuyor.
+- **`woordkeus`:** 1 = iyi ve/veya çeşitli kelime seçimi. 0 = yanlış ve/veya kısıtlı kelime seçimi.
+  Örnekler: "een pot met dat spul" (doğrusu *een pot verf*); "één nummer kleiner" (doğrusu *één maat kleiner*).
 
-**Kısa görev (Deel 1)** — iki ölçüt, ikisi de 0/1:
-- `inhoud` (0–1)
-- `woord- en zinsvorming` **veya** `woordkeus` (0–1). Hangisinin kullanılacağını göreve özel kural belirler.
+Önceki "ikisinden düşük olanı say" kararı bununla kalktı: 2025 modelinde ikisi de ayrı ayrı sayılıyor
+(kısa görev en çok 3).
 
-**Orta görev (Deel 2)** — her zaman `inhoud` ve `woord- en zinsvorming`; ek olarak `woordenschat`,
-`uitspraak` ve `tempo` ölçütlerinden biri ya da birkaçı:
-- `inhoud`, `woord- en zinsvorming`, `woordenschat`, `uitspraak`: 0–3
-- `tempo`: 0–1
-- Toplam en çok 9 ile 13 arasında (hangi ek ölçütlerin kullanıldığına bağlı).
+## 4. Deel 2 — orta görev
 
-**Uzun görev (Deel 3)** — altı ölçüt, toplam en çok 16:
-- `inhoud`, `woord- en zinsvorming`, `coherentie`, `woordenschat`, `uitspraak`: 0–3
-- `tempo`: 0–1
+### 4.1 `inhoud` (0–3): görev tipine göre şablon
 
-### A4. Özel kurallar
+**Tip P — resimlerle** (3 resim; anlatmak, betimlemek, ikna etmek, talimat vermek…)
 
-**Genel**
-- Aday bir resmi farklı yorumlasa da görevi doğru yaptıysa (talimat vermek, betimlemek vb.)
-  cevap, kendi yorumuna göre aynı ölçütlerle puanlanır.
-- Gerekçe istenen görevlerde **gerekçenin geçerliliği değerlendirilmez.** Dinleyiciye saçma gelen
-  bir gerekçe konuşan için geçerli olabilir. Cevap açıksa `inhoud` 3 alabilir.
-- Telefon görevlerinde adayın kendini tanıtıp tanıtmadığına bakılmaz
-  (göreve özel kural aksini söylemiyorsa).
+| Puan | Ne zaman |
+|------|----------|
+| 0 | Duruma değiniyor ama cevap tamamen belirsiz. |
+| 1 | Dil eylemi yapılmamış (ör. ikna etmek yerine betimleme), en fazla birkaç belirsizlik var. **ya da** tek resim kullanılmış. **ya da** en az iki resim var ama çok belirsizlik var. |
+| 2 | En az iki resim, birkaç belirsizlik. **ya da** iki resim, açık, ama konuşma süresi yeterince kullanılmamış. |
+| 3 | İki resim, açık, konuşma süresi tamamen kullanılmış. **ya da** üç resim, açık. |
 
-**`inhoud`**
-- Göreve özel kuralda yer almayan ama duruma uygun bir cevap da, açıksa, tam puan alabilir.
-- Aday sadece ekrandaki metni sesli okuyorsa en çok 1 puan alır.
-- İstenen dil eylemi (*taalhandeling*) yapılmadıysa en çok 1 puan alır. Örneğin talimat istenirken
-  betimleme yapılırsa.
-- Konuşma süresi: Asıl ölçüt süreyi doldurmak değildir. Ama aday ilk resimleri ayrıntılı anlatıp
-  süreyi doldurduğu için son resme yetişemediyse ve cevap açıksa, yine tam puan alabilir.
+**Tip A — gerekçeyle** ("geef uw mening met (twee) argumenten", "overtuig … met argumenten",
+"geef een oplossing en argumentatie")
 
-**`woordkeus`**
-- Doğru kelime yerine dolaylı anlatım veya yanlış kelime → 0. Örnekler:
-  - "een pot met dat spul" (doğrusu *een pot verf*)
-  - "één nummer kleiner" (doğrusu *één maat kleiner*)
+| Puan | Ne zaman |
+|------|----------|
+| 0 | Duruma değiniyor ama cevap tamamen belirsiz. |
+| 1 | Dil eylemi yapılmamış (ör. görüş yerine soru sormak ya da açıklama yapmak). **ya da** görüş/öneri var ama gerekçe yok. **ya da** en az bir gerekçe var ama çok belirsizlik var. |
+| 2 | Bir gerekçe, en fazla birkaç belirsizlik. **ya da** bir gerekçe, açık, ama süre yeterince kullanılmamış. **ya da** en az iki gerekçe, birkaç belirsizlik. |
+| 3 | Bir gerekçe, açık, süre tamamen kullanılmış. **ya da** en az iki gerekçe, açık. |
 
-**`woord- en zinsvorming`**
-- **Kategori 1 (küçük hatalar):** artikel hataları ve bunlardan doğan hatalar, küçültme ekleri, çoğul biçimleri.
-- **Kategori 2 (diğer hatalar):** fiil çekimi, sözcük sırası, zamir olarak *het*'in atlanması
-  ("Ik heb een mooi boek gekocht maar ~~was~~ *het was* heel duur").
-- Orta görevlerde uzun cevaplar (>2 cümle) ve kısa cevaplar (≤2 cümle) ayrı değerlendirilir.
-  Böylece uzun konuşan, daha çok hata yapma ihtimali yüzünden cezalandırılmaz.
-- Aday sadece okuyorsa en çok 1 puan alır.
+**Tip M — tek gerekçe yeter** (2025 #12 gibi; "NB: één argument is voldoende")
 
-### A5. Toplam puan ve geçme
+| Puan | Ne zaman |
+|------|----------|
+| 0 | Göreve değiniyor ama cevap tamamen belirsiz. |
+| 1 | Dil eylemi yapılmamış. **ya da** sadece görüş var, gerekçe yok (cevap açık olsa bile). |
+| 2 | Gerekçeli görüş, birkaç belirsizlik. |
+| 3 | Gerekçeli görüş, açık. |
 
-- Her cevap parça parça, farklı değerlendiricilere rastgele sırayla dağıtılır. Görevin puanı
-  değerlendiricilerin ortalamasıdır.
-- Ham puan bir yetkinlik puanına (*vaardigheidsscore*) çevrilir: **500 ve üstü = geçti.**
-- Geçmek için gereken ham puan her sınavda farklıdır: ölçüt sayısı ve görev zorluğu sınavdan
-  sınava değişir. Çeviri tablosu yayımlanmıyor.
-- Cito'nun eşik çalışmasına göre (2004) B2 eşiği 500–513 aralığında. 500 seçilmiş, çünkü
-  "yanlışlıkla bırakmak", "yanlışlıkla geçirmek"ten daha kötü sayılmış.
+**Süre kuralı (resmî örnek):**
+- Aday tek gerekçe (ya da iki resim) verip süre dolarken hâlâ konuşuyorsa ve cevap açıksa: 3.
+- Aynı cevabı verip süre bitmeden erken susmuşsa: 2 (ikinci gerekçeye vakti vardı).
+- İki açık gerekçeyi kısa sürede verip erken bitiren de 3 alır.
 
----
+**Görev notları (NB):** Bazı görevlere özel not eklenir. Örnek: "eylemlerin sırasını açıkça belirt;
+resimlerin sırasına uymak zorunda değil".
 
-## B. Uygulamanın yorumu (puan tanımları)
+### 4.2 `woord- en zinsvorming` (0–3)
 
-Kurallar A kısmıyla çelişirse A geçerlidir.
+| Puan | En az 3 cümle (>2) | En çok 2 cümle (≤2) |
+|------|--------------------|---------------------|
+| 0 | Çok fazla hata; cevabı takip etmek çok zor. | (aynı) |
+| 1 | Çok kategori 1 hatası **ya da** birden çok kategori 2 hatası | Çok kategori 1 hatası **ya da** bir ya da daha çok kategori 2 hatası |
+| 2 | Birkaç kategori 1 hatası **ya da** tek kategori 2 hatası | Birkaç kategori 1 hatası |
+| 3 | En fazla bir kategori 1 hatası | (aynı) |
 
-### B1. Kısa görev (0/1)
+- **Kategori 1:** artikel (*de/het*) ve ondan doğanlar, çoğul, küçültme eki.
+- **Kategori 2:** diğer bütün hatalar. Örnekler:
+  - sözcük sırası (inversiyon yapılmaması)
+  - yanlış fiil zamanı ya da çekimi
+  - yanlış *voltooid deelwoord*
+  - karşılaştırma ve üstünlük biçimleri
+  - zamir olarak *het*'in atlanması ("…gekocht maar ~~was~~ *het was* heel duur")
 
-| Ölçüt | 1 | 0 |
-|-------|---|---|
-| `inhoud` | İstenen tepki verilmiş, duruma uygun ve anlaşılır | Tepki eksik, alakasız ya da anlaşılmıyor |
-| `woord- en zinsvorming` | Kategori 2 hatası yok | En az bir kategori 2 hatası |
-| `woordkeus` | Durumun gerektirdiği kesin kelime kullanılmış | Dolaylı anlatım, belirsiz kelime ("dat ding") veya yanlış kelime |
+### 4.3 Diğer ölçütler
 
-### B2. Orta ve uzun görev (0–3)
+- **`woordenschat`** (kelime seçimi ve çeşitliliği):
+  - 0 = neredeyse hiç kelime yok
+  - 1 = az
+  - 2 = makul
+  - 3 = geniş
+- **`uitspraak`:**
+  - 0 = kötü
+  - 1 = yetersizin biraz altında (*net niet voldoende*)
+  - 2 = makul
+  - 3 = iyi
+- **`tempo`:** 0 = çok yavaş, 1 = yeterli.
 
-**`inhoud`**
-- 3: Dil eylemi yapılmış. Talimattaki bütün öğeler var (bütün resimler / istenen gerekçe sayısı /
-  karşı tarafın repliğine verilen tepki). Mesaj açık. (Süre kuralı geçerli, bkz. A4.)
-- 2: Dil eylemi yapılmış ama bir öğe eksik ya da belirsiz.
-- 1: Dil eylemi yapılmamış, öğelerin çoğu eksik, ya da sadece okunmuş (tavan 1).
-- 0: Göreve dair içerik yok denecek kadar az.
+## 5. Deel 3 — uzun görev
 
-**`woord- en zinsvorming`** — resmî sınır değerler yayımlanmadığı için bizim önerimiz:
+**`inhoud` (0–3):** Görevin istediği 3 öğe üzerinden puanlanır. 2025'te öğeler şunlardı:
+araştırma sonuçlarını betimlemek, iki sorun söylemek, her sorun için bir çözüm önermek.
 
-| Puan | >2 cümle | ≤2 cümle |
-|------|----------|----------|
-| 3 | Kategori 2 hatası yok; birkaç kategori 1 olabilir | Hatasız ya da en çok 1 kategori 1 |
-| 2 | 1 kategori 2 hatası, ya da çok sayıda kategori 1 | Birkaç kategori 1, kategori 2 yok |
-| 1 | 2–3 kategori 2 hatası | 1 kategori 2 hatası |
-| 0 | Daha fazla; cümleler çoğunlukla bozuk | Birden çok kategori 2 hatası |
+| Puan | Ne zaman |
+|------|----------|
+| 0 | Duruma değiniyor ama tamamen belirsiz. **ya da** tek öğe var ve çok belirsizlik var. |
+| 1 | Tek öğe, en fazla birkaç belirsizlik. **ya da** en az iki öğe ama çok belirsizlik. |
+| 2 | En az iki öğe, birkaç belirsizlik. **ya da** iki öğe, açık, süre yeterince kullanılmamış. |
+| 3 | İki öğe, açık, süre tamamen kullanılmış. **ya da** üç öğe, açık. |
 
-Sadece okuma: tavan 1.
+**`woord- en zinsvorming` (0–3)** — cümle sayısı ayrımı yok:
+- 0 = çok fazla hata, takip etmek çok zor
+- 1 = çok kategori 1 **ya da** birden çok kategori 2
+- 2 = birkaç kategori 1 **ya da** tek kategori 2
+- 3 = en fazla bir kategori 1
 
-**`woordenschat`** (kelime yelpazesi ve kesinlik; ERK B2 "Range")
-- 3: Çeşitli ve kesin kelimeler, duruma uygun üslup. Kelime ararken belirgin takılma yok.
-- 2: Yeterli; ara sıra dolaylı anlatım ya da tekrar var ama anlam net.
-- 1: Kısıtlı; sık dolaylı anlatım veya anlamı bulanıklaştıran yanlış kelimeler.
-- 0: Görevi anlatmaya yetmeyecek kadar kısıtlı.
+**`coherentie` (0–3):**
+- 0 = Hiç yapı yok; sonuçlar, sorunlar ve çözümler birbirinden ayrılmıyor.
+- 1 = Yapı zor seçiliyor. Yapı kuran ifadeler neredeyse hiç kullanılmamış
+  (*ten eerste, in tegenstelling tot, naar mijn mening, ik vind*).
+- 2 = Makul bir yapı var; bu ifadeler ara sıra kullanılmış.
+- 3 = Mantıklı bir yapı var; bu ifadeler düzenli kullanılmış.
 
-**`uitspraak`** (anlaşılırlık; ERK B2 "Phonological control")
-- 3: Açıkça anlaşılır; aksan dinleyiciyi yormuyor.
-- 2: Bazı ses hataları; dinleyici ara sıra çaba harcıyor.
-- 1: Dinleyici sık sık çaba harcıyor; bazı kelimeler anlaşılmıyor.
-- 0: Büyük kısmı anlaşılmıyor. (Tamamen anlaşılmıyorsa zaten ön koşul "Nee".)
+**`woordenschat`, `uitspraak`, `tempo`:** Deel 2 ile aynı.
 
-**`tempo`** (0/1; ERK B2 "Fluency")
-- 1: Akıcı; duraksama ve "eh"ler var ama dinlemeyi bozmuyor.
-- 0: Duraksamalar o kadar uzun ve sık ki mesaj kopuyor.
+## 6. Genel kurallar (bütün görevler)
 
-**`coherentie`** (sadece uzun görev; ERK B2 "Coherence")
-- 3: Açık bir yapı var (giriş → grafik/durum → sonuçlar → çözümler → kapanış). Bağlaçlar yerinde
-  (*daarom, bovendien, aan de andere kant, kortom*).
-- 2: Büyük ölçüde tutarlı; birkaç kopuk geçiş var.
-- 1: Kopuk cümleler; bağlantı az.
-- 0: Bütünlük yok.
+- Aday bir resmi farklı yorumlasa da görevi doğru yaptıysa, kendi yorumuna göre aynı şablonla puanlanır.
+- Gerekçelerin geçerliliği değerlendirilmez; bize tuhaf gelen bir gerekçe konuşan için geçerli olabilir.
+- Görev şemasında yazmayan ama duruma uygun bir cevap da, açıksa, tam `inhoud` alabilir.
+- Sadece ekrandaki metni sesli okuyan aday `inhoud` ve `woord- en zinsvorming`'den en çok 1 alır.
+- İstenen dil eylemi yapılmadıysa `inhoud` en çok 1 olur.
+- Telefon görevlerinde adayın kendini tanıtması beklenmez.
 
-### B3. Uygulamada hangi ölçütler kullanılıyor
+## 7. Toplam puan ve tahmini yetkinlik puanı
 
-Resmî sınavda bir görevde hangi ek ölçütlerin kullanılacağını göreve özel kural seçer; bu kurallar
-yayımlanmıyor. Uygulamanın kararı:
+- Bütün ölçütlerin toplamı alınır (en çok 132; ön koşul hariç).
+- Toplam, 2025 tablosuyla yetkinlik puanına (*vaardigheidsscore*) çevrilir. 2025'te geçme sınırı
+  73/132 idi: 73 → 501.
+- Bu tablo bütün setlerde kullanılır. Gerçekte geçme sınırı her sınavda biraz farklı, çünkü
+  görevlerin zorluğu değişiyor. Bu yüzden sonuç "tahmini" diye gösterilir.
+- `uitspraak` ölçülemiyorsa (bkz. 8) set en çok 105 puan üzerinden gösterilir ve yetkinlik puanı
+  gösterilmez. Tablo 132 puan için yapıldığından eksik toplamla kullanılamaz.
 
-- **Kısa görev:** `inhoud` + `woord- en zinsvorming` + `woordkeus` puanlanır ve gösterilir.
-  Toplama ikisinden düşük olanı girer (temkinli tahmin; kullanıcı kararı, 2026-12-17). En çok 2.
-- **Orta görev:** beş ölçütün hepsi puanlanır. En çok 13.
-- **Uzun görev:** altı ölçütün hepsi puanlanır. En çok 16.
-- **Set toplamı:** 4×2 + 8×13 + 16 = **128**. Sonuç ekranında puan ve yüzde gösterilir.
-  Resmî çeviri tablosu olmadığından "geçti/kaldı" tahmini kalibrasyondan önce gösterilmez.
+**Puan → yetkinlik puanı (2025).** Satır onlar basamağı, sütun birler basamağı.
+Örnek: 73 puan → satır 70, sütun +3 → 501.
 
----
+| | +0 | +1 | +2 | +3 | +4 | +5 | +6 | +7 | +8 | +9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 265 | 296 | 316 | 328 | 337 | 345 | 351 | 357 | 362 | 367 |
+| 10 | 371 | 375 | 378 | 382 | 385 | 388 | 391 | 393 | 396 | 399 |
+| 20 | 401 | 404 | 406 | 409 | 411 | 413 | 416 | 418 | 420 | 422 |
+| 30 | 424 | 426 | 428 | 430 | 432 | 434 | 436 | 438 | 440 | 442 |
+| 40 | 444 | 445 | 447 | 449 | 451 | 453 | 455 | 456 | 458 | 460 |
+| 50 | 461 | 463 | 465 | 467 | 468 | 470 | 472 | 474 | 475 | 477 |
+| 60 | 479 | 481 | 482 | 484 | 486 | 488 | 489 | 491 | 493 | 494 |
+| 70 | 496 | 498 | 499 | **501** | 503 | 505 | 506 | 508 | 509 | 511 |
+| 80 | 513 | 515 | 516 | 517 | 519 | 521 | 523 | 524 | 526 | 527 |
+| 90 | 529 | 531 | 533 | 534 | 536 | 538 | 540 | 541 | 543 | 545 |
+| 100 | 547 | 549 | 551 | 553 | 555 | 557 | 559 | 561 | 563 | 565 |
+| 110 | 567 | 570 | 572 | 575 | 577 | 580 | 582 | 586 | 589 | 592 |
+| 120 | 595 | 599 | 603 | 608 | 613 | 618 | 624 | 631 | 640 | 651 |
+| 130 | 665 | 687 | 723 | | | | | | | |
 
-## C. Teknik notlar (değerlendirme hattı için)
+## 8. Görev başına bilgi (açık iş)
 
-**Değerlendiriciye görev başına giden bilgi**
-- Deel, süreler, talimat (`instructionNl`)
-- Karşı tarafın repliği (`promptNl`)
-- Resim tarifleri (`imageLabels`), varsa tablo (`tableData`)
-- Kaydın transkripti
+Şablon herkes için aynı. Ama her görev için şunlar yine de yazılmalı:
 
-**Transkript birebir olmalı.** Konuşma tanıma modelleri hataları sessizce düzeltebilir: artikeli
-düzeltebilir, "eh"leri ve tekrarları silebilir. Bu `woord- en zinsvorming` ve `tempo` puanını
-yanlış yükseltir. Sağlayıcı seçilirken bu test edilmeli.
+- **Deel 1:** `inhoud` için istenen dil eylemi. Örnek: "duidelijke instructie hoe de oefening moet
+  worden uitgevoerd".
+- **Deel 2:** tip (P / A / M), dil eylemi, neyin sayılacağı ve gerekirse görev notu (NB).
+  Örnek: "Tip P · overtuigen om deel te nemen · plaatjes".
+- **Deel 3:** üç öğe.
 
-**Hangi ölçüt nereden ölçülür**
-- `tempo`: transkriptin kelime zaman damgalarından (dakikadaki kelime, uzun duraksama sayısı)
-  hesaplanabilir; dil modeline bırakılmaz.
-- `uitspraak`: transkriptten ölçülemez. Ya sesi doğrudan dinleyen bir model, ya da telaffuz
-  değerlendirme servisi gerekir. Bu sağlanana kadar `uitspraak` "değerlendirilmedi" gösterilir ve
-  toplama girmez.
+**Neden resmî şemaları kopyalamıyoruz:** Uygulamadaki Examen 2025 görevleri orijinalin yeniden
+yazılmış hâli ve bazılarında dil eylemi farklı:
+- #5: bizde "uitleggen", orijinalde "overtuigen"
+- #8: bizde "iki seçenekten tercih", orijinalde "elke maand naar een museum (overtuigen)"
+- #13: bizde "oorzaken en gevolgen", orijinalde "twee problemen + oplossingen"
 
-**Görev başına beklenen öğeler**
-Resmî değerlendiricilerin elinde görev başına "beklenen cevap öğeleri" var. Bizde yok.
-- İki yol var: değerlendirici bunları her seferinde talimattan çıkarır, ya da görev başına bir kez
-  taslak yazılıp onaylanır (repliklerdeki taslak/onay akışı gibi).
-- İkincisi daha tutarlı; ayrıca adaya "örnek cevap" olarak da gösterilebilir.
+Bu yüzden görev bilgisi her zaman **bizim talimat metnimize** göre yazılır. Resmî 2025 şemaları
+yalnızca örnek olarak kullanılır. Taslakları Claude yazar, kullanıcı bir kez okuyup onaylar
+(repliklerdeki taslak/onay akışı gibi).
 
-**Kalibrasyon**
+## 9. Teknik notlar (değerlendirme hattı için)
+
+**Değerlendiriciye görev başına giden bilgi:**
+- talimat, karşı tarafın repliği, resim tarifleri, tablo
+- görev bilgisi (bkz. 8)
+- transkript
+- konuşma süresi ve kaydın süre dolunca mı yoksa "Durdur" ile mi bittiği
+
+**Kaydın nasıl bittiği gerekli,** çünkü `inhoud`'da "süre tamamen kullanıldı mı" sorusu puanı
+değiştiriyor (bkz. 4.1). Kayıtta `durationMs` var; `speakSeconds` ile karşılaştırılır.
+
+**Cümle sayısı** (>2 / ≤2) transkriptten sayılır. Orta görevde hangi `woord- en zinsvorming`
+sütununun kullanılacağını bu belirler.
+
+**Transkript birebir olmalı.** Konuşma tanıma modelleri hataları sessizce düzeltebilir:
+artikeli düzeltebilir, "eh"leri ve tekrarları silebilir. Bu, hata sayısını ve `tempo`'yu yanlış
+gösterir.
+
+**Hangi ölçüt nereden ölçülür:**
+- `tempo`: kelime zaman damgalarından (dakikadaki kelime, uzun duraksamalar).
+- `uitspraak`: transkriptten ölçülemez. Sesi doğrudan dinleyen bir model ya da telaffuz servisi
+  gerekir; o zamana kadar "değerlendirilmedi" gösterilir.
+
+**Kalibrasyon:**
 - Aynı kayıt iki kez puanlanır; puanlar tutmalı.
-- Bilinçli hata konulmuş örnek cevaplarla test edilir: kategori 2 hatası, okuma, eksik resim.
-- Kullanıcının kendi kayıtlarındaki puanlar, kullanıcının kendi değerlendirmesiyle karşılaştırılır.
+- Bilinçli hata konulmuş örnek cevaplarla test edilir: kategori 2 hatası, sadece okuma, eksik resim,
+  erken susma.
 
 ---
 
 ## Kaynaklar
 
+- CvTE, *Openbaar examen 2025 Spreken Programma II — Beoordelingsmodel*. Bu rubriğin asıl kaynağı.
+  - Repoda değil. Telif notu yalnızca kişisel çalışma için çoğaltmaya izin veriyor.
+  - Yerel kopya: `content-pipeline/sources/` (git'e girmez).
+  - Ürün aşamasında değerlendirici talimatları kendi cümlelerimizle yazılır.
 - Regeling beoordelingsnormen Staatsexamen Nt2, Stcrt. 2022, 408 (Bijlage 2) —
   https://zoek.officielebekendmakingen.nl/stcrt-2022-408.pdf
 - Wijziging (sınav süresi 25 → 30 dk), Stcrt. 2022, 34930 —
   https://zoek.officielebekendmakingen.nl/stcrt-2022-34930.pdf
-- Cito, *Staatsexamen NT2: het gewenste niveau — cesuurindicatie Spreken en Schrijven Programma 2* (2004) —
+- Cito, *cesuurindicatie Spreken en Schrijven Programma 2* (2004; B2 eşiğinin 500'e konması) —
   https://cito.nl/media/bc0lrttc/staatsexamen-nt2-het-gewenste-niveau-cesuurindicatie-spreken-en-schrijven-programma-2.pdf
-- Heijne & Schoordijk, *Spreken op B2* (Boom, 2015), inkijkexemplaar. Ölçütler: passend antwoord,
-  inhoud, woord- en zinsvorming, woordkeus, uitspraak en tempo. Kitaptaki sınav yapısı (6/9/2 görev)
-  eski. — https://www.nt2.nl/documenten/inkijkexemplaren_pdf/inkijkexemplaar_spreken_op_b2.pdf
-- ERK/CEFR B2 nitel tanımlar (Range, Accuracy, Fluency, Coherence, Phonological control) —
-  B kısmındaki puan tanımlarının dayanağı.

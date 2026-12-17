@@ -141,13 +141,18 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - **2026-12-17 — Resim serilerinde prompt'ta görev durumu yok:** Oefenexamen 1 #7'de (Lekkage fiets) ChatGPT "Picture" yerine görev durumunu (iki komşunun bisiklet başında konuşması) çizdi; hikâye sırası bozuldu. İlk çözüm (durumu "context only, bunu çizme" diye işaretlemek) işe yaramadı: görüntü modelleri olumsuz cümleyi dinlemez, anılan şeyi çizer. Durum cümlesi çıkarılınca hikâye düzeldi ama görev adı ("Lekkage fiets" = patlak lastik) 1. resimde lastiği yine patlak çizdirdi. Kalıcı çözüm: birden fazla resimli görevlerde prompt'a ne durum ne görev adı girer; sadece "Picture i of n in a short picture story. Show only this moment" + resmin etiketi. Tek resimlilerde durum kalır. Yeniden üretim **yeni sohbette** yapılır (eski resimler yenilerini kendine benzetir); tek bir resmin küçük düzeltmesi ise aynı sohbette "aynısını yap ama …" diye istenir. Kontrol `npm run images:review` ile her resim için yapılır. Canlı setler bu gözle tarandı: sorun yok; küçük kusurlar (isteğe bağlı): Examen 2024 09a (adam 1. resimde zaten telefonda), Examen 2025 07c (bewoner kuryeye benziyor).
 - **2026-12-17 — Spreken rubriği (0c araştırması):** `docs/spreken-rubric.md`. Resmî kaynak: Regeling beoordelingsnormen Staatsexamen Nt2 (Stcrt. 2022, 408, Bijlage 2).
   - Ön koşul ("is de uiting te beoordelen?") ve ölçütler: kısa görev 0–2, orta görev en çok 9–13, uzun görev en çok 16. Özel kurallar resmî metinden aynen alındı (A kısmı).
-  - Puan tanımları (0/1/2/3 neye karşılık gelir) ve görev başına beklenen cevap öğeleri yayımlanmıyor; sadece değerlendiricilere veriliyor. Bu tanımları ERK B2'ye dayanarak biz yazdık (B kısmı); kalibrasyonla değişebilir.
-  - Ham puanın 500 eşiğine çevrilişi sınava özel ve gizli → kalibrasyondan önce "geçti/kaldı" tahmini gösterilmez; puan + yüzde gösterilir.
-  - Kısa görevde `woord- en zinsvorming` ile `woordkeus`'un ikisi de puanlanır, düşük olanı sayılır (kullanıcı kararı, temkinli tahmin). Orta ve uzun görevde tüm ölçütler puanlanır; set en çok 128.
+  - ~~Puan tanımlarını ERK B2'den biz yazdık; kısa görevde düşük olan sayılır; set 128; geçti/kaldı gösterilmez~~ → aşağıdaki karar bunların yerine geçti.
+- **2026-12-17 — Bütün setler 2025 resmî modeliyle puanlanır (kullanıcı kararı):** Kullanıcı CvTE'nin *Openbaar examen 2025 Spreken II — Beoordelingsmodel*'ini getirdi. Bu belge görev bazında puan tanımlarını ve puan → yetkinlik puanı tablosunu içeriyor; araştırmada "yayımlanmıyor" sanmıştık. Rubrik bu modele göre yeniden yazıldı (`docs/spreken-rubric.md`).
+  - Kısa görev: `inhoud` + `woord- en zinsvorming` + `woordkeus` ayrı ayrı 0/1 → en çok 3. Önceki "düşük olanı say" kararı kalktı.
+  - Orta görev 13, uzun görev 16 → set en çok **132**, 2025 ile aynı.
+  - Orta görevde `inhoud` üç şablondan biriyle puanlanır: P = resimler, A = gerekçeler, M = tek gerekçe yeter. Kaydın süre dolunca mı yoksa erken mi bittiği puanı etkiler.
+  - Toplam, 2025 tablosuyla tahmini yetkinlik puanına çevrilir (73/132 → 501 = geçti). `uitspraak` ölçülmüyorsa yetkinlik puanı gösterilmez.
+  - Bizim Examen 2025 görevlerimiz orijinalin yeniden yazılmış hâli ve bazılarında dil eylemi farklı (#5, #8, #13). Bu yüzden resmî görev şemaları kopyalanmaz: görev bilgisi (tip + dil eylemi + öğeler) bizim talimatımıza göre yazılır. Taslağı Claude yazar, kullanıcı bir kez onaylar.
+  - PDF repoda değil (CvTE telifi; yalnızca kişisel çalışma). Yerel kopya `content-pipeline/sources/` altında, git'e girmez.
   - `tempo` zaman damgalarından hesaplanır. `uitspraak` transkriptten ölçülemez: sesi dinleyen model ya da telaffuz servisi gelene kadar "değerlendirilmedi" gösterilir.
   - Transkript birebir olmalı: konuşma tanıma hataları düzeltirse puan yanlış yükselir.
   - 7 setin süreleri sınavla birebir aynı (4×5/20 sn, 8×15/30 sn, 1×2/2 dk).
-- **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir.
+- **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
 
@@ -182,8 +187,9 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 
 **0c — Spreken değerlendirmesi**
 - [x] Resmi beoordelingscriteria (DUO/CvTE) araştırması → rubrik dokümanı: `docs/spreken-rubric.md`
-- [x] Kısa görevde ölçüt: ikisi de puanlanır, düşük olan sayılır (kullanıcı kararı)
-- [ ] Rubrikteki açık kararlar: `uitspraak` nasıl ölçülür (sağlayıcı seçimine bağlı), görev başına beklenen öğeler (çalışma anında mı çıkarılacak, yoksa taslak yazılıp onaylanacak mı)
+- [x] Puan şablonu: 2025 resmî beoordelingsmodel, bütün setlerde aynı (kullanıcı kararı); kısa görev en çok 3, set en çok 132
+- [ ] Görev bilgisi (Deel 1: dil eylemi; Deel 2: tip P/A/M + dil eylemi + öğeler; Deel 3: üç öğe) — 91 görev için taslak (Claude) → onay (kullanıcı)
+- [ ] `uitspraak` nasıl ölçülür (sağlayıcı seçimine bağlı)
 - [x] Simülasyon kayıtlarını set+görev bazında kalıcı saklama (IndexedDB) — kullanıcı iPhone'da test etti, canlıda (2026-12-17)
 - [ ] Değerlendirme hattı: transkript + rubrik puanlama (sunucu fonksiyonu, sağlayıcı seçimi + maliyet kararı)
 - [ ] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı

@@ -9,3 +9,4 @@ dist/
 # Raw AI-generated media waiting for import (large files)
 content-pipeline/inbox/
 content-pipeline/review/
+content-pipeline/sources/
