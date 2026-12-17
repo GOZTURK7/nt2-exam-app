@@ -605,21 +605,21 @@ export const taskScoring: Record<string, TaskScoring> = {
   sim_b2_d1_01: {
     template: 'kort',
     taalhandeling: 'Duidelijke beschrijving van de nieuwe werkruimte, aan de hand van het plaatje.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d1_02: {
     template: 'kort',
     taalhandeling: 'Duidelijke instructie hoe de medewerker de oogoefening moet uitvoeren.',
     elements: ['de ogen stevig dichtknijpen', 'ver weg kijken (bijv. uit het raam)'],
     notRealised: 'Men beschrijft alleen wat er op de plaatjes te zien is, zonder instructie te geven.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d1_03: {
     template: 'kort',
     taalhandeling: 'Duidelijke mening over het beoordelen van elkaars presentaties in plaats van een examen, met twee redenen.',
     count: 2,
     unit: 'redenen',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d1_04: {
     template: 'kort',
@@ -628,7 +628,7 @@ export const taskScoring: Record<string, TaskScoring> = {
       'het huidige probleem (fietsen blokkeren de ingang)',
       'voorstel voor een oplossing (verbod voor de deur, fietsen naar de fietsenstalling)',
     ],
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_05: {
     template: 'P',
@@ -636,7 +636,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     count: 3,
     notRealised: 'Men beschrijft alleen de plaatjes, zonder te proberen de collega te overtuigen.',
     nb: 'Elk plaatje levert een argument (gezellig, goedkoper, beter voor het milieu); een eigen argument telt ook.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_06: {
     template: 'A',
@@ -645,14 +645,14 @@ export const taskScoring: Record<string, TaskScoring> = {
     unit: 'oplossingen',
     requires: 'een argument waarom het een goede oplossing is',
     notRealised: 'Men beschrijft of verklaart alleen het tekort, zonder oplossing.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_07: {
     template: 'P',
     taalhandeling: 'De buurman vertellen wat er met zijn fiets gebeurd is.',
     count: 3,
     notRealised: 'Men geeft bijvoorbeeld alleen een advies (de band laten plakken), zonder te vertellen wat er gebeurd is.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_08: {
     template: 'A',
@@ -661,7 +661,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     unit: 'argumenten',
     notRealised: 'Men beschrijft alleen wat er in de tabel staat, zonder te proberen de directie te overtuigen.',
     nb: 'De argumenten gaan over het verschil uit de tabel (één duur diner tegenover drie interactieve kookworkshops verspreid over het jaar).',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_09: {
     template: 'P',
@@ -669,7 +669,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     count: 3,
     notRealised: 'Men beschrijft alleen de problemen op de plaatjes, zonder maatregelen te noemen.',
     nb: 'Bij elk plaatje hoort een maatregel (bijv. deuren plaatsen, schermen van het raam wegdraaien, kasten op slot doen).',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_10: {
     template: 'P',
@@ -677,7 +677,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     count: 3,
     notRealised: 'Men geeft alleen een mening over het bedrijf of algemene tips, zonder het programma te vertellen.',
     nb: 'Bij elk onderdeel moet duidelijk zijn wat er gebeurt en hoe laat (of in welke volgorde).',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_11: {
     template: 'A',
@@ -686,7 +686,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     unit: 'argumenten',
     requires: 'een mening (voor of tegen)',
     notRealised: 'Men legt bijvoorbeeld alleen uit wat het besluit is, zonder mening.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_12: {
     template: 'A',
@@ -695,7 +695,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     unit: 'redenen',
     requires: 'een keuze: efficiëntie of banen behouden',
     notRealised: 'Men beschrijft alleen de ontwikkeling (robots in fabrieken), zonder keuze.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d3_13: {
     template: 'lang',
@@ -705,7 +705,7 @@ export const taskScoring: Record<string, TaskScoring> = {
       'Twee problemen benoemen die kunnen ontstaan als ouderen geen internet gebruiken',
       'Voor elk probleem een oplossing',
     ],
-    status: 'draft',
+    status: 'approved',
   },
 
   // ─── Oefenexamen 2 ─────────────────────────────────────────────────────────────
@@ -714,27 +714,27 @@ export const taskScoring: Record<string, TaskScoring> = {
     taalhandeling: 'De collega duidelijk beschrijven wat er in de aankondiging over de griepvaccinatie staat.',
     notRealised: 'Men geeft alleen een mening over vaccineren, zonder te zeggen wat er in de aankondiging staat.',
     nb: 'De belangrijkste informatie moet duidelijk zijn: wat (verplichte griepvaccinatie), wanneer (maandag 4 november, 10.00–12.00) en waar (behandelkamer 3). Een verkeerde dag, tijd of plaats maakt de beschrijving onduidelijk.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d1_006: {
     template: 'kort',
     taalhandeling: 'Duidelijke mening over beveiligingscamera\'s in de wijk, met twee redenen.',
     count: 2,
     unit: 'redenen',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d1_007: {
     template: 'kort',
     taalhandeling: 'De directeur duidelijk beschrijven hoe de hal er voor en na de verbouwing uitzag, aan de hand van de plaatjes.',
     elements: ['de situatie vóór de verbouwing', 'de situatie na de verbouwing'],
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d1_008: {
     template: 'kort',
     taalhandeling: 'De nieuwe collega duidelijk uitleggen hoe het afvalscheidingssysteem op de poster werkt.',
     notRealised: 'Men geeft alleen een mening over afval scheiden, zonder uit te leggen wat er op de poster staat.',
     nb: 'Niet elk detail hoeft genoemd te worden, zolang de collega duidelijk weet welk afval in welke bak gaat.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_013: {
     template: 'P',
@@ -742,7 +742,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     count: 3,
     notRealised: 'Men beschrijft alleen de plaatjes of geeft een mening, zonder de stappen uit te leggen.',
     nb: 'De volgorde van de stappen moet duidelijk zijn.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_014: {
     template: 'A',
@@ -751,7 +751,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     unit: 'opvallende ontwikkelingen',
     notRealised: 'Men geeft alleen een mening over overlast of een oplossing, zonder ontwikkelingen uit de tabel te noemen.',
     nb: 'Een ontwikkeling is een verandering tussen 2022 en 2024 (bijv. geluidsoverlast 312 → 489, afvaloverlast bijna verdubbeld, parkeeroverlast gedaald).',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_015: {
     template: 'P',
@@ -759,7 +759,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     count: 3,
     notRealised: 'Men geeft alleen een mening over de school, zonder de procedure uit te leggen.',
     nb: 'De volgorde van de stappen moet duidelijk zijn.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_016: {
     template: 'T',
@@ -769,7 +769,7 @@ export const taskScoring: Record<string, TaskScoring> = {
       'de oplossing: een papierloze werkplek (laptop, digitale handtekening)',
     ],
     notRealised: 'Men geeft alleen een mening over duurzaamheid, zonder probleem of oplossing.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_017: {
     template: 'A',
@@ -777,7 +777,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     count: 2,
     unit: 'argumenten',
     notRealised: 'Men legt alleen uit wat BHV is, zonder te proberen de leidinggevende te overtuigen.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_018: {
     template: 'P',
@@ -785,7 +785,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     count: 3,
     notRealised: 'Men beschrijft alleen de plaatjes of geeft een mening, zonder de stappen uit te leggen.',
     nb: 'De volgorde van de stappen moet duidelijk zijn.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_019: {
     template: 'A',
@@ -794,7 +794,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     unit: 'opvallende cijfers of ontwikkelingen',
     notRealised: 'Men geeft alleen een mening over spijbelen of een oplossing, zonder cijfers uit de tabel te bespreken.',
     nb: 'Bijvoorbeeld: elk kwartaal is de aanwezigheid hoger dan vorig jaar; in de loop van het jaar daalt ze (91% → 71%).',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d2_020: {
     template: 'A',
@@ -803,7 +803,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     unit: 'argumenten',
     requires: 'een mening (voor of tegen)',
     notRealised: 'Men legt bijvoorbeeld alleen uit wat het plan is, zonder mening.',
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d3_020: {
     template: 'lang',
@@ -813,6 +813,6 @@ export const taskScoring: Record<string, TaskScoring> = {
       'Bij elke wijk een mogelijke verklaring voor het percentage',
       'Twee manieren waarop de gemeente de afvalscheiding in de hele stad kan verbeteren',
     ],
-    status: 'draft',
+    status: 'approved',
   },
 };
