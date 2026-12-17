@@ -97,9 +97,14 @@ export interface ExamSimTask {
   audioPromptUrl?: string;  // the other person's line (generated TTS)
 }
 
+// Set naming standard (CLAUDE.md): title is Dutch and the same in every UI language
+// ('Examen 2025', 'Oefenexamen 1', 'Training Deel 3'); the kind label/heading is translated.
+export type SimSetKind = 'examen' | 'oefenexamen' | 'training';
+
 export interface SimSet {
-  id: string;
-  label: string;
+  key: string;        // stable: progress, media scripts, URLs — 'examen-2025', 'oefenexamen-1', 'training-deel-3'
+  kind: SimSetKind;
+  title: string;
   tasks: ExamSimTask[];
 }
 

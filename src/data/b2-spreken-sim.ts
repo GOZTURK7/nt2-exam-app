@@ -3,10 +3,10 @@ import type { ExamSimTask, SimSet } from '../types';
 const p = (seed: number, w = 600, h = 400) =>
   `https://picsum.photos/seed/nt2sim${seed}/${w}/${h}`;
 
-// ─── Deneme 1 ─────────────────────────────────────────────────────────────────
+// ─── Oefenexamen 1 ─────────────────────────────────────────────────────────────────
 // Tam sınav seti: 4 × Deel 1 + 8 × Deel 2 + 1 × Deel 3 = 13 görev
 
-const deneme1Tasks: ExamSimTask[] = [
+const oefenexamen1Tasks: ExamSimTask[] = [
   {
     id: 'sim_b2_d1_01',
     deel: 'Deel 1',
@@ -213,10 +213,10 @@ const deneme1Tasks: ExamSimTask[] = [
   },
 ];
 
-// ─── Deel 3 Oefening ──────────────────────────────────────────────────────────
+// ─── Training Deel 3 ──────────────────────────────────────────────────────────
 // Extra Deel 3 görevleri — uzun konuşma pratiği
 
-const deel3OefeningTasks: ExamSimTask[] = [
+const trainingDeel3Tasks: ExamSimTask[] = [
   {
     id: 'sim_b2_d3_14',
     deel: 'Deel 3',
@@ -305,10 +305,10 @@ const deel3OefeningTasks: ExamSimTask[] = [
   },
 ];
 
-// ─── Deneme 2 ─────────────────────────────────────────────────────────────────
+// ─── Oefenexamen 2 ─────────────────────────────────────────────────────────────────
 // Temalar: Zorg/Gezondheid · Gemeente/Veiligheid · Onderwijs/Milieu
 
-const deneme2Tasks: ExamSimTask[] = [
+const oefenexamen2Tasks: ExamSimTask[] = [
   {
     id: 'sim_b2_d1_005',
     deel: 'Deel 1',
@@ -522,19 +522,7 @@ const deneme2Tasks: ExamSimTask[] = [
 // ─── Export ────────────────────────────────────────────────────────────────────
 
 export const b2SprekenSimSets: SimSet[] = [
-  {
-    id: 'sim_set_001',
-    label: 'Deneme 1',
-    tasks: deneme1Tasks,
-  },
-  {
-    id: 'sim_set_002',
-    label: 'Deel 3 Oefening',
-    tasks: deel3OefeningTasks,
-  },
-  {
-    id: 'sim_set_003',
-    label: 'Deneme 2',
-    tasks: deneme2Tasks,
-  },
+  { key: 'oefenexamen-1', kind: 'oefenexamen', title: 'Oefenexamen 1', tasks: oefenexamen1Tasks },
+  { key: 'oefenexamen-2', kind: 'oefenexamen', title: 'Oefenexamen 2', tasks: oefenexamen2Tasks },
+  { key: 'training-deel-3', kind: 'training', title: 'Training Deel 3', tasks: trainingDeel3Tasks },
 ];

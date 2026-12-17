@@ -22,7 +22,8 @@ src/
   data/
     content.ts              ← ExamContent ana nesnesi (import hub)
     extracted-b2-spreken.ts ← B2 spreken: Word[] + Phrase[] (330 kelime)
-    b2-spreken-sim.ts       ← Deneme setleri (Deneme 1, Deel 3 Oefening, Deneme 2)
+    b2-spreken-sets.ts      ← TÜM simülasyon setleri, gösterim sırasıyla (uygulama + script'lerin tek kaynağı)
+    b2-spreken-sim.ts       ← Oefenexamen 1, Oefenexamen 2, Training Deel 3 görevleri
     b2-spreken-exam-tasks.ts← Examen 2021–2025 görevleri
     simMedia.ts             ← Üretilmiş resim/sesleri dosya adından görevlere bağlar (withMedia)
     b2-spreken-interlocutor.ts ← Karşı taraf replikleri (taskId → {text, voice, status: draft|approved})
@@ -98,7 +99,7 @@ Kural: veri dosyaları elle düzenlenmez; medya dosya adıyla görevlere bağlan
 - Kullanıcı resimleri `content-pipeline/inbox/<set>/<kod>.png` olarak kaydeder (kod örn. `05b` = 5. görev, 2. resim)
 - `npm run images:import <set>` → sharp ile 1200px webp'ye çevirip `src/assets/sim/{taskId}_{n}.webp` yazar
 - `src/data/simMedia.ts` bu dosyaları `import.meta.glob` ile bulur, picsum/SVG'nin yerine koyar
-- Set anahtarları: `deneme-1`, `deel-3-oefening`, `deneme-2`, `examen-2021` … `examen-2025`
+- Set anahtarları (`SimSet.key`): `examen-2025` … `examen-2021`, `oefenexamen-1`, `oefenexamen-2`, `training-deel-3`
 - `npm run audio:generate <set> [--force]` → edge-tts ile `src/assets/audio/` altına mp3 üretir. Sadece metni değişenleri yeniden üretir (`content-pipeline/audio/manifest.json`). Gerekli: `py -3 -m pip install --user edge-tts`
 - Sesler: görev metni `nl-NL-ColetteNeural`, replik `f`=Fenna / `m`=Maarten. Bir ses bir metinde takılırsa script yedek sese geçer (Maarten → `nl-BE-ArnaudNeural`) ve bunu raporlar. Sağlayıcı değişimi = `generate-audio.mjs` içinde `synthesize()` + `VOICES`
 - Simülasyon akışı (`ExamSimulation.tsx`): Başlat dokunuşu → `listening` (görev metni → replik, "Atla" butonu) → `preparing` → `recording` → `done` (replik yazılı gösterilir). Ses `beginTask()` ile dokunuş anında başlar (iOS şartı)
@@ -106,29 +107,53 @@ Kural: veri dosyaları elle düzenlenmez; medya dosya adıyla görevlere bağlan
 ## Kararlar & Kontrol Noktaları
 Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - **2026-12-17 — Önce spreken tamamlanacak**, ürün fazları (FAZ 1+) ondan sonra.
-- **2026-12-17 — Resimler:** önce ChatGPT'de elle pilot (`deneme-2`, 16 resim). Stil tutarlıysa diğer setler; ürün aşamasında API ile toplu üretim düşünülebilir. Tek sabit stil prompt'u kullanılır (`scripts/media/export-image-prompts.mjs` → `STYLE`).
+- **2026-12-17 — Resimler:** önce ChatGPT'de elle pilot (`oefenexamen-2`, 16 resim). Stil tutarlıysa diğer setler; ürün aşamasında API ile toplu üretim düşünülebilir. Tek sabit stil prompt'u kullanılır (`scripts/media/export-image-prompts.mjs` → `STYLE`).
 - **2026-12-17 — Yazılı resimler (⚠):** tahta/afiş/rakam içeren resimlerde yapay zekâ yazıyı bozabilir. Pilotta denenecek; bozuksa yazı uygulamada resmin üstüne konacak.
 - **2026-12-17 — Ses:** ilk etapta kalite değil çalışırlık önemli → ücretsiz TTS (edge-tts, Azure ile aynı nl-NL sesler, hesap gerektirmez). Ürün aşamasında resmi Azure Speech veya ElevenLabs'e geçilecek; sağlayıcı tek script'te olduğu için geçiş kolay.
 - **2026-12-17 — Karşı taraf repliği ("U hoort eerst de collega…")** verilerde yok; Claude taslak yazar (`status: 'draft'`), kullanıcı onaylar (`'approved'`). Deel 3'te (sunum) replik yok, gerçek sınavdaki gibi sadece talimat.
-- **2026-12-17 — Resim pilotu sonucu (`deneme-2`, 16/16):** ChatGPT Felemenkçe yazıları (tarih, saat, %, €) doğru üretti; önce/sonra resimleri tutarlı. → Yazıyı uygulamada üstüne koymaya gerek yok; diğer setler de ChatGPT + aynı prompt şablonuyla. 16 PNG (30 MB) → webp 1,3 MB.
+- **2026-12-17 — Resim pilotu sonucu (`oefenexamen-2`, 16/16):** ChatGPT Felemenkçe yazıları (tarih, saat, %, €) doğru üretti; önce/sonra resimleri tutarlı. → Yazıyı uygulamada üstüne koymaya gerek yok; diğer setler de ChatGPT + aynı prompt şablonuyla. 16 PNG (30 MB) → webp 1,3 MB.
 - **2026-12-17 — Resim gösterimi:** küçük kartlarda yazı okunmuyordu → simülasyonda resme dokununca tam ekran; tek resim tam genişlikte. Zamanlayıcı tam ekranda da işler.
 - **2026-12-17 — Yayın sırası:** bir set (resim + ses + replik) tamamen bitince main'e alınıp canlıda telefonda test edilir; yarım set canlıya gitmez.
-- **2026-12-17 — Ses pilotu:** `deneme-2` (13 görev metni + 12 replik, 2,2 MB). Tüm setler için tahmini ~16 MB; kabul edilebilir.
+- **2026-12-17 — Ses pilotu:** `oefenexamen-2` (13 görev metni + 12 replik, 2,2 MB). Tüm setler için tahmini ~16 MB; kabul edilebilir.
 - **2026-12-17 — Çalışma yöntemi:** tekrarlanan mekanik işler → `scripts/` + `npm run` komutları; muhakeme gerektiren iş akışları → skill (`.claude/commands` dokundukça `.claude/skills`'e taşınır); alt ajanlar yalnızca büyük bağımsız işlerde. Büyük işler ayrı dalda, Vercel preview ile telefonda test → main.
+- **2026-12-17 — Set isimlendirme standardı (kullanıcı kararı):** set adı Felemenkçe ve her arayüz dilinde aynı — `Examen {yıl}`, `Oefenexamen {n}`, `Training Deel {n}`. Grup başlıkları ve küçük tür etiketi çevrilir (`simulation.groups.*`, `simulation.kind.*` i18n anahtarları). Seçim ekranı sırası: gerçek sınavlar (yeniden eskiye) → deneme sınavları → bölüm çalışması. Her setin sabit `key`'i var; ilerleme (`simProgress[key]`), medya script'leri ve ileride sonuç geçmişi bu anahtarı kullanır. Eski adlar: Deneme 1 → Oefenexamen 1, Deneme 2 → Oefenexamen 2, Deel 3 Oefening → Training Deel 3.
+- **2026-12-17 — `oefenexamen-2` (şimdi `oefenexamen-2`) canlıda test edildi, her şey çalışıyor** (ses akışı, tam ekran resim, kayıt). Pilot yöntemi tüm setlere uygulanacak.
+- **2026-12-17 — Spreken sırası (kullanıcı kararı):** (1) set isimlendirme standardı + isimlerin dil değişiminde çevrilmesi → (2) kalan tüm setlerin resim/replik/sesleri → (3) değerlendirme sistemi. Ürün fazları (Supabase, auth) bunlardan sonra.
+- **2026-12-17 — Değerlendirme sistemi (FAZ 0c) kapsamı:** resmi Spreken II (B2) beoordelingscriteria'sı DUO/CvTE kaynaklarından alınır; adayın kayıtları bu kritere göre puanlanır; sonuç (puan + kriter bazında geri bildirim) adaya gösterilir ve gelişimini görebilmesi için geçmişiyle saklanır. Bu iş, yol haritasındaki FAZ 3'ün (AI feedback) spreken kısmını öne çeker.
+  - Teknik not: konuşmayı değerlendirmek için transkript + rubrik değerlendirmesi gerekir (ücretli API). API anahtarı tarayıcıda tutulamaz → küçük bir sunucu fonksiyonu (Vercel Functions) gerekir. Sonuçlar önce cihazda saklanır (IndexedDB/localStorage), Supabase gelince oraya taşınır.
+  - Yapay zekâ puanı resmi puan değil, tahmindir; model cevapları ve örnek kayıtlarla kalibre edilmeli ve arayüzde böyle belirtilmeli.
+  - Ön koşul: simülasyon kayıtları şu an kalıcı değil (sadece bellekte) → değerlendirme için set+görev bazında saklanmalı.
+- **2026-12-17 — Diğer beceriler:** spreken değerlendirmesinde kurulan rubrik + yapay zekâ altyapısı schrijven'de doğrudan tekrar kullanılır. Luisteren ve lezen çoktan seçmeli olduğu için otomatik doğru/yanlış puanlama yeterli (yapay zekâ gerekmez); oradan sadece puan geçmişi/gelişim ekranı tekrar kullanılır.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil.
 
 ## Ürün Yol Haritası
 
 ### FAZ 0 — Spreken tamamlama (ŞU AN)
+
+**0a — Set isimleri ve dil**
+- [x] Set isimlendirme standardı + set başına sabit `key` (`b2-spreken-sets.ts`)
+- [x] Grup başlıkları/tür etiketleri dil değişiminde çevriliyor
+- [x] Hata düzeltildi: alıştırma setleri "Staatsexamen" etiketiyle görünüyordu
+- [x] Hata düzeltildi: kalınan görev artık set bazında (`simProgress`), `ExamScreen` son oturumu set adı + gerçek görev sayısıyla gösteriyor
+
+**0b — Tüm setlerin medyası**
 - [x] Medya altyapısı: `simMedia.ts`, `content:check`, `images:prompts`, `images:import`
-- [x] Resim pilotu: `deneme-2` (ChatGPT) → stil iyi, yazılar doğru
+- [x] Resim pilotu: `oefenexamen-2` (ChatGPT) → stil iyi, yazılar doğru
 - [ ] Kalan setlerin resimleri (toplam 141; 2025'teki geçici SVG'ler de değişecek)
 - [x] Veri modeline karşı taraf repliği (`promptNl`) + ses alanları (`withMedia` doldurur)
 - [x] TTS script'i (edge-tts, yedek ses, değişiklik takibi) + `content:check`'e replik/ses sütunları
 - [x] Simülasyon akışı: görev metni → replik → hazırlık → kayıt (`listening` fazı, "Atla")
-- [ ] `deneme-2` canlıda telefonda test (resim + ses) → kullanıcı replikleri onaylar
+- [x] `oefenexamen-2` canlıda telefonda test (resim + ses) → çalışıyor
+- [ ] `oefenexamen-2` replikleri kullanıcı onayı (`status: 'approved'`)
 - [ ] Kalan setlerin replikleri (72 görev) → onay → `audio:generate` (tüm setler)
 - [ ] (İsteğe bağlı) Kayıt başında bip sesi ("Begin na de pieptoon"); simülasyonda mikrofonu ilk dokunuşta açma (`prepare()`) — iPhone'da sorun çıkarsa
+
+**0c — Spreken değerlendirmesi**
+- [ ] Resmi beoordelingscriteria (DUO/CvTE) araştırması → rubrik dokümanı (Deel 1/2/3, kriterler, puan ölçeği)
+- [ ] Simülasyon kayıtlarını set+görev bazında kalıcı saklama (IndexedDB)
+- [ ] Değerlendirme hattı: transkript + rubrik puanlama (sunucu fonksiyonu, sağlayıcı seçimi + maliyet kararı)
+- [ ] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı
+- [ ] Sonuç geçmişi + gelişim görünümü
 
 ### FAZ 1 — Task Type Sistemi + Supabase Şeması
 T1-T10 task taxonomy, `ExamStructureTemplate` tipi, Supabase tabloları:
@@ -138,7 +163,7 @@ T1-T10 task taxonomy, `ExamStructureTemplate` tipi, Supabase tabloları:
 Supabase Auth (email + Google), statik TS dosyaları → Supabase tablolarına
 
 ### FAZ 3 — AI Feedback Engine
-OpenAI Whisper (transkript) + GPT-4o (yapısal geri bildirim, B2 değerlendirmesi)
+OpenAI Whisper (transkript) + GPT-4o (yapısal geri bildirim, B2 değerlendirmesi). Spreken kısmı FAZ 0c'de öne çekildi; burada schrijven'e genişletilir.
 
 ### FAZ 4 — Pattern Training + Adaptive
 Task-type modülleri, mock exam mode, score history, weak point tracking

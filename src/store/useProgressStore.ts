@@ -35,9 +35,10 @@ interface ProgressStore extends UserProgress {
   setExamSchedule: (skill: Skill, examDate: string, dailyStudyHours: number) => void;
   getExamSchedule: (skill: Skill) => ExamSchedule | undefined;
 
-  // Simulation progress (0 = not started, n = next task index, total = finished)
-  simTaskIdx: number;
-  setSimTaskIdx: (idx: number) => void;
+  // Simulation progress per set key (0 = not started, n = next task index, total = finished)
+  simProgress: Record<string, number>;
+  lastSimKey: string | null;
+  setSimProgress: (setKey: string, idx: number) => void;
 
   // Reset
   resetProgress: () => void;
@@ -142,11 +143,14 @@ export const useProgressStore = create<ProgressStore>()(
       getExamSchedule: (skill) => get().examSchedules.find((s) => s.skill === skill),
 
       // ── Simulation progress ──────────────────────────────────────────────
-      simTaskIdx: 0,
-      setSimTaskIdx: (idx) => set({ simTaskIdx: idx }),
+      simProgress: {},
+      lastSimKey: null,
+      setSimProgress: (setKey, idx) =>
+        set((state) => ({ simProgress: { ...state.simProgress, [setKey]: idx }, lastSimKey: setKey })),
 
       // ── Reset ────────────────────────────────────────────────────────────
-      resetProgress: () => set({ ...DEFAULT_STATE, currentLevel: get().currentLevel, simTaskIdx: 0 }),
+      resetProgress: () =>
+        set({ ...DEFAULT_STATE, currentLevel: get().currentLevel, simProgress: {}, lastSimKey: null }),
     }),
     {
       name: 'nt2-progress',
@@ -205,7 +209,8 @@ export const useProgressStore = create<ProgressStore>()(
         srsCards: state.srsCards,
         savedRecordings: state.savedRecordings,
         examSchedules: state.examSchedules,
-        simTaskIdx: state.simTaskIdx,
+        simProgress: state.simProgress,
+        lastSimKey: state.lastSimKey,
       }),
     }
   )

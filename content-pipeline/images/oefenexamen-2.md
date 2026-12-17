@@ -1,13 +1,13 @@
-# Resim listesi — Deneme 2
+# Resim listesi — Oefenexamen 2
 
-> Bu dosya otomatik üretildi: `npm run images:prompts deneme-2`. Elle düzenleme, yeniden üret.
+> Bu dosya otomatik üretildi: `npm run images:prompts oefenexamen-2`. Elle düzenleme, yeniden üret.
 
 ## Nasıl çalışılır
 
 1. **Her görev için ChatGPT'de yeni bir sohbet aç.** Aynı görevin resimleri (a, b, c) aynı sohbette sırayla üretilsin ki karakterler ve ortam tutarlı kalsın.
 2. Prompt'u kopyala, yapıştır, resmi indir.
-3. Dosyayı **koduyla** kaydet: `content-pipeline/inbox/deneme-2/<kod>.png` (örnek: `05b.png`). png, jpg veya webp olabilir.
-4. Hepsi bitince Claude'a söyle ya da kendin çalıştır: `npm run images:import deneme-2`
+3. Dosyayı **koduyla** kaydet: `content-pipeline/inbox/oefenexamen-2/<kod>.png` (örnek: `05b.png`). png, jpg veya webp olabilir.
+4. Hepsi bitince Claude'a söyle ya da kendin çalıştır: `npm run images:import oefenexamen-2`
 
 ⚠ işaretli resimlerde yazı var (tahta, afiş, saat…). Yazı bozuk çıkarsa not al; bu resimler için yazıyı uygulamada resmin üstüne koyabiliriz.
 

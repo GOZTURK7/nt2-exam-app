@@ -2,15 +2,15 @@ import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft, Mic, Square, ChevronRight, CheckCircle2,
-  AlertCircle, Eye, EyeOff, Calendar, ChevronDown, ChevronUp,
+  AlertCircle, Eye, EyeOff, Calendar, ChevronDown, ChevronUp, ClipboardCheck, Target,
   Image as ImageIcon, Play, Volume2, SkipForward, MessageSquare, Maximize2, X,
 } from 'lucide-react';
-import { b2SprekenSimSets } from '../../data/b2-spreken-sim';
-import { examYears } from '../../data/b2-spreken-exam-tasks';
+import { b2SprekenSets } from '../../data/b2-spreken-sets';
 import { withMedia } from '../../data/simMedia';
 import { useAudioRecorder } from '../../hooks/useAudioRecorder';
 import { useProgressStore } from '../../store/useProgressStore';
-import type { ExamSimTask, SimDeel } from '../../types';
+import type { LucideIcon } from 'lucide-react';
+import type { ExamSimTask, SimDeel, SimSet, SimSetKind } from '../../types';
 
 interface Props {
   onClose: () => void;
@@ -27,28 +27,23 @@ const DEEL_COLOR: Record<SimDeel, string> = {
 
 const CIRCUMFERENCE = 2 * Math.PI * 40;
 
-type YearKey = string | number;
-
-interface YearOption {
-  key: YearKey;
-  label: string;
-  tasks: ExamSimTask[];
-}
-
-const YEAR_OPTIONS: YearOption[] = [
-  ...b2SprekenSimSets.map((s) => ({ key: s.id, label: s.label, tasks: s.tasks.map(withMedia) })),
-  ...examYears.map((y) => ({ key: y.year, label: String(y.year), tasks: y.tasks.map(withMedia) })),
-];
+const SETS: SimSet[] = b2SprekenSets.map((s) => ({ ...s, tasks: s.tasks.map(withMedia) }));
+const KINDS: SimSetKind[] = ['examen', 'oefenexamen', 'training'];
+const KIND_ICON: Record<SimSetKind, LucideIcon> = {
+  examen: Calendar,
+  oefenexamen: ClipboardCheck,
+  training: Target,
+};
 
 export default function ExamSimulation({ onClose }: Props) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const lang = i18n.language as 'tr' | 'en';
 
-  const savedTaskIdx  = useProgressStore((s) => s.simTaskIdx);
-  const setSimTaskIdx = useProgressStore((s) => s.setSimTaskIdx);
+  const simProgress    = useProgressStore((s) => s.simProgress);
+  const setSimProgress = useProgressStore((s) => s.setSimProgress);
 
-  const [selectedYear, setSelectedYear] = useState<YearKey | null>(null);
-  const [tasks,        setTasks]        = useState<ExamSimTask[]>([]);
+  const [selectedSet, setSelectedSet] = useState<SimSet | null>(null);
+  const [tasks,       setTasks]       = useState<ExamSimTask[]>([]);
   const [taskIdx,    setTaskIdx]    = useState(0);
   const [phase,      setPhase]      = useState<Phase>('year-select');
   const [timeLeft,   setTimeLeft]   = useState(0);
@@ -116,11 +111,15 @@ export default function ExamSimulation({ onClose }: Props) {
   const total = tasks.length;
   const task  = tasks[taskIdx] as ExamSimTask | undefined;
 
-  const handleYearSelect = (option: YearOption) => {
-    setSelectedYear(option.key);
-    setTasks(option.tasks);
+  const setKey = selectedSet?.key ?? '';
+  const setTitle = selectedSet?.title ?? '';
+  const savedTaskIdx = simProgress[setKey] ?? 0;
+  const saveProgress = (idx: number) => setSimProgress(setKey, idx);
+
+  const handleSetSelect = (set: SimSet) => {
+    setSelectedSet(set);
+    setTasks(set.tasks);
     setTaskIdx(0);
-    setSimTaskIdx(0);
     setPhase('intro');
   };
 
@@ -201,16 +200,16 @@ export default function ExamSimulation({ onClose }: Props) {
     setShowModel(false);
     const next = taskIdx + 1;
     if (next >= total) {
-      setSimTaskIdx(total);
+      saveProgress(total);
       setPhase('finished');
     } else {
-      setSimTaskIdx(next);
+      saveProgress(next);
       setTaskIdx(next);
       beginTask(tasks[next]);
     }
   };
 
-  // ── YEAR SELECT ──────────────────────────────────────────────────────────
+  // ── SET SELECT ───────────────────────────────────────────────────────────
   if (phase === 'year-select') {
     return (
       <div className="max-w-lg mx-auto px-4 py-6 flex flex-col gap-5">
@@ -220,38 +219,54 @@ export default function ExamSimulation({ onClose }: Props) {
           </button>
           <div>
             <p className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest">B2 · Spreken</p>
-            <h2 className="text-sm font-bold text-cyber-text">
-              {lang === 'tr' ? 'Sınav Seç' : 'Choose Exam'}
-            </h2>
+            <h2 className="text-sm font-bold text-cyber-text">{t('simulation.chooseExam')}</h2>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          {YEAR_OPTIONS.map((opt) => (
-            <button
-              key={String(opt.key)}
-              onClick={() => handleYearSelect(opt)}
-              className="
-                bg-cyber-card border border-cyber-border rounded-xl p-4
-                text-left hover:border-cyber-yellow/60 transition-all active:scale-[0.98]
-                flex flex-col gap-1.5
-              "
-            >
-              <div className="flex items-center gap-2">
-                <Calendar size={12} className="text-cyber-muted shrink-0" />
-                <span className="font-mono text-[9px] text-cyber-muted uppercase tracking-wider">
-                  {opt.key === 'practice'
-                    ? (lang === 'tr' ? 'Alıştırma' : 'Practice')
-                    : 'Staatsexamen'}
-                </span>
+        {KINDS.map((kind) => {
+          const sets = SETS.filter((s) => s.kind === kind);
+          if (!sets.length) return null;
+          const KindIcon = KIND_ICON[kind];
+          return (
+            <section key={kind} className="flex flex-col gap-2.5">
+              <h3 className="font-mono text-[10px] text-cyber-muted uppercase tracking-widest px-1">
+                {t(`simulation.groups.${kind}`)}
+              </h3>
+              <div className="grid grid-cols-2 gap-3">
+                {sets.map((set) => {
+                  const done = simProgress[set.key] ?? 0;
+                  return (
+                    <button
+                      key={set.key}
+                      onClick={() => handleSetSelect(set)}
+                      className="
+                        bg-cyber-card border border-cyber-border rounded-xl p-4
+                        text-left hover:border-cyber-yellow/60 transition-all active:scale-[0.98]
+                        flex flex-col gap-1.5
+                      "
+                    >
+                      <div className="flex items-center gap-2">
+                        <KindIcon size={12} className="text-cyber-muted shrink-0" />
+                        <span className="font-mono text-[9px] text-cyber-muted uppercase tracking-wider">
+                          {t(`simulation.kind.${kind}`)}
+                        </span>
+                      </div>
+                      <p className="font-mono text-lg font-black text-cyber-text leading-tight">{set.title}</p>
+                      <p className="font-mono text-[9px] text-cyber-muted">
+                        {t('simulation.tasks', { count: set.tasks.length })}
+                        {done > 0 && (
+                          <span className={done >= set.tasks.length ? 'text-cyber-green' : 'text-cyber-yellow'}>
+                            {' · '}{Math.min(done, set.tasks.length)}/{set.tasks.length}
+                          </span>
+                        )}
+                      </p>
+                    </button>
+                  );
+                })}
               </div>
-              <p className="font-mono text-xl font-black text-cyber-text">{opt.label}</p>
-              <p className="font-mono text-[9px] text-cyber-muted">
-                {opt.tasks.length} {lang === 'tr' ? 'görev' : 'tasks'}
-              </p>
-            </button>
-          ))}
-        </div>
+            </section>
+          );
+        })}
       </div>
     );
   }
@@ -262,21 +277,17 @@ export default function ExamSimulation({ onClose }: Props) {
       acc[t.deel] = (acc[t.deel] ?? 0) + 1;
       return acc;
     }, {});
-    const yearLabel = selectedYear === 'practice'
-      ? (lang === 'tr' ? 'Oefening' : 'Practice')
-      : String(selectedYear);
-
     return (
       <IntroScreen
         lang={lang}
-        yearLabel={yearLabel}
+        yearLabel={setTitle}
         tasks={tasks}
         total={total}
         savedTaskIdx={savedTaskIdx}
         deelCounts={deelCounts}
         onBack={() => { setPhase('year-select'); setTasks([]); }}
-        onStart={(fromIdx) => { setTaskIdx(fromIdx); setSimTaskIdx(fromIdx); beginTask(tasks[fromIdx]); }}
-        onRestart={() => { setSimTaskIdx(0); setTaskIdx(0); beginTask(tasks[0]); }}
+        onStart={(fromIdx) => { setTaskIdx(fromIdx); saveProgress(fromIdx); beginTask(tasks[fromIdx]); }}
+        onRestart={() => { saveProgress(0); setTaskIdx(0); beginTask(tasks[0]); }}
       />
     );
   }
@@ -302,7 +313,7 @@ export default function ExamSimulation({ onClose }: Props) {
           onClick={() => { setPhase('year-select'); setTasks([]); }}
           className="font-mono text-sm font-bold text-cyber-blue border border-cyber-blue px-6 py-3 rounded-xl hover:bg-cyber-blue/10 transition-all"
         >
-          {lang === 'tr' ? 'Başka Yıl Seç' : 'Choose Another Year'}
+          {lang === 'tr' ? 'Başka Sınav Seç' : 'Choose Another Exam'}
         </button>
         <button
           onClick={onClose}
@@ -324,9 +335,7 @@ export default function ExamSimulation({ onClose }: Props) {
   const isRecording = phase === 'recording';
   const ringColor   = isRecording ? '#e8ff47' : isPrepping ? '#4a9eff' : '#2a3a4a';
 
-  const yearLabel = selectedYear === 'practice'
-    ? (lang === 'tr' ? 'Oefening' : 'Practice')
-    : String(selectedYear);
+  const yearLabel = setTitle;
 
   return (
     <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-4">

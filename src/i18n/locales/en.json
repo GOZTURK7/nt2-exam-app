@@ -148,5 +148,22 @@
     "noResults": "No results found",
     "allCategories": "All Categories",
     "wordCount": "words"
+  },
+  "simulation": {
+    "chooseExam": "Choose Exam",
+    "chooseAndStart": "Choose Exam & Start",
+    "tasks": "{{count}} tasks",
+    "lastSession": "Last Session",
+    "summary": "Staatsexamen 2021–2025 + {{practice}} practice exams + part training",
+    "groups": {
+      "examen": "Official exams",
+      "oefenexamen": "Practice exams",
+      "training": "Part training"
+    },
+    "kind": {
+      "examen": "Staatsexamen",
+      "oefenexamen": "Practice",
+      "training": "Training"
+    }
   }
 }

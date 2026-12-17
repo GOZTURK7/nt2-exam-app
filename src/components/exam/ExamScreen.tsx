@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Trophy, ChevronRight } from 'lucide-react';
 import { useProgressStore } from '../../store/useProgressStore';
 import { examYears } from '../../data/b2-spreken-exam-tasks';
+import { b2SprekenSets } from '../../data/b2-spreken-sets';
 import ExamSetupCard from '../dashboard/ExamSetupCard';
 import TopicFrequency from '../dashboard/TopicFrequency';
 import type { Skill } from '../../types';
@@ -15,10 +16,15 @@ const SKILLS: Skill[] = ['spreken', 'schrijven', 'lezen', 'luisteren'];
 const DEEL_COLORS = ['text-cyber-blue', 'text-cyber-yellow', 'text-cyber-purple'];
 
 export default function ExamScreen({ onSimOpen }: Props) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const lang = i18n.language as 'tr' | 'en';
 
-  const simTaskIdx = useProgressStore((s) => s.simTaskIdx);
+  const lastSimKey  = useProgressStore((s) => s.lastSimKey);
+  const simProgress = useProgressStore((s) => s.simProgress);
+  const lastSet     = b2SprekenSets.find((s) => s.key === lastSimKey);
+  const lastIdx     = lastSet ? (simProgress[lastSet.key] ?? 0) : 0;
+  const lastTotal   = lastSet?.tasks.length ?? 0;
+  const practiceCount = b2SprekenSets.filter((s) => s.kind === 'oefenexamen').length;
 
   const totalExamTasks = examYears.reduce((sum, y) => sum + y.tasks.length, 0);
   const yearCount = examYears.length;
@@ -84,20 +90,20 @@ export default function ExamScreen({ onSimOpen }: Props) {
           </div>
 
           {/* Progress bar if mid-sim */}
-          {simTaskIdx > 0 && simTaskIdx < 13 && (
+          {lastSet && lastIdx > 0 && lastIdx < lastTotal && (
             <div className="mb-4">
               <div className="flex items-center justify-between mb-1.5">
                 <span className="font-mono text-[9px] text-cyber-muted uppercase tracking-wider">
-                  {lang === 'tr' ? 'Son Oturum' : 'Last Session'}
+                  {t('simulation.lastSession')} · {lastSet.title}
                 </span>
                 <span className="font-mono text-[9px] text-cyber-yellow">
-                  {simTaskIdx}/13
+                  {lastIdx}/{lastTotal}
                 </span>
               </div>
               <div className="h-1.5 bg-cyber-border rounded-full overflow-hidden">
                 <div
                   className="h-full bg-cyber-yellow rounded-full transition-all"
-                  style={{ width: `${(simTaskIdx / 13) * 100}%` }}
+                  style={{ width: `${(lastIdx / lastTotal) * 100}%` }}
                 />
               </div>
             </div>
@@ -107,15 +113,11 @@ export default function ExamScreen({ onSimOpen }: Props) {
             onClick={onSimOpen}
             className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-cyber-yellow text-cyber-dark font-mono text-sm font-black uppercase tracking-wider hover:opacity-90 transition-all active:scale-[0.99]"
           >
-            <span>
-              {lang === 'tr' ? 'Yıl Seç & Başlat' : 'Choose Year & Start'}
-            </span>
+            <span>{t('simulation.chooseAndStart')}</span>
             <ChevronRight size={16} />
           </button>
           <p className="font-mono text-[8px] text-cyber-muted/60 mt-2 text-center">
-            {lang === 'tr'
-              ? `2021–2025 gerçek sınav görevleri + alıştırma seti`
-              : `Real exam tasks 2021–2025 + practice set`}
+            {t('simulation.summary', { practice: practiceCount })}
           </p>
         </div>
       </div>

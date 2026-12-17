@@ -10,7 +10,7 @@ export interface InterlocutorLine {
 }
 
 export const interlocutorLines: Record<string, InterlocutorLine> = {
-  // ─── Deneme 2 ──────────────────────────────────────────────────────────────
+  // ─── Oefenexamen 2 ──────────────────────────────────────────────────────────────
   sim_b2_d1_005: {
     text: 'Hoi, met Sanne. Ik hoorde dat er iets over de griepprik op de afdeling hangt, maar ik heb het niet gezien. Wat staat er precies op?',
     voice: 'f',
