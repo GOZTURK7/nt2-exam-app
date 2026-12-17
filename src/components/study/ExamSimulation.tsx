@@ -28,7 +28,7 @@ const DEEL_COLOR: Record<SimDeel, string> = {
 const CIRCUMFERENCE = 2 * Math.PI * 40;
 
 const SETS: SimSet[] = b2SprekenSets.map((s) => ({ ...s, tasks: s.tasks.map(withMedia) }));
-const KINDS: SimSetKind[] = ['examen', 'oefenexamen', 'training'];
+const KINDS: SimSetKind[] = ['examen', 'oefenexamen']; // training sets are not exams (see b2-spreken-sets.ts)
 const KIND_ICON: Record<SimSetKind, LucideIcon> = {
   examen: Calendar,
   oefenexamen: ClipboardCheck,

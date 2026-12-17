@@ -154,7 +154,7 @@
     "chooseAndStart": "Sınav Seç & Başlat",
     "tasks": "{{count}} görev",
     "lastSession": "Son Oturum",
-    "summary": "Staatsexamen 2021–2025 + {{practice}} deneme sınavı + bölüm çalışması",
+    "summary": "Staatsexamen 2021–2025 + {{practice}} deneme sınavı",
     "groups": {
       "examen": "Gerçek sınavlar",
       "oefenexamen": "Deneme sınavları",

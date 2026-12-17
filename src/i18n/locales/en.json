@@ -154,7 +154,7 @@
     "chooseAndStart": "Choose Exam & Start",
     "tasks": "{{count}} tasks",
     "lastSession": "Last Session",
-    "summary": "Staatsexamen 2021–2025 + {{practice}} practice exams + part training",
+    "summary": "Staatsexamen 2021–2025 + {{practice}} practice exams",
     "groups": {
       "examen": "Official exams",
       "oefenexamen": "Practice exams",
