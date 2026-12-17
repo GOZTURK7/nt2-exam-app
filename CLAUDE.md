@@ -129,7 +129,8 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Yapay zekâ puanı resmi puan değil, tahmindir; model cevapları ve örnek kayıtlarla kalibre edilmeli ve arayüzde böyle belirtilmeli.
   - Ön koşul: simülasyon kayıtları şu an kalıcı değil (sadece bellekte) → değerlendirme için set+görev bazında saklanmalı.
 - **2026-12-17 — Diğer beceriler:** spreken değerlendirmesinde kurulan rubrik + yapay zekâ altyapısı schrijven'de doğrudan tekrar kullanılır. Luisteren ve lezen çoktan seçmeli olduğu için otomatik doğru/yanlış puanlama yeterli (yapay zekâ gerekmez); oradan sadece puan geçmişi/gelişim ekranı tekrar kullanılır.
-- **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil — ancak gerçek kurum logosu içerenler (ör. Examen 2022 #6 Unicef sertifikası, `exam_b2_2022_06_3`) metinle birlikte değiştirilmeli.
+- **2026-12-17 — Resimlerde gerçek logo yok (kullanıcı onayladı):** ChatGPT Examen 2022 #6'ya gerçek UNICEF logosunu (sertifika + yelek) çizmişti → logolar sade kalp ikonuyla değiştirildi (resmi yeniden ürettirmeden, `sharp` ile üstüne çizerek). Ortak stil prompt'una (`STYLE`) "gerçek logo/amblem yok, gerekirse genel ikon" kuralı eklendi, tüm prompt listeleri yenilendi. Aynı yöntemle Examen 2022 #8b'de olumsuz özelliğin ("Geen extra's") yanındaki yeşil tik kırmızı ✗ yapıldı. Küçük resim kusurları için önce bu yol denenir; olmazsa ChatGPT'de yeniden üretilir.
+- **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir.
 
 ## Ürün Yol Haritası
 
