@@ -142,6 +142,7 @@ Süre kuralı uygulanmaz: eksik eylem, süre dolana kadar konuşulsa da 1 demekt
 | Gerekçeli görüş, ama sayı yok ve tek gerekçe yeter diye düşünülmüş (her yıl #12) | M |
 | İki ayrı eylem ("leg uit waarom … **en** doe een voorstel") | T |
 | Gerekçe değil, somut şeyler saymak ("noem twee dingen/tips/manieren") | L |
+| İki resim, önce/sonra: "ne değişti?" | A (birim = değişiklik, 2; resim sayılmaz) |
 
 A ile L arasındaki fark: A'da sayılan şey bir görüşü destekler (gerekçe, çözüm + gerekçe). L'de
 sayılan şeylerin kendisi istenen bilgidir. Emin olunamazsa A seçilir (resmî modellerde daha sık).
