@@ -654,8 +654,7 @@ export const examTasks2023: ExamSimTask[] = [
     imageLabels: [
       'Staafdiagram: vervoermiddel NL–Engeland 2015 vs 2023. Vliegtuig: 72% → 58%. Eurostar (trein): 15% → 28%. Boot/ferry: 10% → 10%. Auto/tunnel: 3% → 4%.',
     ],
-    tableData:
-      'Vervoer NL–Engeland (% reizigers):\nVliegtuig: 72% (2015) → 58% (2023)\nEurostar: 15% (2015) → 28% (2023)\nBoot/ferry: 10% (2015) → 10% (2023)\nAuto/tunnel: 3% (2015) → 4% (2023)',
+    tableData: null, // chart data is in imageLabels; the picture shows it
     prepSeconds: 120,
     speakSeconds: 120,
     modelAnswer:
@@ -873,8 +872,7 @@ export const examTasks2024: ExamSimTask[] = [
     imageLabels: [
       'Staafdiagram geluidsoverlast per bron: verkeer 45% (2018) → 52% (2023), buren 30% (2018) → 25% (2023), horeca 15% (2018) → 18% (2023), overig 10% (2018) → 5% (2023)',
     ],
-    tableData:
-      'Geluidsoverlast per bron (% meldingen):\nVerkeer: 45% (2018) → 52% (2023)\nBuren: 30% (2018) → 25% (2023)\nHoreca: 15% (2018) → 18% (2023)\nOverig: 10% (2018) → 5% (2023)',
+    tableData: null, // chart data is in imageLabels; the picture shows it
     prepSeconds: 120,
     speakSeconds: 120,
     modelAnswer:
@@ -1089,8 +1087,7 @@ export const examTasks2025: ExamSimTask[] = [
     imageLabels: [
       'Staafdiagram – Vrije tijdsbesteding kinderen (8–12 jaar): Sociale media: 5% (2014) → 40% (2024). TV kijken: 25% (2014) → 30% (2024). Sporten: 40% (2014) → 20% (2024). Muziek luisteren: 25% (2014) → 10% (2024).',
     ],
-    tableData:
-      'Vrije tijdsbesteding kinderen 8–12 jaar:\nSociale media: 5% (2014) → 40% (2024)\nTV kijken: 25% (2014) → 30% (2024)\nSporten: 40% (2014) → 20% (2024)\nMuziek luisteren: 25% (2014) → 10% (2024)',
+    tableData: null, // chart data is in imageLabels; the picture shows it
     prepSeconds: 120,
     speakSeconds: 120,
     modelAnswer:
