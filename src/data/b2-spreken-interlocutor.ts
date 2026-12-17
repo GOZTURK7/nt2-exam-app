@@ -71,4 +71,66 @@ export const interlocutorLines: Record<string, InterlocutorLine> = {
     voice: 'f',
     status: 'draft',
   },
+
+  // ─── Examen 2025 ───────────────────────────────────────────────────────────
+  exam_b2_2025_01: {
+    text: 'Hoi, met Mark. Ik hoorde dat de nieuwe personeelsruimte klaar is, maar ik ben er nog niet geweest. Hoe ziet het eruit?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2025_02: {
+    text: 'Ik heb de laatste tijd echt last van mijn nek en mijn rug. Ik zit de hele dag achter de computer. Wat kan ik daaraan doen?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2025_03: {
+    text: 'Ik vraag me af of we het werk van de leerlingen alleen moeten nakijken, of ook uitgebreid moeten verbeteren. Wat vind jij?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2025_04: {
+    text: 'Goedemiddag, met de gemeente. U belt over de glasbak bij uw appartementencomplex? Vertelt u het maar.',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2025_05: {
+    text: 'Ik hoorde dat ik een mentor krijg. Hoe werkt dat mentorprogramma eigenlijk?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2025_06: {
+    text: 'We krijgen steeds meer klachten over de lange wachttijden. Welke oplossing zou jij kiezen?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2025_07: {
+    text: 'Hé, ik zie dat je pakket er is! Je was toch niet thuis? Hoe is dat gegaan?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2025_08: {
+    text: 'We moeten kiezen tussen de reis naar Berlijn en de reis naar Parijs. Welke heeft jouw voorkeur?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2025_09: {
+    text: 'Wij zijn hier net begonnen. Wat moeten we eigenlijk doen als het brandalarm afgaat?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2025_10: {
+    text: 'Hoi, daar ben je weer! Hoe was het uitstapje naar Rotterdam? Wat hebben jullie allemaal gedaan?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2025_11: {
+    text: 'Heb je gehoord dat de gemeente onze straat wil afsluiten voor auto’s? Wat vind jij daarvan?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2025_12: {
+    text: 'Ik twijfel of ik minder ga werken. Wat is voor jou belangrijker, meer vrije tijd of meer geld?',
+    voice: 'm',
+    status: 'draft',
+  },
 };
