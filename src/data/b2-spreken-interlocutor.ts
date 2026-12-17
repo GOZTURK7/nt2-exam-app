@@ -257,4 +257,65 @@ export const interlocutorLines: Record<string, InterlocutorLine> = {
     voice: 'm',
     status: 'draft',
   },
+  // ─── Examen 2022 ───────────────────────────────────────────────────────────
+  exam_b2_2022_01: {
+    text: 'Hoi, met Sanne. Ik sta net op het punt om naar de les te gaan. Is er iets?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2022_02: {
+    text: 'Hoi schat, ik was net de tas aan het inpakken voor ons weekendje weg. Vertel maar.',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2022_03: {
+    text: 'Wat fijn dat je mijn medicijnen hebt opgehaald. Wat zei de apotheker precies over het gebruik?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2022_04: {
+    text: 'Goedemorgen. Ik doe mee aan de bezoekdag, maar ik weet nog niet hoe de dag eruitziet. Wat is het programma?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2022_05: {
+    text: 'U wilde mij spreken over de reiskostenvergoeding. Vertelt u maar, waar gaat het om?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2022_06: {
+    text: 'Ik hoorde dat jij vrijwilligerswerk doet bij Unicef. Ik weet eigenlijk niet goed wat dat inhoudt.',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2022_07: {
+    text: 'Mijn zoon praat de hele dag straattaal. Ik weet niet of ik me daar zorgen over moet maken. Wat vind jij ervan?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2022_08: {
+    text: 'Je twijfelde toch tussen twee fietsen. Heb je al een keuze gemaakt?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2022_09: {
+    text: 'Je hebt vandaag meegelopen bij de krant, hè? Vertel, hoe was het?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2022_10: {
+    text: 'Wat een mooie vijver heb je in de tuin! Die wil ik ook wel. Hoe heb je dat aangepakt?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2022_11: {
+    text: 'Goedemorgen. Over vijf minuten begint je presentatie. Ligt alles klaar?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2022_12: {
+    text: 'Ik hoorde dat je geblesseerd bent. Vertel eens wat er gebeurd is.',
+    voice: 'm',
+    status: 'draft',
+  },
 };
