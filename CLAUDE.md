@@ -36,6 +36,7 @@ src/
   types/           ← index.ts (tüm interface'ler)
   assets/sim/      ← Üretilmiş görev resimleri: {taskId}_{n}.webp
   assets/audio/    ← Üretilmiş sesler: {taskId}_instr.mp3 (görev metni), {taskId}_prompt.mp3 (replik)
+docs/              ← Tasarım dokümanları (spreken-rubric.md: değerlendirme rubriği, kaynaklarıyla)
 scripts/           ← Tekrarlanan işler için script'ler (bkz. Medya Pipeline)
 content-pipeline/
   images/          ← Set başına resim prompt listesi (.md) + kod eşlemesi (.codes.json)
@@ -133,6 +134,14 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - **2026-12-17 — Diğer beceriler:** spreken değerlendirmesinde kurulan rubrik + yapay zekâ altyapısı schrijven'de doğrudan tekrar kullanılır. Luisteren ve lezen çoktan seçmeli olduğu için otomatik doğru/yanlış puanlama yeterli (yapay zekâ gerekmez); oradan sadece puan geçmişi/gelişim ekranı tekrar kullanılır.
 - **2026-12-17 — Resimlerde gerçek logo yok (kullanıcı kararı):** ChatGPT Examen 2022 #6'nın üç resmine de gerçek UNICEF logosunu (yelek 6a/6b/6c + sertifika 6c) çizmişti → hepsi sade kalp ikonuyla değiştirildi (resmi yeniden ürettirmeden, `sharp` ile: logo pikselleri yelek rengine boyanıp kalp çizildi). Gerekçe: kişisel kullanımda önemsiz; ürün aşamasında başka kurumun tescilli logosu, o kurum uygulamayı destekliyormuş izlenimi + marka sorunu yaratır. Görev metni zaten ürün öncesi yeniden yazılacağı için bu iş ertelenebilirdi; kullanıcı set tutarlı olsun diye şimdi düzeltilmesini seçti. Ortak stil prompt'una (`STYLE`) "gerçek logo/amblem yok, gerekirse genel ikon" kuralı eklendi, tüm prompt listeleri yenilendi. Aynı yöntemle Examen 2022 #8b'de olumsuz özelliğin ("Geen extra's") yanındaki yeşil tik kırmızı ✗ yapıldı. Küçük resim kusurları için önce bu yol denenir; olmazsa ChatGPT'de yeniden üretilir. Kontrol artık sadece yazılı (⚠) resimlerle sınırlı değil: setin tüm resimleri ızgara hâlinde (12'şerli) taranır, logo/marka ve sahne uyumu bakılır.
 - **2026-12-17 — Resim serilerinde prompt'ta görev durumu yok:** Oefenexamen 1 #7'de (Lekkage fiets) ChatGPT "Picture" yerine görev durumunu (iki komşunun bisiklet başında konuşması) çizdi; hikâye sırası bozuldu. İlk çözüm (durumu "context only, bunu çizme" diye işaretlemek) işe yaramadı: görüntü modelleri olumsuz cümleyi dinlemez, anılan şeyi çizer. Durum cümlesi çıkarılınca hikâye düzeldi ama görev adı ("Lekkage fiets" = patlak lastik) 1. resimde lastiği yine patlak çizdirdi. Kalıcı çözüm: birden fazla resimli görevlerde prompt'a ne durum ne görev adı girer; sadece "Picture i of n in a short picture story. Show only this moment" + resmin etiketi. Tek resimlilerde durum kalır. Yeniden üretim **yeni sohbette** yapılır (eski resimler yenilerini kendine benzetir); tek bir resmin küçük düzeltmesi ise aynı sohbette "aynısını yap ama …" diye istenir. Kontrol `npm run images:review` ile her resim için yapılır. Canlı setler bu gözle tarandı: sorun yok; küçük kusurlar (isteğe bağlı): Examen 2024 09a (adam 1. resimde zaten telefonda), Examen 2025 07c (bewoner kuryeye benziyor).
+- **2026-12-17 — Spreken rubriği (0c araştırması):** `docs/spreken-rubric.md`. Resmî kaynak: Regeling beoordelingsnormen Staatsexamen Nt2 (Stcrt. 2022, 408, Bijlage 2).
+  - Ön koşul ("is de uiting te beoordelen?") ve ölçütler: kısa görev 0–2, orta görev en çok 9–13, uzun görev en çok 16. Özel kurallar resmî metinden aynen alındı (A kısmı).
+  - Puan tanımları (0/1/2/3 neye karşılık gelir) ve görev başına beklenen cevap öğeleri yayımlanmıyor; sadece değerlendiricilere veriliyor. Bu tanımları ERK B2'ye dayanarak biz yazdık (B kısmı); kalibrasyonla değişebilir.
+  - Ham puanın 500 eşiğine çevrilişi sınava özel ve gizli → kalibrasyondan önce "geçti/kaldı" tahmini gösterilmez; puan + yüzde gösterilir.
+  - Uygulama önerisi: kısa görevde `woord- en zinsvorming` ile `woordkeus`'un ikisi de puanlanır, düşük olanı sayılır. Orta ve uzun görevde tüm ölçütler puanlanır; set en çok 128.
+  - `tempo` zaman damgalarından hesaplanır. `uitspraak` transkriptten ölçülemez: sesi dinleyen model ya da telaffuz servisi gelene kadar "değerlendirilmedi" gösterilir.
+  - Transkript birebir olmalı: konuşma tanıma hataları düzeltirse puan yanlış yükselir.
+  - 7 setin süreleri sınavla birebir aynı (4×5/20 sn, 8×15/30 sn, 1×2/2 dk).
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir.
 
 ## Ürün Yol Haritası
@@ -167,7 +176,8 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [ ] (İsteğe bağlı) Kayıt başında bip sesi ("Begin na de pieptoon"); simülasyonda mikrofonu ilk dokunuşta açma (`prepare()`) — iPhone'da sorun çıkarsa
 
 **0c — Spreken değerlendirmesi**
-- [ ] Resmi beoordelingscriteria (DUO/CvTE) araştırması → rubrik dokümanı (Deel 1/2/3, kriterler, puan ölçeği)
+- [x] Resmi beoordelingscriteria (DUO/CvTE) araştırması → rubrik dokümanı: `docs/spreken-rubric.md`
+- [ ] Rubrikteki açık kararlar: kısa görevde hangi ölçüt sayılır, `uitspraak` nasıl ölçülür, görev başına beklenen öğeler (çalışma anında mı çıkarılacak, yoksa taslak yazılıp onaylanacak mı)
 - [ ] Simülasyon kayıtlarını set+görev bazında kalıcı saklama (IndexedDB)
 - [ ] Değerlendirme hattı: transkript + rubrik puanlama (sunucu fonksiyonu, sağlayıcı seçimi + maliyet kararı)
 - [ ] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı
