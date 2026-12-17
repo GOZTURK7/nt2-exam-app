@@ -91,6 +91,11 @@ Yeni içerik eklemek için: `/add-content` slash command'ı kullan.
 - **LucideIcon tipi:** `import type { LucideIcon } from 'lucide-react'` — `React.ComponentType<{size?:number}>` kullanma, TypeScript hatası verir
 - **ExamTab timer:** rAF (requestAnimationFrame) bazlı, drift yok. `startRef` pattern ile prep→recording geçişi yapılır
 - **Audio URL lifecycle:** `idbUrlRef` ile IDB URL'leri yönetilir, unmount'ta revoke edilir
+- **Simülasyon kayıtları:** `src/services/simRecordingService.ts`.
+  - IndexedDB `nt2-sim` → `recordings`; anahtar `{setKey}/{taskId}/{createdAt}`. Gün planı kayıtları (`audioService.ts`, `nt2-audio`) ayrı bir veritabanında.
+  - Görev başına son 3 kayıt tutulur (`KEEP_PER_TASK`). Set değerlendirmesi her görevin en son kaydını kullanır: `latestSimRecordings(setKey)`.
+  - `useAudioRecorder().stop()` kayıt bitince `{ blob, durationMs }` döndürür. `reset()` süren bir kaydı durdurup atar (geri tuşu mikrofonu kapatır, yarım kayıt yazılmaz).
+  - Risk: iPhone Safari, siteye 7 gün girilmezse bu verileri silebilir (ana ekrana eklenmiş uygulamada silmez). Kalıcı çözüm FAZ 2'deki Supabase eşitlemesi.
 - **Zustand persist:** `useProgressStore` localStorage'a yazar
 
 ## Medya Pipeline (resim + ses)
@@ -130,7 +135,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - **2026-12-17 — Değerlendirme sistemi (FAZ 0c) kapsamı:** resmi Spreken II (B2) beoordelingscriteria'sı DUO/CvTE kaynaklarından alınır; adayın kayıtları bu kritere göre puanlanır; sonuç (puan + kriter bazında geri bildirim) adaya gösterilir ve gelişimini görebilmesi için geçmişiyle saklanır. Bu iş, yol haritasındaki FAZ 3'ün (AI feedback) spreken kısmını öne çeker.
   - Teknik not: konuşmayı değerlendirmek için transkript + rubrik değerlendirmesi gerekir (ücretli API). API anahtarı tarayıcıda tutulamaz → küçük bir sunucu fonksiyonu (Vercel Functions) gerekir. Sonuçlar önce cihazda saklanır (IndexedDB/localStorage), Supabase gelince oraya taşınır.
   - Yapay zekâ puanı resmi puan değil, tahmindir; model cevapları ve örnek kayıtlarla kalibre edilmeli ve arayüzde böyle belirtilmeli.
-  - Ön koşul: simülasyon kayıtları şu an kalıcı değil (sadece bellekte) → değerlendirme için set+görev bazında saklanmalı.
+  - Ön koşul: simülasyon kayıtları set+görev bazında cihazda saklanır (2026-12-17, bkz. Önemli Teknik Detaylar → Simülasyon kayıtları).
 - **2026-12-17 — Diğer beceriler:** spreken değerlendirmesinde kurulan rubrik + yapay zekâ altyapısı schrijven'de doğrudan tekrar kullanılır. Luisteren ve lezen çoktan seçmeli olduğu için otomatik doğru/yanlış puanlama yeterli (yapay zekâ gerekmez); oradan sadece puan geçmişi/gelişim ekranı tekrar kullanılır.
 - **2026-12-17 — Resimlerde gerçek logo yok (kullanıcı kararı):** ChatGPT Examen 2022 #6'nın üç resmine de gerçek UNICEF logosunu (yelek 6a/6b/6c + sertifika 6c) çizmişti → hepsi sade kalp ikonuyla değiştirildi (resmi yeniden ürettirmeden, `sharp` ile: logo pikselleri yelek rengine boyanıp kalp çizildi). Gerekçe: kişisel kullanımda önemsiz; ürün aşamasında başka kurumun tescilli logosu, o kurum uygulamayı destekliyormuş izlenimi + marka sorunu yaratır. Görev metni zaten ürün öncesi yeniden yazılacağı için bu iş ertelenebilirdi; kullanıcı set tutarlı olsun diye şimdi düzeltilmesini seçti. Ortak stil prompt'una (`STYLE`) "gerçek logo/amblem yok, gerekirse genel ikon" kuralı eklendi, tüm prompt listeleri yenilendi. Aynı yöntemle Examen 2022 #8b'de olumsuz özelliğin ("Geen extra's") yanındaki yeşil tik kırmızı ✗ yapıldı. Küçük resim kusurları için önce bu yol denenir; olmazsa ChatGPT'de yeniden üretilir. Kontrol artık sadece yazılı (⚠) resimlerle sınırlı değil: setin tüm resimleri ızgara hâlinde (12'şerli) taranır, logo/marka ve sahne uyumu bakılır.
 - **2026-12-17 — Resim serilerinde prompt'ta görev durumu yok:** Oefenexamen 1 #7'de (Lekkage fiets) ChatGPT "Picture" yerine görev durumunu (iki komşunun bisiklet başında konuşması) çizdi; hikâye sırası bozuldu. İlk çözüm (durumu "context only, bunu çizme" diye işaretlemek) işe yaramadı: görüntü modelleri olumsuz cümleyi dinlemez, anılan şeyi çizer. Durum cümlesi çıkarılınca hikâye düzeldi ama görev adı ("Lekkage fiets" = patlak lastik) 1. resimde lastiği yine patlak çizdirdi. Kalıcı çözüm: birden fazla resimli görevlerde prompt'a ne durum ne görev adı girer; sadece "Picture i of n in a short picture story. Show only this moment" + resmin etiketi. Tek resimlilerde durum kalır. Yeniden üretim **yeni sohbette** yapılır (eski resimler yenilerini kendine benzetir); tek bir resmin küçük düzeltmesi ise aynı sohbette "aynısını yap ama …" diye istenir. Kontrol `npm run images:review` ile her resim için yapılır. Canlı setler bu gözle tarandı: sorun yok; küçük kusurlar (isteğe bağlı): Examen 2024 09a (adam 1. resimde zaten telefonda), Examen 2025 07c (bewoner kuryeye benziyor).
@@ -138,7 +143,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Ön koşul ("is de uiting te beoordelen?") ve ölçütler: kısa görev 0–2, orta görev en çok 9–13, uzun görev en çok 16. Özel kurallar resmî metinden aynen alındı (A kısmı).
   - Puan tanımları (0/1/2/3 neye karşılık gelir) ve görev başına beklenen cevap öğeleri yayımlanmıyor; sadece değerlendiricilere veriliyor. Bu tanımları ERK B2'ye dayanarak biz yazdık (B kısmı); kalibrasyonla değişebilir.
   - Ham puanın 500 eşiğine çevrilişi sınava özel ve gizli → kalibrasyondan önce "geçti/kaldı" tahmini gösterilmez; puan + yüzde gösterilir.
-  - Uygulama önerisi: kısa görevde `woord- en zinsvorming` ile `woordkeus`'un ikisi de puanlanır, düşük olanı sayılır. Orta ve uzun görevde tüm ölçütler puanlanır; set en çok 128.
+  - Kısa görevde `woord- en zinsvorming` ile `woordkeus`'un ikisi de puanlanır, düşük olanı sayılır (kullanıcı kararı, temkinli tahmin). Orta ve uzun görevde tüm ölçütler puanlanır; set en çok 128.
   - `tempo` zaman damgalarından hesaplanır. `uitspraak` transkriptten ölçülemez: sesi dinleyen model ya da telaffuz servisi gelene kadar "değerlendirilmedi" gösterilir.
   - Transkript birebir olmalı: konuşma tanıma hataları düzeltirse puan yanlış yükselir.
   - 7 setin süreleri sınavla birebir aynı (4×5/20 sn, 8×15/30 sn, 1×2/2 dk).
@@ -177,8 +182,9 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 
 **0c — Spreken değerlendirmesi**
 - [x] Resmi beoordelingscriteria (DUO/CvTE) araştırması → rubrik dokümanı: `docs/spreken-rubric.md`
-- [ ] Rubrikteki açık kararlar: kısa görevde hangi ölçüt sayılır, `uitspraak` nasıl ölçülür, görev başına beklenen öğeler (çalışma anında mı çıkarılacak, yoksa taslak yazılıp onaylanacak mı)
-- [ ] Simülasyon kayıtlarını set+görev bazında kalıcı saklama (IndexedDB)
+- [x] Kısa görevde ölçüt: ikisi de puanlanır, düşük olan sayılır (kullanıcı kararı)
+- [ ] Rubrikteki açık kararlar: `uitspraak` nasıl ölçülür (sağlayıcı seçimine bağlı), görev başına beklenen öğeler (çalışma anında mı çıkarılacak, yoksa taslak yazılıp onaylanacak mı)
+- [x] Simülasyon kayıtlarını set+görev bazında kalıcı saklama (IndexedDB) — `sim-kayit-saklama` dalı, Chrome'da sahte mikrofonla test edildi; iPhone testi bekliyor
 - [ ] Değerlendirme hattı: transkript + rubrik puanlama (sunucu fonksiyonu, sağlayıcı seçimi + maliyet kararı)
 - [ ] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı
 - [ ] Sonuç geçmişi + gelişim görünümü

@@ -80,6 +80,17 @@ export interface SRSCard {
 
 export type SimDeel = 'Deel 1' | 'Deel 2' | 'Deel 3';
 
+/** A simulation answer saved on the device (IndexedDB `nt2-sim`), see simRecordingService.ts. */
+export interface SimRecording {
+  id: string;          // `${setKey}/${taskId}/${createdAt}`
+  setKey: string;      // SimSet.key
+  taskId: string;      // ExamSimTask.id
+  createdAt: number;   // ms since epoch
+  durationMs: number;
+  mimeType: string;    // audio/mp4 on iOS Safari, audio/webm elsewhere
+  blob: Blob;
+}
+
 export interface ExamSimTask {
   id: string;
   deel: SimDeel;

@@ -3,15 +3,16 @@ import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft, Mic, Square, ChevronRight, CheckCircle2,
   AlertCircle, Eye, EyeOff, Calendar, ChevronDown, ChevronUp, ClipboardCheck, Target,
-  Image as ImageIcon, Play, Volume2, SkipForward, MessageSquare, Maximize2, X,
+  Image as ImageIcon, Play, Volume2, SkipForward, MessageSquare, Maximize2, X, Save,
 } from 'lucide-react';
 import { b2SprekenSets } from '../../data/b2-spreken-sets';
 import { withMedia } from '../../data/simMedia';
 import { useAudioRecorder } from '../../hooks/useAudioRecorder';
 import TaskTable from './TaskTable';
 import { useProgressStore } from '../../store/useProgressStore';
+import { saveSimRecording, listSimRecordings } from '../../services/simRecordingService';
 import type { LucideIcon } from 'lucide-react';
-import type { ExamSimTask, SimDeel, SimSet, SimSetKind } from '../../types';
+import type { ExamSimTask, SimDeel, SimRecording, SimSet, SimSetKind } from '../../types';
 
 interface Props {
   onClose: () => void;
@@ -19,6 +20,7 @@ interface Props {
 
 type Phase = 'year-select' | 'intro' | 'listening' | 'preparing' | 'recording' | 'done' | 'finished';
 type ListenStep = 'instr' | 'prompt';
+type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
 const DEEL_COLOR: Record<SimDeel, string> = {
   'Deel 1': 'border-cyber-blue   text-cyber-blue',
@@ -52,6 +54,9 @@ export default function ExamSimulation({ onClose }: Props) {
 
   const [listenStep, setListenStep] = useState<ListenStep>('instr');
   const [zoomUrl,    setZoomUrl]    = useState<string | null>(null);
+  const [saveState,  setSaveState]  = useState<SaveState>('idle');
+  const [savedRecs,  setSavedRecs]  = useState<Record<string, SimRecording[]>>({});
+  const saveTokenRef = useRef(0);
 
   const rafRef       = useRef<number>(0);
   const startRef     = useRef<number>(0);
@@ -117,6 +122,39 @@ export default function ExamSimulation({ onClose }: Props) {
   const savedTaskIdx = simProgress[setKey] ?? 0;
   const saveProgress = (idx: number) => setSimProgress(setKey, idx);
 
+  // Stops the recorder and keeps the answer on the device for this set + task.
+  const finishRecording = () => {
+    const token = ++saveTokenRef.current;
+    const taskId = task?.id;
+    const key = setKey;
+    const settle = (s: SaveState) => { if (saveTokenRef.current === token) setSaveState(s); };
+    setSaveState('saving');
+    stop()
+      .then((res) => {
+        if (!res || res.blob.size === 0 || !taskId || !key) return settle('idle');
+        return saveSimRecording(key, taskId, res.blob, res.durationMs).then(() => settle('saved'));
+      })
+      .catch((e) => {
+        console.error('[ExamSimulation] saving the recording failed', e);
+        settle('error');
+      });
+  };
+
+  // Saved recordings of the chosen set, for the task list on the intro screen
+  useEffect(() => {
+    if (phase !== 'intro' || !setKey) return;
+    let alive = true;
+    listSimRecordings(setKey)
+      .then((list) => {
+        if (!alive) return;
+        const byTask: Record<string, SimRecording[]> = {};
+        for (const rec of list) (byTask[rec.taskId] ??= []).push(rec);
+        setSavedRecs(byTask);
+      })
+      .catch((e) => console.error('[ExamSimulation] loading recordings failed', e));
+    return () => { alive = false; };
+  }, [phase, setKey]);
+
   const handleSetSelect = (set: SimSet) => {
     setSelectedSet(set);
     setTasks(set.tasks);
@@ -162,7 +200,7 @@ export default function ExamSimulation({ onClose }: Props) {
       const remaining = Math.max(0, task.speakSeconds - Math.floor(elapsed / 1000));
       setTimeLeft(remaining);
       if (remaining === 0) {
-        stop();
+        finishRecording();
         setPhase('done');
         return;
       }
@@ -178,6 +216,7 @@ export default function ExamSimulation({ onClose }: Props) {
     cancelAnimationFrame(rafRef.current);
     reset();
     setShowModel(false);
+    setSaveState('idle');
     if (task.prepSeconds > 0 || task.audioInstrUrl) {
       beginTask(task);
     } else {
@@ -191,7 +230,7 @@ export default function ExamSimulation({ onClose }: Props) {
 
   const stopEarly = () => {
     cancelAnimationFrame(rafRef.current);
-    stop();
+    finishRecording();
     setPhase('done');
   };
 
@@ -199,6 +238,7 @@ export default function ExamSimulation({ onClose }: Props) {
     cancelAnimationFrame(rafRef.current);
     reset();
     setShowModel(false);
+    setSaveState('idle');
     const next = taskIdx + 1;
     if (next >= total) {
       saveProgress(total);
@@ -286,9 +326,10 @@ export default function ExamSimulation({ onClose }: Props) {
         total={total}
         savedTaskIdx={savedTaskIdx}
         deelCounts={deelCounts}
-        onBack={() => { setPhase('year-select'); setTasks([]); }}
-        onStart={(fromIdx) => { setTaskIdx(fromIdx); saveProgress(fromIdx); beginTask(tasks[fromIdx]); }}
-        onRestart={() => { saveProgress(0); setTaskIdx(0); beginTask(tasks[0]); }}
+        recordings={savedRecs}
+        onBack={() => { setPhase('year-select'); setTasks([]); setSavedRecs({}); }}
+        onStart={(fromIdx) => { setSaveState('idle'); setTaskIdx(fromIdx); saveProgress(fromIdx); beginTask(tasks[fromIdx]); }}
+        onRestart={() => { setSaveState('idle'); saveProgress(0); setTaskIdx(0); beginTask(tasks[0]); }}
       />
     );
   }
@@ -307,8 +348,8 @@ export default function ExamSimulation({ onClose }: Props) {
         </p>
         <p className="font-mono text-xs text-cyber-muted text-center max-w-xs">
           {lang === 'tr'
-            ? `${total} görevin hepsini tamamladın. Kayıtlarını dinle ve model cevaplarla karşılaştır.`
-            : `All ${total} tasks completed. Listen to your recordings and compare with model answers.`}
+            ? `${total} görevin hepsini tamamladın. Kayıtların bu cihazda saklandı: sınavın görev listesinde her görevi açıp dinleyebilir, model cevapla karşılaştırabilirsin.`
+            : `All ${total} tasks completed. Your recordings are saved on this device: open any task in the exam's task list to listen and compare with the model answer.`}
         </p>
         <button
           onClick={() => { setPhase('year-select'); setTasks([]); }}
@@ -538,6 +579,20 @@ export default function ExamSimulation({ onClose }: Props) {
                 {lang === 'tr' ? 'Kaydın' : 'Your recording'}
               </p>
               <audio src={audioUrl} controls className="w-full" style={{ colorScheme: 'inherit' }} />
+              {saveState !== 'idle' && (
+                <p
+                  className={`flex items-center gap-1.5 mt-2 font-mono text-[9px] uppercase tracking-wider ${
+                    saveState === 'error' ? 'text-cyber-orange' : saveState === 'saved' ? 'text-cyber-green' : 'text-cyber-muted'
+                  }`}
+                >
+                  {saveState === 'error' ? <AlertCircle size={11} /> : <Save size={11} />}
+                  {saveState === 'saving'
+                    ? (lang === 'tr' ? 'Kaydediliyor…' : 'Saving…')
+                    : saveState === 'saved'
+                      ? (lang === 'tr' ? 'Bu cihaza kaydedildi' : 'Saved on this device')
+                      : (lang === 'tr' ? 'Kayıt cihaza yazılamadı' : 'Could not save the recording')}
+                </p>
+              )}
             </div>
           )}
 
@@ -610,6 +665,7 @@ interface IntroProps {
   total: number;
   savedTaskIdx: number;
   deelCounts: Record<string, number>;
+  recordings: Record<string, SimRecording[]>;
   onBack: () => void;
   onStart: (fromIdx: number) => void;
   onRestart: () => void;
@@ -655,9 +711,35 @@ function TaskImages({ task, lang }: { task: ExamSimTask; lang: 'tr' | 'en' }) {
   );
 }
 
+function SavedRecording({ rec, count, lang }: { rec: SimRecording; count: number; lang: 'tr' | 'en' }) {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    const u = URL.createObjectURL(rec.blob);
+    setUrl(u);
+    return () => URL.revokeObjectURL(u);
+  }, [rec]);
+  const when = new Date(rec.createdAt).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB', {
+    day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+  });
+  const secs = Math.round(rec.durationMs / 1000);
+  return (
+    <div className="bg-cyber-dark border border-cyber-green/30 rounded-xl p-3">
+      <p className="font-mono text-[8px] text-cyber-green uppercase tracking-widest mb-1.5">
+        {lang === 'tr' ? `Son kaydın · ${when} · ${secs} sn` : `Your last answer · ${when} · ${secs}s`}
+        {count > 1 && (
+          <span className="text-cyber-muted">
+            {lang === 'tr' ? ` · ${count} kayıt saklanıyor` : ` · ${count} kept`}
+          </span>
+        )}
+      </p>
+      {url && <audio src={url} controls className="w-full" style={{ colorScheme: 'inherit' }} />}
+    </div>
+  );
+}
+
 function IntroScreen({
   lang, yearLabel, tasks, total, savedTaskIdx,
-  deelCounts, onBack, onStart, onRestart,
+  deelCounts, recordings, onBack, onStart, onRestart,
 }: IntroProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
@@ -705,6 +787,7 @@ function IntroScreen({
           const isOpen = expandedId === t.id;
           const hasMedia = t.imageUrls.length > 0 || t.imageLabels.length > 0;
           const hasTable = !!t.tableData;
+          const recs = recordings[t.id] ?? [];
           return (
             <div
               key={t.id}
@@ -725,6 +808,9 @@ function IntroScreen({
                   <p className="text-sm font-semibold text-cyber-text truncate">{t.topic}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
+                  {recs.length > 0 && (
+                    <Mic size={11} className="text-cyber-green" aria-label={lang === 'tr' ? 'kayıt var' : 'recorded'} />
+                  )}
                   {hasMedia && (
                     <ImageIcon size={11} className="text-cyber-blue/70" />
                   )}
@@ -771,6 +857,9 @@ function IntroScreen({
                       {t.speakSeconds}s {lang === 'tr' ? 'konuşma' : 'speak'}
                     </span>
                   </div>
+
+                  {/* Latest saved answer */}
+                  {recs.length > 0 && <SavedRecording rec={recs[0]} count={recs.length} lang={lang} />}
 
                   {/* Direct start button */}
                   <button

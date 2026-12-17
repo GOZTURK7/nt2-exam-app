@@ -154,10 +154,10 @@ Sadece okuma: tavan 1.
 ### B3. Uygulamada hangi ölçütler kullanılıyor
 
 Resmî sınavda bir görevde hangi ek ölçütlerin kullanılacağını göreve özel kural seçer; bu kurallar
-yayımlanmıyor. Uygulamanın önerisi:
+yayımlanmıyor. Uygulamanın kararı:
 
 - **Kısa görev:** `inhoud` + `woord- en zinsvorming` + `woordkeus` puanlanır ve gösterilir.
-  Toplama ikisinden düşük olanı girer (temkinli tahmin). En çok 2.
+  Toplama ikisinden düşük olanı girer (temkinli tahmin; kullanıcı kararı, 2026-12-17). En çok 2.
 - **Orta görev:** beş ölçütün hepsi puanlanır. En çok 13.
 - **Uzun görev:** altı ölçütün hepsi puanlanır. En çok 16.
 - **Set toplamı:** 4×2 + 8×13 + 16 = **128**. Sonuç ekranında puan ve yüzde gösterilir.
