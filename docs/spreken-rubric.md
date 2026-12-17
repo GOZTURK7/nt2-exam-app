@@ -2,10 +2,16 @@
 
 Bu doküman uygulamanın konuşma kayıtlarını nasıl puanlayacağını tanımlar (FAZ 0c).
 
-**Temel karar (kullanıcı, 2026-12-17):** Bütün setler, CvTE'nin yayımladığı
-*Openbaar examen 2025 Spreken II — Beoordelingsmodel* ile aynı şablonla puanlanır.
-Bu belge resmî; görev bazında puan tanımlarını ve puan → yetkinlik puanı tablosunu içeriyor.
-Önceki sürümde bu tanımları ERK B2'den kendimiz türetmiştik; bu sürüm onların yerine geçer.
+**Temel karar (kullanıcı, 2026-12-17):** Bütün setler tek bir ortak modelle puanlanır: **bizim
+modelimiz**. Bu model CvTE'nin üç resmî *Openbaar examen Spreken II — Beoordelingsmodel*
+belgesinden (2023, 2024, 2025) çıkarıldı.
+- Puan yapısı ve ölçütler 2025'ten alındı. Üç yılda da aynılar; tek fark, 2023'te bazı görevlerde
+  bazı ölçütlerin atlanması.
+- `inhoud` şablonları üç yılın görev şemalarından toplandı (bkz. 4.1). Her şablon resmî bir göreve dayanıyor.
+- Puan → yetkinlik puanı tablosu 2024 ve 2025 tablolarının ortalaması (bkz. 7).
+
+Önceki sürümlerde puan tanımlarını önce ERK B2'den kendimiz türetmiştik, sonra yalnız 2025'i
+kullanmıştık. Bu sürüm ikisinin de yerine geçer.
 
 Uygulamanın verdiği puan **tahmindir, resmî puan değildir**; arayüzde böyle belirtilir.
 
@@ -25,7 +31,12 @@ Uygulamanın verdiği puan **tahmindir, resmî puan değildir**; arayüzde böyl
 - woord- en zinsvorming 31, uitspraak 27, tempo 9
 
 Yönetmelik bir sınavda bazı ölçütlerin atlanmasına izin veriyor (kısa görev 2 veya 3, orta görev
-9–13 puan). 2025'te hepsi kullanılmış; biz de hepsini kullanıyoruz.
+9–13 puan). 2024 ve 2025'te hepsi kullanılmış (132). 2023'te üç görevde ölçüt atlanmış, toplam 126:
+- #1'de `woord- en zinsvorming` yok
+- #5'te `tempo` yok
+- #9'da `uitspraak` ve `tempo` yok
+
+Biz her görevde bütün ölçütleri kullanıyoruz.
 
 Uygulamanın 7 setinin hepsi bu yapıya ve sürelere birebir uyuyor.
 
@@ -51,16 +62,23 @@ Uygulamanın 7 setinin hepsi bu yapıya ve sürelere birebir uyuyor.
   Örnekler: "een pot met dat spul" (doğrusu *een pot verf*); "één nummer kleiner" (doğrusu *één maat kleiner*).
 
 **Birden çok parça ya da gerekçe isteyen kısa görevler** (ör. "geef twee redenen", "beschrijf de
-situatie en uw voorstel"). Kural (kullanıcı kararı: istenen ne ise o aranır):
-- Hepsi açıkça var → `inhoud` 1.
-- Eksik, ama aday süre dolduğunda hâlâ konuşuyordu → 1.
-- Eksik ve aday erken sustu → 0.
+situatie en uw voorstel"). Kural katı: talimatın istediği her şey açıkça varsa `inhoud` 1, biri
+eksikse 0. Süre kullanımı kısa görevde puanı değiştirmez.
 
-Resmî modelde kısa görev şemaları sayı belirtmiyor. Bu kural, resmî modelin genel "süre kullanımı"
-kuralından (bkz. 4.1) çıkarıldı.
+Neden katı:
+- Resmî 2024 #1'de 1 puan için iki parça birden isteniyor: "Duidelijke uitleg waarom men geen
+  examen kan doen, **en** een oplossing daarvoor".
+- Resmî modeller süre kuralını her orta ve uzun görev şemasına açıkça yazıyor. Hiçbir kısa görev
+  şemasında bu kural yok.
 
-Önceki "ikisinden düşük olanı say" kararı bununla kalktı: 2025 modelinde ikisi de ayrı ayrı sayılıyor
-(kısa görev en çok 3).
+Bu kural önceki çıkarımın yerine geçer ("eksik ama süre dolarken hâlâ konuşuyordu → 1").
+
+Ek notlar (resmî 2023 şemalarından):
+- Seçim isteyen görevde aday seçimi gerekçeleriyle açık bırakabilir ("eventueel laat men de
+  voorkeur beargumenteerd in het midden", 2023 #1). Bu da 1 alır.
+- Birini ikna etme ya da ondan bir şey isteme görevlerinde kaba bir cevap 0 alır ("Als de uiting
+  onbeleefd overkomt, scoort u 0 punten", 2023 #3). Bu not, görev bilgisinde (bkz. 8) `nb` olarak
+  bu tür görevlere eklenir.
 
 ## 4. Deel 2 — orta görev
 
@@ -75,17 +93,60 @@ kuralından (bkz. 4.1) çıkarıldı.
 | 2 | En az iki resim, birkaç belirsizlik. **ya da** iki resim, açık, ama konuşma süresi yeterince kullanılmamış. |
 | 3 | İki resim, açık, konuşma süresi tamamen kullanılmış. **ya da** üç resim, açık. |
 
-**Tip A — gerekçeyle** ("geef uw mening met (twee) argumenten", "overtuig … met argumenten",
-"geef een oplossing en argumentatie")
+**Tip A — sayılan birim + zorunlu eş** ("geef uw mening met (twee) argumenten", "overtuig … met
+argumenten", "geef een oplossing en argumentatie", "beschrijf wat u last heeft en geef een oplossing")
+
+Sayılan birim: gerekçe, öneri, sorun… Eş (`requires`): birimin yanında mutlaka olması gereken şey.
+Örnekler:
+- görüş/seçim/öneri → eşi gerekçe (2024 #10, 2025 #6)
+- yaşanan rahatsızlık → eşi çözüm (2023 #5)
+
+Eş yoksa cevap ne kadar açık olursa olsun en çok 1.
 
 | Puan | Ne zaman |
 |------|----------|
 | 0 | Duruma değiniyor ama cevap tamamen belirsiz. |
-| 1 | Dil eylemi yapılmamış (ör. görüş yerine soru sormak ya da açıklama yapmak). **ya da** görüş/öneri var ama gerekçe yok. **ya da** en az bir gerekçe var ama çok belirsizlik var. |
-| 2 | Bir gerekçe, en fazla birkaç belirsizlik. **ya da** bir gerekçe, açık, ama süre yeterince kullanılmamış. **ya da** en az iki gerekçe, birkaç belirsizlik. |
-| 3 | Bir gerekçe, açık, süre tamamen kullanılmış. **ya da** en az iki gerekçe, açık. |
+| 1 | Dil eylemi yapılmamış (ör. görüş yerine soru sormak ya da açıklama yapmak). **ya da** birim var ama eşi yok (ör. görüş/öneri var ama gerekçe yok). **ya da** en az bir birim var ama çok belirsizlik var. |
+| 2 | Bir birim, en fazla birkaç belirsizlik. **ya da** bir birim, açık, ama süre yeterince kullanılmamış. **ya da** en az iki birim, birkaç belirsizlik. |
+| 3 | Bir birim, açık, süre tamamen kullanılmış. **ya da** en az iki birim, açık. |
 
-**Tip M — tek gerekçe yeter** (2025 #12 gibi; "NB: één argument is voldoende")
+Talimat "twee argumenten" dese de şablon budur. Resmî genel örnek tam da bu durumu anlatıyor:
+"ten minste twee argumenten" istenmiş, tek açık gerekçe + süre dolana kadar konuşma = 3.
+
+**Tip T — iki farklı eylem, ikisi de zorunlu** (resmî 2024 #6: "geef een reden **en** doe een nieuw voorstel")
+
+| Puan | Ne zaman |
+|------|----------|
+| 0 | Duruma değiniyor ama cevap tamamen belirsiz. |
+| 1 | İki eylemden hiçbiri yapılmamış (ör. sadece betimleme). **ya da** sadece biri yapılmış, cevap açık olsa bile. **ya da** ikisi de var ama çok belirsizlik var. |
+| 2 | İkisi de var, birkaç belirsizlik. |
+| 3 | İkisi de var, açık. |
+
+Süre kuralı uygulanmaz: eksik eylem, süre dolana kadar konuşulsa da 1 demektir.
+
+**Tip L — sayılı şeyleri sıralamak** (resmî 2023 #11: "noem twee dingen die de secretaresse kan doen")
+
+| Puan | Ne zaman |
+|------|----------|
+| 0 | Duruma değiniyor ama cevap tamamen belirsiz. |
+| 1 | Dil eylemi yapılmamış (ör. bir şey saymak yerine görüş bildirmek). **ya da** istenenden az şey sayılmış. **ya da** hepsi var ama çok belirsizlik var. |
+| 2 | Hepsi var, birkaç belirsizlik. **ya da** hepsi var, açık, ama süre yeterince kullanılmamış. |
+| 3 | Hepsi var, açık, süre tamamen kullanılmış. |
+
+**Hangi şablon?** Görev bilgisi yazılırken talimata bakılır:
+
+| Talimat ne istiyor | Şablon |
+|--------------------|--------|
+| Resimlerle anlatmak, betimlemek, talimat vermek, ikna etmek | P |
+| Gerekçeli görüş, seçim, öneri ya da çözüm; ikna etmek (sayı verilmiş olsun olmasın) | A |
+| Gerekçeli görüş, ama sayı yok ve tek gerekçe yeter diye düşünülmüş (her yıl #12) | M |
+| İki ayrı eylem ("leg uit waarom … **en** doe een voorstel") | T |
+| Gerekçe değil, somut şeyler saymak ("noem twee dingen/tips/manieren") | L |
+
+A ile L arasındaki fark: A'da sayılan şey bir görüşü destekler (gerekçe, çözüm + gerekçe). L'de
+sayılan şeylerin kendisi istenen bilgidir. Emin olunamazsa A seçilir (resmî modellerde daha sık).
+
+**Tip M — tek gerekçe yeter** (üç yılda da #12; "NB: één argument/reden is voldoende")
 
 | Puan | Ne zaman |
 |------|----------|
@@ -135,14 +196,20 @@ resimlerin sırasına uymak zorunda değil".
 
 ## 5. Deel 3 — uzun görev
 
-**`inhoud` (0–3):** Görevin istediği 3 öğe üzerinden puanlanır. 2025'te öğeler şunlardı:
-araştırma sonuçlarını betimlemek, iki sorun söylemek, her sorun için bir çözüm önermek.
+**`inhoud` (0–3):** Görevin istediği 3 öğe üzerinden puanlanır. Üç yılda da ilk öğe araştırma
+sonuçlarını betimlemek:
+- 2023: sonuçlar · trenin tanıtımı için öneriler · en iyi fikir için gerekçeler
+- 2024: sonuçlar · her gürültü tipine bir örnek · gürültüyü azaltmanın iki yolu
+- 2025: sonuçlar · iki sorun · her sorun için bir çözüm
+
+Bir öğe birden çok şey istiyorsa (ör. "iki yol"), öğe ancak hepsi varsa sayılır. Bu bizim kuralımız
+("istenen ne ise o aranır"); resmî şemalar bunu ayrıca yazmıyor.
 
 | Puan | Ne zaman |
 |------|----------|
 | 0 | Duruma değiniyor ama tamamen belirsiz. **ya da** tek öğe var ve çok belirsizlik var. |
 | 1 | Tek öğe, en fazla birkaç belirsizlik. **ya da** en az iki öğe ama çok belirsizlik. |
-| 2 | En az iki öğe, birkaç belirsizlik. **ya da** iki öğe, açık, süre yeterince kullanılmamış. |
+| 2 | En az iki öğe, birkaç belirsizlik (üç öğe de olsa). **ya da** iki öğe, açık, süre yeterince kullanılmamış. |
 | 3 | İki öğe, açık, süre tamamen kullanılmış. **ya da** üç öğe, açık. |
 
 **`woord- en zinsvorming` (0–3)** — cümle sayısı ayrımı yok:
@@ -152,7 +219,7 @@ araştırma sonuçlarını betimlemek, iki sorun söylemek, her sorun için bir 
 - 3 = en fazla bir kategori 1
 
 **`coherentie` (0–3):**
-- 0 = Hiç yapı yok; sonuçlar, sorunlar ve çözümler birbirinden ayrılmıyor.
+- 0 = Hiç yapı yok; görevin öğeleri (ör. sonuçlar, sorunlar, çözümler) birbirinden ayrılmıyor.
 - 1 = Yapı zor seçiliyor. Yapı kuran ifadeler neredeyse hiç kullanılmamış
   (*ten eerste, in tegenstelling tot, naar mijn mening, ik vind*).
 - 2 = Makul bir yapı var; bu ifadeler ara sıra kullanılmış.
@@ -172,32 +239,45 @@ araştırma sonuçlarını betimlemek, iki sorun söylemek, her sorun için bir 
 ## 7. Toplam puan ve tahmini yetkinlik puanı
 
 - Bütün ölçütlerin toplamı alınır (en çok 132; ön koşul hariç).
-- Toplam, 2025 tablosuyla yetkinlik puanına (*vaardigheidsscore*) çevrilir. 2025'te geçme sınırı
-  73/132 idi: 73 → 501.
-- Bu tablo bütün setlerde kullanılır. Gerçekte geçme sınırı her sınavda biraz farklı, çünkü
-  görevlerin zorluğu değişiyor. Bu yüzden sonuç "tahmini" diye gösterilir.
-- `uitspraak` ölçülemiyorsa (bkz. 8) set en çok 105 puan üzerinden gösterilir ve yetkinlik puanı
+- Toplam, ortak tabloyla (aşağıda) yetkinlik puanına (*vaardigheidsscore*) çevrilir. 500 ve üstü
+  B2 için yeterli demek.
+- Gerçekte geçme sınırı her sınavda biraz farklı, çünkü görevlerin zorluğu değişiyor:
+
+  | Sınav | En çok | Geçme sınırı | Oran |
+  |-------|--------|--------------|------|
+  | 2023 | 126 | 67 | %53 |
+  | 2024 | 132 | 75 | %57 |
+  | 2025 | 132 | 73 | %55 |
+
+  Bu yüzden sonuç "tahmini" diye gösterilir.
+- `uitspraak` ölçülemiyorsa (bkz. 9) set en çok 105 puan üzerinden gösterilir ve yetkinlik puanı
   gösterilmez. Tablo 132 puan için yapıldığından eksik toplamla kullanılamaz.
 
-**Puan → yetkinlik puanı (2025).** Satır onlar basamağı, sütun birler basamağı.
-Örnek: 73 puan → satır 70, sütun +3 → 501.
+**Ortak tablo:** 2024 ve 2025 tablolarının ortalaması, tam sayıya yuvarlanmış. İkisi de 132 puan
+üzerinden. 2023 tablosu 126 puan üzerinden olduğu için ortalamaya girmedi.
+
+Bu tabloda geçme sınırı **74/132** (74 → 501; 73 → 499). Bu, 2025'in 73'ü ile 2024'ün 75'i
+arasında. Kod da aynı tabloyu kullanır: `vaardigheidsscoreTable` (`src/data/b2-spreken-scoring.ts`).
+
+**Puan → yetkinlik puanı (ortak).** Satır onlar basamağı, sütun birler basamağı.
+Örnek: 74 puan → satır 70, sütun +4 → 501.
 
 | | +0 | +1 | +2 | +3 | +4 | +5 | +6 | +7 | +8 | +9 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 265 | 296 | 316 | 328 | 337 | 345 | 351 | 357 | 362 | 367 |
-| 10 | 371 | 375 | 378 | 382 | 385 | 388 | 391 | 393 | 396 | 399 |
-| 20 | 401 | 404 | 406 | 409 | 411 | 413 | 416 | 418 | 420 | 422 |
-| 30 | 424 | 426 | 428 | 430 | 432 | 434 | 436 | 438 | 440 | 442 |
-| 40 | 444 | 445 | 447 | 449 | 451 | 453 | 455 | 456 | 458 | 460 |
-| 50 | 461 | 463 | 465 | 467 | 468 | 470 | 472 | 474 | 475 | 477 |
-| 60 | 479 | 481 | 482 | 484 | 486 | 488 | 489 | 491 | 493 | 494 |
-| 70 | 496 | 498 | 499 | **501** | 503 | 505 | 506 | 508 | 509 | 511 |
-| 80 | 513 | 515 | 516 | 517 | 519 | 521 | 523 | 524 | 526 | 527 |
-| 90 | 529 | 531 | 533 | 534 | 536 | 538 | 540 | 541 | 543 | 545 |
-| 100 | 547 | 549 | 551 | 553 | 555 | 557 | 559 | 561 | 563 | 565 |
-| 110 | 567 | 570 | 572 | 575 | 577 | 580 | 582 | 586 | 589 | 592 |
-| 120 | 595 | 599 | 603 | 608 | 613 | 618 | 624 | 631 | 640 | 651 |
-| 130 | 665 | 687 | 723 | | | | | | | |
+| 0 | 268 | 298 | 317 | 328 | 338 | 346 | 352 | 358 | 363 | 368 |
+| 10 | 372 | 376 | 379 | 383 | 387 | 389 | 392 | 395 | 398 | 401 |
+| 20 | 403 | 406 | 408 | 411 | 413 | 415 | 418 | 420 | 422 | 424 |
+| 30 | 426 | 428 | 430 | 432 | 433 | 435 | 437 | 439 | 441 | 443 |
+| 40 | 445 | 446 | 448 | 450 | 452 | 454 | 455 | 457 | 458 | 460 |
+| 50 | 461 | 463 | 465 | 467 | 468 | 470 | 472 | 473 | 475 | 476 |
+| 60 | 478 | 480 | 481 | 483 | 485 | 486 | 488 | 490 | 491 | 493 |
+| 70 | 494 | 496 | 497 | 499 | **501** | 503 | 504 | 506 | 507 | 509 |
+| 80 | 511 | 512 | 514 | 515 | 517 | 519 | 520 | 522 | 523 | 525 |
+| 90 | 527 | 528 | 530 | 532 | 534 | 536 | 538 | 539 | 541 | 543 |
+| 100 | 545 | 547 | 549 | 550 | 553 | 555 | 557 | 559 | 561 | 563 |
+| 110 | 565 | 568 | 571 | 573 | 576 | 579 | 581 | 584 | 588 | 591 |
+| 120 | 594 | 598 | 602 | 607 | 612 | 617 | 623 | 630 | 638 | 649 |
+| 130 | 663 | 683 | 716 | | | | | | | |
 
 ## 8. Görev başına bilgi (açık iş)
 
@@ -206,8 +286,8 @@ araştırma sonuçlarını betimlemek, iki sorun söylemek, her sorun için bir 
 - **Deel 1:** `inhoud` için istenen dil eylemi ve talimat birden çok şey istiyorsa onlar (parçalar
   ya da gerekçe sayısı). Örnek: "duidelijke instructie hoe de twee oefeningen moeten worden
   uitgevoerd · nekoefening, rugoefening".
-- **Deel 2:** tip (P / A / M), dil eylemi, neyin sayılacağı ve gerekirse görev notu (NB).
-  Örnek: "Tip P · overtuigen om deel te nemen · plaatjes".
+- **Deel 2:** şablon (P / A / M / T / L, bkz. 4.1), dil eylemi, neyin sayılacağı, A'da zorunlu eş,
+  T'de iki eylem, gerekirse görev notu (NB). Örnek: "Tip P · overtuigen om deel te nemen · plaatjes".
 - **Deel 3:** üç öğe.
 
 **Neden resmî şemaları kopyalamıyoruz:** Uygulamadaki Examen 2025 görevleri orijinalin yeniden
@@ -216,12 +296,16 @@ yazılmış hâli ve bazılarında dil eylemi farklı:
 - #8: bizde "iki seçenekten tercih", orijinalde "elke maand naar een museum (overtuigen)"
 - #13: bizde "oorzaken en gevolgen", orijinalde "twee problemen + oplossingen"
 
-Bu yüzden görev bilgisi her zaman **bizim talimat metnimize** göre yazılır.
-- Talimat bir sayı istiyorsa ("twee argumenten", "twee redenen") tam puan için o sayı aranır.
-  Eksikse puan şablona göre düşer (kullanıcı kararı).
-- Talimat sayı söylemiyorsa M tipi uygulanır (tek gerekçe yeter). Resmî 2025 şemaları
-yalnızca örnek olarak kullanılır. Taslakları Claude yazar, kullanıcı bir kez okuyup onaylar
-(repliklerdeki taslak/onay akışı gibi).
+Bu yüzden görev bilgisi her zaman **bizim talimat metnimize** göre yazılır. Talimat ne istiyorsa
+tam puan için o aranır (kullanıcı kararı); eksik kalınca puanın ne kadar düşeceğini şablon belirler:
+- **Deel 1:** eksik parça ya da gerekçe → 0 (bkz. 3).
+- **Deel 2, A ve P:** "twee argumenten" istenip tek gerekçe verilmişse 2. Aday süre dolarken hâlâ
+  konuşuyorduysa 3 (resmî süre kuralı).
+- **Deel 2, T ve L:** eksik eylem ya da eksik madde → 1. Süre kuralı uygulanmaz.
+- **Deel 2, sayı yok, gerekçeli görüş:** M (tek gerekçe yeter).
+
+Resmî şemalar yalnızca örnek olarak kullanılır. Taslakları Claude yazar, kullanıcı bir kez okuyup
+onaylar (repliklerdeki taslak/onay akışı gibi).
 
 ## 9. Teknik notlar (değerlendirme hattı için)
 
@@ -255,7 +339,8 @@ gösterir.
 
 ## Kaynaklar
 
-- CvTE, *Openbaar examen 2025 Spreken Programma II — Beoordelingsmodel*. Bu rubriğin asıl kaynağı.
+- CvTE, *Openbaar examen Spreken Programma II — Beoordelingsmodel*, 2023, 2024 ve 2025. Bu rubriğin
+  asıl kaynağı. Puan yapısı 2025'ten, şablonlar üç yıldan, puan tablosu 2024 + 2025'ten.
   - Repoda değil. Telif notu yalnızca kişisel çalışma için çoğaltmaya izin veriyor.
   - Yerel kopya: `content-pipeline/sources/` (git'e girmez).
   - Ürün aşamasında değerlendirici talimatları kendi cümlelerimizle yazılır.

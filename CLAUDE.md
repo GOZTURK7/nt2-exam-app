@@ -27,7 +27,7 @@ src/
     b2-spreken-exam-tasks.ts← Examen 2021–2025 görevleri
     simMedia.ts             ← Üretilmiş resim/sesleri dosya adından görevlere bağlar (withMedia)
     b2-spreken-interlocutor.ts ← Karşı taraf replikleri (taskId → {text, voice, status: draft|approved})
-    b2-spreken-scoring.ts   ← Görev başına puanlama bilgisi (taskId → şablon kort/P/A/M/lang + dil eylemi + öğeler, status: draft|approved); bkz. docs/spreken-rubric.md
+    b2-spreken-scoring.ts   ← Görev başına puanlama bilgisi (taskId → şablon kort/P/A/M/T/L/lang + dil eylemi + öğeler, status: draft|approved) + puan → yetkinlik puanı tablosu; bkz. docs/spreken-rubric.md
     {level}-{skill}.ts      ← Yeni içerik dosyaları bu formatta eklenir
   hooks/           ← useAudioRecorder
   i18n/locales/    ← en.json, tr.json
@@ -146,17 +146,27 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - **2026-12-17 — Bütün setler 2025 resmî modeliyle puanlanır (kullanıcı kararı):** Kullanıcı CvTE'nin *Openbaar examen 2025 Spreken II — Beoordelingsmodel*'ini getirdi. Bu belge görev bazında puan tanımlarını ve puan → yetkinlik puanı tablosunu içeriyor; araştırmada "yayımlanmıyor" sanmıştık. Rubrik bu modele göre yeniden yazıldı (`docs/spreken-rubric.md`).
   - Kısa görev: `inhoud` + `woord- en zinsvorming` + `woordkeus` ayrı ayrı 0/1 → en çok 3. Önceki "düşük olanı say" kararı kalktı.
   - Orta görev 13, uzun görev 16 → set en çok **132**, 2025 ile aynı.
-  - Orta görevde `inhoud` üç şablondan biriyle puanlanır: P = resimler, A = gerekçeler, M = tek gerekçe yeter. Kaydın süre dolunca mı yoksa erken mi bittiği puanı etkiler.
-  - Toplam, 2025 tablosuyla tahmini yetkinlik puanına çevrilir (73/132 → 501 = geçti). `uitspraak` ölçülmüyorsa yetkinlik puanı gösterilmez.
+  - ~~Orta görevde `inhoud` üç şablondan biriyle puanlanır (P/A/M); toplam 2025 tablosuyla çevrilir (73/132)~~ → aşağıdaki "ortak model" kararı geçerli.
+  - `uitspraak` ölçülmüyorsa yetkinlik puanı gösterilmez.
   - Bizim Examen 2025 görevlerimiz orijinalin yeniden yazılmış hâli ve bazılarında dil eylemi farklı (#5, #8, #13). Bu yüzden resmî görev şemaları kopyalanmaz: görev bilgisi (tip + dil eylemi + öğeler) bizim talimatımıza göre yazılır. Taslağı Claude yazar, kullanıcı bir kez onaylar.
   - PDF repoda değil (CvTE telifi; yalnızca kişisel çalışma). Yerel kopya `content-pipeline/sources/` altında, git'e girmez.
   - Talimat ne istiyorsa tam puan için o aranır (kullanıcı kararı): "twee argumenten/redenen" diyorsa iki.
-    - Eksik kalınca puan resmî modelden çıkarılan kurala göre düşer. Deel 2: tek gerekçe → 2; süre bitene kadar konuşmuşsa 3.
-    - Deel 1: eksik ama süre bitene kadar konuşmuşsa 1, erken susmuşsa 0.
-    - Talimat sayı söylemiyorsa M tipi: tek gerekçe yeter.
+    - Eksik kalınca puanın ne kadar düşeceği şablona göre (bkz. ortak model kararı).
+    - Talimat sayı söylemiyorsa ve gerekçeli görüş istiyorsa M tipi: tek gerekçe yeter.
   - `tempo` zaman damgalarından hesaplanır. `uitspraak` transkriptten ölçülemez: sesi dinleyen model ya da telaffuz servisi gelene kadar "değerlendirilmedi" gösterilir.
   - Transkript birebir olmalı: konuşma tanıma hataları düzeltirse puan yanlış yükselir.
   - 7 setin süreleri sınavla birebir aynı (4×5/20 sn, 8×15/30 sn, 1×2/2 dk).
+- **2026-12-17 — Ortak puanlama modeli: 2023 + 2024 + 2025 (kullanıcı isteği: "kendi modelimizi oluşturup her sınava uygulayalım"):** Kullanıcı 2024 ve 2023 modellerini de getirdi (2022'yi de getirebilir, gerekmiyor). `docs/spreken-rubric.md` bu üç modelden çıkarılan tek modele göre yeniden yazıldı.
+  - Puan yapısı, ölçüt tanımları ve hata kategorileri üç yılda aynı. 2023'te bazı ölçütler atlanmış (126); biz hep hepsini kullanıyoruz (132).
+  - Deel 2 `inhoud` şablonları (her biri resmî bir göreve dayanıyor):
+    - P = resimler
+    - A = sayılan birim + zorunlu eş (`requires`, ör. görüş + gerekçe; eşi yoksa en çok 1)
+    - M = tek gerekçe yeter
+    - T = iki ayrı eylem, ikisi de zorunlu; eksikse 1, süre kuralı yok (2024 #6)
+    - L = sayılı şeyleri sıralamak; eksikse 1, hepsi varsa bile tam puan için süre dolmalı (2023 #11)
+  - **Deel 1 katı (değişti):** istenen her parça/gerekçe yoksa `inhoud` 0. Süre kullanımı kısa görevde sayılmaz. Kanıt: resmî 2024 #1 ("uitleg **en** oplossing"); hiçbir kısa görev şemasında süre kuralı yok. Önceki "süre dolarken konuşuyorduysa 1" çıkarımı kalktı.
+  - Deel 1 ek notları: seçim gerekçesiyle açık bırakılabilir (2023 #1); rica/ikna görevlerinde kaba cevap 0 (2023 #3, görev bilgisine `nb` olarak).
+  - Puan → yetkinlik puanı: 2024 ve 2025 tablolarının ortalaması; geçme sınırı **74/132** (resmî: 2023 67/126, 2024 75/132, 2025 73/132). Kodda `vaardigheidsscoreTable`.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
@@ -193,7 +203,8 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 **0c — Spreken değerlendirmesi**
 - [x] Resmi beoordelingscriteria (DUO/CvTE) araştırması → rubrik dokümanı: `docs/spreken-rubric.md`
 - [x] Puan şablonu: 2025 resmî beoordelingsmodel, bütün setlerde aynı (kullanıcı kararı); kısa görev en çok 3, set en çok 132
-- [ ] Görev bilgisi (Deel 1: dil eylemi; Deel 2: tip P/A/M + dil eylemi + öğeler; Deel 3: üç öğe) — 91 görev için taslak (Claude) → onay (kullanıcı). `src/data/b2-spreken-scoring.ts`, ilerleme `npm run content:check` → Puanlama sütunu. Taslak: Examen 2025 (13/91)
+- [x] Ortak model: 2023 + 2024 + 2025 modellerinden şablonlar (P/A/M/T/L), katı Deel 1, ortak puan tablosu (geçme 74/132)
+- [ ] Görev bilgisi (Deel 1: dil eylemi + parçalar; Deel 2: şablon + dil eylemi + öğeler; Deel 3: üç öğe) — 91 görev için taslak (Claude) → onay (kullanıcı). `src/data/b2-spreken-scoring.ts`, ilerleme `npm run content:check` → Puanlama sütunu. Taslak: Examen 2025 + Examen 2024 (26/91)
 - [ ] `uitspraak` nasıl ölçülür (sağlayıcı seçimine bağlı)
 - [x] Simülasyon kayıtlarını set+görev bazında kalıcı saklama (IndexedDB) — kullanıcı iPhone'da test etti, canlıda (2026-12-17)
 - [ ] Değerlendirme hattı: transkript + rubrik puanlama (sunucu fonksiyonu, sağlayıcı seçimi + maliyet kararı)
