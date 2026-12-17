@@ -130,6 +130,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Ön koşul: simülasyon kayıtları şu an kalıcı değil (sadece bellekte) → değerlendirme için set+görev bazında saklanmalı.
 - **2026-12-17 — Diğer beceriler:** spreken değerlendirmesinde kurulan rubrik + yapay zekâ altyapısı schrijven'de doğrudan tekrar kullanılır. Luisteren ve lezen çoktan seçmeli olduğu için otomatik doğru/yanlış puanlama yeterli (yapay zekâ gerekmez); oradan sadece puan geçmişi/gelişim ekranı tekrar kullanılır.
 - **2026-12-17 — Resimlerde gerçek logo yok (kullanıcı kararı):** ChatGPT Examen 2022 #6'nın üç resmine de gerçek UNICEF logosunu (yelek 6a/6b/6c + sertifika 6c) çizmişti → hepsi sade kalp ikonuyla değiştirildi (resmi yeniden ürettirmeden, `sharp` ile: logo pikselleri yelek rengine boyanıp kalp çizildi). Gerekçe: kişisel kullanımda önemsiz; ürün aşamasında başka kurumun tescilli logosu, o kurum uygulamayı destekliyormuş izlenimi + marka sorunu yaratır. Görev metni zaten ürün öncesi yeniden yazılacağı için bu iş ertelenebilirdi; kullanıcı set tutarlı olsun diye şimdi düzeltilmesini seçti. Ortak stil prompt'una (`STYLE`) "gerçek logo/amblem yok, gerekirse genel ikon" kuralı eklendi, tüm prompt listeleri yenilendi. Aynı yöntemle Examen 2022 #8b'de olumsuz özelliğin ("Geen extra's") yanındaki yeşil tik kırmızı ✗ yapıldı. Küçük resim kusurları için önce bu yol denenir; olmazsa ChatGPT'de yeniden üretilir. Kontrol artık sadece yazılı (⚠) resimlerle sınırlı değil: setin tüm resimleri ızgara hâlinde (12'şerli) taranır, logo/marka ve sahne uyumu bakılır.
+- **2026-12-17 — Prompt'ta görev durumu "yalnızca bağlam":** Oefenexamen 1 #7'de (Lekkage fiets) ChatGPT "Picture" yerine görev durumunu (komşuya anlatma) çizdi → hikâye sırası bozuldu (bisiklet daha 1. resimde patlak). Şablon değişti: durum satırı `Context only … draw only the moment described under Picture` diye işaretlenir; tüm listeler yenilendi. Resim serilerinde (a→b→c) kontrol: her resim kendi etiketindeki anı mı gösteriyor.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir.
 
 ## Ürün Yol Haritası
@@ -153,7 +154,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - [x] `examen-2023` (19/19 resim, 12 replik taslak, 25 ses) — canlıda
   - [x] `examen-2022` (24/24 resim, 12 replik taslak, 25 ses) — canlıda
   - [x] `examen-2021` (24/24 resim, 12 replik taslak, 25 ses; 08c'deki kart markası silindi) — canlıda
-  - [ ] `oefenexamen-1` (replik + ses hazır, dal `content/oefenexamen-1`; 18 resim bekleniyor, picsum'ların yerine geçecek)
+  - [ ] `oefenexamen-1` (replik + ses hazır, dal `content/oefenexamen-1`; 15/18 resim tamam, 07a–07c yeniden üretilecek)
 - [x] Veri modeline karşı taraf repliği (`promptNl`) + ses alanları (`withMedia` doldurur)
 - [x] TTS script'i (edge-tts, yedek ses, değişiklik takibi) + `content:check`'e replik/ses sütunları
 - [x] Simülasyon akışı: görev metni → replik → hazırlık → kayıt (`listening` fazı, "Atla")

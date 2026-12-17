@@ -56,7 +56,10 @@ set.tasks.forEach((t, ti) => {
     codes[code] = { taskId: t.id, file: assetName(t.id, ii) };
     const parts = [
       STYLE,
-      `Situation (Dutch exam task "${t.topic}"): ${situation(t.instructionNl)}`,
+      // The situation is often a conversation about the pictures; ChatGPT drew that conversation
+      // instead of the picture (Oefenexamen 1 #7), so it is marked as context only.
+      `Context only (Dutch exam task "${t.topic}"): ${situation(t.instructionNl)} ` +
+        'Use this for setting and characters, but do not draw this conversation: draw only the moment described under Picture.',
       `Picture: ${stripPrefix(label)}`,
       hasText ? WITH_TEXT : NO_TEXT,
     ];
