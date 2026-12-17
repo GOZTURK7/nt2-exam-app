@@ -174,14 +174,14 @@ export const taskScoring: Record<string, TaskScoring> = {
       'uitleg van de regels voor rijlessen met een blessure',
     ],
     nb: 'De regels worden niet op juistheid beoordeeld: een aannemelijke regel is genoeg (bijv. pas weer les als de arts toestemming geeft).',
-    status: 'draft',
+    status: 'approved',
   },
   exam_b2_2024_02: {
     template: 'kort',
     taalhandeling: 'Duidelijke mening over studeren naast het werk, met twee argumenten.',
     count: 2,
     unit: 'argumenten',
-    status: 'draft',
+    status: 'approved',
   },
   exam_b2_2024_03: {
     template: 'kort',
@@ -190,14 +190,14 @@ export const taskScoring: Record<string, TaskScoring> = {
       'melding van wat er misging (ontbrekende stoelen, beschadigde dozen)',
       'voorstel voor een oplossing',
     ],
-    status: 'draft',
+    status: 'approved',
   },
   exam_b2_2024_04: {
     template: 'kort',
     taalhandeling: 'Duidelijke mening over het omgaan met moeilijke vragen uit het publiek, met twee praktische tips.',
     count: 2,
     unit: 'praktische tips',
-    status: 'draft',
+    status: 'approved',
   },
   exam_b2_2024_05: {
     template: 'P',
@@ -205,14 +205,14 @@ export const taskScoring: Record<string, TaskScoring> = {
     count: 3,
     notRealised: 'Men geeft alleen een mening over het resultaat of beschrijft de kamer, zonder de stappen uit te leggen.',
     nb: 'De volgorde van de stappen moet duidelijk zijn; de volgorde van de plaatjes hoeft niet aangehouden te worden.',
-    status: 'draft',
+    status: 'approved',
   },
   exam_b2_2024_06: {
     template: 'P',
     taalhandeling: 'Vertellen hoe de vriendin haar tas in Antwerpen vergat en hoe dat is opgelost.',
     count: 3,
     notRealised: 'Men geeft bijvoorbeeld alleen een advies (beter op je tas letten) of een mening, zonder te vertellen wat er gebeurd is.',
-    status: 'draft',
+    status: 'approved',
   },
   exam_b2_2024_07: {
     template: 'P',
@@ -220,7 +220,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     count: 3,
     notRealised: 'Men beschrijft alleen wat er op de plaatjes te zien is, zonder uit te leggen wat de bewoner moet doen.',
     nb: 'De volgorde van de stappen moet duidelijk zijn.',
-    status: 'draft',
+    status: 'approved',
   },
   exam_b2_2024_08: {
     template: 'P',
@@ -228,7 +228,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     count: 3,
     notRealised: 'Men beschrijft alleen de plaatjes, zonder te proberen de medestudent te overtuigen.',
     nb: 'Elk plaatje levert een argument (Rome zien, de taal leren, een internationaal netwerk); een eigen argument telt ook.',
-    status: 'draft',
+    status: 'approved',
   },
   exam_b2_2024_09: {
     template: 'P',
@@ -236,7 +236,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     count: 3,
     notRealised: 'Men beschrijft alleen de cursus of stelt alleen een vraag, zonder te klagen.',
     nb: 'Plaatje 3 toont het telefoongesprek zelf. Het telt als gebruikt als men zegt wat men van het cursuscentrum wil (bijv. een klacht indienen, geld terug, een nieuwe cursus).',
-    status: 'draft',
+    status: 'approved',
   },
   exam_b2_2024_10: {
     template: 'A',
@@ -246,14 +246,14 @@ export const taskScoring: Record<string, TaskScoring> = {
     requires: 'een aanbeveling: hogeschool of universiteit',
     notRealised: 'Men somt alleen de gegevens uit de tabel op, zonder aanbeveling.',
     nb: 'De opdracht noemt "voor- en nadelen" (meervoud): twee argumenten voor de volle score. Argumenten uit de tabel of eigen argumenten tellen allebei. Een voorwaardelijke aanbeveling ("als je praktisch bent, kies dan de hogeschool") telt als aanbeveling.',
-    status: 'draft',
+    status: 'approved',
   },
   exam_b2_2024_11: {
     template: 'P',
     taalhandeling: 'De collega uitleggen hoe de inzamelingsactie werkt en hem/haar vragen mee te doen.',
     count: 3,
     notRealised: 'Men beschrijft alleen wat er op de plaatjes gebeurt, zonder de collega te vragen mee te doen.',
-    status: 'draft',
+    status: 'approved',
   },
   exam_b2_2024_12: {
     template: 'A',
@@ -262,7 +262,7 @@ export const taskScoring: Record<string, TaskScoring> = {
     unit: 'argumenten',
     requires: 'een mening (voor of tegen)',
     notRealised: 'Men legt bijvoorbeeld alleen uit wat het voorstel is, zonder mening.',
-    status: 'draft',
+    status: 'approved',
   },
   exam_b2_2024_13: {
     template: 'lang',
@@ -272,6 +272,6 @@ export const taskScoring: Record<string, TaskScoring> = {
       'Twee opvallende punten benoemen (bijv. verkeer 45% → 52%, overig 10% → 5%, buren 30% → 25%)',
       'Mogelijke oorzaken en oplossingen bespreken (ten minste één oorzaak en één oplossing)',
     ],
-    status: 'draft',
+    status: 'approved',
   },
 };

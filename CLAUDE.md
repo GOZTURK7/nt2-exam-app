@@ -167,6 +167,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - **Deel 1 katı (değişti):** istenen her parça/gerekçe yoksa `inhoud` 0. Süre kullanımı kısa görevde sayılmaz. Kanıt: resmî 2024 #1 ("uitleg **en** oplossing"); hiçbir kısa görev şemasında süre kuralı yok. Önceki "süre dolarken konuşuyorduysa 1" çıkarımı kalktı.
   - Deel 1 ek notları: seçim gerekçesiyle açık bırakılabilir (2023 #1); rica/ikna görevlerinde kaba cevap 0 (2023 #3, görev bilgisine `nb` olarak).
   - Puan → yetkinlik puanı: 2024 ve 2025 tablolarının ortalaması; geçme sınırı **74/132** (resmî: 2023 67/126, 2024 75/132, 2025 73/132). Kodda `vaardigheidsscoreTable`.
+  - Kullanıcı onayladı (2026-12-17): katı Deel 1, 74/132 sınırı, Examen 2024 görev bilgisi (`approved`).
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
@@ -204,7 +205,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Resmi beoordelingscriteria (DUO/CvTE) araştırması → rubrik dokümanı: `docs/spreken-rubric.md`
 - [x] Puan şablonu: 2025 resmî beoordelingsmodel, bütün setlerde aynı (kullanıcı kararı); kısa görev en çok 3, set en çok 132
 - [x] Ortak model: 2023 + 2024 + 2025 modellerinden şablonlar (P/A/M/T/L), katı Deel 1, ortak puan tablosu (geçme 74/132)
-- [ ] Görev bilgisi (Deel 1: dil eylemi + parçalar; Deel 2: şablon + dil eylemi + öğeler; Deel 3: üç öğe) — 91 görev için taslak (Claude) → onay (kullanıcı). `src/data/b2-spreken-scoring.ts`, ilerleme `npm run content:check` → Puanlama sütunu. Taslak: Examen 2025 + Examen 2024 (26/91)
+- [ ] Görev bilgisi (Deel 1: dil eylemi + parçalar; Deel 2: şablon + dil eylemi + öğeler; Deel 3: üç öğe) — 91 görev için taslak (Claude) → onay (kullanıcı). `src/data/b2-spreken-scoring.ts`, ilerleme `npm run content:check` → Puanlama sütunu. Onaylı: Examen 2024; taslak: Examen 2025 (26/91)
 - [ ] `uitspraak` nasıl ölçülür (sağlayıcı seçimine bağlı)
 - [x] Simülasyon kayıtlarını set+görev bazında kalıcı saklama (IndexedDB) — kullanıcı iPhone'da test etti, canlıda (2026-12-17)
 - [ ] Değerlendirme hattı: transkript + rubrik puanlama (sunucu fonksiyonu, sağlayıcı seçimi + maliyet kararı)
