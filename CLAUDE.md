@@ -168,6 +168,12 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Deel 1 ek notları: seçim gerekçesiyle açık bırakılabilir (2023 #1); rica/ikna görevlerinde kaba cevap 0 (2023 #3, görev bilgisine `nb` olarak).
   - Puan → yetkinlik puanı: 2024 ve 2025 tablolarının ortalaması; geçme sınırı **74/132** (resmî: 2023 67/126, 2024 75/132, 2025 73/132). Kodda `vaardigheidsscoreTable`.
   - Kullanıcı onayladı (2026-12-17): katı Deel 1, 74/132 sınırı, Examen 2024 görev bilgisi (`approved`).
+- **2026-12-17 — Değerlendirme servisleri + maliyet koruması (kullanıcı kararı):** Azure Speech (yazıya dökme + telaffuz; nl-NL telaffuz değerlendirmesi referans metinsiz çalışıyor, doğruluk + akıcılık veriyor, tonlama yalnızca en-US) + Claude (rubrik puanlaması; Claude API ses almıyor). Model (Opus/Sonnet/Haiku) kalibrasyonla seçilecek: aynı kayıtlar üç modele puanlatılır, kullanıcının değerlendirmesiyle karşılaştırılır.
+  - Kullanıcı şartı: link paylaşılıp kullanan sayısı artsa da kullanıcıya ek maliyet çıkmamalı. Üç katman:
+    1. **Para tavanı (kesin):** Claude ön ödemeli kredi, otomatik yükleme KAPALI → en kötü durum yüklenen tutar; kredi bitince değerlendirme durur, fatura çıkmaz. Azure kaynağı yalnızca **F0 (ücretsiz)** katmanında → ücret çıkaramaz, kota dolunca durur. Vercel Hobby zaten aşım ücreti almaz.
+    2. **Erişim kodu:** değerlendirme düğmesi yalnızca geçerli erişim koduyla çalışır; sunucu kodu kontrol eder (`EVAL_ACCESS_CODES`, Vercel ortam değişkeni). Kodu olmayan simülasyonu ve kayıtları ücretsiz kullanır, değerlendirmeyi kullanamaz.
+    3. Anahtarlar yalnızca Vercel ortam değişkeninde/`.env.local`'da (git'e girmez); sohbete yapıştırılmaz, tarayıcıya gitmez.
+  - Ürün aşaması için not (5 €/ay × 1000 kullanıcı hesabı): KDV ve %15 mağaza payı sonrası kullanıcı başına ~3,50 €/ay. Deneme başı maliyet ~Opus 0,80 / Sonnet 0,50 / Haiku 0,22 € (Azure ücretli). Kâra geçmek için kullanıcı başına ayda en çok ~4 / ~7 / ~16 deneme → sınırsız Opus zarar. Gerekenler: kalibrasyonla ucuz model, aylık değerlendirme sınırı (ek paket), kısa geri bildirim, Batch API (Claude %50), fiyatı yeniden düşünmek (8–10 € ya da sınav paketi). Ticari kullanımda Vercel Pro gerekir.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
@@ -206,9 +212,13 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Puan şablonu: 2025 resmî beoordelingsmodel, bütün setlerde aynı (kullanıcı kararı); kısa görev en çok 3, set en çok 132
 - [x] Ortak model: 2023 + 2024 + 2025 modellerinden şablonlar (P/A/M/T/L), katı Deel 1, ortak puan tablosu (geçme 74/132)
 - [x] Görev bilgisi (Deel 1: dil eylemi + parçalar; Deel 2: şablon + dil eylemi + öğeler; Deel 3: üç öğe) — 91 görev için taslak (Claude) → onay (kullanıcı). `src/data/b2-spreken-scoring.ts`, ilerleme `npm run content:check` → Puanlama sütunu. 91/91 yazıldı ve onaylandı (2026-12-17)
-- [ ] `uitspraak` nasıl ölçülür (sağlayıcı seçimine bağlı)
+- [x] `uitspraak` nasıl ölçülür → Azure telaffuz değerlendirmesi (nl-NL, referans metinsiz; doğruluk + akıcılık → 0–3 eşlemesi kalibrasyonla)
 - [x] Simülasyon kayıtlarını set+görev bazında kalıcı saklama (IndexedDB) — kullanıcı iPhone'da test etti, canlıda (2026-12-17)
-- [ ] Değerlendirme hattı: transkript + rubrik puanlama (sunucu fonksiyonu, sağlayıcı seçimi + maliyet kararı)
+- [x] Sağlayıcı + maliyet kararı: Azure Speech (F0) + Claude (ön ödemeli kredi, otomatik yükleme kapalı) + erişim kodu (2026-12-17)
+- [ ] Kullanıcı: Azure Speech kaynağı (F0) + Claude API anahtarı → Vercel ortam değişkenleri (`ANTHROPIC_API_KEY`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `EVAL_ACCESS_CODES`)
+- [ ] Birebir yazıya dökme testi: bilerek hatalı 3–4 kayıtta Azure hataları koruyor mu
+- [ ] Değerlendirme hattı: sunucu fonksiyonu (`api/`), erişim kodu kontrolü, yazıya dökme + telaffuz + rubrik puanlama
+- [ ] Model kalibrasyonu: aynı kayıtlar Opus / Sonnet / Haiku → kullanıcının değerlendirmesiyle karşılaştırma
 - [ ] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı
 - [ ] Sonuç geçmişi + gelişim görünümü
 
