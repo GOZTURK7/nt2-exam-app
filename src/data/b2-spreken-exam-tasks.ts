@@ -1,7 +1,7 @@
 import type { ExamSimTask } from '../types';
 
 // Real NT2 Staatsexamen Spreken II (B2) tasks — 2021 through 2025.
-// imageUrls: [] means the placeholder card is shown; replace with /sim/<file>.svg once illustrations exist.
+// imageUrls stays []: generated pictures are attached by file name (src/data/simMedia.ts).
 
 // ─── 2021 ────────────────────────────────────────────────────────────────────
 
@@ -891,7 +891,7 @@ export const examTasks2025: ExamSimTask[] = [
     topic: 'Personeelsruimte beschrijven',
     instructionNl:
       'U werkt op een kantoor. Er is een nieuwe personeelsruimte. U belt een collega die er nog niet geweest is. Beschrijf de ruimte aan de hand van het plaatje.',
-    imageUrls: ['/sim/spk_2025_01.svg'],
+    imageUrls: [],
     imageLabels: [
       'Personeelsruimte: koffiehoek links, tafel met vier stoelen midden, prikbord met roosters rechts, raam op de achtergrond',
     ],
@@ -907,7 +907,7 @@ export const examTasks2025: ExamSimTask[] = [
     topic: 'Arbo – nek- en rugoefeningen',
     instructionNl:
       'U bent arbo-deskundige. Een medewerker heeft last van zijn nek en rug door langdurig beeldschermwerk. U legt uit hoe hij twee oefeningen moet uitvoeren. Gebruik beide plaatjes.',
-    imageUrls: ['/sim/spk_2025_02a.svg', '/sim/spk_2025_02b.svg'],
+    imageUrls: [],
     imageLabels: [
       'Plaatje 1: Nekoefening – hoofd langzaam naar links en rechts draaien, schouders laag',
       'Plaatje 2: Rugoefening – achterover leunen in stoel, armen gestrekt boven het hoofd',
@@ -938,7 +938,7 @@ export const examTasks2025: ExamSimTask[] = [
     topic: 'Glasbak – huidige situatie en voorstel',
     instructionNl:
       'Voor uw appartementencomplex staat een glasbak die veel overlast geeft. U belt de gemeente met een voorstel voor een betere locatie. Beschrijf de huidige situatie en uw voorstel. Gebruik beide plaatjes.',
-    imageUrls: ['/sim/spk_2025_04a.svg', '/sim/spk_2025_04b.svg'],
+    imageUrls: [],
     imageLabels: [
       'Plaatje 1 (Nu): Glasbak direct voor ingang appartementengebouw, rommel eromheen, bewoners lopen er langs',
       'Plaatje 2 (Voorstel): Glasbak verplaatst naar parkeerterrein 50 meter verderop, omsloten door groen scherm',
@@ -955,7 +955,7 @@ export const examTasks2025: ExamSimTask[] = [
     topic: 'Mentorprogramma – opzet uitleggen',
     instructionNl:
       'Uw bedrijf start een mentorprogramma waarbij ervaren medewerkers nieuwe collega\'s begeleiden. U legt een nieuwe medewerker uit hoe het programma werkt. Gebruik alle plaatjes.',
-    imageUrls: ['/sim/spk_2025_05a.svg', '/sim/spk_2025_05b.svg', '/sim/spk_2025_05c.svg'],
+    imageUrls: [],
     imageLabels: [
       'Plaatje 1: Introductiegesprek – mentor en nieuwe medewerker leren elkaar kennen',
       'Plaatje 2: Wekelijks overleg – mentor begeleidt bij concrete werktaken',
@@ -988,7 +988,7 @@ export const examTasks2025: ExamSimTask[] = [
     topic: 'Pakket – bij buren afgegeven',
     instructionNl:
       'U heeft een pakket besteld maar was niet thuis. De bezorger heeft het bij de buren afgegeven. U vertelt uw partner hoe dat is gegaan. Gebruik alle plaatjes.',
-    imageUrls: ['/sim/spk_2025_07a.svg', '/sim/spk_2025_07b.svg', '/sim/spk_2025_07c.svg'],
+    imageUrls: [],
     imageLabels: [
       'Plaatje 1: Bezorger belt aan, niemand thuis – bordje "niet thuis" op de deur',
       'Plaatje 2: Bezorger loopt naar buren en geeft pakket af, buurvrouw tekent',
@@ -1021,7 +1021,7 @@ export const examTasks2025: ExamSimTask[] = [
     topic: 'Brandveiligheid – procedure uitleggen',
     instructionNl:
       'U bent bedrijfshulpverlener (BHV) en legt nieuwe medewerkers de brandveiligheidsprocedure uit. Gebruik alle plaatjes.',
-    imageUrls: ['/sim/spk_2025_09a.svg', '/sim/spk_2025_09b.svg', '/sim/spk_2025_09c.svg'],
+    imageUrls: [],
     imageLabels: [
       'Plaatje 1: Brandmelder gaat af – rode lamp knippert, signaal klinkt',
       'Plaatje 2: Medewerkers lopen kalm naar nooduitgang via gemarkeerde vluchtroute',
@@ -1039,7 +1039,7 @@ export const examTasks2025: ExamSimTask[] = [
     topic: 'Uitstapje Rotterdam – verslag',
     instructionNl:
       'U bent met uw klas op uitstap geweest naar Rotterdam. U vertelt uw ouders wat u die dag heeft gedaan. Gebruik alle plaatjes.',
-    imageUrls: ['/sim/spk_2025_10a.svg', '/sim/spk_2025_10b.svg', '/sim/spk_2025_10c.svg'],
+    imageUrls: [],
     imageLabels: [
       'Plaatje 1: Groep studenten bij de Erasmusbrug, selfie moment',
       'Plaatje 2: Rondleiding in de Markthal, gids legt architectuur uit',
@@ -1085,7 +1085,7 @@ export const examTasks2025: ExamSimTask[] = [
     topic: 'Vrije tijd kinderen – grafiek',
     instructionNl:
       'U presenteert onderzoeksresultaten over hoe kinderen hun vrije tijd besteden in Nederland. Beschrijf de grafiek, noem twee opvallende veranderingen en bespreek mogelijke oorzaken en gevolgen.',
-    imageUrls: ['/sim/spk_2025_13.svg'],
+    imageUrls: [],
     imageLabels: [
       'Staafdiagram – Vrije tijdsbesteding kinderen (8–12 jaar): Sociale media: 5% (2014) → 40% (2024). TV kijken: 25% (2014) → 30% (2024). Sporten: 40% (2014) → 20% (2024). Muziek luisteren: 25% (2014) → 10% (2024).',
     ],

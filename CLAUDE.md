@@ -143,7 +143,9 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 **0b — Tüm setlerin medyası**
 - [x] Medya altyapısı: `simMedia.ts`, `content:check`, `images:prompts`, `images:import`
 - [x] Resim pilotu: `oefenexamen-2` (ChatGPT) → stil iyi, yazılar doğru
-- [ ] Kalan setlerin resimleri (6 set, 124 resim; 2025'teki geçici SVG'ler de değişecek). Prompt listeleri hazır: `content-pipeline/images/<set>.md`
+- [ ] Kalan setlerin resimleri (6 set, 124 resim). Prompt listeleri hazır: `content-pipeline/images/<set>.md`
+  - [x] `examen-2025` (18/18 resim, 12 replik taslak, 25 ses; eski SVG'ler ve `public/sim` silindi)
+  - [ ] `examen-2024` · [ ] `examen-2023` · [ ] `examen-2022` · [ ] `examen-2021` · [ ] `oefenexamen-1`
 - [x] Veri modeline karşı taraf repliği (`promptNl`) + ses alanları (`withMedia` doldurur)
 - [x] TTS script'i (edge-tts, yedek ses, değişiklik takibi) + `content:check`'e replik/ses sütunları
 - [x] Simülasyon akışı: görev metni → replik → hazırlık → kayıt (`listening` fazı, "Atla")
