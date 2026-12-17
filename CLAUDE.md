@@ -120,7 +120,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - **2026-12-17 — Tablolar resim değil, uygulamada çizilir (canlıda kullanıcı onayladı):** `tableData` (11 görev) için resim üretilmez; `TaskTable.tsx` resimlerle aynı açık "kâğıt" görünümünde gösterir. Rakamlar birebir doğru kalır. `src/lib/parseTable.ts` üç biçimi tanır: Markdown tablo, "X: 5% (2014) → 40% (2024)" trend satırları (yıl sütunlu tabloya dönüşür), "Optie A: …" etiketli satırlar. Yeni tablo verisi bu biçimlerden biriyle yazılmalı.
 - **2026-12-17 — Grafik görevlerinde tablo yok (kullanıcı kararı):** resim bir grafikse ve rakamlar resim tarifinde (`imageLabels`) varsa `tableData: null` — aynı bilgi iki kez gösterilmez (Examen 2023/2024/2025 #13). Tablo yalnızca resmi tamamlayan ek bilgi taşıyorsa kalır (Examen 2021/2022 #13: harita + plan ayrıntıları). Değerlendirmede (0c) grafik rakamları `imageLabels`'tan okunur.
 - **2026-12-17 — Tamamlanan set onay beklemeden canlıya (kullanıcı kararı):** bir setin resimleri içe aktarılıp yazılı resimler kontrol edildiyse ve build geçiyorsa Claude dalı main ile birleştirip push'lar; kullanıcı telefonda test eder. (Kod/özellik değişiklikleri için bu otomatik onay geçerli değil.)
-- **2026-12-17 — Paralel çalışma düzeni (kullanıcı kararı):** prompt listeleri (md) önce hazır olur, kullanıcı hiç beklemeden setleri art arda üretir; Claude replik + sesleri hep bir set önden hazırlar. Sabit sıra: `examen-2024` → `examen-2023` → `examen-2022` → `examen-2021` → `oefenexamen-1`. Dallar bu sırayla zincirli (`content/examen-2023`, `content/examen-2024`'ün üstünde) → setler bu sırayla canlıya gider; sıra değişirse dallar yeniden düzenlenir.
+- **2026-12-17 — Paralel çalışma düzeni (kullanıcı kararı):** prompt listeleri (md) önce hazır olur, kullanıcı hiç beklemeden setleri art arda üretir; Claude replik + sesleri hep bir set önden hazırlar. Sabit sıra: `examen-2024` → `examen-2023` → `examen-2022` → `examen-2021` → `oefenexamen-1`. Dallar bu sırayla zincirli (her set dalı bir öncekinin üstünde) → setler bu sırayla canlıya gider; sıra değişirse dallar yeniden düzenlenir. Bir set canlıya çıkınca kalan zincir tek komutla taşınır: `git rebase --update-refs <canlıya-giden-dal> <zincirin-ucu>`. CLAUDE.md ilerleme notları zincirin ucundaki dala yazılır (çakışma olmasın diye).
 - **2026-12-17 — Sınav seçim ekranında sadece tam sınavlar (kullanıcı kararı):** Examen + Oefenexamen (13 görevli, Deel 1-2-3). Tek bölümlük "Training Deel 3" (6 ekstra Deel 3 görevi) ekrandan kaldırıldı; verisi `b2-spreken-sim.ts`'de duruyor, ileride "bölüm bazında alıştırma" moduna (FAZ 0d) girecek. Resim/ses işi bu set için şimdilik yok.
 - **2026-12-17 — `oefenexamen-2` (eski adı Deneme 2) canlıda test edildi, her şey çalışıyor** (ses akışı, tam ekran resim, kayıt). Pilot yöntemi tüm setlere uygulanacak.
 - **2026-12-17 — Spreken sırası (kullanıcı kararı):** (1) set isimlendirme standardı + isimlerin dil değişiminde çevrilmesi → (2) kalan tüm setlerin resim/replik/sesleri → (3) değerlendirme sistemi. Ürün fazları (Supabase, auth) bunlardan sonra.
@@ -129,7 +129,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Yapay zekâ puanı resmi puan değil, tahmindir; model cevapları ve örnek kayıtlarla kalibre edilmeli ve arayüzde böyle belirtilmeli.
   - Ön koşul: simülasyon kayıtları şu an kalıcı değil (sadece bellekte) → değerlendirme için set+görev bazında saklanmalı.
 - **2026-12-17 — Diğer beceriler:** spreken değerlendirmesinde kurulan rubrik + yapay zekâ altyapısı schrijven'de doğrudan tekrar kullanılır. Luisteren ve lezen çoktan seçmeli olduğu için otomatik doğru/yanlış puanlama yeterli (yapay zekâ gerekmez); oradan sadece puan geçmişi/gelişim ekranı tekrar kullanılır.
-- **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil.
+- **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil — ancak gerçek kurum logosu içerenler (ör. Examen 2022 #6 Unicef sertifikası, `exam_b2_2022_06_3`) metinle birlikte değiştirilmeli.
 
 ## Ürün Yol Haritası
 
@@ -150,7 +150,8 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - [x] `examen-2025` (18/18 resim, 12 replik taslak, 25 ses; eski SVG'ler ve `public/sim` silindi) — canlıda
   - [x] `examen-2024` (21/21 resim, 12 replik taslak, 25 ses) — canlıda
   - [x] `examen-2023` (19/19 resim, 12 replik taslak, 25 ses) — canlıda
-  - [ ] `examen-2022` (replik + ses hazır, dal `content/examen-2022`; 24 resim bekleniyor) · [ ] `examen-2021` (replik + ses hazır, dal `content/examen-2021`; 24 resim bekleniyor) · [ ] `oefenexamen-1` (replik + ses hazır, dal `content/oefenexamen-1`; 18 resim bekleniyor, picsum'ların yerine geçecek)
+  - [x] `examen-2022` (24/24 resim, 12 replik taslak, 25 ses) — canlıda
+  - [ ] `examen-2021` (replik + ses hazır, dal `content/examen-2021`; 24 resim bekleniyor) · [ ] `oefenexamen-1` (replik + ses hazır, dal `content/oefenexamen-1`; 18 resim bekleniyor, picsum'ların yerine geçecek)
 - [x] Veri modeline karşı taraf repliği (`promptNl`) + ses alanları (`withMedia` doldurur)
 - [x] TTS script'i (edge-tts, yedek ses, değişiklik takibi) + `content:check`'e replik/ses sütunları
 - [x] Simülasyon akışı: görev metni → replik → hazırlık → kayıt (`listening` fazı, "Atla")
