@@ -50,6 +50,15 @@ Uygulamanın 7 setinin hepsi bu yapıya ve sürelere birebir uyuyor.
 - **`woordkeus`:** 1 = iyi ve/veya çeşitli kelime seçimi. 0 = yanlış ve/veya kısıtlı kelime seçimi.
   Örnekler: "een pot met dat spul" (doğrusu *een pot verf*); "één nummer kleiner" (doğrusu *één maat kleiner*).
 
+**Birden çok parça ya da gerekçe isteyen kısa görevler** (ör. "geef twee redenen", "beschrijf de
+situatie en uw voorstel"). Kural (kullanıcı kararı: istenen ne ise o aranır):
+- Hepsi açıkça var → `inhoud` 1.
+- Eksik, ama aday süre dolduğunda hâlâ konuşuyordu → 1.
+- Eksik ve aday erken sustu → 0.
+
+Resmî modelde kısa görev şemaları sayı belirtmiyor. Bu kural, resmî modelin genel "süre kullanımı"
+kuralından (bkz. 4.1) çıkarıldı.
+
 Önceki "ikisinden düşük olanı say" kararı bununla kalktı: 2025 modelinde ikisi de ayrı ayrı sayılıyor
 (kısa görev en çok 3).
 
@@ -194,8 +203,9 @@ araştırma sonuçlarını betimlemek, iki sorun söylemek, her sorun için bir 
 
 Şablon herkes için aynı. Ama her görev için şunlar yine de yazılmalı:
 
-- **Deel 1:** `inhoud` için istenen dil eylemi. Örnek: "duidelijke instructie hoe de oefening moet
-  worden uitgevoerd".
+- **Deel 1:** `inhoud` için istenen dil eylemi ve talimat birden çok şey istiyorsa onlar (parçalar
+  ya da gerekçe sayısı). Örnek: "duidelijke instructie hoe de twee oefeningen moeten worden
+  uitgevoerd · nekoefening, rugoefening".
 - **Deel 2:** tip (P / A / M), dil eylemi, neyin sayılacağı ve gerekirse görev notu (NB).
   Örnek: "Tip P · overtuigen om deel te nemen · plaatjes".
 - **Deel 3:** üç öğe.
@@ -206,7 +216,10 @@ yazılmış hâli ve bazılarında dil eylemi farklı:
 - #8: bizde "iki seçenekten tercih", orijinalde "elke maand naar een museum (overtuigen)"
 - #13: bizde "oorzaken en gevolgen", orijinalde "twee problemen + oplossingen"
 
-Bu yüzden görev bilgisi her zaman **bizim talimat metnimize** göre yazılır. Resmî 2025 şemaları
+Bu yüzden görev bilgisi her zaman **bizim talimat metnimize** göre yazılır.
+- Talimat bir sayı istiyorsa ("twee argumenten", "twee redenen") tam puan için o sayı aranır.
+  Eksikse puan şablona göre düşer (kullanıcı kararı).
+- Talimat sayı söylemiyorsa M tipi uygulanır (tek gerekçe yeter). Resmî 2025 şemaları
 yalnızca örnek olarak kullanılır. Taslakları Claude yazar, kullanıcı bir kez okuyup onaylar
 (repliklerdeki taslak/onay akışı gibi).
 

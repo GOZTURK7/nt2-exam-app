@@ -6,7 +6,8 @@
 // status: 'draft' = written by Claude, still to be checked by the user; 'approved' = checked.
 
 /**
- * kort = Deel 1, inhoud 0/1
+ * kort = Deel 1, inhoud 0/1. With several parts (elements) or reasons (count): all of them → 1;
+ *        not all but still speaking when the time ran out → 1 (spreektijd rule); otherwise 0.
  * P    = Deel 2, told with the pictures (count = number of pictures)
  * A    = Deel 2, with arguments, recommendations or solutions (count = number asked)
  * M    = Deel 2, an argued opinion where one argument is enough
@@ -18,11 +19,11 @@ export interface TaskScoring {
   template: InhoudTemplate;
   /** What the candidate must do: the language act and its subject. */
   taalhandeling: string;
-  /** P: pictures to use; A: arguments/recommendations asked. */
+  /** P: pictures to use; A, kort: arguments/reasons/recommendations asked. */
   count?: number;
-  /** A/M: what is counted ("argumenten", "aanbevelingen", …). */
+  /** A, M, kort: what is counted ("argumenten", "redenen", "aanbevelingen", …). */
   unit?: string;
-  /** lang: the three elements; kort: optional parts that belong to the act. */
+  /** lang: the three elements; kort: the parts the task asks for. */
   elements?: string[];
   /** Example of not doing the asked act (inhoud then at most 1, or 0 for kort). */
   notRealised?: string;
@@ -43,20 +44,19 @@ export const taskScoring: Record<string, TaskScoring> = {
     taalhandeling: 'Duidelijke instructie hoe de medewerker de twee oefeningen moet uitvoeren.',
     elements: ['nekoefening', 'rugoefening'],
     notRealised: 'Men beschrijft alleen wat er op de plaatjes te zien is, zonder instructie te geven.',
-    nb: 'Beide oefeningen horen erbij.',
     status: 'draft',
   },
   exam_b2_2025_03: {
     template: 'kort',
-    taalhandeling: 'Duidelijke mening over alleen nakijken of uitgebreid verbeteren met suggesties, met redenen.',
-    nb: 'Er worden twee redenen gevraagd; in 20 seconden is een duidelijke mening met één reden ook voldoende.',
+    taalhandeling: 'Duidelijke mening over alleen nakijken of uitgebreid verbeteren met suggesties, met twee redenen.',
+    count: 2,
+    unit: 'redenen',
     status: 'draft',
   },
   exam_b2_2025_04: {
     template: 'kort',
-    taalhandeling: 'Duidelijk voorstel voor een betere plek voor de glasbak, met de huidige overlast als aanleiding.',
-    elements: ['huidige situatie', 'voorstel'],
-    nb: 'Het voorstel is de kern; de huidige situatie mag kort.',
+    taalhandeling: 'Duidelijke beschrijving van de huidige situatie en een duidelijk voorstel voor een betere plek voor de glasbak.',
+    elements: ['huidige situatie (overlast bij de ingang)', 'voorstel voor een betere plek'],
     status: 'draft',
   },
   exam_b2_2025_05: {

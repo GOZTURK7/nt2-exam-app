@@ -150,6 +150,10 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Toplam, 2025 tablosuyla tahmini yetkinlik puanına çevrilir (73/132 → 501 = geçti). `uitspraak` ölçülmüyorsa yetkinlik puanı gösterilmez.
   - Bizim Examen 2025 görevlerimiz orijinalin yeniden yazılmış hâli ve bazılarında dil eylemi farklı (#5, #8, #13). Bu yüzden resmî görev şemaları kopyalanmaz: görev bilgisi (tip + dil eylemi + öğeler) bizim talimatımıza göre yazılır. Taslağı Claude yazar, kullanıcı bir kez onaylar.
   - PDF repoda değil (CvTE telifi; yalnızca kişisel çalışma). Yerel kopya `content-pipeline/sources/` altında, git'e girmez.
+  - Talimat ne istiyorsa tam puan için o aranır (kullanıcı kararı): "twee argumenten/redenen" diyorsa iki.
+    - Eksik kalınca puan resmî modelden çıkarılan kurala göre düşer. Deel 2: tek gerekçe → 2; süre bitene kadar konuşmuşsa 3.
+    - Deel 1: eksik ama süre bitene kadar konuşmuşsa 1, erken susmuşsa 0.
+    - Talimat sayı söylemiyorsa M tipi: tek gerekçe yeter.
   - `tempo` zaman damgalarından hesaplanır. `uitspraak` transkriptten ölçülemez: sesi dinleyen model ya da telaffuz servisi gelene kadar "değerlendirilmedi" gösterilir.
   - Transkript birebir olmalı: konuşma tanıma hataları düzeltirse puan yanlış yükselir.
   - 7 setin süreleri sınavla birebir aynı (4×5/20 sn, 8×15/30 sn, 1×2/2 dk).
