@@ -1,0 +1,74 @@
+{
+  "01a": {
+    "taskId": "exam_b2_2025_01",
+    "file": "exam_b2_2025_01_1.webp"
+  },
+  "02a": {
+    "taskId": "exam_b2_2025_02",
+    "file": "exam_b2_2025_02_1.webp"
+  },
+  "02b": {
+    "taskId": "exam_b2_2025_02",
+    "file": "exam_b2_2025_02_2.webp"
+  },
+  "04a": {
+    "taskId": "exam_b2_2025_04",
+    "file": "exam_b2_2025_04_1.webp"
+  },
+  "04b": {
+    "taskId": "exam_b2_2025_04",
+    "file": "exam_b2_2025_04_2.webp"
+  },
+  "05a": {
+    "taskId": "exam_b2_2025_05",
+    "file": "exam_b2_2025_05_1.webp"
+  },
+  "05b": {
+    "taskId": "exam_b2_2025_05",
+    "file": "exam_b2_2025_05_2.webp"
+  },
+  "05c": {
+    "taskId": "exam_b2_2025_05",
+    "file": "exam_b2_2025_05_3.webp"
+  },
+  "07a": {
+    "taskId": "exam_b2_2025_07",
+    "file": "exam_b2_2025_07_1.webp"
+  },
+  "07b": {
+    "taskId": "exam_b2_2025_07",
+    "file": "exam_b2_2025_07_2.webp"
+  },
+  "07c": {
+    "taskId": "exam_b2_2025_07",
+    "file": "exam_b2_2025_07_3.webp"
+  },
+  "09a": {
+    "taskId": "exam_b2_2025_09",
+    "file": "exam_b2_2025_09_1.webp"
+  },
+  "09b": {
+    "taskId": "exam_b2_2025_09",
+    "file": "exam_b2_2025_09_2.webp"
+  },
+  "09c": {
+    "taskId": "exam_b2_2025_09",
+    "file": "exam_b2_2025_09_3.webp"
+  },
+  "10a": {
+    "taskId": "exam_b2_2025_10",
+    "file": "exam_b2_2025_10_1.webp"
+  },
+  "10b": {
+    "taskId": "exam_b2_2025_10",
+    "file": "exam_b2_2025_10_2.webp"
+  },
+  "10c": {
+    "taskId": "exam_b2_2025_10",
+    "file": "exam_b2_2025_10_3.webp"
+  },
+  "13a": {
+    "taskId": "exam_b2_2025_13",
+    "file": "exam_b2_2025_13_1.webp"
+  }
+}

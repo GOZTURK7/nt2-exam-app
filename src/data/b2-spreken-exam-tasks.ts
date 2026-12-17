@@ -904,7 +904,7 @@ export const examTasks2025: ExamSimTask[] = [
   {
     id: 'exam_b2_2025_02',
     deel: 'Deel 1',
-    topic: 'Arbo – nek- en rugoefeningr',
+    topic: 'Arbo – nek- en rugoefeningen',
     instructionNl:
       'U bent arbo-deskundige. Een medewerker heeft last van zijn nek en rug door langdurig beeldschermwerk. U legt uit hoe hij twee oefeningen moet uitvoeren. Gebruik beide plaatjes.',
     imageUrls: ['/sim/spk_2025_02a.svg', '/sim/spk_2025_02b.svg'],
