@@ -117,6 +117,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - **2026-12-17 — Ses pilotu:** `oefenexamen-2` (13 görev metni + 12 replik, 2,2 MB). Tüm setler için tahmini ~16 MB; kabul edilebilir.
 - **2026-12-17 — Çalışma yöntemi:** tekrarlanan mekanik işler → `scripts/` + `npm run` komutları; muhakeme gerektiren iş akışları → skill (`.claude/commands` dokundukça `.claude/skills`'e taşınır); alt ajanlar yalnızca büyük bağımsız işlerde. Büyük işler ayrı dalda, Vercel preview ile telefonda test → main.
 - **2026-12-17 — Set isimlendirme standardı (kullanıcı kararı):** set adı Felemenkçe ve her arayüz dilinde aynı — `Examen {yıl}`, `Oefenexamen {n}`, `Training Deel {n}`. Grup başlıkları ve küçük tür etiketi çevrilir (`simulation.groups.*`, `simulation.kind.*` i18n anahtarları). Seçim ekranı sırası: gerçek sınavlar (yeniden eskiye) → deneme sınavları → bölüm çalışması. Her setin sabit `key`'i var; ilerleme (`simProgress[key]`), medya script'leri ve ileride sonuç geçmişi bu anahtarı kullanır. Eski adlar: Deneme 1 → Oefenexamen 1, Deneme 2 → Oefenexamen 2, Deel 3 Oefening → Training Deel 3.
+- **2026-12-17 — Tablolar resim değil, uygulamada çizilir:** `tableData` (11 görev) için resim üretilmez; `TaskTable.tsx` resimlerle aynı açık "kâğıt" görünümünde gösterir. Rakamlar birebir doğru kalır. `src/lib/parseTable.ts` üç biçimi tanır: Markdown tablo, "X: 5% (2014) → 40% (2024)" trend satırları (yıl sütunlu tabloya dönüşür), "Optie A: …" etiketli satırlar. Yeni tablo verisi bu biçimlerden biriyle yazılmalı.
 - **2026-12-17 — Sınav seçim ekranında sadece tam sınavlar (kullanıcı kararı):** Examen + Oefenexamen (13 görevli, Deel 1-2-3). Tek bölümlük "Training Deel 3" (6 ekstra Deel 3 görevi) ekrandan kaldırıldı; verisi `b2-spreken-sim.ts`'de duruyor, ileride "bölüm bazında alıştırma" moduna (FAZ 0d) girecek. Resim/ses işi bu set için şimdilik yok.
 - **2026-12-17 — `oefenexamen-2` (eski adı Deneme 2) canlıda test edildi, her şey çalışıyor** (ses akışı, tam ekran resim, kayıt). Pilot yöntemi tüm setlere uygulanacak.
 - **2026-12-17 — Spreken sırası (kullanıcı kararı):** (1) set isimlendirme standardı + isimlerin dil değişiminde çevrilmesi → (2) kalan tüm setlerin resim/replik/sesleri → (3) değerlendirme sistemi. Ürün fazları (Supabase, auth) bunlardan sonra.
@@ -135,6 +136,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Set isimlendirme standardı + set başına sabit `key` (`b2-spreken-sets.ts`)
 - [x] Grup başlıkları/tür etiketleri dil değişiminde çevriliyor
 - [x] Sınav seçim ekranında sadece tam sınavlar (Training Deel 3 park edildi → 0d)
+- [x] Tablolar düzgün gösteriliyor (Oefenexamen 2'deki ham Markdown tablolar + diğer 9 tablo)
 - [x] Hata düzeltildi: alıştırma setleri "Staatsexamen" etiketiyle görünüyordu
 - [x] Hata düzeltildi: kalınan görev artık set bazında (`simProgress`), `ExamScreen` son oturumu set adı + gerçek görev sayısıyla gösteriyor
 

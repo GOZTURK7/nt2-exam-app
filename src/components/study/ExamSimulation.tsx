@@ -8,6 +8,7 @@ import {
 import { b2SprekenSets } from '../../data/b2-spreken-sets';
 import { withMedia } from '../../data/simMedia';
 import { useAudioRecorder } from '../../hooks/useAudioRecorder';
+import TaskTable from './TaskTable';
 import { useProgressStore } from '../../store/useProgressStore';
 import type { LucideIcon } from 'lucide-react';
 import type { ExamSimTask, SimDeel, SimSet, SimSetKind } from '../../types';
@@ -422,16 +423,7 @@ export default function ExamSimulation({ onClose }: Props) {
       )}
 
       {/* Table */}
-      {task.tableData && (
-        <div className="bg-cyber-card border border-cyber-border rounded-xl p-4">
-          <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest mb-2">Tabel</p>
-          {task.tableData.split('\n').map((row, i) => (
-            <p key={i} className="text-sm text-cyber-text leading-relaxed">
-              {row}
-            </p>
-          ))}
-        </div>
-      )}
+      {task.tableData && <TaskTable data={task.tableData} />}
 
       {/* Instruction */}
       <div className="bg-cyber-card border border-cyber-border rounded-xl p-4">
@@ -766,16 +758,7 @@ function IntroScreen({
                   <TaskImages task={t} lang={lang} />
 
                   {/* Table */}
-                  {t.tableData && (
-                    <div className="bg-cyber-dark border border-cyber-border/40 rounded-xl p-3">
-                      <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest mb-1.5">
-                        Tabel
-                      </p>
-                      {t.tableData.split('\n').map((row, ri) => (
-                        <p key={ri} className="text-xs text-cyber-text leading-relaxed">{row}</p>
-                      ))}
-                    </div>
-                  )}
+                  {t.tableData && <TaskTable data={t.tableData} compact />}
 
                   {/* Timing row */}
                   <div className="flex items-center gap-3 pt-1">
