@@ -110,6 +110,9 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - **2026-12-17 — Yazılı resimler (⚠):** tahta/afiş/rakam içeren resimlerde yapay zekâ yazıyı bozabilir. Pilotta denenecek; bozuksa yazı uygulamada resmin üstüne konacak.
 - **2026-12-17 — Ses:** ilk etapta kalite değil çalışırlık önemli → ücretsiz TTS (edge-tts, Azure ile aynı nl-NL sesler, hesap gerektirmez). Ürün aşamasında resmi Azure Speech veya ElevenLabs'e geçilecek; sağlayıcı tek script'te olduğu için geçiş kolay.
 - **2026-12-17 — Karşı taraf repliği ("U hoort eerst de collega…")** verilerde yok; Claude taslak yazar (`status: 'draft'`), kullanıcı onaylar (`'approved'`). Deel 3'te (sunum) replik yok, gerçek sınavdaki gibi sadece talimat.
+- **2026-12-17 — Resim pilotu sonucu (`deneme-2`, 16/16):** ChatGPT Felemenkçe yazıları (tarih, saat, %, €) doğru üretti; önce/sonra resimleri tutarlı. → Yazıyı uygulamada üstüne koymaya gerek yok; diğer setler de ChatGPT + aynı prompt şablonuyla. 16 PNG (30 MB) → webp 1,3 MB.
+- **2026-12-17 — Resim gösterimi:** küçük kartlarda yazı okunmuyordu → simülasyonda resme dokununca tam ekran; tek resim tam genişlikte. Zamanlayıcı tam ekranda da işler.
+- **2026-12-17 — Yayın sırası:** bir set (resim + ses + replik) tamamen bitince main'e alınıp canlıda telefonda test edilir; yarım set canlıya gitmez.
 - **2026-12-17 — Ses pilotu:** `deneme-2` (13 görev metni + 12 replik, 2,2 MB). Tüm setler için tahmini ~16 MB; kabul edilebilir.
 - **2026-12-17 — Çalışma yöntemi:** tekrarlanan mekanik işler → `scripts/` + `npm run` komutları; muhakeme gerektiren iş akışları → skill (`.claude/commands` dokundukça `.claude/skills`'e taşınır); alt ajanlar yalnızca büyük bağımsız işlerde. Büyük işler ayrı dalda, Vercel preview ile telefonda test → main.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil.
@@ -118,12 +121,12 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 
 ### FAZ 0 — Spreken tamamlama (ŞU AN)
 - [x] Medya altyapısı: `simMedia.ts`, `content:check`, `images:prompts`, `images:import`
-- [ ] Resim pilotu: `deneme-2` (ChatGPT) → stil/yazı kararı
+- [x] Resim pilotu: `deneme-2` (ChatGPT) → stil iyi, yazılar doğru
 - [ ] Kalan setlerin resimleri (toplam 141; 2025'teki geçici SVG'ler de değişecek)
 - [x] Veri modeline karşı taraf repliği (`promptNl`) + ses alanları (`withMedia` doldurur)
 - [x] TTS script'i (edge-tts, yedek ses, değişiklik takibi) + `content:check`'e replik/ses sütunları
 - [x] Simülasyon akışı: görev metni → replik → hazırlık → kayıt (`listening` fazı, "Atla")
-- [ ] Ses pilotu (`deneme-2`) telefonda test → kullanıcı replikleri onaylar
+- [ ] `deneme-2` canlıda telefonda test (resim + ses) → kullanıcı replikleri onaylar
 - [ ] Kalan setlerin replikleri (72 görev) → onay → `audio:generate` (tüm setler)
 - [ ] (İsteğe bağlı) Kayıt başında bip sesi ("Begin na de pieptoon"); simülasyonda mikrofonu ilk dokunuşta açma (`prepare()`) — iPhone'da sorun çıkarsa
 

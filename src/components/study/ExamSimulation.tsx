@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft, Mic, Square, ChevronRight, CheckCircle2,
   AlertCircle, Eye, EyeOff, Calendar, ChevronDown, ChevronUp,
-  Image as ImageIcon, Play, Volume2, SkipForward, MessageSquare,
+  Image as ImageIcon, Play, Volume2, SkipForward, MessageSquare, Maximize2, X,
 } from 'lucide-react';
 import { b2SprekenSimSets } from '../../data/b2-spreken-sim';
 import { examYears } from '../../data/b2-spreken-exam-tasks';
@@ -55,6 +55,7 @@ export default function ExamSimulation({ onClose }: Props) {
   const [showModel,  setShowModel]  = useState(false);
 
   const [listenStep, setListenStep] = useState<ListenStep>('instr');
+  const [zoomUrl,    setZoomUrl]    = useState<string | null>(null);
 
   const rafRef       = useRef<number>(0);
   const startRef     = useRef<number>(0);
@@ -385,17 +386,27 @@ export default function ExamSimulation({ onClose }: Props) {
                 </span>
               </div>
             ) : (
-              <div key={i} className="relative shrink-0 snap-start">
+              <button
+                key={i}
+                type="button"
+                onClick={() => setZoomUrl(url)}
+                className={`relative shrink-0 snap-start ${task.imageLabels.length <= 1 ? 'w-full' : ''}`}
+              >
                 <img
                   src={url}
                   alt={label}
-                  className="h-36 w-auto rounded-xl border border-cyber-border object-cover"
+                  className={`rounded-xl border border-cyber-border object-cover ${
+                    task.imageLabels.length <= 1 ? 'w-full h-auto' : 'h-44 w-auto'
+                  }`}
                   loading="lazy"
                 />
                 <span className="absolute bottom-1 left-1 font-mono text-[8px] bg-cyber-dark/80 text-cyber-muted px-1.5 py-0.5 rounded">
                   P{i + 1}
                 </span>
-              </div>
+                <span className="absolute top-1.5 right-1.5 p-1 rounded-md bg-cyber-dark/70 text-cyber-text/80">
+                  <Maximize2 size={12} />
+                </span>
+              </button>
             );
           })}
         </div>
@@ -564,6 +575,23 @@ export default function ExamSimulation({ onClose }: Props) {
               ? (lang === 'tr' ? 'Tamamla' : 'Finish')
               : (lang === 'tr' ? 'Sonraki Görev' : 'Next Task')}
             <ChevronRight size={16} />
+          </button>
+        </div>
+      )}
+
+      {/* Full-screen picture (tap anywhere to close); timers keep running, as in the exam */}
+      {zoomUrl && (
+        <div
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-3"
+          onClick={() => setZoomUrl(null)}
+        >
+          <img src={zoomUrl} alt="" className="max-w-full max-h-full object-contain rounded-lg" />
+          <button
+            type="button"
+            aria-label={lang === 'tr' ? 'Kapat' : 'Close'}
+            className="absolute top-4 right-4 p-2 rounded-full bg-cyber-dark/80 text-cyber-text border border-cyber-border"
+          >
+            <X size={18} />
           </button>
         </div>
       )}
