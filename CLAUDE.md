@@ -60,7 +60,7 @@ ExamTask       { id, type, instructionTranslations: {nl,tr,en}, durationSeconds?
 ## İçerik Durumu
 | Level | Skill | Durum |
 |-------|-------|-------|
-| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). 8 sim seti / 97 görev / 141 resim — **resim ve ses eksik** (`npm run content:check`) |
+| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Park edilen Training Deel 3 (6 görev, 1 resim) 0d'de |
 | B2 | schrijven | Boş |
 | B2 | lezen | Boş |
 | B2 | luisteren | Boş |
@@ -150,13 +150,13 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 **0b — Tüm setlerin medyası**
 - [x] Medya altyapısı: `simMedia.ts`, `content:check`, `images:prompts`, `images:import`
 - [x] Resim pilotu: `oefenexamen-2` (ChatGPT) → stil iyi, yazılar doğru
-- [ ] Kalan setlerin resimleri (6 set, 124 resim). Prompt listeleri hazır: `content-pipeline/images/<set>.md`
+- [x] Kalan setlerin resimleri (6 set, 124 resim) — hepsi canlıda (2026-12-17). Prompt listeleri hazır: `content-pipeline/images/<set>.md`
   - [x] `examen-2025` (18/18 resim, 12 replik taslak, 25 ses; eski SVG'ler ve `public/sim` silindi) — canlıda
   - [x] `examen-2024` (21/21 resim, 12 replik taslak, 25 ses) — canlıda
   - [x] `examen-2023` (19/19 resim, 12 replik taslak, 25 ses) — canlıda
   - [x] `examen-2022` (24/24 resim, 12 replik taslak, 25 ses) — canlıda
   - [x] `examen-2021` (24/24 resim, 12 replik taslak, 25 ses; 08c'deki kart markası silindi) — canlıda
-  - [ ] `oefenexamen-1` (replik + ses hazır, dal `content/oefenexamen-1`; 17/18 resim tamam; 07a'da ön lastik patlak, aynı sohbette düzeltilecek)
+  - [x] `oefenexamen-1` (18/18 resim, picsum stok fotoğraflarının yerine; 12 replik taslak, 25 ses) — canlıda
 - [x] Veri modeline karşı taraf repliği (`promptNl`) + ses alanları (`withMedia` doldurur)
 - [x] TTS script'i (edge-tts, yedek ses, değişiklik takibi) + `content:check`'e replik/ses sütunları
 - [x] Simülasyon akışı: görev metni → replik → hazırlık → kayıt (`listening` fazı, "Atla")
