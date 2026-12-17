@@ -205,7 +205,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Resmi beoordelingscriteria (DUO/CvTE) araştırması → rubrik dokümanı: `docs/spreken-rubric.md`
 - [x] Puan şablonu: 2025 resmî beoordelingsmodel, bütün setlerde aynı (kullanıcı kararı); kısa görev en çok 3, set en çok 132
 - [x] Ortak model: 2023 + 2024 + 2025 modellerinden şablonlar (P/A/M/T/L), katı Deel 1, ortak puan tablosu (geçme 74/132)
-- [ ] Görev bilgisi (Deel 1: dil eylemi + parçalar; Deel 2: şablon + dil eylemi + öğeler; Deel 3: üç öğe) — 91 görev için taslak (Claude) → onay (kullanıcı). `src/data/b2-spreken-scoring.ts`, ilerleme `npm run content:check` → Puanlama sütunu. Onaylı: Examen 2024; taslak: Examen 2025 (26/91)
+- [ ] Görev bilgisi (Deel 1: dil eylemi + parçalar; Deel 2: şablon + dil eylemi + öğeler; Deel 3: üç öğe) — 91 görev için taslak (Claude) → onay (kullanıcı). `src/data/b2-spreken-scoring.ts`, ilerleme `npm run content:check` → Puanlama sütunu. Onaylı: Examen 2024; taslak: Examen 2025, Examen 2023 (39/91)
 - [ ] `uitspraak` nasıl ölçülür (sağlayıcı seçimine bağlı)
 - [x] Simülasyon kayıtlarını set+görev bazında kalıcı saklama (IndexedDB) — kullanıcı iPhone'da test etti, canlıda (2026-12-17)
 - [ ] Değerlendirme hattı: transkript + rubrik puanlama (sunucu fonksiyonu, sağlayıcı seçimi + maliyet kararı)
