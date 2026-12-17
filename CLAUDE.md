@@ -148,7 +148,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] TTS script'i (edge-tts, yedek ses, değişiklik takibi) + `content:check`'e replik/ses sütunları
 - [x] Simülasyon akışı: görev metni → replik → hazırlık → kayıt (`listening` fazı, "Atla")
 - [x] `oefenexamen-2` canlıda telefonda test (resim + ses) → çalışıyor
-- [ ] `oefenexamen-2` replikleri kullanıcı onayı (`status: 'approved'`)
+- [x] `oefenexamen-2` replikleri onaylandı (kullanıcı canlıda dinledi, sorun görmedi; pratikte tuhaf gelen olursa düzeltilir)
 - [ ] Kalan setlerin replikleri (6 set × 12 = 72 görev) → onay → `audio:generate` (set set, resimlerle paralel)
 - [ ] (İsteğe bağlı) Kayıt başında bip sesi ("Begin na de pieptoon"); simülasyonda mikrofonu ilk dokunuşta açma (`prepare()`) — iPhone'da sorun çıkarsa
 
