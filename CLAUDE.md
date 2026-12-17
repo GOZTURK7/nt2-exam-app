@@ -184,7 +184,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Resmi beoordelingscriteria (DUO/CvTE) araştırması → rubrik dokümanı: `docs/spreken-rubric.md`
 - [x] Kısa görevde ölçüt: ikisi de puanlanır, düşük olan sayılır (kullanıcı kararı)
 - [ ] Rubrikteki açık kararlar: `uitspraak` nasıl ölçülür (sağlayıcı seçimine bağlı), görev başına beklenen öğeler (çalışma anında mı çıkarılacak, yoksa taslak yazılıp onaylanacak mı)
-- [x] Simülasyon kayıtlarını set+görev bazında kalıcı saklama (IndexedDB) — `sim-kayit-saklama` dalı, Chrome'da sahte mikrofonla test edildi; iPhone testi bekliyor
+- [x] Simülasyon kayıtlarını set+görev bazında kalıcı saklama (IndexedDB) — kullanıcı iPhone'da test etti, canlıda (2026-12-17)
 - [ ] Değerlendirme hattı: transkript + rubrik puanlama (sunucu fonksiyonu, sağlayıcı seçimi + maliyet kararı)
 - [ ] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı
 - [ ] Sonuç geçmişi + gelişim görünümü
