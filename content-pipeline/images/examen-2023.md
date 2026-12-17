@@ -36,7 +36,7 @@ _In uw buurt is er veel overlast van feestjes bij een buurman. U bespreekt dit m
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 1 of 3 in a short picture story (Dutch exam task "Overlast – feestjes in de buurt"). Show only this moment:
+Picture 1 of 3 in a short picture story. Show only this moment:
 Picture: Huis met luide muziek en mensen voor de deur, nachtelijk tijdstip
 Do not put any text, letters or numbers in the image.
 ```
@@ -45,7 +45,7 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 2 of 3 in a short picture story (Dutch exam task "Overlast – feestjes in de buurt"). Show only this moment:
+Picture 2 of 3 in a short picture story. Show only this moment:
 Picture: Brief in brievenbus van buurman met vriendelijk verzoek om rustiger te zijn
 Do not put any text, letters or numbers in the image.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -55,7 +55,7 @@ Same characters, setting and style as the previous picture in this chat; only th
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 3 of 3 in a short picture story (Dutch exam task "Overlast – feestjes in de buurt"). Show only this moment:
+Picture 3 of 3 in a short picture story. Show only this moment:
 Picture: Buurtbewoners in gesprek met wijkagent op straat
 Do not put any text, letters or numbers in the image.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -71,7 +71,7 @@ _U bent sportjournalist en werkt een stagiaire in. U legt uit hoe een werkdag er
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 1 of 3 in a short picture story (Dutch exam task "Sportjournalist – stagiaire inwerken"). Show only this moment:
+Picture 1 of 3 in a short picture story. Show only this moment:
 Picture: Ochtend – redactievergadering, sportagenda doornemen
 Do not put any text, letters or numbers in the image.
 ```
@@ -80,7 +80,7 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 2 of 3 in a short picture story (Dutch exam task "Sportjournalist – stagiaire inwerken"). Show only this moment:
+Picture 2 of 3 in a short picture story. Show only this moment:
 Picture: Middag – verslag doen van een persconferentie met sportcoach
 Do not put any text, letters or numbers in the image.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -90,7 +90,7 @@ Same characters, setting and style as the previous picture in this chat; only th
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 3 of 3 in a short picture story (Dutch exam task "Sportjournalist – stagiaire inwerken"). Show only this moment:
+Picture 3 of 3 in a short picture story. Show only this moment:
 Picture: Avond – artikel schrijven, inleveren voor deadline
 Do not put any text, letters or numbers in the image.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -106,7 +106,7 @@ _U doet vrijwilligerswerk bij een voedselbank en probeert een vriend te overtuig
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 1 of 3 in a short picture story (Dutch exam task "Vrijwilligerswerk – overtuigen"). Show only this moment:
+Picture 1 of 3 in a short picture story. Show only this moment:
 Picture: Vrijwilliger sorteert voedselpakketten in magazijn
 Do not put any text, letters or numbers in the image.
 ```
@@ -115,7 +115,7 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 2 of 3 in a short picture story (Dutch exam task "Vrijwilligerswerk – overtuigen"). Show only this moment:
+Picture 2 of 3 in a short picture story. Show only this moment:
 Picture: Blij gezin ontvangt een voedselpakket
 Do not put any text, letters or numbers in the image.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -125,7 +125,7 @@ Same characters, setting and style as the previous picture in this chat; only th
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 3 of 3 in a short picture story (Dutch exam task "Vrijwilligerswerk – overtuigen"). Show only this moment:
+Picture 3 of 3 in a short picture story. Show only this moment:
 Picture: Vrijwilligers samen koffiedrinken, gezellige sfeer
 Do not put any text, letters or numbers in the image.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -141,7 +141,7 @@ _U heeft stage gelopen in een ziekenhuis. U vertelt uw ouders hoe een typische d
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 1 of 3 in a short picture story (Dutch exam task "Stage ziekenhuis – dag beschrijven"). Show only this moment:
+Picture 1 of 3 in a short picture story. Show only this moment:
 Picture: Ochtendronde – arts en stagiaire bezoeken patiënten op de afdeling
 Do not put any text, letters or numbers in the image.
 ```
@@ -150,7 +150,7 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 2 of 3 in a short picture story (Dutch exam task "Stage ziekenhuis – dag beschrijven"). Show only this moment:
+Picture 2 of 3 in a short picture story. Show only this moment:
 Picture: Laboratorium – bloed afnemen en analyses uitvoeren
 Do not put any text, letters or numbers in the image.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -160,7 +160,7 @@ Same characters, setting and style as the previous picture in this chat; only th
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 3 of 3 in a short picture story (Dutch exam task "Stage ziekenhuis – dag beschrijven"). Show only this moment:
+Picture 3 of 3 in a short picture story. Show only this moment:
 Picture: Overleg met verpleegkundig team aan het einde van de dag
 Do not put any text, letters or numbers in the image.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -176,7 +176,7 @@ _U bent makelaar en toont een klant twee huizen. Beschrijf de voor- en nadelen v
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 1 of 2 in a short picture story (Dutch exam task "Makelaar – twee huizen vergelijken"). Show only this moment:
+Picture 1 of 2 in a short picture story. Show only this moment:
 Picture: Huis A – vrijstaand huis, grote tuin, ver van het centrum, €380.000
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 ```
@@ -185,7 +185,7 @@ The description mentions written information (a sign, board, schedule, note…):
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 2 of 2 in a short picture story (Dutch exam task "Makelaar – twee huizen vergelijken"). Show only this moment:
+Picture 2 of 2 in a short picture story. Show only this moment:
 Picture: Huis B – appartement in het centrum, balkon, dichtbij OV, €320.000
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -201,7 +201,7 @@ _U heeft geholpen bij de organisatie van een festival. U vertelt een vriend hoe 
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 1 of 3 in a short picture story (Dutch exam task "Festival – organisatie verslag"). Show only this moment:
+Picture 1 of 3 in a short picture story. Show only this moment:
 Picture: Vroege ochtend – tenten en podium worden opgebouwd
 Do not put any text, letters or numbers in the image.
 ```
@@ -210,7 +210,7 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 2 of 3 in a short picture story (Dutch exam task "Festival – organisatie verslag"). Show only this moment:
+Picture 2 of 3 in a short picture story. Show only this moment:
 Picture: Middag – druk festival met muziek, publiek geniet
 Do not put any text, letters or numbers in the image.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -220,7 +220,7 @@ Same characters, setting and style as the previous picture in this chat; only th
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 3 of 3 in a short picture story (Dutch exam task "Festival – organisatie verslag"). Show only this moment:
+Picture 3 of 3 in a short picture story. Show only this moment:
 Picture: Avond – vrijwilligers ruimen op na afloop
 Do not put any text, letters or numbers in the image.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.

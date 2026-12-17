@@ -36,7 +36,7 @@ _U werkt op een middelbare school. De school heeft de hal verbouwd tot een moder
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 1 of 2 in a short picture story (Dutch exam task "School – studieplek renovatie"). Show only this moment:
+Picture 1 of 2 in a short picture story. Show only this moment:
 Picture: Lege hal met alleen stoelen langs de muur, geen faciliteiten
 Do not put any text, letters or numbers in the image.
 ```
@@ -45,7 +45,7 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 2 of 2 in a short picture story (Dutch exam task "School – studieplek renovatie"). Show only this moment:
+Picture 2 of 2 in a short picture story. Show only this moment:
 Picture: Moderne studieplek met tafels, computers, stopcontacten en een stille zone met borden
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -76,7 +76,7 @@ _U werkt als thuiszorgmedewerker. U moet een nieuwe collega uitleggen hoe zij bi
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 1 of 3 in a short picture story (Dutch exam task "Zorg – bloeddruk meten"). Show only this moment:
+Picture 1 of 3 in a short picture story. Show only this moment:
 Picture: Patiënt laat arm ontspannen rusten op tafel, manchet om de bovenarm aanbrengen op hartniveau
 Do not put any text, letters or numbers in the image.
 ```
@@ -85,7 +85,7 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 2 of 3 in a short picture story (Dutch exam task "Zorg – bloeddruk meten"). Show only this moment:
+Picture 2 of 3 in a short picture story. Show only this moment:
 Picture: Manchet oppompen tot 180 mmHg, dan langzaam lucht aflaten terwijl u luistert met stethoscoop
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -95,7 +95,7 @@ Same characters, setting and style as the previous picture in this chat; only th
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 3 of 3 in a short picture story (Dutch exam task "Zorg – bloeddruk meten"). Show only this moment:
+Picture 3 of 3 in a short picture story. Show only this moment:
 Picture: Waarden aflezen en noteren: systolisch (eerste toon) en diastolisch (laatste toon), resultaat doorgeven aan arts
 Do not put any text, letters or numbers in the image.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -111,7 +111,7 @@ _U werkt als schooladministrateur op een basisschool. U moet ouders uitleggen ho
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 1 of 3 in a short picture story (Dutch exam task "School – aanmeldingsprocedure"). Show only this moment:
+Picture 1 of 3 in a short picture story. Show only this moment:
 Picture: Ouders vullen het digitale aanmeldformulier in via de schoolwebsite — vóór 1 april van het jaar voorafgaand aan de start
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 ```
@@ -120,7 +120,7 @@ The description mentions written information (a sign, board, schedule, note…):
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 2 of 3 in a short picture story (Dutch exam task "School – aanmeldingsprocedure"). Show only this moment:
+Picture 2 of 3 in a short picture story. Show only this moment:
 Picture: School nodigt ouders en kind uit voor een kennismakingsgesprek (duurt 30 minuten)
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -130,7 +130,7 @@ Same characters, setting and style as the previous picture in this chat; only th
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 3 of 3 in a short picture story (Dutch exam task "School – aanmeldingsprocedure"). Show only this moment:
+Picture 3 of 3 in a short picture story. Show only this moment:
 Picture: Ouders ontvangen binnen twee weken een schriftelijke bevestiging of afwijzing per e-mail
 Do not put any text, letters or numbers in the image.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -146,7 +146,7 @@ _U bent duurzaamheidscoördinator op uw kantoor. Er wordt veel papier verspild._
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 1 of 2 in a short picture story (Dutch exam task "Kantoor – papierloos werken"). Show only this moment:
+Picture 1 of 2 in a short picture story. Show only this moment:
 Picture: Bureau vol uitgeprinte documenten, printer die constant gebruikt wordt, overvolle papierbak
 Do not put any text, letters or numbers in the image.
 ```
@@ -155,7 +155,7 @@ Do not put any text, letters or numbers in the image.
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 2 of 2 in a short picture story (Dutch exam task "Kantoor – papierloos werken"). Show only this moment:
+Picture 2 of 2 in a short picture story. Show only this moment:
 Picture: Opgeruimd bureau met alleen laptop, digitale handtekeningmodule op scherm, recyclingbak leeg
 Do not put any text, letters or numbers in the image.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -171,7 +171,7 @@ _U werkt bij de gemeente als baliemedewerker. U legt een nieuwe inwoner uit hoe 
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 1 of 3 in a short picture story (Dutch exam task "Gemeente – paspoortafspraak"). Show only this moment:
+Picture 1 of 3 in a short picture story. Show only this moment:
 Picture: Ga naar de gemeentewebsite, kies "Afspraak maken" → "Identiteitsdocumenten" en kies een datum en tijdstip
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 ```
@@ -180,7 +180,7 @@ The description mentions written information (a sign, board, schedule, note…):
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 2 of 3 in a short picture story (Dutch exam task "Gemeente – paspoortafspraak"). Show only this moment:
+Picture 2 of 3 in a short picture story. Show only this moment:
 Picture: Neem mee op de dag: oud paspoort of ID-kaart, pasfoto (niet ouder dan 6 maanden), pinpas voor betaling (€81,80)
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.
@@ -190,7 +190,7 @@ Same characters, setting and style as the previous picture in this chat; only th
 
 ```text
 Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
-Picture 3 of 3 in a short picture story (Dutch exam task "Gemeente – paspoortafspraak"). Show only this moment:
+Picture 3 of 3 in a short picture story. Show only this moment:
 Picture: Kom 5 minuten voor de afspraak aan, meld u aan bij de receptie en wacht tot uw naam wordt omgeroepen
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 Same characters, setting and style as the previous picture in this chat; only the moment changes.

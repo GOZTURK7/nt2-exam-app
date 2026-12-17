@@ -10,6 +10,7 @@
     "content:check": "node --no-warnings scripts/content-check.mjs",
     "images:prompts": "node --no-warnings scripts/media/export-image-prompts.mjs",
     "images:import": "node --no-warnings scripts/media/import-images.mjs",
+    "images:review": "node --no-warnings scripts/media/review-images.mjs",
     "audio:generate": "node --no-warnings scripts/media/generate-audio.mjs"
   },
   "dependencies": {

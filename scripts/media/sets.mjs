@@ -38,3 +38,8 @@ export const assetName = (taskId, imgIdx) => `${taskId}_${imgIdx + 1}.webp`;
 export function existingAssets() {
   return new Set(existsSync(ASSET_IMG_DIR) ? readdirSync(ASSET_IMG_DIR) : []);
 }
+
+// Labels that describe written content (boards, notices, times, quotes).
+export const TEXT_HINT = /bord|aankondiging|poster|folder|affiche|rooster|schema|menu|bericht|briefje|formulier|prijs|€|"|“|„|\d/i;
+
+export const stripPrefix = (label) => label.replace(/^(?:Plaatje|Stap)\s*\d+\s*(\([^)]*\))?\s*:\s*/i, '');

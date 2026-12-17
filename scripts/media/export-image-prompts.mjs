@@ -3,7 +3,7 @@
 // Output: content-pipeline/images/<set-key>.md and <set-key>.codes.json
 import { writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { getSet, loadSets, pictureCode, assetName, PIPELINE_DIR } from './sets.mjs';
+import { getSet, loadSets, pictureCode, assetName, PIPELINE_DIR, TEXT_HINT, stripPrefix } from './sets.mjs';
 
 const key = process.argv[2];
 if (!key) {
@@ -29,10 +29,6 @@ const WITH_TEXT =
   'The description mentions written information (a sign, board, schedule, note…): show it legibly, ' +
   'in Dutch, spelled exactly as in the description, and add no other text.';
 
-// Labels that describe written content (boards, notices, times, quotes).
-const TEXT_HINT = /bord|aankondiging|poster|folder|affiche|rooster|schema|menu|bericht|briefje|formulier|prijs|€|"|“|„|\d/i;
-
-const stripPrefix = (label) => label.replace(/^(?:Plaatje|Stap)\s*\d+\s*(\([^)]*\))?\s*:\s*/i, '');
 const situation = (instr) => instr.split('\n')[0].split(/(?<=\.)\s+/).slice(0, 2).join(' ');
 
 const codes = {};
@@ -54,14 +50,15 @@ set.tasks.forEach((t, ti) => {
     const code = pictureCode(ti, ii);
     const hasText = TEXT_HINT.test(stripPrefix(label));
     codes[code] = { taskId: t.id, file: assetName(t.id, ii) };
-    // In a picture story the situation is usually a conversation *about* the pictures. ChatGPT drew
-    // that conversation instead of the story (Oefenexamen 1 #7), even when told not to, so series
-    // get no situation at all: only their own moment.
+    // Whatever the prompt mentions gets drawn, and "do not draw" does not help. In Oefenexamen 1 #7
+    // ChatGPT drew the situation (two neighbours talking) instead of the story, and the topic
+    // ("Lekkage fiets") gave picture 1 a flat tyre. So a picture story gets neither: each picture
+    // gets only its own moment.
     const n = t.imageLabels.length;
     const parts = [
       STYLE,
       n > 1
-        ? `Picture ${ii + 1} of ${n} in a short picture story (Dutch exam task "${t.topic}"). Show only this moment:`
+        ? `Picture ${ii + 1} of ${n} in a short picture story. Show only this moment:`
         : `Situation (Dutch exam task "${t.topic}"): ${situation(t.instructionNl)}`,
       `Picture: ${stripPrefix(label)}`,
       hasText ? WITH_TEXT : NO_TEXT,
