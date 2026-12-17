@@ -195,4 +195,66 @@ export const interlocutorLines: Record<string, InterlocutorLine> = {
     voice: 'm',
     status: 'draft',
   },
+
+  // ─── Examen 2023 ───────────────────────────────────────────────────────────
+  exam_b2_2023_01: {
+    text: 'Ik moet kiezen tussen een scriptie en een stage. Wat zou jij doen, en waarom?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2023_02: {
+    text: 'Sorry, ik begrijp niet goed wat ik hier bij de beveiliging moet doen. Kunt u het uitleggen?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2023_03: {
+    text: 'Er wordt veel gepraat over de weekenddiensten. Wat vind jij, moeten die beter betaald worden?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2023_04: {
+    text: 'Met Jansen. Je zei dat er een probleem is met je laptop. Wat is er aan de hand?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2023_05: {
+    text: 'Heb jij ook last van de feestjes bij de buren? Wat kunnen we daar samen aan doen, denk je?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2023_06: {
+    text: 'Ik ben de nieuwe stagiaire. Hoe ziet een werkdag hier eigenlijk uit?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2023_07: {
+    text: 'Ik hoorde dat je bij de voedselbank helpt. Waarom zou ik ook mee moeten doen?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2023_08: {
+    text: 'Vertel eens, hoe was je stage in het ziekenhuis? Hoe zag een gewone dag eruit?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2023_09: {
+    text: 'Ik heb beide huizen nu gezien, maar ik twijfel nog. Welk huis raadt u mij aan?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2023_10: {
+    text: 'Je hebt toch geholpen met het festival? Hoe is het allemaal gegaan?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2023_11: {
+    text: 'Wat vind jij ervan dat sommige collega’s een niet-storenbord op hun bureau zetten?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2023_12: {
+    text: 'Goedemiddag, ik ben journalist. Er is een voorstel om jongeren al op hun zeventiende te laten rijden. Ik ben benieuwd naar uw mening.',
+    voice: 'm',
+    status: 'draft',
+  },
 };

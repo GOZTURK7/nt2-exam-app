@@ -586,7 +586,7 @@ export const examTasks2023: ExamSimTask[] = [
     deel: 'Deel 2',
     topic: 'Makelaar – twee huizen vergelijken',
     instructionNl:
-      'U bent makelaar en toont een klant twee huizen. Beschrijf de voor- en nadelen van beide huizen en adviseeer welk huis het beste past bij de wensen van de klant. Gebruik de plaatjes.',
+      'U bent makelaar en toont een klant twee huizen. Beschrijf de voor- en nadelen van beide huizen en adviseer welk huis het beste past bij de wensen van de klant. Gebruik de plaatjes.',
     imageUrls: [],
     imageLabels: [
       'Plaatje 1: Huis A – vrijstaand huis, grote tuin, ver van het centrum, €380.000',
