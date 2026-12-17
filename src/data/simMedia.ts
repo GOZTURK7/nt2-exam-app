@@ -1,9 +1,17 @@
 import type { ExamSimTask } from '../types';
+import { interlocutorLines } from './b2-spreken-interlocutor';
 
 // Generated media is picked up by file name, so data files never need editing.
-// Images: src/assets/sim/{taskId}_{n}.webp  (n = 1-based picture number)
-// Add them with `npm run images:import <set>`; check coverage with `npm run content:check`.
+// Images: src/assets/sim/{taskId}_{n}.webp   (n = 1-based picture number) → npm run images:import <set>
+// Audio:  src/assets/audio/{taskId}_instr.mp3 / {taskId}_prompt.mp3        → npm run audio:generate <set>
+// Coverage per set: npm run content:check
 const imageFiles = import.meta.glob('../assets/sim/*.{webp,png,jpg}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
+
+const audioFiles = import.meta.glob('../assets/audio/*.mp3', {
   eager: true,
   query: '?url',
   import: 'default',
@@ -17,13 +25,22 @@ for (const [path, url] of Object.entries(imageFiles)) {
   (imagesByTask[taskId] ??= [])[Number(n) - 1] = url;
 }
 
-/** Returns the task with generated images replacing placeholders / older images. */
+const audioByName: Record<string, string> = {};
+for (const [path, url] of Object.entries(audioFiles)) {
+  audioByName[path.slice(path.lastIndexOf('/') + 1)] = url;
+}
+
+/** Returns the task with its generated images, audio and the other person's line. */
 export function withMedia(task: ExamSimTask): ExamSimTask {
-  const imgs = imagesByTask[task.id];
-  if (!imgs) return task;
   const imageUrls = [...task.imageUrls];
-  imgs.forEach((url, i) => {
+  imagesByTask[task.id]?.forEach((url, i) => {
     imageUrls[i] = url;
   });
-  return { ...task, imageUrls };
+  return {
+    ...task,
+    imageUrls,
+    promptNl: interlocutorLines[task.id]?.text,
+    audioInstrUrl: audioByName[`${task.id}_instr.mp3`],
+    audioPromptUrl: audioByName[`${task.id}_prompt.mp3`],
+  };
 }

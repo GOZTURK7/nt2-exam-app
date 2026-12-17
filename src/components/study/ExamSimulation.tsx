@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft, Mic, Square, ChevronRight, CheckCircle2,
   AlertCircle, Eye, EyeOff, Calendar, ChevronDown, ChevronUp,
-  Image as ImageIcon, Play,
+  Image as ImageIcon, Play, Volume2, SkipForward, MessageSquare,
 } from 'lucide-react';
 import { b2SprekenSimSets } from '../../data/b2-spreken-sim';
 import { examYears } from '../../data/b2-spreken-exam-tasks';
@@ -16,7 +16,8 @@ interface Props {
   onClose: () => void;
 }
 
-type Phase = 'year-select' | 'intro' | 'preparing' | 'recording' | 'done' | 'finished';
+type Phase = 'year-select' | 'intro' | 'listening' | 'preparing' | 'recording' | 'done' | 'finished';
+type ListenStep = 'instr' | 'prompt';
 
 const DEEL_COLOR: Record<SimDeel, string> = {
   'Deel 1': 'border-cyber-blue   text-cyber-blue',
@@ -53,13 +54,63 @@ export default function ExamSimulation({ onClose }: Props) {
   const [timeLeft,   setTimeLeft]   = useState(0);
   const [showModel,  setShowModel]  = useState(false);
 
+  const [listenStep, setListenStep] = useState<ListenStep>('instr');
+
   const rafRef       = useRef<number>(0);
   const startRef     = useRef<number>(0);
+  const audioElRef   = useRef<HTMLAudioElement | null>(null);
 
   const { audioUrl, error, start, stop, reset, cleanup } = useAudioRecorder();
   const startFnRef = useRef(start);
   useEffect(() => { startFnRef.current = start; }, [start]);
   useEffect(() => () => cleanup(), [cleanup]);
+
+  // ── Task audio: instruction read aloud, then the other person's line ─────
+  const stopListening = () => {
+    const el = audioElRef.current;
+    if (!el) return;
+    el.onended = null;
+    el.pause();
+  };
+  useEffect(() => () => stopListening(), []);
+
+  // Plays the task's audio, then starts the prep countdown. Must run inside a tap
+  // handler: iOS only lets audio.play() start from a user gesture.
+  const beginTask = (t: ExamSimTask | undefined) => {
+    if (!t) return;
+    const queue = [
+      t.audioInstrUrl && { step: 'instr' as const, url: t.audioInstrUrl },
+      t.audioPromptUrl && { step: 'prompt' as const, url: t.audioPromptUrl },
+    ].filter(Boolean) as { step: ListenStep; url: string }[];
+    if (queue.length === 0) {
+      setPhase('preparing');
+      return;
+    }
+    const el = audioElRef.current ?? (audioElRef.current = new Audio());
+    let i = 0;
+    const playNext = () => {
+      const item = queue[i++];
+      if (!item) {
+        el.onended = null;
+        setPhase('preparing');
+        return;
+      }
+      setListenStep(item.step);
+      el.src = item.url;
+      el.play().catch(() => {
+        el.onended = null;
+        setPhase('preparing');
+      });
+    };
+    el.onended = playNext;
+    setPhase('listening');
+    playNext();
+  };
+
+  const skipListening = () => {
+    stopListening();
+    setPhase('preparing');
+  };
 
   const total = tasks.length;
   const task  = tasks[taskIdx] as ExamSimTask | undefined;
@@ -126,8 +177,8 @@ export default function ExamSimulation({ onClose }: Props) {
     cancelAnimationFrame(rafRef.current);
     reset();
     setShowModel(false);
-    if (task.prepSeconds > 0) {
-      setPhase('preparing');
+    if (task.prepSeconds > 0 || task.audioInstrUrl) {
+      beginTask(task);
     } else {
       const ok = await start();
       if (ok) {
@@ -154,7 +205,7 @@ export default function ExamSimulation({ onClose }: Props) {
     } else {
       setSimTaskIdx(next);
       setTaskIdx(next);
-      setPhase('preparing');
+      beginTask(tasks[next]);
     }
   };
 
@@ -223,8 +274,8 @@ export default function ExamSimulation({ onClose }: Props) {
         savedTaskIdx={savedTaskIdx}
         deelCounts={deelCounts}
         onBack={() => { setPhase('year-select'); setTasks([]); }}
-        onStart={(fromIdx) => { setTaskIdx(fromIdx); setSimTaskIdx(fromIdx); setPhase('preparing'); }}
-        onRestart={() => { setSimTaskIdx(0); setTaskIdx(0); setPhase('preparing'); }}
+        onStart={(fromIdx) => { setTaskIdx(fromIdx); setSimTaskIdx(fromIdx); beginTask(tasks[fromIdx]); }}
+        onRestart={() => { setSimTaskIdx(0); setTaskIdx(0); beginTask(tasks[0]); }}
       />
     );
   }
@@ -282,7 +333,7 @@ export default function ExamSimulation({ onClose }: Props) {
       {/* Header */}
       <div className="flex items-center gap-3">
         <button
-          onClick={() => { cancelAnimationFrame(rafRef.current); reset(); setPhase('intro'); }}
+          onClick={() => { cancelAnimationFrame(rafRef.current); stopListening(); reset(); setPhase('intro'); }}
           className="p-1.5 rounded-lg border border-cyber-border text-cyber-muted hover:text-cyber-text transition-all"
         >
           <ArrowLeft size={16} />
@@ -370,6 +421,25 @@ export default function ExamSimulation({ onClose }: Props) {
         <p className="text-sm text-cyber-text leading-relaxed">{task.instructionNl}</p>
       </div>
 
+      {/* Listening: instruction / other person speaking */}
+      {phase === 'listening' && (
+        <div className="flex items-center gap-3 bg-cyber-card border border-cyber-blue/50 rounded-xl p-4">
+          <Volume2 size={20} className="text-cyber-blue animate-pulse shrink-0" />
+          <p className="flex-1 font-mono text-xs text-cyber-blue">
+            {listenStep === 'instr'
+              ? (lang === 'tr' ? 'Görev okunuyor…' : 'Reading the task…')
+              : (lang === 'tr' ? 'Karşı taraf konuşuyor…' : 'The other person is speaking…')}
+          </p>
+          <button
+            onClick={skipListening}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-cyber-border text-cyber-muted hover:text-cyber-text font-mono text-[10px] uppercase tracking-wider transition-all"
+          >
+            <SkipForward size={12} />
+            {lang === 'tr' ? 'Atla' : 'Skip'}
+          </button>
+        </div>
+      )}
+
       {/* Circular timer */}
       {(isPrepping || isRecording) && (
         <div className="flex flex-col items-center gap-3">
@@ -429,13 +499,15 @@ export default function ExamSimulation({ onClose }: Props) {
         <div className="flex items-start gap-2 bg-cyber-card border border-cyber-orange/50 rounded-xl p-3">
           <AlertCircle size={14} className="text-cyber-orange shrink-0 mt-0.5" />
           <p className="text-xs text-cyber-orange">
-            {lang === 'tr' ? 'Mikrofon erişimi reddedildi.' : 'Microphone access denied.'}
+            {error === 'NotAllowedError'
+              ? (lang === 'tr' ? 'Mikrofon erişimi reddedildi.' : 'Microphone access denied.')
+              : (lang === 'tr' ? `Kayıt başlatılamadı (${error}).` : `Could not start recording (${error}).`)}
           </p>
         </div>
       )}
 
       {/* Start task button — shown before prep/recording begins */}
-      {phase !== 'done' && !isPrepping && !isRecording && (
+      {phase !== 'done' && phase !== 'listening' && !isPrepping && !isRecording && (
         <button
           onClick={startTask}
           className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-yellow text-cyber-yellow bg-cyber-yellow/10 font-mono text-sm font-bold uppercase tracking-wider hover:bg-cyber-yellow/20 transition-all"
@@ -454,6 +526,18 @@ export default function ExamSimulation({ onClose }: Props) {
                 {lang === 'tr' ? 'Kaydın' : 'Your recording'}
               </p>
               <audio src={audioUrl} controls className="w-full" style={{ colorScheme: 'inherit' }} />
+            </div>
+          )}
+
+          {task.promptNl && (
+            <div className="flex items-start gap-2 bg-cyber-card border border-cyber-border rounded-xl p-4">
+              <MessageSquare size={14} className="text-cyber-muted shrink-0 mt-0.5" />
+              <div>
+                <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest mb-1">
+                  {lang === 'tr' ? 'Karşı tarafın söylediği' : 'What the other person said'}
+                </p>
+                <p className="text-sm text-cyber-text/90 leading-relaxed">{task.promptNl}</p>
+              </div>
             </div>
           )}
 

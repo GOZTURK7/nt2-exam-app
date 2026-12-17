@@ -1,26 +1,47 @@
-// Shows how complete each B2 spreken set is (pictures now; audio will be added here too).
+// Shows how complete each B2 spreken set is: pictures, the other person's lines, and audio.
 // Usage: npm run content:check
-import { loadSets, existingAssets, assetName } from './media/sets.mjs';
+import { existsSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { loadSets, existingAssets, assetName, ROOT } from './media/sets.mjs';
 
-const assets = existingAssets();
+const images = existingAssets();
+const audioDir = path.join(ROOT, 'src/assets/audio');
+const audio = new Set(existsSync(audioDir) ? readdirSync(audioDir) : []);
+const { interlocutorLines } = await import(pathToFileURL(path.join(ROOT, 'src/data/b2-spreken-interlocutor.ts')).href);
 const sets = await loadSets();
 
-const row = (cols) => cols.map((c, i) => String(c).padEnd([18, 7, 9, 8, 10, 8][i])).join('');
-console.log(row(['Set', 'Görev', 'Resim', 'Yeni', 'Eski SVG', 'Eksik']));
-let total = { need: 0, gen: 0, svg: 0, missing: 0 };
+const W = [18, 6, 7, 6, 5, 7, 10, 10, 8];
+const row = (cols) => cols.map((c, i) => String(c).padEnd(W[i])).join('');
+console.log(row(['Set', 'Görev', 'Resim', 'Yeni', 'SVG', 'Eksik', 'Replik', 'Taslak', 'Ses']));
+const T = { tasks: 0, need: 0, gen: 0, svg: 0, missing: 0, lines: 0, needLines: 0, draft: 0, audio: 0, needAudio: 0 };
 for (const s of sets) {
-  let need = 0, gen = 0, svg = 0, missing = 0;
+  const c = { need: 0, gen: 0, svg: 0, missing: 0, lines: 0, needLines: 0, draft: 0, audio: 0, needAudio: 0 };
   for (const t of s.tasks) {
     t.imageLabels.forEach((_, i) => {
-      need++;
+      c.need++;
       const url = t.imageUrls[i];
-      if (assets.has(assetName(t.id, i))) gen++;
-      else if (url && !url.includes('picsum.photos')) svg++;
-      else missing++;
+      if (images.has(assetName(t.id, i))) c.gen++;
+      else if (url && !url.includes('picsum.photos')) c.svg++;
+      else c.missing++;
     });
+    const line = interlocutorLines[t.id];
+    if (t.deel !== 'Deel 3') {
+      c.needLines++;
+      if (line) c.lines++;
+    }
+    if (line?.status === 'draft') c.draft++;
+    // audio: instruction for every task + the line where there is one
+    c.needAudio += 1 + (line ? 1 : 0);
+    c.audio += (audio.has(`${t.id}_instr.mp3`) ? 1 : 0) + (line && audio.has(`${t.id}_prompt.mp3`) ? 1 : 0);
   }
-  console.log(row([s.key, s.tasks.length, need, gen, svg, missing]));
-  total.need += need; total.gen += gen; total.svg += svg; total.missing += missing;
+  console.log(row([s.key, s.tasks.length, c.need, c.gen, c.svg, c.missing, `${c.lines}/${c.needLines}`, c.draft, `${c.audio}/${c.needAudio}`]));
+  T.tasks += s.tasks.length;
+  for (const k of Object.keys(c)) T[k] += c[k];
 }
-console.log(row(['TOPLAM', '', total.need, total.gen, total.svg, total.missing]));
-console.log('\nYeni = üretilmiş resim (src/assets/sim) · Eski SVG = geçici çizim · Eksik = resim yok/stok foto');
+console.log(row(['TOPLAM', T.tasks, T.need, T.gen, T.svg, T.missing, `${T.lines}/${T.needLines}`, T.draft, `${T.audio}/${T.needAudio}`]));
+console.log(
+  '\nResim: Yeni = üretilmiş (src/assets/sim) · SVG = geçici çizim · Eksik = yok/stok foto' +
+    '\nReplik = karşı tarafın cümlesi (Deel 3 hariç) · Taslak = henüz onaylanmamış · Ses = üretilmiş/gereken mp3' +
+    '\n(Ses sütunu, repliği henüz yazılmamış görevlerde sadece görev metnini sayar.)',
+);

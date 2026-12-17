@@ -24,7 +24,8 @@ src/
     extracted-b2-spreken.ts ← B2 spreken: Word[] + Phrase[] (330 kelime)
     b2-spreken-sim.ts       ← Deneme setleri (Deneme 1, Deel 3 Oefening, Deneme 2)
     b2-spreken-exam-tasks.ts← Examen 2021–2025 görevleri
-    simMedia.ts             ← Üretilmiş resimleri dosya adından görevlere bağlar (withMedia)
+    simMedia.ts             ← Üretilmiş resim/sesleri dosya adından görevlere bağlar (withMedia)
+    b2-spreken-interlocutor.ts ← Karşı taraf replikleri (taskId → {text, voice, status: draft|approved})
     {level}-{skill}.ts      ← Yeni içerik dosyaları bu formatta eklenir
   hooks/           ← useAudioRecorder
   i18n/locales/    ← en.json, tr.json
@@ -33,6 +34,7 @@ src/
   store/           ← useProgressStore.ts
   types/           ← index.ts (tüm interface'ler)
   assets/sim/      ← Üretilmiş görev resimleri: {taskId}_{n}.webp
+  assets/audio/    ← Üretilmiş sesler: {taskId}_instr.mp3 (görev metni), {taskId}_prompt.mp3 (replik)
 scripts/           ← Tekrarlanan işler için script'ler (bkz. Medya Pipeline)
 content-pipeline/
   images/          ← Set başına resim prompt listesi (.md) + kod eşlemesi (.codes.json)
@@ -91,13 +93,15 @@ Yeni içerik eklemek için: `/add-content` slash command'ı kullan.
 
 ## Medya Pipeline (resim + ses)
 Kural: veri dosyaları elle düzenlenmez; medya dosya adıyla görevlere bağlanır.
-- `npm run content:check` → set başına resim durumu (sonra ses de eklenecek)
+- `npm run content:check` → set başına resim, replik (taslak/onaylı) ve ses durumu
 - `npm run images:prompts <set>` → `content-pipeline/images/<set>.md` (ChatGPT prompt listesi, kodlarıyla)
 - Kullanıcı resimleri `content-pipeline/inbox/<set>/<kod>.png` olarak kaydeder (kod örn. `05b` = 5. görev, 2. resim)
 - `npm run images:import <set>` → sharp ile 1200px webp'ye çevirip `src/assets/sim/{taskId}_{n}.webp` yazar
 - `src/data/simMedia.ts` bu dosyaları `import.meta.glob` ile bulur, picsum/SVG'nin yerine koyar
 - Set anahtarları: `deneme-1`, `deel-3-oefening`, `deneme-2`, `examen-2021` … `examen-2025`
-- Ses (planlı): `public`/assets altında `{taskId}_instr.mp3` + `{taskId}_prompt.mp3`; TTS sağlayıcısı script'te tek yerde değişir
+- `npm run audio:generate <set> [--force]` → edge-tts ile `src/assets/audio/` altına mp3 üretir. Sadece metni değişenleri yeniden üretir (`content-pipeline/audio/manifest.json`). Gerekli: `py -3 -m pip install --user edge-tts`
+- Sesler: görev metni `nl-NL-ColetteNeural`, replik `f`=Fenna / `m`=Maarten. Bir ses bir metinde takılırsa script yedek sese geçer (Maarten → `nl-BE-ArnaudNeural`) ve bunu raporlar. Sağlayıcı değişimi = `generate-audio.mjs` içinde `synthesize()` + `VOICES`
+- Simülasyon akışı (`ExamSimulation.tsx`): Başlat dokunuşu → `listening` (görev metni → replik, "Atla" butonu) → `preparing` → `recording` → `done` (replik yazılı gösterilir). Ses `beginTask()` ile dokunuş anında başlar (iOS şartı)
 
 ## Kararlar & Kontrol Noktaları
 Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
@@ -105,7 +109,8 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - **2026-12-17 — Resimler:** önce ChatGPT'de elle pilot (`deneme-2`, 16 resim). Stil tutarlıysa diğer setler; ürün aşamasında API ile toplu üretim düşünülebilir. Tek sabit stil prompt'u kullanılır (`scripts/media/export-image-prompts.mjs` → `STYLE`).
 - **2026-12-17 — Yazılı resimler (⚠):** tahta/afiş/rakam içeren resimlerde yapay zekâ yazıyı bozabilir. Pilotta denenecek; bozuksa yazı uygulamada resmin üstüne konacak.
 - **2026-12-17 — Ses:** ilk etapta kalite değil çalışırlık önemli → ücretsiz TTS (edge-tts, Azure ile aynı nl-NL sesler, hesap gerektirmez). Ürün aşamasında resmi Azure Speech veya ElevenLabs'e geçilecek; sağlayıcı tek script'te olduğu için geçiş kolay.
-- **2026-12-17 — Karşı taraf repliği ("U hoort eerst de collega…")** verilerde yok; ses üretiminden önce Claude taslak yazar, kullanıcı onaylar.
+- **2026-12-17 — Karşı taraf repliği ("U hoort eerst de collega…")** verilerde yok; Claude taslak yazar (`status: 'draft'`), kullanıcı onaylar (`'approved'`). Deel 3'te (sunum) replik yok, gerçek sınavdaki gibi sadece talimat.
+- **2026-12-17 — Ses pilotu:** `deneme-2` (13 görev metni + 12 replik, 2,2 MB). Tüm setler için tahmini ~16 MB; kabul edilebilir.
 - **2026-12-17 — Çalışma yöntemi:** tekrarlanan mekanik işler → `scripts/` + `npm run` komutları; muhakeme gerektiren iş akışları → skill (`.claude/commands` dokundukça `.claude/skills`'e taşınır); alt ajanlar yalnızca büyük bağımsız işlerde. Büyük işler ayrı dalda, Vercel preview ile telefonda test → main.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil.
 
@@ -115,9 +120,12 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Medya altyapısı: `simMedia.ts`, `content:check`, `images:prompts`, `images:import`
 - [ ] Resim pilotu: `deneme-2` (ChatGPT) → stil/yazı kararı
 - [ ] Kalan setlerin resimleri (toplam 141; 2025'teki geçici SVG'ler de değişecek)
-- [ ] Veri modeline karşı taraf repliği (`promptNl`) + ses alanları; replik taslakları (Claude) → onay
-- [ ] TTS script'i (edge-tts) + ses dosyaları; `content:check`'e ses sütunu
-- [ ] Simülasyon akışı: görev metni okunur → replik çalınır → hazırlık → kayıt (iOS: ses çalma + mikrofon ilk dokunuşta açılsın, `prepare()`)
+- [x] Veri modeline karşı taraf repliği (`promptNl`) + ses alanları (`withMedia` doldurur)
+- [x] TTS script'i (edge-tts, yedek ses, değişiklik takibi) + `content:check`'e replik/ses sütunları
+- [x] Simülasyon akışı: görev metni → replik → hazırlık → kayıt (`listening` fazı, "Atla")
+- [ ] Ses pilotu (`deneme-2`) telefonda test → kullanıcı replikleri onaylar
+- [ ] Kalan setlerin replikleri (72 görev) → onay → `audio:generate` (tüm setler)
+- [ ] (İsteğe bağlı) Kayıt başında bip sesi ("Begin na de pieptoon"); simülasyonda mikrofonu ilk dokunuşta açma (`prepare()`) — iPhone'da sorun çıkarsa
 
 ### FAZ 1 — Task Type Sistemi + Supabase Şeması
 T1-T10 task taxonomy, `ExamStructureTemplate` tipi, Supabase tabloları:

@@ -91,6 +91,10 @@ export interface ExamSimTask {
   prepSeconds: number;
   speakSeconds: number;
   modelAnswer: string;
+  // Filled in by withMedia() (src/data/simMedia.ts), never written in the data files:
+  promptNl?: string;        // what the other person says first ("U hoort eerst de collega")
+  audioInstrUrl?: string;   // instruction read aloud (generated TTS)
+  audioPromptUrl?: string;  // the other person's line (generated TTS)
 }
 
 export interface SimSet {
