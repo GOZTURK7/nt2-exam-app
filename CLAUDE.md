@@ -150,7 +150,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - [x] `examen-2025` (18/18 resim, 12 replik taslak, 25 ses; eski SVG'ler ve `public/sim` silindi) — canlıda
   - [x] `examen-2024` (21/21 resim, 12 replik taslak, 25 ses) — canlıda
   - [x] `examen-2023` (19/19 resim, 12 replik taslak, 25 ses) — canlıda
-  - [ ] `examen-2022` (replik + ses hazır, dal `content/examen-2022`; 24 resim bekleniyor) · [ ] `examen-2021` · [ ] `oefenexamen-1`
+  - [ ] `examen-2022` (replik + ses hazır, dal `content/examen-2022`; 24 resim bekleniyor) · [ ] `examen-2021` (replik + ses hazır, dal `content/examen-2021`; 24 resim bekleniyor) · [ ] `oefenexamen-1`
 - [x] Veri modeline karşı taraf repliği (`promptNl`) + ses alanları (`withMedia` doldurur)
 - [x] TTS script'i (edge-tts, yedek ses, değişiklik takibi) + `content:check`'e replik/ses sütunları
 - [x] Simülasyon akışı: görev metni → replik → hazırlık → kayıt (`listening` fazı, "Atla")

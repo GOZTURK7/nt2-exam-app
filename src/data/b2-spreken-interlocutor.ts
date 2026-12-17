@@ -318,4 +318,65 @@ export const interlocutorLines: Record<string, InterlocutorLine> = {
     voice: 'm',
     status: 'draft',
   },
+  // ─── Examen 2021 ───────────────────────────────────────────────────────────
+  exam_b2_2021_01: {
+    text: 'Hoi, met Daan. Ik zit net in de trein, maar ik kan wel even praten.',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2021_02: {
+    text: "Ik ben hier nieuw. Ik hoor collega's discussiëren over vaste locaties en rouleren. Wat vind jij daarvan?",
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2021_03: {
+    text: 'Goedemiddag, met Jansen. Ik hoor dat er een probleem is op uw kantoor. Vertelt u maar.',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2021_04: {
+    text: 'Goedemiddag, ik ben journalist van de regionale krant. Er is een voorstel om jongeren al vanaf vijftien jaar op een snorfiets te laten rijden. Wat vindt u daarvan?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2021_05: {
+    text: 'Je hebt toch een cursus over gezonde voeding gevolgd. Vertel eens wat je daar hebt geleerd.',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2021_06: {
+    text: 'Ik hoorde dat ze het kruispunt bij jou in de buurt hebben aangepakt. Wat is er allemaal veranderd?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2021_07: {
+    text: 'Goedemiddag buur, lekker bruin ben je geworden. Hoe was het in Spanje?',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2021_08: {
+    text: 'Goedemiddag. Ik vind deze tentoonstelling heel interessant, maar ik begrijp niet alles. Kunt u uitleggen hoe betalen door de jaren heen is veranderd?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2021_09: {
+    text: 'Ik zag je leerlingen net naar huis gaan. Vertel eens wat er gebeurd is.',
+    voice: 'm',
+    status: 'draft',
+  },
+  exam_b2_2021_10: {
+    text: 'Hé, je bent naar de kapper geweest, zie ik. Wat is er met je haar gebeurd?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2021_11: {
+    text: 'Ik ben hier nieuw en ik weet nog niet wat ik moet doen als een klant een klacht heeft. Kun jij me dat uitleggen?',
+    voice: 'f',
+    status: 'draft',
+  },
+  exam_b2_2021_12: {
+    text: 'Mijn supermarkt heeft weer een nieuwe spaaractie, ik spaar nu voor pannen. Ik ben benieuwd wat jij van die acties vindt.',
+    voice: 'm',
+    status: 'draft',
+  },
 };
