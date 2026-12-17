@@ -27,6 +27,7 @@ src/
     b2-spreken-exam-tasks.ts← Examen 2021–2025 görevleri
     simMedia.ts             ← Üretilmiş resim/sesleri dosya adından görevlere bağlar (withMedia)
     b2-spreken-interlocutor.ts ← Karşı taraf replikleri (taskId → {text, voice, status: draft|approved})
+    b2-spreken-scoring.ts   ← Görev başına puanlama bilgisi (taskId → şablon kort/P/A/M/lang + dil eylemi + öğeler, status: draft|approved); bkz. docs/spreken-rubric.md
     {level}-{skill}.ts      ← Yeni içerik dosyaları bu formatta eklenir
   hooks/           ← useAudioRecorder
   i18n/locales/    ← en.json, tr.json
@@ -188,7 +189,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 **0c — Spreken değerlendirmesi**
 - [x] Resmi beoordelingscriteria (DUO/CvTE) araştırması → rubrik dokümanı: `docs/spreken-rubric.md`
 - [x] Puan şablonu: 2025 resmî beoordelingsmodel, bütün setlerde aynı (kullanıcı kararı); kısa görev en çok 3, set en çok 132
-- [ ] Görev bilgisi (Deel 1: dil eylemi; Deel 2: tip P/A/M + dil eylemi + öğeler; Deel 3: üç öğe) — 91 görev için taslak (Claude) → onay (kullanıcı)
+- [ ] Görev bilgisi (Deel 1: dil eylemi; Deel 2: tip P/A/M + dil eylemi + öğeler; Deel 3: üç öğe) — 91 görev için taslak (Claude) → onay (kullanıcı). `src/data/b2-spreken-scoring.ts`, ilerleme `npm run content:check` → Puanlama sütunu. Taslak: Examen 2025 (13/91)
 - [ ] `uitspraak` nasıl ölçülür (sağlayıcı seçimine bağlı)
 - [x] Simülasyon kayıtlarını set+görev bazında kalıcı saklama (IndexedDB) — kullanıcı iPhone'da test etti, canlıda (2026-12-17)
 - [ ] Değerlendirme hattı: transkript + rubrik puanlama (sunucu fonksiyonu, sağlayıcı seçimi + maliyet kararı)
