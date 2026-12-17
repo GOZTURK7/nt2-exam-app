@@ -379,4 +379,65 @@ export const interlocutorLines: Record<string, InterlocutorLine> = {
     voice: 'm',
     status: 'draft',
   },
+  // ─── Oefenexamen 1 ─────────────────────────────────────────────────────────
+  sim_b2_d1_01: {
+    text: 'Hoi, met Sanne. Ik lig nog ziek op de bank, maar ik ben heel benieuwd naar het nieuwe kantoor. Hoe ziet het eruit?',
+    voice: 'f',
+    status: 'draft',
+  },
+  sim_b2_d1_02: {
+    text: 'Goedemorgen. Ik werk de hele dag achter mijn beeldscherm en mijn ogen zijn vaak erg moe. Wat kan ik daaraan doen?',
+    voice: 'm',
+    status: 'draft',
+  },
+  sim_b2_d1_03: {
+    text: 'Heb je gehoord dat we elkaars presentaties gaan beoordelen in plaats van een examen te doen? Wat vind jij daarvan?',
+    voice: 'f',
+    status: 'draft',
+  },
+  sim_b2_d1_04: {
+    text: 'Gemeente, afdeling Verkeer, goedemiddag. Met Peter de Vries, waarmee kan ik u helpen?',
+    voice: 'm',
+    status: 'draft',
+  },
+  sim_b2_d2_05: {
+    text: 'Ik heb gehoord over dat nieuwe carpoolprogramma, maar eerlijk gezegd rij ik liever alleen naar mijn werk.',
+    voice: 'f',
+    status: 'draft',
+  },
+  sim_b2_d2_06: {
+    text: 'Ik hoor dat er in jouw winkel een groot personeelstekort is. Ik wil graag weten hoe je dat gaat oplossen.',
+    voice: 'm',
+    status: 'draft',
+  },
+  sim_b2_d2_07: {
+    text: 'Hoi buur. Ik hoorde dat jij gezien hebt wat er met mijn fiets is gebeurd. Vertel eens.',
+    voice: 'm',
+    status: 'draft',
+  },
+  sim_b2_d2_08: {
+    text: 'Goedemiddag. Ik begrijp dat u een nieuw voorstel heeft voor het werkuitje van dit jaar. Ik ben benieuwd.',
+    voice: 'f',
+    status: 'draft',
+  },
+  sim_b2_d2_09: {
+    text: 'Goedemiddag. U heeft gisteren ons kantoor gecontroleerd. Ik ben benieuwd naar uw bevindingen.',
+    voice: 'm',
+    status: 'draft',
+  },
+  sim_b2_d2_10: {
+    text: 'Hallo, ik begin volgende week en ik heb een uitnodiging voor de introductiedag gekregen. Wat gaat er die dag allemaal gebeuren?',
+    voice: 'f',
+    status: 'draft',
+  },
+  sim_b2_d2_11: {
+    text: 'Goedemiddag, ik ben journalist van het buurtblad. De school hier in de wijk verkoopt geen ongezonde snacks meer in de kantine. Wat vindt u van dat besluit?',
+    voice: 'f',
+    status: 'draft',
+  },
+  sim_b2_d2_12: {
+    text: 'Welkom bij ons programma. In fabrieken nemen robots steeds meer werk over. Ik ben benieuwd wat u belangrijker vindt, efficiëntie of het behouden van banen.',
+    voice: 'm',
+    status: 'draft',
+  },
 };

@@ -150,13 +150,14 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - [x] `examen-2025` (18/18 resim, 12 replik taslak, 25 ses; eski SVG'ler ve `public/sim` silindi) — canlıda
   - [x] `examen-2024` (21/21 resim, 12 replik taslak, 25 ses) — canlıda
   - [x] `examen-2023` (19/19 resim, 12 replik taslak, 25 ses) — canlıda
-  - [ ] `examen-2022` (replik + ses hazır, dal `content/examen-2022`; 24 resim bekleniyor) · [ ] `examen-2021` (replik + ses hazır, dal `content/examen-2021`; 24 resim bekleniyor) · [ ] `oefenexamen-1`
+  - [ ] `examen-2022` (replik + ses hazır, dal `content/examen-2022`; 24 resim bekleniyor) · [ ] `examen-2021` (replik + ses hazır, dal `content/examen-2021`; 24 resim bekleniyor) · [ ] `oefenexamen-1` (replik + ses hazır, dal `content/oefenexamen-1`; 18 resim bekleniyor, picsum'ların yerine geçecek)
 - [x] Veri modeline karşı taraf repliği (`promptNl`) + ses alanları (`withMedia` doldurur)
 - [x] TTS script'i (edge-tts, yedek ses, değişiklik takibi) + `content:check`'e replik/ses sütunları
 - [x] Simülasyon akışı: görev metni → replik → hazırlık → kayıt (`listening` fazı, "Atla")
 - [x] `oefenexamen-2` canlıda telefonda test (resim + ses) → çalışıyor
 - [x] `oefenexamen-2` replikleri onaylandı (kullanıcı canlıda dinledi, sorun görmedi; pratikte tuhaf gelen olursa düzeltilir)
-- [ ] Kalan setlerin replikleri (6 set × 12 = 72 görev) → onay → `audio:generate` (set set, resimlerle paralel)
+- [x] Kalan setlerin replikleri + sesleri (72 görev, 150 mp3) — hepsi taslak; kullanıcı canlıda dinleyerek onaylar. Maarten'in takıldığı cümleler önceden test edilip yeniden yazıldı, yedek sese düşen yok
+- [ ] Kalan setlerin repliklerinin onayı (canlıda dinleyerek)
 - [ ] (İsteğe bağlı) Kayıt başında bip sesi ("Begin na de pieptoon"); simülasyonda mikrofonu ilk dokunuşta açma (`prepare()`) — iPhone'da sorun çıkarsa
 
 **0c — Spreken değerlendirmesi**
