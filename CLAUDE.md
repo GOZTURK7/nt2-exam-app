@@ -239,7 +239,11 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [ ] Birebir yazıya dökme testi: bilerek hatalı 3–4 kayıtta Azure hataları koruyor mu
 - [ ] Değerlendirme hattı: sunucu fonksiyonu (`api/`), erişim kodu kontrolü, yazıya dökme + telaffuz + rubrik puanlama
   - [x] Adım 1 kodu (2026-12-19, dal `eval-pipeline`): `/api/transcribe` + kayıt sonrası "Yazıya dök (test)" paneli. Bilgisayarda sahte isteklerle denendi (kodsuz/yanlış kod 401, format/süre/boyut reddi, Azure hatası takılmadan döner)
-  - [ ] Adım 1 preview testi (kullanıcı, telefonda): kısa görev + 2 dk Deel 3 (Azure'un ilk dakikadan sonrasını değerlendirip değerlendirmediği)
+  - [x] Adım 1 preview testi (kullanıcı, iPhone, 2026-12-19): Examen 2025 #1 (20 sn) + #13 (120 sn) çalıştı.
+    - 2 dakikanın tamamı yazıya döküldü (187 kelime); "sadece ilk dakika" sorunu bizde yok.
+    - Dilbilgisi hataları ve yeniden başlamalar metinde korunuyor ("het stoelen", "mijn ideen", "De het verschil").
+    - Açık: "eh"ler metinde hiç yok (Azure büyük olasılıkla siliyor; kullanıcıya soruldu). Sayılar rakama çevriliyor ("40%").
+    - Kelime puanı 1–2 olan kelimeler ("de 1", "maar 2") genelde yanlış duyulmuş/yutulmuş kelime: referans metin yok, Azure duyduğunu sandığı kelimeyi puanlıyor. Puanlamada tek kelime puanı değil ortalamalar kullanılır.
   - [ ] Adım 2: Claude rubrik puanlaması (`max_tokens` sınırlı)
 - [ ] Model kalibrasyonu: aynı kayıtlar Opus / Sonnet / Haiku → kullanıcının değerlendirmesiyle karşılaştırma
 - [ ] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı
