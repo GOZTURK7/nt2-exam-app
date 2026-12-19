@@ -182,6 +182,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - **Kişiye özel erişim kodu** (`EVAL_ACCESS_CODES` = `isim:kod,isim:kod`, kod = `[guid]::NewGuid().ToString('N')`): kodu sızan tek kişi iptal edilir.
   - Kod başına günlük sınır şimdilik yok (depolama hesabı ister, para tavanı zaten sabit); bir kod sızarsa eklenir.
   - İsteğe bağlı: Azure'da 1 €'luk bütçe uyarısı.
+  - Kurulum (2026-12-19): Claude Console'da 5 $ kredi, otomatik yükleme kapalı, organizasyon + `nt2-exam-app` çalışma alanı aylık sınırı 5 $. Kredi eklenirse aylık sınır da yükseltilmeli. API anahtarı `nt2-exam-app-vercel` yalnızca bu çalışma alanında çalışıyor. **Son kullanma tarihi 2027-03-19:** öncesinde yeni anahtar oluşturulup Vercel'de değiştirilir, yoksa değerlendirme durur.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
@@ -223,7 +224,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] `uitspraak` nasıl ölçülür → Azure telaffuz değerlendirmesi (nl-NL, referans metinsiz; doğruluk + akıcılık → 0–3 eşlemesi kalibrasyonla)
 - [x] Simülasyon kayıtlarını set+görev bazında kalıcı saklama (IndexedDB) — kullanıcı iPhone'da test etti, canlıda (2026-12-17)
 - [x] Sağlayıcı + maliyet kararı: Azure Speech (F0) + Claude (ön ödemeli kredi, otomatik yükleme kapalı) + erişim kodu (2026-12-17)
-- [ ] Kullanıcı: Azure Speech kaynağı (F0) + Claude API anahtarı → Vercel ortam değişkenleri (`ANTHROPIC_API_KEY`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, `EVAL_ACCESS_CODES`)
+- [ ] Kullanıcı: Azure Speech kaynağı (F0) + Claude API anahtarı → Vercel ortam değişkenleri (Production + Preview, tür **Secret**; Vercel'deki eski adıyla "Sensitive") — `ANTHROPIC_API_KEY` ✅ (2026-12-19), `EVAL_ACCESS_CODES`, `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` (Config)
 - [ ] Birebir yazıya dökme testi: bilerek hatalı 3–4 kayıtta Azure hataları koruyor mu
 - [ ] Değerlendirme hattı: sunucu fonksiyonu (`api/`), erişim kodu kontrolü, yazıya dökme + telaffuz + rubrik puanlama
 - [ ] Model kalibrasyonu: aynı kayıtlar Opus / Sonnet / Haiku → kullanıcının değerlendirmesiyle karşılaştırma
