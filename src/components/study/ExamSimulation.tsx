@@ -9,6 +9,7 @@ import { b2SprekenSets } from '../../data/b2-spreken-sets';
 import { withMedia } from '../../data/simMedia';
 import { useAudioRecorder } from '../../hooks/useAudioRecorder';
 import TaskTable from './TaskTable';
+import TranscribePanel from './TranscribePanel';
 import { useProgressStore } from '../../store/useProgressStore';
 import { saveSimRecording, listSimRecordings } from '../../services/simRecordingService';
 import type { LucideIcon } from 'lucide-react';
@@ -56,6 +57,7 @@ export default function ExamSimulation({ onClose }: Props) {
   const [zoomUrl,    setZoomUrl]    = useState<string | null>(null);
   const [saveState,  setSaveState]  = useState<SaveState>('idle');
   const [savedRecs,  setSavedRecs]  = useState<Record<string, SimRecording[]>>({});
+  const [lastRec,    setLastRec]    = useState<SimRecording | null>(null);
   const saveTokenRef = useRef(0);
 
   const rafRef       = useRef<number>(0);
@@ -132,12 +134,22 @@ export default function ExamSimulation({ onClose }: Props) {
     stop()
       .then((res) => {
         if (!res || res.blob.size === 0 || !taskId || !key) return settle('idle');
-        return saveSimRecording(key, taskId, res.blob, res.durationMs).then(() => settle('saved'));
+        return saveSimRecording(key, taskId, res.blob, res.durationMs).then((rec) => {
+          if (saveTokenRef.current === token) setLastRec(rec);
+          settle('saved');
+        });
       })
       .catch((e) => {
         console.error('[ExamSimulation] saving the recording failed', e);
         settle('error');
       });
+  };
+
+  // Forgets the last answer; a save still running for it no longer updates the screen.
+  const clearSave = () => {
+    saveTokenRef.current++;
+    setSaveState('idle');
+    setLastRec(null);
   };
 
   // Saved recordings of the chosen set, for the task list on the intro screen
@@ -216,7 +228,7 @@ export default function ExamSimulation({ onClose }: Props) {
     cancelAnimationFrame(rafRef.current);
     reset();
     setShowModel(false);
-    setSaveState('idle');
+    clearSave();
     if (task.prepSeconds > 0 || task.audioInstrUrl) {
       beginTask(task);
     } else {
@@ -238,7 +250,7 @@ export default function ExamSimulation({ onClose }: Props) {
     cancelAnimationFrame(rafRef.current);
     reset();
     setShowModel(false);
-    setSaveState('idle');
+    clearSave();
     const next = taskIdx + 1;
     if (next >= total) {
       saveProgress(total);
@@ -328,8 +340,8 @@ export default function ExamSimulation({ onClose }: Props) {
         deelCounts={deelCounts}
         recordings={savedRecs}
         onBack={() => { setPhase('year-select'); setTasks([]); setSavedRecs({}); }}
-        onStart={(fromIdx) => { setSaveState('idle'); setTaskIdx(fromIdx); saveProgress(fromIdx); beginTask(tasks[fromIdx]); }}
-        onRestart={() => { setSaveState('idle'); saveProgress(0); setTaskIdx(0); beginTask(tasks[0]); }}
+        onStart={(fromIdx) => { clearSave(); setTaskIdx(fromIdx); saveProgress(fromIdx); beginTask(tasks[fromIdx]); }}
+        onRestart={() => { clearSave(); saveProgress(0); setTaskIdx(0); beginTask(tasks[0]); }}
       />
     );
   }
@@ -595,6 +607,8 @@ export default function ExamSimulation({ onClose }: Props) {
               )}
             </div>
           )}
+
+          {lastRec && lastRec.taskId === task.id && <TranscribePanel recording={lastRec} lang={lang} />}
 
           {task.promptNl && (
             <div className="flex items-start gap-2 bg-cyber-card border border-cyber-border rounded-xl p-4">

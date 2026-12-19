@@ -31,12 +31,13 @@ src/
     {level}-{skill}.ts      ← Yeni içerik dosyaları bu formatta eklenir
   hooks/           ← useAudioRecorder
   i18n/locales/    ← en.json, tr.json
-  lib/             ← tokens.ts (renk sabitleri)
-  services/        ← audioService.ts (IndexedDB)
+  lib/             ← tokens.ts (renk sabitleri), wav.ts (kaydı 16 kHz mono WAV'a çevirir)
+  services/        ← audioService.ts (IndexedDB), simRecordingService.ts, evalService.ts (değerlendirme istemcisi)
   store/           ← useProgressStore.ts
   types/           ← index.ts (tüm interface'ler)
   assets/sim/      ← Üretilmiş görev resimleri: {taskId}_{n}.webp
   assets/audio/    ← Üretilmiş sesler: {taskId}_instr.mp3 (görev metni), {taskId}_prompt.mp3 (replik)
+api/               ← Vercel sunucu fonksiyonları (anahtarlar yalnızca burada, ortam değişkeninden): transcribe.ts. Kendi tsconfig.json'u var (NodeNext)
 docs/              ← Tasarım dokümanları (spreken-rubric.md: değerlendirme rubriği, kaynaklarıyla)
 scripts/           ← Tekrarlanan işler için script'ler (bkz. Medya Pipeline)
 content-pipeline/
@@ -97,6 +98,13 @@ Yeni içerik eklemek için: `/add-content` slash command'ı kullan.
   - Görev başına son 3 kayıt tutulur (`KEEP_PER_TASK`). Set değerlendirmesi her görevin en son kaydını kullanır: `latestSimRecordings(setKey)`.
   - `useAudioRecorder().stop()` kayıt bitince `{ blob, durationMs }` döndürür. `reset()` süren bir kaydı durdurup atar (geri tuşu mikrofonu kapatır, yarım kayıt yazılmaz).
   - Risk: iPhone Safari, siteye 7 gün girilmezse bu verileri silebilir (ana ekrana eklenmiş uygulamada silmez). Kalıcı çözüm FAZ 2'deki Supabase eşitlemesi.
+- **Değerlendirme hattı (FAZ 0c):**
+  - `POST /api/transcribe` (`api/transcribe.ts`): kontrol sırası erişim kodu (`x-access-code` başlığı, sabit süreli karşılaştırma) → Azure ayarı var mı → boyut (≤ 4,2 MB) → WAV formatı (16 kHz, mono, 16 bit) → süre (1–130 sn). Hepsi geçerse Azure Speech SDK sürekli tanıma (nl-NL, kelime zaman damgaları, referans metinsiz telaffuz değerlendirmesi). Log'a yalnızca kod sahibinin adı + süre yazılır.
+  - Neden SDK: Azure'un kısa ses REST API'si telaffuz değerlendirmesini en çok 30 sn için yapıyor; Deel 3 120 sn. Fonksiyon süresi `vercel.json` → `functions` → 300 sn (Hobby üst sınırı).
+  - İstemci: `evalService.transcribeRecording(rec)`. Kayıt tarayıcıda WAV'a çevrilir (`lib/wav.ts`; 2 dk ≈ 3,8 MB, Vercel'in 4,5 MB sınırının altında). Sonuç cihazda kayıt başına saklanır (IndexedDB `nt2-eval` → `transcripts`); sonucu olan kayıt bir daha gönderilmez, süren istek tekrar başlatılmaz, otomatik tekrar deneme yok.
+  - Erişim kodu cihazda `localStorage` `nt2-eval-code`. Girmenin iki yolu: paneldeki gizli alan ya da kişiye özel link `https://nt2-exam-app.vercel.app/#kod=…` (# sonrası sunucuya gitmez; uygulama kodu kaydedip adres çubuğundan siler).
+  - Build: `tsc -p api --noEmit` (sunucu tipleri) + `scripts/check-dist-secrets.mjs` (`dist/` içinde `sk-ant-` ya da ortamdaki anahtar/kod değerleri varsa build durur; değerleri yazdırmaz).
+  - Bilgisayarda Azure'a gerçek istek atılmaz (anahtar yok); kontroller sahte istekle denenir, gerçek test Vercel preview'da.
 - **Zustand persist:** `useProgressStore` localStorage'a yazar
 
 ## Medya Pipeline (resim + ses)
@@ -230,6 +238,9 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Kullanıcı: Azure Speech kaynağı (F0) + Claude API anahtarı → Vercel ortam değişkenleri (4/4 eklendi, 2026-12-19; hesaplarda 2FA açık: Google, Microsoft, Vercel) (Production + Preview, tür **Secret**; Vercel'deki eski adıyla "Sensitive") — `ANTHROPIC_API_KEY` ✅, `EVAL_ACCESS_CODES` ✅ (`gokhan:`; 2026-12-19), `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` = `northeurope` (Config)
 - [ ] Birebir yazıya dökme testi: bilerek hatalı 3–4 kayıtta Azure hataları koruyor mu
 - [ ] Değerlendirme hattı: sunucu fonksiyonu (`api/`), erişim kodu kontrolü, yazıya dökme + telaffuz + rubrik puanlama
+  - [x] Adım 1 kodu (2026-12-19, dal `eval-pipeline`): `/api/transcribe` + kayıt sonrası "Yazıya dök (test)" paneli. Bilgisayarda sahte isteklerle denendi (kodsuz/yanlış kod 401, format/süre/boyut reddi, Azure hatası takılmadan döner)
+  - [ ] Adım 1 preview testi (kullanıcı, telefonda): kısa görev + 2 dk Deel 3 (Azure'un ilk dakikadan sonrasını değerlendirip değerlendirmediği)
+  - [ ] Adım 2: Claude rubrik puanlaması (`max_tokens` sınırlı)
 - [ ] Model kalibrasyonu: aynı kayıtlar Opus / Sonnet / Haiku → kullanıcının değerlendirmesiyle karşılaştırma
 - [ ] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı
 - [ ] Sonuç geçmişi + gelişim görünümü
