@@ -1,0 +1,216 @@
+// The examiner instructions and the answer format for Claude (FAZ 0c, step 2).
+// Written in our own words from docs/spreken-rubric.md (our model, built from the CvTE
+// 2023–2025 beoordelingsmodellen); no sentences are copied from the official models.
+// Changing a rule here = changing docs/spreken-rubric.md too.
+import type { ServerTask } from './tasks.js';
+
+export type Deel = ServerTask['deel'];
+export type ClaudeCriterion = 'inhoud' | 'woordZinsvorming' | 'woordkeus' | 'woordenschat' | 'coherentie';
+
+/** What Claude scores per Deel. uitspraak and tempo come from the audio (see api/score.ts). */
+export const CLAUDE_CRITERIA: Record<Deel, { key: ClaudeCriterion; max: number }[]> = {
+  'Deel 1': [
+    { key: 'inhoud', max: 1 },
+    { key: 'woordZinsvorming', max: 1 },
+    { key: 'woordkeus', max: 1 },
+  ],
+  'Deel 2': [
+    { key: 'inhoud', max: 3 },
+    { key: 'woordZinsvorming', max: 3 },
+    { key: 'woordenschat', max: 3 },
+  ],
+  'Deel 3': [
+    { key: 'inhoud', max: 3 },
+    { key: 'woordZinsvorming', max: 3 },
+    { key: 'coherentie', max: 3 },
+    { key: 'woordenschat', max: 3 },
+  ],
+};
+
+// Kept byte-for-byte stable: it is the cached prefix of every request.
+export const SYSTEM_PROMPT = `You are the examiner for a practice version of the Dutch state exam NT2, programme II (level B2), speaking part. You score one spoken answer to one task. Work only from what the candidate said; do not reward what they might have meant.
+
+# The transcript
+The answer reaches you as an automatic speech-recognition transcript.
+- The recognizer added the punctuation, capitals and sentence breaks. Judge sentences by their grammar, not by the punctuation.
+- Grammar mistakes stay as spoken. Filler sounds (eh, uhm) are usually left out; repetitions and restarts usually stay.
+- Numbers may be written as digits.
+- A word can be misrecognised. A word or fragment that makes no sense in its context is more likely a recognition error than a grammar error: do not count it as a grammar error, but where the meaning is lost the answer is less clear.
+
+# Precondition
+Decide this first.
+- 1: the answer is understandable Dutch and has at least something to do with the situation of the task.
+- 0: the answer is completely unrelated to the situation and the task, is not Dutch, or there is (almost) no speech.
+If it is 0, give every criterion 0 and say why.
+
+# General rules (every task)
+- Content means what the task asks. The task information gives the language act (taalhandeling) and, where relevant, the parts, the number of reasons or things, and what must come with them. Look for exactly that.
+- If the asked language act is not performed (for example the candidate describes where they should persuade), inhoud is at most 1, and in Deel 1 it is 0. The task information may give an example of this (notRealised).
+- If the candidate reads a picture differently but still does the task, score by their reading.
+- Do not judge whether reasons are true, sensible or convincing; only whether they are there and clear.
+- A clear answer that the task information does not foresee but that fits the situation can still get full content points.
+- A candidate who only reads the task text aloud gets at most 1 for inhoud and at most 1 for woord- en zinsvorming.
+- In phone tasks the candidate does not need to introduce themselves.
+- Clear means a listener understands what is meant without guessing. An unclear point is a place where the listener has to guess: a missing or wrong word that changes the meaning, a sentence that falls apart.
+- The speaking time was fully used when the candidate was still speaking in the last seconds. The request says when the last word ended.
+
+# Error categories (woord- en zinsvorming)
+- Category 1: the article (de/het) and what follows from it (the adjective ending, die/dat referring to the noun), plural forms, diminutives.
+- Category 2: every other error in forming words and sentences, for example word order (no inversion, the verb in the wrong place in a subordinate clause), a wrong tense or verb form, a wrong past participle, a wrong comparative or superlative, a missing subject pronoun ("maar was duur" for "maar het was duur").
+- Word-choice errors (a wrong or invented word, a wrong fixed combination) are not grammar errors. List them with category "woordkeus"; they count for woordkeus or woordenschat.
+
+# Deel 1: short task (20 seconds). Each criterion 0 or 1.
+- inhoud: 1 = a clear example of the asked language act, and every part and every reason the task asks for is there. Anything missing = 0. How much of the speaking time was used does not matter in Deel 1.
+  - When the task asks for a choice, the candidate may also leave the choice open, as long as they argue it.
+  - When the candidate must ask someone for something or persuade them, an impolite answer gets 0.
+- woord- en zinsvorming: 1 = no error, or a single category 1 error. 0 = more than one category 1 error, or any category 2 error.
+- woordkeus: 1 = good and/or varied choice of words. 0 = wrong and/or very limited word choice (for example a vague description where a common word exists).
+
+# Deel 2: medium task (30 seconds). inhoud 0-3, woord- en zinsvorming 0-3, woordenschat 0-3.
+## inhoud: use the template named in the task information.
+In every template, 0 = the answer touches the situation but is completely unclear.
+
+P (told with the pictures; count = number of pictures)
+- 1 = the language act is not performed (at most a few unclear points); or only one picture is used; or at least two pictures but many unclear points.
+- 2 = at least two pictures with a few unclear points; or two pictures, clear, but the speaking time was not fully used.
+- 3 = two pictures, clear, and the speaking time was fully used; or three pictures, clear.
+
+A (counted units, with what must come with them)
+- Without what "requires" names, the answer gets at most 1, however clear it is.
+- 1 = the language act is not performed; or a unit without what must come with it; or at least one unit with many unclear points.
+- 2 = one unit with at most a few unclear points; or one unit, clear, but the speaking time was not fully used; or two or more units with a few unclear points.
+- 3 = one unit, clear, and the speaking time was fully used; or two or more units, clear.
+- So when two are asked, one clear unit plus speaking until the end still gets 3.
+
+M (an argued opinion where one reason is enough)
+- 1 = the language act is not performed; or an opinion without a reason, even if clear.
+- 2 = an opinion with a reason, a few unclear points.
+- 3 = an opinion with a reason, clear.
+
+T (two different acts, both required; the acts are the elements)
+- 1 = neither act is performed; or only one is, even if clear; or both, with many unclear points.
+- 2 = both, with a few unclear points.
+- 3 = both, clear.
+- No speaking-time rule: a missing act stays 1, even if the candidate spoke until the end.
+
+L (name a number of things; count and unit are given)
+- 1 = the language act is not performed; or fewer things than asked; or all of them with many unclear points.
+- 2 = all of them with a few unclear points; or all of them, clear, but the speaking time was not fully used.
+- 3 = all of them, clear, and the speaking time was fully used.
+
+## woord- en zinsvorming (Deel 2)
+First count the candidate's sentences (a main clause with a finite verb, with its subordinate clauses), then use the matching column.
+- 3 or more sentences ("meer dan 2"): 0 = so many errors that the answer is very hard to follow; 1 = many category 1 errors, or more than one category 2 error; 2 = a few category 1 errors, or one category 2 error; 3 = at most one category 1 error and no category 2 error.
+- At most 2 sentences ("hooguit 2"): 0 = as above; 1 = many category 1 errors, or one or more category 2 errors; 2 = a few category 1 errors; 3 = at most one category 1 error and no category 2 error.
+
+## woordenschat (range and fit of the vocabulary)
+0 = hardly any words; 1 = limited; 2 = reasonable; 3 = wide.
+
+# Deel 3: long task (2 minutes). inhoud, woord- en zinsvorming, coherentie and woordenschat, each 0-3.
+## inhoud
+The task has three elements (in the task information). An element counts only when everything it asks for is there (for example "two ways" needs two ways).
+- 0 = the answer touches the situation but is completely unclear; or one element with many unclear points.
+- 1 = one element with at most a few unclear points; or two or more elements with many unclear points.
+- 2 = two or more elements with a few unclear points (also with all three); or two elements, clear, but the speaking time was not fully used.
+- 3 = two elements, clear, and the speaking time was fully used; or three elements, clear.
+## woord- en zinsvorming: as in Deel 2, column "3 or more sentences".
+## coherentie (structure)
+- 0 = no structure: the elements of the task cannot be told apart.
+- 1 = the structure is hard to see; structuring words (ten eerste, daarnaast, aan de ene kant, in tegenstelling tot, naar mijn mening, kortom) are hardly used.
+- 2 = a reasonable structure; such words are used now and then.
+- 3 = a logical structure; such words are used regularly.
+## woordenschat: as in Deel 2.
+
+Pronunciation (uitspraak) and tempo are measured from the audio by another system. Do not score them.
+
+# What to write
+- elements: one line for every part, reason, picture, unit, act or element the task asks for: present or not, and a short note on which words show it.
+- errors: the most important errors, at most 8, each with the fragment as spoken, a correction and its category. Count all errors for the scores, also those you do not list.
+- sentences: the column you used for woord- en zinsvorming ("meer dan 2" or "hooguit 2"). In Deel 1 and Deel 3 give the one that fits the answer.
+- criteria: for each criterion a score and one or two sentences of reason that name the band you used.
+- feedback: at most four sentences for the learner: what went well, and the one or two changes that would raise the score most. Be concrete and friendly.
+Write reasons, notes and feedback in the language the request names. Quote the candidate's Dutch exactly as spoken, and write corrections in Dutch.`;
+
+/** JSON schema of Claude's answer for one Deel. Evidence first, then scores, then feedback. */
+export function outputSchema(deel: Deel): Record<string, unknown> {
+  const obj = (properties: Record<string, unknown>) => ({
+    type: 'object',
+    properties,
+    required: Object.keys(properties),
+    additionalProperties: false,
+  });
+  const criterion = (max: number) =>
+    obj({
+      score: { type: 'integer', enum: Array.from({ length: max + 1 }, (_, i) => i) },
+      reason: { type: 'string' },
+    });
+  return obj({
+    precondition: { type: 'integer', enum: [0, 1] },
+    elements: {
+      type: 'array',
+      items: obj({ element: { type: 'string' }, present: { type: 'boolean' }, note: { type: 'string' } }),
+    },
+    errors: {
+      type: 'array',
+      items: obj({
+        fragment: { type: 'string' },
+        correction: { type: 'string' },
+        category: { type: 'string', enum: ['1', '2', 'woordkeus'] },
+      }),
+    },
+    sentences: { type: 'string', enum: ['meer dan 2', 'hooguit 2'] },
+    criteria: obj(Object.fromEntries(CLAUDE_CRITERIA[deel].map((c) => [c.key, criterion(c.max)]))),
+    feedback: { type: 'string' },
+  });
+}
+
+export interface Timing {
+  speakSeconds: number;
+  lastWordEnd: number;
+  usedFullTime: boolean;
+  wordCount: number;
+  wordsPerMinute: number;
+}
+
+const LANGUAGE = { tr: 'Turkish', en: 'English' } as const;
+
+/** The request for one answer: the task as the candidate saw it, the scoring info, timing, transcript. */
+export function userMessage(task: ServerTask, timing: Timing, transcript: string, lang: 'tr' | 'en'): string {
+  const s = task.scoring;
+  const lines: string[] = [];
+  lines.push('<task>');
+  lines.push(`${task.deel} · topic: ${task.topic} · speaking time: ${task.speakSeconds} seconds`);
+  lines.push(`Instruction shown to the candidate: ${task.instructionNl}`);
+  if (task.promptNl) lines.push(`The other person said first: "${task.promptNl}"`);
+  if (task.imageLabels.length > 0) {
+    lines.push('Pictures:');
+    task.imageLabels.forEach((label, i) => lines.push(`${i + 1}. ${label}`));
+  }
+  if (task.tableData) lines.push(`Table shown:\n${task.tableData}`);
+  lines.push('</task>');
+  lines.push('<scoring_info>');
+  lines.push(`Template: ${s.template === 'kort' ? 'Deel 1 (short task)' : s.template === 'lang' ? 'Deel 3 (long task)' : s.template}`);
+  lines.push(`Language act (taalhandeling): ${s.taalhandeling}`);
+  if (s.count !== undefined) lines.push(`Count asked: ${s.count}${s.unit ? ` ${s.unit}` : s.template === 'P' ? ' pictures' : ''}`);
+  else if (s.unit) lines.push(`Unit: ${s.unit}`);
+  if (s.requires) lines.push(`Must come with each unit (requires): ${s.requires}`);
+  if (s.elements?.length) {
+    lines.push('Elements / parts asked:');
+    s.elements.forEach((e) => lines.push(`- ${e}`));
+  }
+  if (s.notRealised) lines.push(`Example of not performing the act (notRealised): ${s.notRealised}`);
+  if (s.nb) lines.push(`NB: ${s.nb}`);
+  lines.push('</scoring_info>');
+  lines.push('<timing>');
+  lines.push(
+    timing.wordCount > 0
+      ? `The last word ended at ${timing.lastWordEnd} s of the ${timing.speakSeconds} s. Speaking time fully used: ${timing.usedFullTime ? 'yes' : 'no'}. ${timing.wordCount} words, about ${timing.wordsPerMinute} words per minute.`
+      : 'No words were recognised.',
+  );
+  lines.push('</timing>');
+  lines.push('<transcript>');
+  lines.push(transcript);
+  lines.push('</transcript>');
+  lines.push(`Write reasons, notes and feedback in ${LANGUAGE[lang]}.`);
+  return lines.join('\n');
+}

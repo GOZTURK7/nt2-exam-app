@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertCircle, FileText, KeyRound, Loader2 } from 'lucide-react';
 import type { SimRecording } from '../../types';
+import ScorePanel from './ScorePanel';
 import {
   EvalError,
   cachedTranscript,
@@ -17,7 +18,7 @@ import {
 
 type Lang = 'tr' | 'en';
 
-const ERROR_TEXT: Record<EvalErrorCode, Record<Lang, string>> = {
+const ERROR_TEXT: Partial<Record<EvalErrorCode, Record<Lang, string>>> = {
   'no-code':        { tr: 'Önce erişim kodunu gir.', en: 'Enter your access code first.' },
   'bad-code':       { tr: 'Erişim kodu geçersiz.', en: 'The access code is not valid.' },
   'not-configured': { tr: 'Sunucu ayarı eksik (Vercel ortam değişkenleri).', en: 'Server settings are missing (Vercel environment variables).' },
@@ -149,7 +150,7 @@ export default function TranscribePanel({ recording, lang }: { recording: SimRec
         <div className="flex items-start gap-1.5 text-cyber-orange">
           <AlertCircle size={12} className="shrink-0 mt-0.5" />
           <div>
-            <p className="font-mono text-[10px]">{ERROR_TEXT[error.code][lang]}</p>
+            <p className="font-mono text-[10px]">{ERROR_TEXT[error.code]?.[lang] ?? ERROR_TEXT.server![lang]}</p>
             {error.message !== error.code && (
               <p className="font-mono text-[8px] text-cyber-muted break-all mt-0.5">{error.message}</p>
             )}
@@ -188,9 +189,10 @@ export default function TranscribePanel({ recording, lang }: { recording: SimRec
           )}
           <p className="font-mono text-[8px] text-cyber-muted leading-relaxed">
             {lang === 'tr'
-              ? 'Azure ham puanları (0–100). Sınav puanı değil; rubrik puanlaması sonraki adımda.'
-              : 'Raw Azure scores (0–100). Not an exam score; rubric scoring comes next.'}
+              ? 'Azure ham puanları (0–100), sınav puanı değil. Sınav ölçütlerine çevrilmiş hâli aşağıda.'
+              : 'Raw Azure scores (0–100), not an exam score. The exam criteria are below.'}
           </p>
+          <ScorePanel recording={recording} transcript={result} lang={lang} />
         </div>
       )}
     </div>

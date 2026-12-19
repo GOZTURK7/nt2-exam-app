@@ -1,12 +1,13 @@
 import type { SimRecording } from '../types';
 import { toWav16kMono } from '../lib/wav';
 
-// Evaluation of simulation recordings (FAZ 0c). Step 1: verbatim transcript + Azure
-// pronunciation scores, through /api/transcribe.
+// Evaluation of simulation recordings (FAZ 0c).
+// Step 1: verbatim transcript + Azure pronunciation scores, through /api/transcribe.
+// Step 2: rubric score of that transcript by Claude, through /api/score.
 //
 // Cost rules (CLAUDE.md, 2026-12-19): a recording is sent at most once. The result is kept
-// on the device per recording, a second tap while a request runs joins that request, and
-// nothing is retried automatically.
+// on the device per recording (a score per recording and model), a second tap while a
+// request runs joins that request, and nothing is retried automatically.
 
 export interface TranscriptWord {
   w: string;
@@ -29,9 +30,44 @@ export interface TranscriptResult {
   service: string;
 }
 
+/** Which Claude model scores (calibration compares the three). */
+export type ScoreModel = 'opus' | 'sonnet' | 'haiku';
+export const SCORE_MODELS: ScoreModel[] = ['opus', 'sonnet', 'haiku'];
+
+export interface ScoreCriterion {
+  key: 'inhoud' | 'woordZinsvorming' | 'woordkeus' | 'woordenschat' | 'coherentie' | 'uitspraak' | 'tempo';
+  score: number | null; // null = not assessed
+  max: number;
+  reason: string;
+  source: 'claude' | 'azure' | 'timing';
+  provisional?: boolean;
+}
+
+export interface ScoreResult {
+  taskId: string;
+  deel: 'Deel 1' | 'Deel 2' | 'Deel 3';
+  template: string;
+  model: ScoreModel;
+  lang: 'tr' | 'en';
+  precondition: 0 | 1;
+  criteria: ScoreCriterion[];
+  total: number;
+  max: number;
+  elements: { element: string; present: boolean; note: string }[];
+  errors: { fragment: string; correction: string; category: '1' | '2' | 'woordkeus' }[];
+  sentences: string | null;
+  feedback: string;
+  timing: { speakSeconds: number; lastWordEnd: number; usedFullTime: boolean; wordCount: number; wordsPerMinute: number };
+  scoringApproved: boolean;
+  servedBy: string | null;
+  usage: { inputTokens: number; outputTokens: number; cacheReadTokens: number; cacheWriteTokens: number; costUsd: number } | null;
+  createdAt: number;
+}
+
 export type EvalErrorCode =
   | 'no-code' | 'bad-code' | 'not-configured' | 'too-large' | 'too-long' | 'too-short'
-  | 'bad-audio' | 'convert' | 'busy' | 'quota' | 'timeout' | 'network' | 'server';
+  | 'bad-audio' | 'convert' | 'busy' | 'quota' | 'timeout' | 'network' | 'server'
+  | 'bad-request' | 'llm-auth' | 'llm-error' | 'refused' | 'output-cut' | 'bad-output';
 
 export class EvalError extends Error {
   constructor(readonly code: EvalErrorCode, detail?: string) {
@@ -77,14 +113,18 @@ export function captureAccessCodeFromUrl() {
 
 const DB_NAME = 'nt2-eval';
 const STORE = 'transcripts';
+const SCORES = 'scores'; // key: `${recordingId}|${model}`
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 
 function openDB(): Promise<IDBDatabase> {
   if (!dbPromise) {
     dbPromise = new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = () => req.result.createObjectStore(STORE, { keyPath: 'recordingId' });
+      const req = indexedDB.open(DB_NAME, 2);
+      req.onupgradeneeded = (e) => {
+        if (e.oldVersion < 1) req.result.createObjectStore(STORE, { keyPath: 'recordingId' });
+        if (e.oldVersion < 2) req.result.createObjectStore(SCORES, { keyPath: 'key' });
+      };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => {
         dbPromise = null;
@@ -124,19 +164,38 @@ async function storeTranscript(recordingId: string, result: TranscriptResult) {
 
 const SERVER_ERRORS: EvalErrorCode[] = [
   'bad-code', 'not-configured', 'too-large', 'too-long', 'too-short', 'bad-audio', 'busy', 'quota', 'timeout',
+  'bad-request', 'llm-auth', 'llm-error', 'refused', 'output-cut', 'bad-output',
 ];
 
-const inFlight = new Map<string, Promise<TranscriptResult>>();
+/** POSTs to an evaluation function and turns every failure into an EvalError. */
+async function post<T>(path: string, body: BodyInit, contentType: string): Promise<T> {
+  const code = getAccessCode();
+  if (!code) throw new EvalError('no-code');
+  let res: Response;
+  try {
+    res = await fetch(path, { method: 'POST', headers: { 'content-type': contentType, 'x-access-code': code }, body });
+  } catch (e) {
+    throw new EvalError('network', String(e));
+  }
+  const data = (await res.json().catch(() => null)) as (T & { error?: string; message?: string }) | null;
+  if (!res.ok || !data) {
+    const err = SERVER_ERRORS.find((c) => c === data?.error) ?? 'server';
+    throw new EvalError(err, data?.message ?? `HTTP ${res.status}`);
+  }
+  return data;
+}
+
+/** Requests still running, so a second tap joins the first instead of sending again. */
+const inFlight = new Map<string, Promise<unknown>>();
 
 export function transcribeRecording(rec: SimRecording): Promise<TranscriptResult> {
-  const running = inFlight.get(rec.id);
+  const running = inFlight.get(rec.id) as Promise<TranscriptResult> | undefined;
   if (running) return running;
   const job = (async () => {
     const cached = await cachedTranscript(rec.id).catch(() => null);
     if (cached) return cached;
 
-    const code = getAccessCode();
-    if (!code) throw new EvalError('no-code');
+    if (!getAccessCode()) throw new EvalError('no-code');
 
     let wav: Blob;
     try {
@@ -147,24 +206,65 @@ export function transcribeRecording(rec: SimRecording): Promise<TranscriptResult
       throw e instanceof EvalError ? e : new EvalError('convert', String(e));
     }
 
-    let res: Response;
-    try {
-      res = await fetch('/api/transcribe', {
-        method: 'POST',
-        headers: { 'content-type': 'audio/wav', 'x-access-code': code },
-        body: wav,
-      });
-    } catch (e) {
-      throw new EvalError('network', String(e));
-    }
-    const body = (await res.json().catch(() => null)) as (TranscriptResult & { error?: string; message?: string }) | null;
-    if (!res.ok || !body) {
-      const code = SERVER_ERRORS.find((c) => c === body?.error) ?? 'server';
-      throw new EvalError(code, body?.message ?? `HTTP ${res.status}`);
-    }
+    const body = await post<TranscriptResult>('/api/transcribe', wav, 'audio/wav');
     await storeTranscript(rec.id, body).catch((e) => console.error('[evalService] storing the transcript failed', e));
     return body;
   })().finally(() => inFlight.delete(rec.id));
   inFlight.set(rec.id, job);
+  return job;
+}
+
+// ── Rubric score ─────────────────────────────────────────────────────────────
+
+/** Scores already on the device for a recording, by model. */
+export async function cachedScores(recordingId: string): Promise<Partial<Record<ScoreModel, ScoreResult>>> {
+  const db = await openDB();
+  const range = IDBKeyRange.bound(`${recordingId}|`, `${recordingId}|\uffff`);
+  const rows = await new Promise<{ result: ScoreResult }[]>((resolve, reject) => {
+    const req = db.transaction(SCORES, 'readonly').objectStore(SCORES).getAll(range);
+    req.onsuccess = () => resolve(req.result as { result: ScoreResult }[]);
+    req.onerror = () => reject(req.error);
+  });
+  const out: Partial<Record<ScoreModel, ScoreResult>> = {};
+  for (const { result } of rows) out[result.model] = result;
+  return out;
+}
+
+async function storeScore(recordingId: string, result: ScoreResult) {
+  const db = await openDB();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(SCORES, 'readwrite');
+    tx.objectStore(SCORES).put({ key: `${recordingId}|${result.model}`, recordingId, result });
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+/** Scores a transcribed recording with one model; once per recording and model. */
+export function scoreRecording(
+  rec: SimRecording,
+  transcript: TranscriptResult,
+  model: ScoreModel,
+  lang: 'tr' | 'en',
+): Promise<ScoreResult> {
+  const key = `score:${rec.id}|${model}`;
+  const running = inFlight.get(key) as Promise<ScoreResult> | undefined;
+  if (running) return running;
+  const job = (async () => {
+    const cached = (await cachedScores(rec.id).catch(() => ({}) as Partial<Record<ScoreModel, ScoreResult>>))[model];
+    if (cached) return cached;
+    const body = JSON.stringify({
+      taskId: rec.taskId,
+      model,
+      lang,
+      text: transcript.text,
+      words: transcript.words.map((w) => ({ start: w.start, end: w.end })),
+      pronunciation: transcript.scores.pronunciation,
+    });
+    const result = await post<ScoreResult>('/api/score', body, 'application/json');
+    await storeScore(rec.id, result).catch((e) => console.error('[evalService] storing the score failed', e));
+    return result;
+  })().finally(() => inFlight.delete(key));
+  inFlight.set(key, job);
   return job;
 }

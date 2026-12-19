@@ -1,7 +1,7 @@
 // Shows how complete each B2 spreken set is: pictures, the other person's lines, audio,
 // and the per-task scoring info (src/data/b2-spreken-scoring.ts).
 // Usage: npm run content:check
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadSets, existingAssets, assetName, ROOT } from './media/sets.mjs';
@@ -50,4 +50,14 @@ console.log(
     '\nReplik = karşı tarafın cümlesi (Deel 3 hariç) · Taslak = henüz onaylanmamış · Ses = üretilmiş/gereken mp3' +
     '\nPuanlama = görev bilgisi (src/data/b2-spreken-scoring.ts) · Taslak = henüz onaylanmamış' +
     '\n(Ses sütunu, repliği henüz yazılmamış görevlerde sadece görev metnini sayar.)',
+);
+
+// The scoring function reads its own copy of the task data (api/_lib/tasks.ts).
+const { buildScoreData } = await import('./export-score-data.mjs');
+const serverData = path.join(ROOT, 'api/_lib/tasks.ts');
+const stored = existsSync(serverData) ? readFileSync(serverData, 'utf8').replace(/\r\n/g, '\n') : '';
+console.log(
+  stored === (await buildScoreData()).text
+    ? '\nSunucu görev verisi (api/_lib/tasks.ts): güncel'
+    : '\n⚠ Sunucu görev verisi (api/_lib/tasks.ts) güncel değil → npm run score:data',
 );

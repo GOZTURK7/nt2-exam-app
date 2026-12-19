@@ -37,7 +37,7 @@ src/
   types/           ← index.ts (tüm interface'ler)
   assets/sim/      ← Üretilmiş görev resimleri: {taskId}_{n}.webp
   assets/audio/    ← Üretilmiş sesler: {taskId}_instr.mp3 (görev metni), {taskId}_prompt.mp3 (replik)
-api/               ← Vercel sunucu fonksiyonları (anahtarlar yalnızca burada, ortam değişkeninden): transcribe.ts. Kendi tsconfig.json'u var (NodeNext)
+api/               ← Vercel sunucu fonksiyonları (anahtarlar yalnızca burada, ortam değişkeninden): transcribe.ts, score.ts; _lib/ (rota değil): access.ts, rubric.ts (değerlendirici talimatı), tasks.ts (ÜRETİLİR: `npm run score:data`). Kendi tsconfig.json'u var (NodeNext, göreli import'larda `.js`)
 docs/              ← Tasarım dokümanları (spreken-rubric.md: değerlendirme rubriği, kaynaklarıyla)
 scripts/           ← Tekrarlanan işler için script'ler (bkz. Medya Pipeline)
 content-pipeline/
@@ -104,7 +104,14 @@ Yeni içerik eklemek için: `/add-content` slash command'ı kullan.
   - İstemci: `evalService.transcribeRecording(rec)`. Kayıt tarayıcıda WAV'a çevrilir (`lib/wav.ts`; 2 dk ≈ 3,8 MB, Vercel'in 4,5 MB sınırının altında). Sonuç cihazda kayıt başına saklanır (IndexedDB `nt2-eval` → `transcripts`); sonucu olan kayıt bir daha gönderilmez, süren istek tekrar başlatılmaz, otomatik tekrar deneme yok.
   - Erişim kodu cihazda `localStorage` `nt2-eval-code`. Girmenin iki yolu: paneldeki gizli alan ya da kişiye özel link `https://nt2-exam-app.vercel.app/#kod=…` (# sonrası sunucuya gitmez; uygulama kodu kaydedip adres çubuğundan siler).
   - Build: `tsc -p api --noEmit` (sunucu tipleri) + `scripts/check-dist-secrets.mjs` (`dist/` içinde `sk-ant-` ya da ortamdaki anahtar/kod değerleri varsa build durur; değerleri yazdırmaz).
-  - Bilgisayarda Azure'a gerçek istek atılmaz (anahtar yok); kontroller sahte istekle denenir, gerçek test Vercel preview'da.
+  - Bilgisayarda Azure'a ya da Claude'a gerçek istek atılmaz (anahtar yok); kontroller sahte istekle denenir, gerçek test Vercel preview'da.
+  - `POST /api/score` (`api/score.ts`): istek yalnızca görev kimliği + model + dil + transkript taşır; görev verisi sunucuda (`api/_lib/tasks.ts`). Sıra: erişim kodu → anahtar var mı → boyut (≤ 64 KB) → istek biçimi → 3 kelimeden az konuşma varsa Claude'a gitmeden ön koşul 0.
+    - Claude puanlar: ön koşul, inhoud, woord- en zinsvorming, woordkeus (Deel 1) / woordenschat, coherentie (Deel 3). Cevap JSON şemasıyla zorunlu (`output_config.format`), `effort: medium`, `max_tokens` 8000, SDK otomatik tekrar denemesi kapalı (`maxRetries: 0`), sistem talimatı önbellekte (`cache_control`).
+    - Opus ve Sonnet'te reddetme yedeği açık (`fallbacks: 'default'`, beta `server-side-fallback-2026-07-01`): güvenlik sınıflandırıcısı reddederse API aynı çağrıda önerdiği modelle yeniden dener. Haiku'da yok.
+    - `uitspraak` (Azure telaffuz puanı → 80+ 3, 70+ 2, 60+ 1) ve `tempo` (dakikada 60+ kelime → 1) **geçici eşikler**; kalibrasyonla değişecek (`api/score.ts` başındaki sabitler). Süre kullanımı: son kelime, konuşma süresinin son 3 saniyesindeyse "süre tamamen kullanıldı".
+    - Değerlendirici talimatı (`api/_lib/rubric.ts`) `docs/spreken-rubric.md`'nin kendi cümlelerimizle İngilizcesi; biri değişirse öbürü de değişir. Geri bildirim arayüz dilinde (tr/en).
+    - İstemci: `evalService.scoreRecording(rec, transcript, model, lang)`; sonuç kayıt + model başına saklanır (IndexedDB `nt2-eval` → `scores`, sürüm 2). Aynı cevap her modelle bir kez puanlanabilir (kalibrasyon karşılaştırması). Panel: `ScorePanel.tsx`, yazıya dökme sonucunun altında.
+  - Görev ya da puanlama verisi değişince: `npm run score:data` (sunucu kopyasını yeniler). `npm run content:check` kopya eskiyse uyarır.
 - **Zustand persist:** `useProgressStore` localStorage'a yazar
 
 ## Medya Pipeline (resim + ses)
@@ -244,7 +251,8 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
     - Dilbilgisi hataları ve yeniden başlamalar metinde korunuyor ("het stoelen", "mijn ideen", "De het verschil").
     - Açık: "eh"ler metinde hiç yok (Azure büyük olasılıkla siliyor; kullanıcıya soruldu). Sayılar rakama çevriliyor ("40%").
     - Kelime puanı 1–2 olan kelimeler ("de 1", "maar 2") genelde yanlış duyulmuş/yutulmuş kelime: referans metin yok, Azure duyduğunu sandığı kelimeyi puanlıyor. Puanlamada tek kelime puanı değil ortalamalar kullanılır.
-  - [ ] Adım 2: Claude rubrik puanlaması (`max_tokens` sınırlı)
+  - [x] Adım 2 kodu (2026-12-19, dal `eval-pipeline`): `/api/score` + model seçimli "Puanla" paneli. Bilgisayarda sahte isteklerle denendi (kod/biçim reddi, konuşma yoksa Claude'a gitmeme, sahte anahtarla Claude hatasının düzgün dönmesi)
+  - [ ] Adım 2 preview testi (kullanıcı): aynı kayıtları üç modelle puanlatıp sonuç + maliyet karşılaştırması
 - [ ] Model kalibrasyonu: aynı kayıtlar Opus / Sonnet / Haiku → kullanıcının değerlendirmesiyle karşılaştırma
 - [ ] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı
 - [ ] Sonuç geçmişi + gelişim görünümü

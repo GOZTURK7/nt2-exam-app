@@ -5,6 +5,9 @@
   "functions": {
     "api/transcribe.ts": {
       "maxDuration": 300
+    },
+    "api/score.ts": {
+      "maxDuration": 300
     }
   }
 }
