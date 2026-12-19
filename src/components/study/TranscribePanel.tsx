@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, FileText, KeyRound, Loader2 } from 'lucide-react';
+import { AlertCircle, FileText, Flag, KeyRound, Loader2 } from 'lucide-react';
 import type { SimRecording } from '../../types';
 import ScorePanel from './ScorePanel';
 import {
@@ -7,14 +7,17 @@ import {
   cachedTranscript,
   getAccessCode,
   setAccessCode,
+  setTranscriptFlag,
   transcribeRecording,
+  transcriptFlagged,
   type EvalErrorCode,
   type TranscriptResult,
 } from '../../services/evalService';
 
 // Evaluation, step 1 (test): sends one saved recording for a verbatim transcript and
 // Azure's pronunciation scores. Once a recording has a result, it is shown from the device
-// and the button is gone, so the same recording is never sent twice.
+// and the button is gone, so the same recording is never sent twice. When the transcript is
+// not what was said, the user can mark it: scoring is then off for that recording.
 
 type Lang = 'tr' | 'en';
 
@@ -52,6 +55,7 @@ export default function TranscribePanel({ recording, lang }: { recording: SimRec
   const [hasCode, setHasCode] = useState(() => getAccessCode() !== '');
   const [editingCode, setEditingCode] = useState(false);
   const [codeInput, setCodeInput] = useState('');
+  const [flagged, setFlagged] = useState(false);
   const currentId = useRef(recording.id);
 
   useEffect(() => {
@@ -59,10 +63,20 @@ export default function TranscribePanel({ recording, lang }: { recording: SimRec
     setResult(null);
     setError(null);
     setBusy(false);
+    setFlagged(false);
     cachedTranscript(recording.id)
       .then((r) => { if (r && currentId.current === recording.id) setResult(r); })
       .catch(() => undefined);
+    transcriptFlagged(recording.id)
+      .then((f) => { if (currentId.current === recording.id) setFlagged(f); })
+      .catch(() => undefined);
   }, [recording.id]);
+
+  const toggleFlag = () => {
+    const next = !flagged;
+    setFlagged(next);
+    setTranscriptFlag(recording.id, next).catch((e) => console.error('[TranscribePanel] saving the flag failed', e));
+  };
 
   const saveCode = () => {
     setAccessCode(codeInput);
@@ -160,9 +174,21 @@ export default function TranscribePanel({ recording, lang }: { recording: SimRec
 
       {result && (
         <div className="flex flex-col gap-2.5">
-          <p className="text-sm text-cyber-text/90 leading-relaxed">
+          <p className={`text-sm leading-relaxed ${flagged ? 'text-cyber-muted line-through decoration-cyber-orange/40' : 'text-cyber-text/90'}`}>
             {result.text || (lang === 'tr' ? '(konuşma bulunamadı)' : '(no speech found)')}
           </p>
+          {/* The recognizer can mishear a learner; a wrong transcript would give a wrong score */}
+          <button
+            onClick={toggleFlag}
+            className={`self-start flex items-center gap-1 font-mono text-[9px] underline underline-offset-2 ${
+              flagged ? 'text-cyber-orange' : 'text-cyber-muted'
+            }`}
+          >
+            <Flag size={10} />
+            {flagged
+              ? (lang === 'tr' ? 'Hatalı olarak işaretlendi · geri al' : 'Marked as wrong · undo')
+              : (lang === 'tr' ? 'Bu metin söylediğim değil' : 'This is not what I said')}
+          </button>
           <p className="font-mono text-[9px] text-cyber-muted">
             {lang === 'tr'
               ? `${result.wordCount} kelime · ${result.wordsPerMinute ?? '–'} kelime/dk · kayıt ${Math.round(result.audioSec)} sn`
@@ -192,7 +218,7 @@ export default function TranscribePanel({ recording, lang }: { recording: SimRec
               ? 'Azure ham puanları (0–100), sınav puanı değil. Sınav ölçütlerine çevrilmiş hâli aşağıda.'
               : 'Raw Azure scores (0–100), not an exam score. The exam criteria are below.'}
           </p>
-          <ScorePanel recording={recording} transcript={result} lang={lang} />
+          <ScorePanel recording={recording} transcript={result} lang={lang} flagged={flagged} />
         </div>
       )}
     </div>

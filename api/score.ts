@@ -11,7 +11,15 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { codeHolder, fail, readText, reply } from './_lib/access.js';
 import { TASKS, type ServerTask } from './_lib/tasks.js';
-import { CLAUDE_CRITERIA, SYSTEM_PROMPT, outputSchema, userMessage, type ClaudeCriterion, type Timing } from './_lib/rubric.js';
+import {
+  CLAUDE_CRITERIA,
+  RUBRIC_VERSION,
+  SYSTEM_PROMPT,
+  outputSchema,
+  userMessage,
+  type ClaudeCriterion,
+  type Timing,
+} from './_lib/rubric.js';
 
 /** Price per million tokens in USD, for the cost shown to the user (approximate). */
 const MODELS = {
@@ -21,11 +29,26 @@ const MODELS = {
 } as const;
 type ModelKey = keyof typeof MODELS;
 
+/**
+ * Haiku is the default (2026-12-19: in the first tests its scores matched Opus and Sonnet at
+ * a tenth of the cost or less). Opus and Sonnet only for the holders named in
+ * EVAL_PREMIUM_HOLDERS ("gokhan,ayse"); unset = nobody, so a shared code cannot run them.
+ */
+const DEFAULT_MODEL: ModelKey = 'haiku';
+
+function mayUse(model: ModelKey, holder: string): boolean {
+  if (model === DEFAULT_MODEL) return true;
+  const allowed = (process.env.EVAL_PREMIUM_HOLDERS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  return allowed.includes(holder);
+}
+
 const MAX_TOKENS = 8000; // thinking + answer; worst case on Opus ≈ $0.16 per call
 const MAX_BODY = 64_000;
 const MAX_TEXT = 6000;
 const MAX_WORDS = 1200;
 const MIN_WORDS = 3; // fewer: precondition 0 without calling Claude
+const UNSURE_ACC = 40; // Azure word accuracy below this: listed to Claude as a possible recognition error
+const MAX_UNSURE = 30;
 
 // Provisional thresholds, to be set by calibration (CLAUDE.md, FAZ 0c).
 const UITSPRAAK_BANDS: [minPronScore: number, points: number][] = [[80, 3], [70, 2], [60, 1]];
@@ -40,6 +63,7 @@ interface ScoreRequest {
   lang: 'tr' | 'en';
   text: string;
   words: { start: number; end: number }[];
+  unsureWords: string[];
   pronunciation: number | null;
 }
 
@@ -54,19 +78,25 @@ function parseRequest(raw: string): ScoreRequest | string {
   }
   if (!body || typeof body !== 'object') return 'not an object';
   const { taskId, model, lang, text, words, pronunciation } = body;
-  if (typeof taskId !== 'string' || !(taskId in TASKS)) return 'unknown task';
-  if (typeof model !== 'string' || !(model in MODELS)) return 'unknown model';
+  // hasOwn, not `in`: "toString" is `in` every object.
+  if (typeof taskId !== 'string' || !Object.hasOwn(TASKS, taskId)) return 'unknown task';
+  if (typeof model !== 'string' || !Object.hasOwn(MODELS, model)) return 'unknown model';
   if (lang !== 'tr' && lang !== 'en') return 'unknown language';
   if (typeof text !== 'string' || text.length > MAX_TEXT) return 'text missing or too long';
   if (!Array.isArray(words) || words.length > MAX_WORDS) return 'words missing or too many';
   const cleanWords: ScoreRequest['words'] = [];
+  const unsureWords: string[] = [];
   for (const w of words as unknown[]) {
-    const ww = w as { start?: unknown; end?: unknown };
+    const ww = w as { start?: unknown; end?: unknown; w?: unknown; acc?: unknown };
     if (!w || !isNum(ww.start) || !isNum(ww.end)) return 'bad word timing';
     cleanWords.push({ start: ww.start, end: ww.end });
+    // Optional: the word and Azure's accuracy, for the list of possible recognition errors.
+    if (typeof ww.w === 'string' && ww.w.length <= 40 && isNum(ww.acc) && ww.acc < UNSURE_ACC && unsureWords.length < MAX_UNSURE) {
+      unsureWords.push(ww.w);
+    }
   }
   if (pronunciation !== null && !isNum(pronunciation)) return 'bad pronunciation score';
-  return { taskId, model: model as ModelKey, lang, text, words: cleanWords, pronunciation };
+  return { taskId, model: model as ModelKey, lang, text, words: cleanWords, unsureWords, pronunciation };
 }
 
 // ── Measures from the audio ──────────────────────────────────────────────────
@@ -178,7 +208,7 @@ async function askClaude(task: ServerTask, req: ScoreRequest, timing: Timing, ap
     ...(model.fallbacks ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
     system: [{ type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } }],
     output_config: { effort: 'medium', format: { type: 'json_schema', schema: outputSchema(task.deel, req.lang) } },
-    messages: [{ role: 'user', content: userMessage(task, timing, req.text, req.lang) }],
+    messages: [{ role: 'user', content: userMessage(task, timing, req.text, req.lang, req.unsureWords) }],
   });
   const msg = await stream.finalMessage();
 
@@ -230,6 +260,7 @@ export async function POST(request: Request): Promise<Response> {
   if (raw === null) return fail(413, 'too-large');
   const req = parseRequest(raw);
   if (typeof req === 'string') return fail(400, 'bad-request', req);
+  if (!mayUse(req.model, holder)) return fail(403, 'model-not-allowed');
 
   const task = TASKS[req.taskId];
   const timing = timingOf(req.words, task.speakSeconds);
@@ -242,10 +273,17 @@ export async function POST(request: Request): Promise<Response> {
     lang: req.lang,
     timing,
     scoringApproved: task.scoringApproved,
+    rubricVersion: RUBRIC_VERSION,
+    unsureWords: req.unsureWords,
     createdAt: Date.now(),
   };
   const log = (outcome: string, extra: Record<string, unknown> = {}) =>
-    console.log(JSON.stringify({ fn: 'score', holder, taskId: req.taskId, model: req.model, ms: Date.now() - started, outcome, ...extra }));
+    console.log(
+      JSON.stringify({
+        fn: 'score', holder, taskId: req.taskId, model: req.model, rubric: RUBRIC_VERSION,
+        ms: Date.now() - started, outcome, ...extra,
+      }),
+    );
 
   // 3. Hardly any speech: precondition 0, no Claude call.
   const audio = task.deel === 'Deel 1' ? [] : audioCriteria(req.pronunciation, timing, req.lang);

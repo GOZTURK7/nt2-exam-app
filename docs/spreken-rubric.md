@@ -327,6 +327,21 @@ sütununun kullanılacağını bu belirler.
 artikeli düzeltebilir, "eh"leri ve tekrarları silebilir. Bu, hata sayısını ve `tempo`'yu yanlış
 gösterir.
 
+**Yanlış duyulan kelime adayın hatası değildir (2026-12-19).** İlk testte "Het ziet er heel goed
+uit" Azure'da "Het Dieter heel goed" diye çıktı; üç model de bunu dil hatası saydı (Deel 1 0/3).
+Kural:
+- Yerinde anlamsız duran bir kelime, isim ya da parça, yerine sesçe benzeyen bilinen bir kalıp
+  oturuyorsa tanıma hatasıdır. Hata listesine girmez; `woord- en zinsvorming`, `woordkeus` ve
+  `woordenschat`'ı düşürmez.
+- `inhoud` için bağlamdan anlaşılan anlam alınır. Anlam yine belirsiz kalıyorsa o nokta belirsiz sayılır.
+- Tanınabilen kelimelerdeki gerçek hatalar (artikel, kelime sırası, fiil biçimi, kelime seçimi) yine sayılır.
+- Değerlendiriciye Azure'un en az emin olduğu kelimeler (kelime doğruluğu < 40) ayrıca bildirilir:
+  ilk şüpheliler bunlardır, ama listedeki bir kelime gerçekten söylenmiş olabilir.
+- Azure'a görev başına kelime listesi verilir (görevin kendi kelimeleri + sık kalıplar), böylece
+  aksanlı söyleyişte doğru kelimeyi duyma olasılığı artar. Liste dilbilgisini düzeltmez; bunu birebir
+  yazıya dökme testi doğrulayacak.
+- Kullanıcı yazıya dökmeyi "Bu metin söylediğim değil" diye işaretleyebilir. İşaretli kayıt puanlanmaz.
+
 **Hangi ölçüt nereden ölçülür:**
 - `tempo`: kelime zaman damgalarından (dakikadaki kelime, uzun duraksamalar).
 - `uitspraak`: transkriptten ölçülemez. Sesi doğrudan dinleyen bir model ya da telaffuz servisi

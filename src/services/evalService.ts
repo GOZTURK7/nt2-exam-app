@@ -30,9 +30,14 @@ export interface TranscriptResult {
   service: string;
 }
 
-/** Which Claude model scores (calibration compares the three). */
+/**
+ * Which Claude model scores. Haiku is the default (2026-12-19: same scores as Opus and Sonnet
+ * in the first tests, at a fraction of the cost); the server allows Opus and Sonnet only for
+ * the code holders in EVAL_PREMIUM_HOLDERS, for calibration. Cheapest first.
+ */
 export type ScoreModel = 'opus' | 'sonnet' | 'haiku';
-export const SCORE_MODELS: ScoreModel[] = ['opus', 'sonnet', 'haiku'];
+export const SCORE_MODELS: ScoreModel[] = ['haiku', 'sonnet', 'opus'];
+export const DEFAULT_SCORE_MODEL: ScoreModel = 'haiku';
 
 export interface ScoreCriterion {
   key: 'inhoud' | 'woordZinsvorming' | 'woordkeus' | 'woordenschat' | 'coherentie' | 'uitspraak' | 'tempo';
@@ -59,6 +64,8 @@ export interface ScoreResult {
   feedback: string;
   timing: { speakSeconds: number; lastWordEnd: number; usedFullTime: boolean; wordCount: number; wordsPerMinute: number };
   scoringApproved: boolean;
+  rubricVersion?: string; // missing on scores from before 2026-12-19.2
+  unsureWords?: string[]; // words Azure was least sure of, passed to Claude as possible misrecognitions
   servedBy: string | null;
   usage: { inputTokens: number; outputTokens: number; cacheReadTokens: number; cacheWriteTokens: number; costUsd: number } | null;
   createdAt: number;
@@ -67,7 +74,7 @@ export interface ScoreResult {
 export type EvalErrorCode =
   | 'no-code' | 'bad-code' | 'not-configured' | 'too-large' | 'too-long' | 'too-short'
   | 'bad-audio' | 'convert' | 'busy' | 'quota' | 'timeout' | 'network' | 'server'
-  | 'bad-request' | 'llm-auth' | 'llm-error' | 'refused' | 'output-cut' | 'bad-output';
+  | 'bad-request' | 'llm-auth' | 'llm-error' | 'refused' | 'output-cut' | 'bad-output' | 'model-not-allowed';
 
 export class EvalError extends Error {
   constructor(readonly code: EvalErrorCode, detail?: string) {
@@ -139,14 +146,41 @@ interface StoredTranscript {
   recordingId: string;
   createdAt: number;
   result: TranscriptResult;
+  /** The user marked the transcript as not what they said: its scores are not reliable. */
+  flagged?: boolean;
 }
 
-export async function cachedTranscript(recordingId: string): Promise<TranscriptResult | null> {
+async function storedTranscript(recordingId: string): Promise<StoredTranscript | null> {
   const db = await openDB();
   return new Promise((resolve, reject) => {
     const req = db.transaction(STORE, 'readonly').objectStore(STORE).get(recordingId);
-    req.onsuccess = () => resolve((req.result as StoredTranscript | undefined)?.result ?? null);
+    req.onsuccess = () => resolve((req.result as StoredTranscript | undefined) ?? null);
     req.onerror = () => reject(req.error);
+  });
+}
+
+export async function cachedTranscript(recordingId: string): Promise<TranscriptResult | null> {
+  return (await storedTranscript(recordingId))?.result ?? null;
+}
+
+/** Whether the user marked this recording's transcript as wrong. */
+export async function transcriptFlagged(recordingId: string): Promise<boolean> {
+  return (await storedTranscript(recordingId))?.flagged === true;
+}
+
+/** Marks (or unmarks) a transcript as not what the user said. Stays on the device. */
+export async function setTranscriptFlag(recordingId: string, flagged: boolean) {
+  const db = await openDB();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(STORE, 'readwrite');
+    const store = tx.objectStore(STORE);
+    const req = store.get(recordingId);
+    req.onsuccess = () => {
+      const row = req.result as StoredTranscript | undefined;
+      if (row) store.put({ ...row, flagged } satisfies StoredTranscript);
+    };
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
   });
 }
 
@@ -164,16 +198,20 @@ async function storeTranscript(recordingId: string, result: TranscriptResult) {
 
 const SERVER_ERRORS: EvalErrorCode[] = [
   'bad-code', 'not-configured', 'too-large', 'too-long', 'too-short', 'bad-audio', 'busy', 'quota', 'timeout',
-  'bad-request', 'llm-auth', 'llm-error', 'refused', 'output-cut', 'bad-output',
+  'bad-request', 'llm-auth', 'llm-error', 'refused', 'output-cut', 'bad-output', 'model-not-allowed',
 ];
 
 /** POSTs to an evaluation function and turns every failure into an EvalError. */
-async function post<T>(path: string, body: BodyInit, contentType: string): Promise<T> {
+async function post<T>(path: string, body: BodyInit, contentType: string, headers: Record<string, string> = {}): Promise<T> {
   const code = getAccessCode();
   if (!code) throw new EvalError('no-code');
   let res: Response;
   try {
-    res = await fetch(path, { method: 'POST', headers: { 'content-type': contentType, 'x-access-code': code }, body });
+    res = await fetch(path, {
+      method: 'POST',
+      headers: { ...headers, 'content-type': contentType, 'x-access-code': code },
+      body,
+    });
   } catch (e) {
     throw new EvalError('network', String(e));
   }
@@ -206,7 +244,8 @@ export function transcribeRecording(rec: SimRecording): Promise<TranscriptResult
       throw e instanceof EvalError ? e : new EvalError('convert', String(e));
     }
 
-    const body = await post<TranscriptResult>('/api/transcribe', wav, 'audio/wav');
+    // The task id lets the server give the recognizer the task's words (phrase list).
+    const body = await post<TranscriptResult>('/api/transcribe', wav, 'audio/wav', { 'x-task-id': rec.taskId });
     await storeTranscript(rec.id, body).catch((e) => console.error('[evalService] storing the transcript failed', e));
     return body;
   })().finally(() => inFlight.delete(rec.id));
@@ -258,7 +297,8 @@ export function scoreRecording(
       model,
       lang,
       text: transcript.text,
-      words: transcript.words.map((w) => ({ start: w.start, end: w.end })),
+      // The word and Azure's accuracy let the server point out likely recognition errors.
+      words: transcript.words.map((w) => ({ w: w.w, start: w.start, end: w.end, acc: w.acc })),
       pronunciation: transcript.scores.pronunciation,
     });
     const result = await post<ScoreResult>('/api/score', body, 'application/json');

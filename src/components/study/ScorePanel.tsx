@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, Check, Gauge, Loader2, X } from 'lucide-react';
+import { AlertCircle, Check, ChevronDown, Gauge, Loader2, X } from 'lucide-react';
 import type { SimRecording } from '../../types';
 import {
+  DEFAULT_SCORE_MODEL,
   EvalError,
   SCORE_MODELS,
   cachedScores,
@@ -13,7 +14,8 @@ import {
 } from '../../services/evalService';
 
 // Evaluation, step 2 (test): rubric score of a transcribed recording by Claude. One score per
-// recording and model; the three models can be compared on the same answer (calibration).
+// recording and model. Haiku by default; Opus and Sonnet stay behind "other models", for
+// calibration (the server allows them only for some code holders).
 
 type Lang = 'tr' | 'en';
 
@@ -41,6 +43,7 @@ const ERROR_TEXT: Partial<Record<EvalError['code'], Record<Lang, string>>> = {
   'output-cut':     { tr: 'Cevap sınırı doldu, değerlendirme yarım kaldı.', en: 'The answer hit its length limit.' },
   'bad-output':     { tr: 'Claude beklenmeyen bir biçimde cevap verdi.', en: 'Claude answered in an unexpected format.' },
   'bad-request':    { tr: 'İstek reddedildi.', en: 'The request was refused.' },
+  'model-not-allowed': { tr: 'Bu model bu erişim kodu için açık değil.', en: 'This model is not enabled for this access code.' },
   network:          { tr: 'Bağlantı hatası.', en: 'Network error.' },
 };
 
@@ -65,10 +68,17 @@ function CriterionRow({ c, lang }: { c: ScoreCriterion; lang: Lang }) {
   );
 }
 
-function ResultView({ r, lang }: { r: ScoreResult; lang: Lang }) {
+function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; flagged: boolean }) {
   const tr = lang === 'tr';
   return (
     <div className="flex flex-col gap-3">
+      {flagged && (
+        <p className="text-xs text-cyber-orange">
+          {tr
+            ? 'Yazıya dökmeyi hatalı işaretledin: bu puan güvenilir değil.'
+            : 'You marked the transcript as wrong: this score is not reliable.'}
+        </p>
+      )}
       <div className="flex items-end justify-between">
         <p className="font-mono text-2xl font-black text-cyber-text">
           {r.total}<span className="text-sm text-cyber-muted font-bold"> / {r.max}</span>
@@ -138,16 +148,18 @@ function ResultView({ r, lang }: { r: ScoreResult; lang: Lang }) {
           ? 'Tahmini puan, resmî puan değil. uitspraak ve tempo eşikleri henüz kalibre edilmedi.'
           : 'An estimate, not an official score. The uitspraak and tempo thresholds are not calibrated yet.'}
         {!r.scoringApproved && (tr ? ' Bu görevin puanlama bilgisi henüz taslak.' : ' This task’s scoring info is still a draft.')}
+        {r.rubricVersion && ` · rubric ${r.rubricVersion}`}
       </p>
     </div>
   );
 }
 
 export default function ScorePanel({
-  recording, transcript, lang,
-}: { recording: SimRecording; transcript: TranscriptResult; lang: Lang }) {
+  recording, transcript, lang, flagged,
+}: { recording: SimRecording; transcript: TranscriptResult; lang: Lang; flagged: boolean }) {
   const [scores, setScores] = useState<Partial<Record<ScoreModel, ScoreResult>>>({});
-  const [model, setModel] = useState<ScoreModel>('opus');
+  const [model, setModel] = useState<ScoreModel>(DEFAULT_SCORE_MODEL);
+  const [showAll, setShowAll] = useState(false);
   const [busy, setBusy] = useState<ScoreModel | null>(null);
   const [error, setError] = useState<EvalError | null>(null);
   const currentId = useRef(recording.id);
@@ -158,12 +170,17 @@ export default function ScorePanel({
     setError(null);
     setBusy(null);
     cachedScores(recording.id)
-      .then((s) => { if (currentId.current === recording.id) setScores(s); })
+      .then((s) => {
+        if (currentId.current !== recording.id) return;
+        setScores(s);
+        // Show the other models when this recording already has a score from one of them.
+        if (SCORE_MODELS.some((m) => m !== DEFAULT_SCORE_MODEL && s[m])) setShowAll(true);
+      })
       .catch(() => undefined);
   }, [recording.id]);
 
   const run = () => {
-    if (busy || scores[model]) return;
+    if (busy || flagged || scores[model]) return;
     const id = recording.id;
     const m = model;
     setBusy(m);
@@ -185,24 +202,33 @@ export default function ScorePanel({
         {tr ? 'Değerlendirme · test: puanlama' : 'Evaluation · test: scoring'}
       </p>
 
-      {/* Model choice: the same answer can be scored once by each model, to compare them */}
-      <div className="grid grid-cols-3 gap-1.5">
-        {SCORE_MODELS.map((m) => (
-          <button
-            key={m}
-            onClick={() => { setModel(m); setError(null); }}
-            disabled={busy !== null}
-            className={`flex items-center justify-center gap-1 py-1.5 rounded-lg border font-mono text-[10px] font-bold transition-all disabled:opacity-50 ${
-              model === m ? 'border-cyber-blue text-cyber-blue bg-cyber-blue/10' : 'border-cyber-border text-cyber-muted'
-            }`}
-          >
-            {scores[m] && <Check size={10} className="text-cyber-green" />}
-            {MODEL_LABEL[m]}
-          </button>
-        ))}
-      </div>
+      {/* Model choice (calibration): the same answer can be scored once by each model */}
+      {showAll && (
+        <div className="grid grid-cols-3 gap-1.5">
+          {SCORE_MODELS.map((m) => (
+            <button
+              key={m}
+              onClick={() => { setModel(m); setError(null); }}
+              disabled={busy !== null}
+              className={`flex items-center justify-center gap-1 py-1.5 rounded-lg border font-mono text-[10px] font-bold transition-all disabled:opacity-50 ${
+                model === m ? 'border-cyber-blue text-cyber-blue bg-cyber-blue/10' : 'border-cyber-border text-cyber-muted'
+              }`}
+            >
+              {scores[m] && <Check size={10} className="text-cyber-green" />}
+              {MODEL_LABEL[m]}
+            </button>
+          ))}
+        </div>
+      )}
 
-      {!shown && (
+      {!shown && flagged && (
+        <p className="text-xs text-cyber-orange leading-relaxed">
+          {tr
+            ? 'Puanlama kapalı: metin söylediğini yansıtmıyorsa puan da yanlış olur. Görevi yeniden kaydedip tekrar dene.'
+            : 'Scoring is off: a wrong transcript gives a wrong score. Record the task again and retry.'}
+        </p>
+      )}
+      {!shown && !flagged && (
         <button
           onClick={run}
           disabled={busy !== null}
@@ -219,6 +245,15 @@ export default function ScorePanel({
           {tr ? 'Genelde 10–60 saniye sürer. Sayfadan çıkma.' : 'Usually takes 10–60 seconds. Stay on this page.'}
         </p>
       )}
+      {!showAll && !busy && (
+        <button
+          onClick={() => setShowAll(true)}
+          className="self-start flex items-center gap-1 font-mono text-[9px] text-cyber-muted underline underline-offset-2"
+        >
+          <ChevronDown size={10} />
+          {tr ? 'Diğer modeller (kalibrasyon)' : 'Other models (calibration)'}
+        </button>
+      )}
 
       {error && (
         <div className="flex items-start gap-1.5 text-cyber-orange">
@@ -232,7 +267,7 @@ export default function ScorePanel({
         </div>
       )}
 
-      {shown && <ResultView r={shown} lang={lang} />}
+      {shown && <ResultView r={shown} lang={lang} flagged={flagged} />}
     </div>
   );
 }

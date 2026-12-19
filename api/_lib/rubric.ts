@@ -4,6 +4,13 @@
 // Changing a rule here = changing docs/spreken-rubric.md too.
 import type { ServerTask } from './tasks.js';
 
+/**
+ * Stored with every score, so results scored under different instructions can be told apart
+ * when the calibration compares them. Raise it whenever SYSTEM_PROMPT, the schema or the
+ * request changes in a way that can change a score.
+ */
+export const RUBRIC_VERSION = '2026-12-19.2';
+
 export type Deel = ServerTask['deel'];
 export type ClaudeCriterion = 'inhoud' | 'woordZinsvorming' | 'woordkeus' | 'woordenschat' | 'coherentie';
 
@@ -35,7 +42,9 @@ The answer reaches you as an automatic speech-recognition transcript.
 - The recognizer added the punctuation, capitals and sentence breaks. Judge sentences by their grammar, not by the punctuation.
 - Grammar mistakes stay as spoken. Filler sounds (eh, uhm) are usually left out; repetitions and restarts usually stay.
 - Numbers may be written as digits.
-- A word can be misrecognised. A word or fragment that makes no sense in its context is more likely a recognition error than a grammar error: do not count it as a grammar error, but where the meaning is lost the answer is less clear.
+- Words can be misrecognised, especially with a learner's accent. A word, name or fragment that makes no sense where it stands, while a common phrase that sounds alike would fit, is a recognition error and not the candidate's: for example "Het Dieter heel goed" where "Het ziet er heel goed uit" fits. Do not list it as an error and do not lower woord- en zinsvorming, woordkeus or woordenschat for it. For inhoud, take the meaning the context makes clear; only when it stays unclear is that point unclear.
+- The request may list the words the recognizer was least sure of. They are the first suspects for recognition errors, but a word on that list can still be exactly what was said.
+- Real errors in words you can recognise still count: a wrong article, word order, verb form or word choice.
 
 # Precondition
 Decide this first.
@@ -179,8 +188,17 @@ export interface Timing {
   wordsPerMinute: number;
 }
 
-/** The request for one answer: the task as the candidate saw it, the scoring info, timing, transcript. */
-export function userMessage(task: ServerTask, timing: Timing, transcript: string, lang: 'tr' | 'en'): string {
+/**
+ * The request for one answer: the task as the candidate saw it, the scoring info, timing,
+ * transcript, and the words the recognizer was least sure of (possible recognition errors).
+ */
+export function userMessage(
+  task: ServerTask,
+  timing: Timing,
+  transcript: string,
+  lang: 'tr' | 'en',
+  unsureWords: string[] = [],
+): string {
   const s = task.scoring;
   const lines: string[] = [];
   lines.push(`Answer language for reasons, notes and feedback: ${LANGUAGE[lang]}. The learner reads ${LANGUAGE[lang]}, not Dutch.`);
@@ -217,6 +235,9 @@ export function userMessage(task: ServerTask, timing: Timing, transcript: string
   lines.push('<transcript>');
   lines.push(transcript);
   lines.push('</transcript>');
+  if (unsureWords.length > 0) {
+    lines.push(`<unsure_words>\nWords the recognizer was least sure of, in order: ${unsureWords.join(', ')}\n</unsure_words>`);
+  }
   lines.push(`Write reasons, notes and feedback in ${LANGUAGE[lang]}; quote the candidate's Dutch and write corrections in Dutch.`);
   return lines.join('\n');
 }

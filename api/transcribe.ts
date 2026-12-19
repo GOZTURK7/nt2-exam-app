@@ -4,7 +4,6 @@
 // read or sent anywhere, so a request without a valid code costs nothing. Keys come only
 // from Vercel environment variables and never leave this function. Logs carry the code
 // holder's name and the audio length, never the code, the key or the transcript.
-import { createHash, timingSafeEqual } from 'node:crypto';
 import {
   AudioConfig,
   AudioInputStream,
@@ -12,6 +11,7 @@ import {
   CancellationErrorCode,
   CancellationReason,
   OutputFormat,
+  PhraseListGrammar,
   ProfanityOption,
   PronunciationAssessmentConfig,
   PronunciationAssessmentGradingSystem,
@@ -21,6 +21,9 @@ import {
   SpeechConfig,
   SpeechRecognizer,
 } from 'microsoft-cognitiveservices-speech-sdk';
+import { codeHolder, fail, reply } from './_lib/access.js';
+import { phraseList } from './_lib/phrases.js';
+import { TASKS } from './_lib/tasks.js';
 
 const SAMPLE_RATE = 16000;
 const BYTES_PER_SEC = SAMPLE_RATE * 2; // 16-bit mono
@@ -29,41 +32,6 @@ const MAX_SEC = 130; // longest task speaks 120 s
 const MAX_BYTES = 4_200_000; // 130 s of audio + header; Vercel's own limit is 4.5 MB
 const TIMEOUT_MS = 240_000; // below the function's 300 s limit
 const PUSH_CHUNK = 32_000;
-
-// ── Responses ────────────────────────────────────────────────────────────────
-
-function reply(status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
-  });
-}
-
-const fail = (status: number, error: string, message?: string) => reply(status, { error, message });
-
-// ── Access code ──────────────────────────────────────────────────────────────
-
-const digest = (s: string) => createHash('sha256').update(s).digest();
-
-/**
- * EVAL_ACCESS_CODES = "name:code,name:code". Returns the holder's name, null for a wrong
- * code, or undefined when the variable is missing. Compares every entry in constant time.
- */
-function codeHolder(given: string): string | null | undefined {
-  const raw = process.env.EVAL_ACCESS_CODES;
-  if (!raw) return undefined;
-  const givenHash = digest(given);
-  let holder: string | null = null;
-  for (const entry of raw.split(',')) {
-    const sep = entry.indexOf(':');
-    if (sep < 1) continue;
-    const name = entry.slice(0, sep).trim();
-    const code = entry.slice(sep + 1).trim();
-    if (code.length < 16) continue; // ignore half-typed entries rather than accept weak codes
-    if (timingSafeEqual(givenHash, digest(code))) holder = name;
-  }
-  return holder;
-}
 
 // ── Body + WAV checks ────────────────────────────────────────────────────────
 
@@ -168,7 +136,7 @@ interface AzureSegment {
 }
 
 /** Continuous recognition (the short-audio REST API stops at 30 s; Deel 3 speaks 120 s). */
-function recognize(pcm: Uint8Array, key: string, region: string): Promise<AzureSegment[]> {
+function recognize(pcm: Uint8Array, key: string, region: string, phrases: string[]): Promise<AzureSegment[]> {
   return new Promise((resolve, reject) => {
     const speechConfig = SpeechConfig.fromSubscription(key, region);
     speechConfig.speechRecognitionLanguage = 'nl-NL';
@@ -190,6 +158,8 @@ function recognize(pcm: Uint8Array, key: string, region: string): Promise<AzureS
       PronunciationAssessmentGranularity.Word,
       false,
     ).applyTo(recognizer);
+    // Words of the task and common phrases: helps the recognizer with a learner's accent.
+    if (phrases.length > 0) PhraseListGrammar.fromRecognizer(recognizer).addPhrases(phrases);
 
     const segments: AzureSegment[] = [];
     let settled = false;
@@ -282,9 +252,7 @@ export async function POST(request: Request): Promise<Response> {
   const started = Date.now();
 
   // 1. Access code, before reading the body or calling anything.
-  const given = (request.headers.get('x-access-code') ?? '').trim();
-  if (!given || given.length > 200) return fail(401, 'bad-code');
-  const holder = codeHolder(given);
+  const holder = codeHolder(request);
   if (holder === undefined) return fail(503, 'not-configured');
   if (holder === null) return fail(401, 'bad-code');
 
@@ -304,11 +272,21 @@ export async function POST(request: Request): Promise<Response> {
   if (audioSec < MIN_SEC) return fail(422, 'too-short');
   if (audioSec > MAX_SEC) return fail(413, 'too-long');
 
-  // 3. Azure.
+  // 3. The task, for the phrase list. Unknown or missing: common phrases only, not an error.
+  const taskId = (request.headers.get('x-task-id') ?? '').trim();
+  const task = Object.hasOwn(TASKS, taskId) ? TASKS[taskId] : undefined;
+  const phrases = phraseList(task);
+
+  // 4. Azure.
   const log = (outcome: string) =>
-    console.log(JSON.stringify({ fn: 'transcribe', holder, audioSec: round(audioSec), ms: Date.now() - started, outcome }));
+    console.log(
+      JSON.stringify({
+        fn: 'transcribe', holder, taskId: task ? taskId : null, phrases: phrases.length,
+        audioSec: round(audioSec), ms: Date.now() - started, outcome,
+      }),
+    );
   try {
-    const result = summarize(await recognize(pcm, key, region), audioSec);
+    const result = summarize(await recognize(pcm, key, region, phrases), audioSec);
     log('ok');
     return reply(200, result);
   } catch (e) {
