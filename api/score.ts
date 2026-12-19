@@ -177,7 +177,7 @@ async function askClaude(task: ServerTask, req: ScoreRequest, timing: Timing, ap
     // recommended model in the same call. Not offered for Haiku.
     ...(model.fallbacks ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
     system: [{ type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } }],
-    output_config: { effort: 'medium', format: { type: 'json_schema', schema: outputSchema(task.deel) } },
+    output_config: { effort: 'medium', format: { type: 'json_schema', schema: outputSchema(task.deel, req.lang) } },
     messages: [{ role: 'user', content: userMessage(task, timing, req.text, req.lang) }],
   });
   const msg = await stream.finalMessage();

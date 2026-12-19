@@ -131,8 +131,15 @@ Pronunciation (uitspraak) and tempo are measured from the audio by another syste
 - feedback: at most four sentences for the learner: what went well, and the one or two changes that would raise the score most. Be concrete and friendly.
 Write reasons, notes and feedback in the language the request names. Quote the candidate's Dutch exactly as spoken, and write corrections in Dutch.`;
 
-/** JSON schema of Claude's answer for one Deel. Evidence first, then scores, then feedback. */
-export function outputSchema(deel: Deel): Record<string, unknown> {
+const LANGUAGE = { tr: 'Turkish', en: 'English' } as const;
+
+/**
+ * JSON schema of Claude's answer for one Deel. Evidence first, then scores, then feedback.
+ * The descriptions repeat the answer language: in the first test (2026-12-19) Sonnet and
+ * Haiku wrote their reasons in Dutch when the language was named only in the request.
+ */
+export function outputSchema(deel: Deel, lang: 'tr' | 'en'): Record<string, unknown> {
+  const inLang = { type: 'string', description: `In ${LANGUAGE[lang]}, not Dutch. Dutch only for quoted words.` };
   const obj = (properties: Record<string, unknown>) => ({
     type: 'object',
     properties,
@@ -142,25 +149,25 @@ export function outputSchema(deel: Deel): Record<string, unknown> {
   const criterion = (max: number) =>
     obj({
       score: { type: 'integer', enum: Array.from({ length: max + 1 }, (_, i) => i) },
-      reason: { type: 'string' },
+      reason: inLang,
     });
   return obj({
     precondition: { type: 'integer', enum: [0, 1] },
     elements: {
       type: 'array',
-      items: obj({ element: { type: 'string' }, present: { type: 'boolean' }, note: { type: 'string' } }),
+      items: obj({ element: inLang, present: { type: 'boolean' }, note: inLang }),
     },
     errors: {
       type: 'array',
       items: obj({
-        fragment: { type: 'string' },
-        correction: { type: 'string' },
+        fragment: { type: 'string', description: 'The candidate\'s Dutch, exactly as spoken.' },
+        correction: { type: 'string', description: 'The corrected Dutch.' },
         category: { type: 'string', enum: ['1', '2', 'woordkeus'] },
       }),
     },
     sentences: { type: 'string', enum: ['meer dan 2', 'hooguit 2'] },
     criteria: obj(Object.fromEntries(CLAUDE_CRITERIA[deel].map((c) => [c.key, criterion(c.max)]))),
-    feedback: { type: 'string' },
+    feedback: inLang,
   });
 }
 
@@ -172,12 +179,11 @@ export interface Timing {
   wordsPerMinute: number;
 }
 
-const LANGUAGE = { tr: 'Turkish', en: 'English' } as const;
-
 /** The request for one answer: the task as the candidate saw it, the scoring info, timing, transcript. */
 export function userMessage(task: ServerTask, timing: Timing, transcript: string, lang: 'tr' | 'en'): string {
   const s = task.scoring;
   const lines: string[] = [];
+  lines.push(`Answer language for reasons, notes and feedback: ${LANGUAGE[lang]}. The learner reads ${LANGUAGE[lang]}, not Dutch.`);
   lines.push('<task>');
   lines.push(`${task.deel} · topic: ${task.topic} · speaking time: ${task.speakSeconds} seconds`);
   lines.push(`Instruction shown to the candidate: ${task.instructionNl}`);
@@ -211,6 +217,6 @@ export function userMessage(task: ServerTask, timing: Timing, transcript: string
   lines.push('<transcript>');
   lines.push(transcript);
   lines.push('</transcript>');
-  lines.push(`Write reasons, notes and feedback in ${LANGUAGE[lang]}.`);
+  lines.push(`Write reasons, notes and feedback in ${LANGUAGE[lang]}; quote the candidate's Dutch and write corrections in Dutch.`);
   return lines.join('\n');
 }

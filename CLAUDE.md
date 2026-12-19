@@ -110,6 +110,7 @@ Yeni içerik eklemek için: `/add-content` slash command'ı kullan.
     - Opus ve Sonnet'te reddetme yedeği açık (`fallbacks: 'default'`, beta `server-side-fallback-2026-07-01`): güvenlik sınıflandırıcısı reddederse API aynı çağrıda önerdiği modelle yeniden dener. Haiku'da yok.
     - `uitspraak` (Azure telaffuz puanı → 80+ 3, 70+ 2, 60+ 1) ve `tempo` (dakikada 60+ kelime → 1) **geçici eşikler**; kalibrasyonla değişecek (`api/score.ts` başındaki sabitler). Süre kullanımı: son kelime, konuşma süresinin son 3 saniyesindeyse "süre tamamen kullanıldı".
     - Değerlendirici talimatı (`api/_lib/rubric.ts`) `docs/spreken-rubric.md`'nin kendi cümlelerimizle İngilizcesi; biri değişirse öbürü de değişir. Geri bildirim arayüz dilinde (tr/en).
+    - Set değerlendirmesi görev başına ayrı çağrıyla yapılır, 13 görev tek isteğe konmaz. Tek istekte birçok örnek puanlatmak doğruluğu düşürüyor ve örneğin sıradaki yerine göre sonucu değiştirebiliyor (BatchPrompt, arXiv 2309.00384). Ayrı çağrıda her görev rubriğin tamamını ve yalnızca kendi cevabını görür. Ortak rubrik önbellekten okunduğu için tekrar maliyeti küçük.
     - İstemci: `evalService.scoreRecording(rec, transcript, model, lang)`; sonuç kayıt + model başına saklanır (IndexedDB `nt2-eval` → `scores`, sürüm 2). Aynı cevap her modelle bir kez puanlanabilir (kalibrasyon karşılaştırması). Panel: `ScorePanel.tsx`, yazıya dökme sonucunun altında.
   - Görev ya da puanlama verisi değişince: `npm run score:data` (sunucu kopyasını yeniler). `npm run content:check` kopya eskiyse uyarır.
 - **Zustand persist:** `useProgressStore` localStorage'a yazar
@@ -252,7 +253,11 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
     - Açık: "eh"ler metinde hiç yok (Azure büyük olasılıkla siliyor; kullanıcıya soruldu). Sayılar rakama çevriliyor ("40%").
     - Kelime puanı 1–2 olan kelimeler ("de 1", "maar 2") genelde yanlış duyulmuş/yutulmuş kelime: referans metin yok, Azure duyduğunu sandığı kelimeyi puanlıyor. Puanlamada tek kelime puanı değil ortalamalar kullanılır.
   - [x] Adım 2 kodu (2026-12-19, dal `eval-pipeline`): `/api/score` + model seçimli "Puanla" paneli. Bilgisayarda sahte isteklerle denendi (kod/biçim reddi, konuşma yoksa Claude'a gitmeme, sahte anahtarla Claude hatasının düzgün dönmesi)
-  - [ ] Adım 2 preview testi (kullanıcı): aynı kayıtları üç modelle puanlatıp sonuç + maliyet karşılaştırması
+  - [x] Adım 2 ilk preview testi (kullanıcı, 2026-12-19): Examen 2025 #1 (Deel 1) ve #13 (Deel 3), her biri üç modelle.
+    - Toplamlar neredeyse aynı: Deel 1 üçü de 0/3; Deel 3 Opus 10, Sonnet 11, Haiku 10 /16. Ölçütler aynı, tek fark coherentie (Sonnet 2, ötekiler 1).
+    - Maliyet (Deel 1 / Deel 3): Opus 0,055 / 0,080 $ · Sonnet 0,021 / 0,026 $ · Haiku 0,002 / 0,003 $. Tam set (13 görev) tahmini: Opus ~0,8 $, Sonnet ~0,3 $, Haiku ~0,03 $.
+    - Fark açıklamalarda: Opus gerekçe ve geri bildirimi istenen dilde (Türkçe) yazdı. Sonnet ile Haiku gerekçeleri Felemenkçe yazdı (Haiku geri bildirimi de). Düzeltme: dil artık JSON şemasındaki alan açıklamalarında ve isteğin başında da yazıyor.
+  - [ ] Model kararı: bir tam set (13 görev) Haiku + Sonnet (+ gerekirse Opus) ile puanlanıp karşılaştırılır. Haiku puanları tutuyorsa ve açıklamaları yeterliyse varsayılan Haiku.
 - [ ] Model kalibrasyonu: aynı kayıtlar Opus / Sonnet / Haiku → kullanıcının değerlendirmesiyle karşılaştırma
 - [ ] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı
 - [ ] Sonuç geçmişi + gelişim görünümü
