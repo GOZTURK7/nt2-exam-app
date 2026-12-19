@@ -172,8 +172,16 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Kullanıcı şartı: link paylaşılıp kullanan sayısı artsa da kullanıcıya ek maliyet çıkmamalı. Üç katman:
     1. **Para tavanı (kesin):** Claude ön ödemeli kredi, otomatik yükleme KAPALI → en kötü durum yüklenen tutar; kredi bitince değerlendirme durur, fatura çıkmaz. Azure kaynağı yalnızca **F0 (ücretsiz)** katmanında → ücret çıkaramaz, kota dolunca durur. Vercel Hobby zaten aşım ücreti almaz.
     2. **Erişim kodu:** değerlendirme düğmesi yalnızca geçerli erişim koduyla çalışır; sunucu kodu kontrol eder (`EVAL_ACCESS_CODES`, Vercel ortam değişkeni). Kodu olmayan simülasyonu ve kayıtları ücretsiz kullanır, değerlendirmeyi kullanamaz.
-    3. Anahtarlar yalnızca Vercel ortam değişkeninde/`.env.local`'da (git'e girmez); sohbete yapıştırılmaz, tarayıcıya gitmez.
+    3. Anahtarlar yalnızca Vercel ortam değişkeninde (2026-12-19: bilgisayarda `.env.local` da yok, bkz. aşağıdaki karar); sohbete yapıştırılmaz, tarayıcıya gitmez.
   - Ürün aşaması için not (5 €/ay × 1000 kullanıcı hesabı): KDV ve %15 mağaza payı sonrası kullanıcı başına ~3,50 €/ay. Deneme başı maliyet ~Opus 0,80 / Sonnet 0,50 / Haiku 0,22 € (Azure ücretli). Kâra geçmek için kullanıcı başına ayda en çok ~4 / ~7 / ~16 deneme → sınırsız Opus zarar. Gerekenler: kalibrasyonla ucuz model, aylık değerlendirme sınırı (ek paket), kısa geri bildirim, Batch API (Claude %50), fiyatı yeniden düşünmek (8–10 € ya da sınav paketi). Ticari kullanımda Vercel Pro gerekir.
+- **2026-12-19 — Maliyet koruması açık kontrolü yapıldı, plan onaylandı (kullanıcı kararı):** Claude'a 5 $ kredi; Azure F0 ve Vercel Hobby ücretsiz. Para açığı yok: en kötü durum 5 $. Kontrolde bulunan ek kurallar:
+  - **Anahtar bilgisayarda durmaz.** Ortam değişkeni ya da `.env.local` olarak bulunursa Claude Code onu kullanıp krediden harcayabilir. Testler Vercel preview'da yapılır.
+  - **`VITE_` önekli değişken yok.** Vite bu değişkenleri tarayıcı koduna gömer. Build sonrası `dist/` içinde `sk-ant-` aranır; bulunursa build durur.
+  - **Aynı kayıt iki kez değerlendirilmez:** sonuç kayıt bazında saklanır, istek sürerken düğme kilitlenir, otomatik tekrar deneme yok.
+  - **Kodsuz istek hiçbir iş yapılmadan reddedilir.** Vercel Hobby aşımda ücret almaz ama projeyi ~30 gün durdurabilir. Ses yüklemesi Vercel'in 4,5 MB sınırıyla zaten sınırlı.
+  - **Kişiye özel erişim kodu** (`EVAL_ACCESS_CODES` = `isim:kod,isim:kod`, kod = `[guid]::NewGuid().ToString('N')`): kodu sızan tek kişi iptal edilir.
+  - Kod başına günlük sınır şimdilik yok (depolama hesabı ister, para tavanı zaten sabit); bir kod sızarsa eklenir.
+  - İsteğe bağlı: Azure'da 1 €'luk bütçe uyarısı.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
