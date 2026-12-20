@@ -9,9 +9,8 @@ import {
   type ScoreResult,
 } from '../../services/evalService';
 import { CRITERION_LABEL, MODEL_LABEL, ResultView } from './ScorePanel';
-import { PASS_TOTAL, ScoreBar, deelTotals } from './SetEvalCard';
+import { ScoreHeadline, deelTotals } from './SetEvalCard';
 import { needsNewRecording } from '../../services/setEvalService';
-import { vaardigheidsscoreTable } from '../../data/b2-spreken-scoring';
 
 // The result of a set evaluation: total and estimated vaardigheidsscore, the Deel and criterion
 // totals, and every task with its score; a task opens to its full evaluation. Shows the set as
@@ -141,7 +140,6 @@ export default function SetResultScreen({
   const weakest = criteria
     .filter((c) => !c.provisional && c.max - c.score > 0)
     .sort((a, b) => (b.max - b.score) - (a.max - a.score) || a.score / a.max - b.score / b.max)[0];
-  const isFullExam = r.fullMax === vaardigheidsscoreTable.length - 1;
   const when = new Date(r.createdAt).toLocaleString(tr ? 'tr-TR' : 'en-GB', {
     day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit',
   });
@@ -173,42 +171,7 @@ export default function SetResultScreen({
             ? (tr ? `Değerlendirme: ${when}` : `Evaluated: ${when}`)
             : (tr ? 'Her görevin son kaydına göre' : "From each task's newest recording")}
         </p>
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="font-mono">
-            <span className="text-4xl font-black text-cyber-text">{r.total}</span>
-            <span className="text-base text-cyber-muted"> / {r.complete ? r.fullMax : r.max}</span>
-          </p>
-          {r.vaardigheidsscore !== null && (
-            <p className="font-mono text-right">
-              <span className="text-[8px] text-cyber-muted uppercase tracking-widest block">
-                {tr ? 'tahmini yetkinlik puanı' : 'estimated skill score'}
-              </span>
-              <span className={`text-2xl font-black ${r.vaardigheidsscore >= 500 ? 'text-cyber-green' : 'text-cyber-orange'}`}>
-                ≈ {r.vaardigheidsscore}
-              </span>
-            </p>
-          )}
-        </div>
-        {r.complete && isFullExam ? (
-          <>
-            <ScoreBar total={r.total} max={r.fullMax} />
-            <p className={`font-mono text-[10px] ${r.total >= PASS_TOTAL ? 'text-cyber-green' : 'text-cyber-orange'}`}>
-              {r.total >= PASS_TOTAL
-                ? (tr ? `B2 sınırının üstünde (sınır ${PASS_TOTAL} puan, yetkinlik puanı 500)` : `Above the B2 pass mark (${PASS_TOTAL} points, skill score 500)`)
-                : (tr ? `B2 sınırının altında: ${PASS_TOTAL - r.total} puan daha gerekiyor (sınır ${PASS_TOTAL})` : `Below the B2 pass mark: ${PASS_TOTAL - r.total} more points needed (mark ${PASS_TOTAL})`)}
-            </p>
-          </>
-        ) : (
-          <p className="font-mono text-[9px] text-cyber-muted leading-relaxed">
-            {r.scored < r.tasks.length
-              ? (tr
-                ? `${r.tasks.length} görevden ${r.scored} tanesi değerlendirildi; toplam yalnızca bu görevlerin puanı. Tahmini yetkinlik puanı bütün görevler değerlendirilince görünür.`
-                : `${r.scored} of ${r.tasks.length} tasks evaluated; the total covers only these. The estimated skill score shows once every task is evaluated.`)
-              : (tr
-                ? 'Bazı görevlerde telaffuz ölçülemedi, bu yüzden tahmini yetkinlik puanı hesaplanamıyor.'
-                : 'Pronunciation could not be measured for some tasks, so no skill score can be estimated.')}
-          </p>
-        )}
+        <ScoreHeadline r={r} lang={lang} big />
         <div className="grid grid-cols-3 gap-1.5">
           {deelTotals(r).map((d) => (
             <div key={d.deel} className="bg-cyber-dark border border-cyber-border rounded-lg px-2 py-1.5 text-center">

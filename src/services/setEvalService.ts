@@ -80,6 +80,39 @@ export function summarize(setKey: string, tasks: SetEvalTask[], createdAt = Date
   };
 }
 
+/** A projection needs at least this share of the set's points evaluated (88 of 132). */
+export const MIN_PROJECTED_SHARE = 2 / 3;
+
+export interface ScoreEstimate {
+  /** Estimated vaardigheidsscore: 500 is the B2 pass mark. */
+  score: number;
+  /** The 132-point total it stands for. */
+  total: number;
+  /** Estimated from part of the set: the tasks not evaluated count at the same rate. */
+  projected: boolean;
+}
+
+/**
+ * The estimated vaardigheidsscore of a set result, or null: when pronunciation was not measured
+ * for a scored task, or when less than two thirds of the set is evaluated. Computed from the
+ * stored tasks, so it works for results stored before this existed.
+ */
+export function estimatedScore(r: SetEvalResult): ScoreEstimate | null {
+  const full = vaardigheidsscoreTable.length - 1;
+  if (r.fullMax !== full || r.scored === 0) return null;
+  if (!r.tasks.every((t) => t.status !== 'scored' || t.fullyAssessed)) return null;
+  if (r.scored === r.tasks.length) return { score: vaardigheidsscoreTable[r.total], total: r.total, projected: false };
+  if (r.max < full * MIN_PROJECTED_SHARE) return null;
+  const total = Math.min(full, Math.round((r.total / r.max) * full));
+  return { score: vaardigheidsscoreTable[total], total, projected: true };
+}
+
+/** Why a result has no estimate: pronunciation not measured, or too little evaluated. */
+export function noEstimateReason(r: SetEvalResult): 'pronunciation' | 'too-few' | null {
+  if (estimatedScore(r)) return null;
+  return r.tasks.some((t) => t.status === 'scored' && !t.fullyAssessed) ? 'pronunciation' : 'too-few';
+}
+
 /** What the device already knows about a task's newest recording; no network. */
 async function knownTask(t: ExamSimTask, rec: SimRecording | undefined): Promise<SetEvalTask> {
   const base = { taskId: t.id, deel: t.deel, max: DEEL_MAX[t.deel] };

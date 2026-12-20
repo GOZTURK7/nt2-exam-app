@@ -2,22 +2,22 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronRight, TrendingUp } from 'lucide-react';
 import type { SetEvalResult, SimSet } from '../../types';
 import { listSetResults } from '../../services/evalService';
-import { vaardigheidsscoreTable } from '../../data/b2-spreken-scoring';
-import { PASS_TOTAL } from './SetEvalCard';
+import { estimatedScore, type ScoreEstimate } from '../../services/setEvalService';
 
-// Progress over set evaluations: a line of the share of points per evaluation with the B2
-// pass mark, and the list of evaluations under it (the chart's table view; a row opens the
-// result as it was then).
+// Progress over set evaluations: a line of the estimated vaardigheidsscore per evaluation (the
+// scale of the real exam) with the B2 pass mark at 500, and the list of evaluations under it
+// (the chart's table view; a row opens the result as it was then).
 
 type Lang = 'tr' | 'en';
 
-const FULL = vaardigheidsscoreTable.length - 1; // 132
-/** The pass mark as a share of a full set: 74 of 132 ≈ 56%. */
-const PASS_PCT = Math.round((PASS_TOTAL / FULL) * 100);
+const PASS = 500;
+/** The scale runs 268 (0 points) to 716 (132 points). */
+const LO = 250;
+const HI = 750;
+const TICKS = [300, 400, 500, 600, 700];
 const CHART_POINTS = 12;
 
-const share = (r: SetEvalResult) => (r.max > 0 ? Math.round((r.total / r.max) * 100) : 0);
-const pctText = (n: number, lang: Lang) => (lang === 'tr' ? `%${n}` : `${n}%`);
+interface Point { r: SetEvalResult; est: ScoreEstimate }
 const isFull = (r: SetEvalResult) => r.scored === r.tasks.length;
 const dateText = (ms: number, lang: Lang, time = false) =>
   new Date(ms).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB', {
@@ -27,7 +27,7 @@ const dateText = (ms: number, lang: Lang, time = false) =>
 // ── Chart ────────────────────────────────────────────────────────────────────
 
 const PAD = { left: 30, right: 10, top: 18, bottom: 20 };
-const PLOT_H = 120;
+const PLOT_H = 140;
 const HEIGHT = PAD.top + PLOT_H + PAD.bottom;
 const SERIES = 'rgb(var(--c-chart))';
 const SURFACE = 'rgb(var(--c-card))';
@@ -35,7 +35,7 @@ const SURFACE = 'rgb(var(--c-card))';
 interface Box { x0: number; x1: number; y0: number; y1: number }
 const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 
-function ProgressChart({ results, lang, titles }: { results: SetEvalResult[]; lang: Lang; titles: Map<string, string> }) {
+function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; titles: Map<string, string> }) {
   const tr = lang === 'tr';
   const boxRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(320);
@@ -50,13 +50,13 @@ function ProgressChart({ results, lang, titles }: { results: SetEvalResult[]; la
     return () => ro.disconnect();
   }, []);
 
-  const n = results.length;
+  const n = points.length;
   const left = PAD.left + 8;
   const right = width - PAD.right - 8;
   const x = (i: number) => (n === 1 ? (left + right) / 2 : left + ((right - left) * i) / (n - 1));
-  const y = (p: number) => PAD.top + PLOT_H * (1 - p / 100);
-  const pts = results.map((r, i) => ({ r, x: x(i), y: y(share(r)), p: share(r) }));
-  const yPass = y(PASS_PCT);
+  const y = (v: number) => PAD.top + PLOT_H * (1 - (v - LO) / (HI - LO));
+  const pts = points.map(({ r, est }, i) => ({ r, est, x: x(i), y: y(est.score), p: est.score }));
+  const yPass = y(PASS);
   const last = pts[n - 1];
 
   // Labels go where the line does not run. Where the series is at x (null outside it):
@@ -76,7 +76,7 @@ function ProgressChart({ results, lang, titles }: { results: SetEvalResult[]; la
     return false;
   };
   // The pass mark is named at one of its ends, above or below the line.
-  const passText = tr ? `B2 sınırı ${pctText(PASS_PCT, lang)}` : `B2 mark ${pctText(PASS_PCT, lang)}`;
+  const passText = tr ? `B2 sınırı ${PASS}` : `B2 mark ${PASS}`;
   const passW = passText.length * 5.6;
   const passSpots = [
     { anchor: 'end' as const, x: width - PAD.right, base: yPass - 4 },
@@ -87,7 +87,7 @@ function ProgressChart({ results, lang, titles }: { results: SetEvalResult[]; la
   const passLabel = passSpots.find((c) => !hitsSeries(c.box)) ?? passSpots[0];
   // The latest value: above or below its dot, where neither the line, the pass mark and its
   // name nor the axis are; with no such place it is left out (the tooltip and the list have it).
-  const lastText = pctText(last.p, lang);
+  const lastText = String(last.p);
   const lastW = lastText.length * 6.4;
   const lastSpots = [last.y - 9, last.y + 17].flatMap((base) =>
     (n === 1 ? ['middle' as const] : ['end' as const, 'middle' as const]).map((anchor) => ({
@@ -114,19 +114,22 @@ function ProgressChart({ results, lang, titles }: { results: SetEvalResult[]; la
         height={HEIGHT}
         role="img"
         aria-label={tr
-          ? `Son ${n} set değerlendirmesinin puan yüzdesi; son değer ${pctText(last.p, lang)}, B2 sınırı ${pctText(PASS_PCT, lang)}`
-          : `Share of points in the last ${n} set evaluations; latest ${pctText(last.p, lang)}, B2 mark ${pctText(PASS_PCT, lang)}`}
+          ? `Son ${n} set değerlendirmesinin tahmini yetkinlik puanı; son değer ${last.p}, B2 sınırı ${PASS}`
+          : `Estimated skill score of the last ${n} set evaluations; latest ${last.p}, B2 mark ${PASS}`}
         className="block select-none"
       >
         {/* Grid and y axis */}
-        {[0, 50, 100].map((p) => (
+        {TICKS.filter((v) => v !== PASS).map((p) => (
           <g key={p}>
             <line x1={PAD.left} x2={width - PAD.right} y1={y(p)} y2={y(p)} strokeWidth={1} style={{ stroke: 'rgb(var(--c-border))' }} />
             <text x={PAD.left - 6} y={y(p) + 3} textAnchor="end" fontSize={9} className="font-mono tabular-nums" style={{ fill: 'rgb(var(--c-muted))' }}>
-              {pctText(p, lang)}
+              {p}
             </text>
           </g>
         ))}
+        <text x={PAD.left - 6} y={yPass + 3} textAnchor="end" fontSize={9} className="font-mono tabular-nums" style={{ fill: 'rgb(var(--c-muted))' }}>
+          {PASS}
+        </text>
 
         {/* Pass mark */}
         <line
@@ -147,7 +150,7 @@ function ProgressChart({ results, lang, titles }: { results: SetEvalResult[]; la
           return (
             <g key={q.r.id}>
               <circle cx={q.x} cy={q.y} r={big ? 7 : 6} style={{ fill: SURFACE }} />
-              {isFull(q.r)
+              {!q.est.projected
                 ? <circle cx={q.x} cy={q.y} r={big ? 5 : 4} style={{ fill: SERIES }} />
                 : <circle cx={q.x} cy={q.y} r={big ? 4 : 3} strokeWidth={2} style={{ fill: SURFACE, stroke: SERIES }} />}
             </g>
@@ -190,7 +193,7 @@ function ProgressChart({ results, lang, titles }: { results: SetEvalResult[]; la
               height={PAD.top + PLOT_H + 6}
               fill="transparent"
               tabIndex={0}
-              aria-label={`${titles.get(q.r.setKey) ?? q.r.setKey}, ${dateText(q.r.createdAt, lang)}: ${pctText(q.p, lang)}`}
+              aria-label={`${titles.get(q.r.setKey) ?? q.r.setKey}, ${dateText(q.r.createdAt, lang)}: ≈ ${q.p}`}
               onPointerEnter={(e) => { if (e.pointerType === 'mouse') setActive(i); }}
               onClick={() => setActive(i)}
               onFocus={() => setActive(i)}
@@ -207,17 +210,15 @@ function ProgressChart({ results, lang, titles }: { results: SetEvalResult[]; la
           style={{ left: tipLeft, top: tipTop }}
         >
           <p className="font-mono text-sm font-black text-cyber-text">
-            {pctText(a.p, lang)}
-            <span className="text-[10px] font-normal text-cyber-muted"> · {a.r.total} / {isFull(a.r) ? a.r.fullMax : a.r.max}</span>
+            ≈ {a.p}
+            <span className="text-[10px] font-normal text-cyber-muted"> · {a.r.total} / {isFull(a.r) ? a.r.fullMax : a.r.max} {tr ? 'puan' : 'points'}</span>
           </p>
           <p className="text-xs text-cyber-text/90 truncate">{titles.get(a.r.setKey) ?? a.r.setKey}</p>
           <p className="font-mono text-[9px] text-cyber-muted">{dateText(a.r.createdAt, lang, true)}</p>
           <p className="font-mono text-[9px] text-cyber-muted">
-            {a.r.vaardigheidsscore !== null
-              ? (tr ? `tahmini yetkinlik puanı ≈ ${a.r.vaardigheidsscore}` : `estimated skill score ≈ ${a.r.vaardigheidsscore}`)
-              : !isFull(a.r)
-                ? (tr ? `${a.r.scored}/${a.r.tasks.length} görev değerlendirildi` : `${a.r.scored}/${a.r.tasks.length} tasks evaluated`)
-                : null}
+            {a.est.projected
+              ? (tr ? `${a.r.scored}/${a.r.tasks.length} görevden tahmin` : `projected from ${a.r.scored}/${a.r.tasks.length} tasks`)
+              : (tr ? 'bütün görevler' : 'every task')}
           </p>
         </div>
       )}
@@ -264,11 +265,14 @@ export function HistoryList({
           <span className="font-mono text-xs font-bold text-cyber-text tabular-nums shrink-0">
             {r.total}<span className="text-[9px] font-normal text-cyber-muted"> / {isFull(r) ? r.fullMax : r.max}</span>
           </span>
-          {r.vaardigheidsscore !== null && (
-            <span className={`font-mono text-[10px] font-bold shrink-0 ${r.vaardigheidsscore >= 500 ? 'text-cyber-green' : 'text-cyber-orange'}`}>
-              ≈ {r.vaardigheidsscore}
-            </span>
-          )}
+          {(() => {
+            const est = estimatedScore(r);
+            return est && (
+              <span className={`font-mono text-[10px] font-bold shrink-0 ${est.score >= PASS ? 'text-cyber-green' : 'text-cyber-orange'}`}>
+                ≈ {est.score}
+              </span>
+            );
+          })()}
           <ChevronRight size={12} className="text-cyber-muted shrink-0" />
         </button>
       ))}
@@ -299,8 +303,12 @@ export default function ProgressCard({
 
   if (results.length === 0) return null;
   const titles = new Map(sets.map((s) => [s.key, s.title]));
-  const chart = results.slice(-CHART_POINTS);
-  const anyPartial = chart.some((r) => !isFull(r));
+  // Only evaluations with an estimate are plotted (at least two thirds of the set evaluated).
+  const plotted = results
+    .map((r) => ({ r, est: estimatedScore(r) }))
+    .filter((q): q is Point => q.est !== null);
+  const chart = plotted.slice(-CHART_POINTS);
+  const anyProjected = chart.some((q) => q.est.projected);
   const open = (r: SetEvalResult) => {
     const set = sets.find((s) => s.key === r.setKey);
     if (set) onOpen(set, r);
@@ -313,15 +321,23 @@ export default function ProgressCard({
         <div>
           <h3 className="text-sm font-bold text-cyber-text">{tr ? 'Gelişimim' : 'My progress'}</h3>
           <p className="font-mono text-[9px] text-cyber-muted">
-            {tr ? 'Set değerlendirmelerinde aldığın puanın yüzdesi' : 'Share of points in your set evaluations'}
-            {results.length > CHART_POINTS && (tr ? ` · son ${CHART_POINTS}` : ` · last ${CHART_POINTS}`)}
+            {tr ? 'Tahmini yetkinlik puanın (500 = B2)' : 'Your estimated skill score (500 = B2)'}
+            {plotted.length > CHART_POINTS && (tr ? ` · son ${CHART_POINTS}` : ` · last ${CHART_POINTS}`)}
           </p>
         </div>
       </div>
 
-      <ProgressChart results={chart} lang={lang} titles={titles} />
+      {chart.length > 0 ? (
+        <ProgressChart points={chart} lang={lang} titles={titles} />
+      ) : (
+        <p className="text-xs text-cyber-muted leading-relaxed">
+          {tr
+            ? 'Grafik için bir setin en az üçte ikisi değerlendirilmeli.'
+            : 'The chart needs at least two thirds of a set evaluated.'}
+        </p>
+      )}
 
-      {anyPartial && (
+      {anyProjected && (
         <div className="flex items-center gap-3 font-mono text-[9px] text-cyber-muted">
           <span className="flex items-center gap-1">
             <svg width="10" height="10" aria-hidden><circle cx="5" cy="5" r="4" style={{ fill: SERIES }} /></svg>
@@ -329,7 +345,7 @@ export default function ProgressCard({
           </span>
           <span className="flex items-center gap-1">
             <svg width="10" height="10" aria-hidden><circle cx="5" cy="5" r="3" strokeWidth={2} style={{ fill: SURFACE, stroke: SERIES }} /></svg>
-            {tr ? 'bir kısmı değerlendirildi' : 'some tasks evaluated'}
+            {tr ? 'eksik görevler tahmin edildi' : 'missing tasks projected'}
           </span>
         </div>
       )}
@@ -338,8 +354,8 @@ export default function ProgressCard({
 
       <p className="font-mono text-[8px] text-cyber-muted leading-relaxed">
         {tr
-          ? 'Tahmini puanlar. Kısmi değerlendirmede yüzde yalnızca değerlendirilen görevlerden; B2 sınırı bütün set için.'
-          : 'Estimates. For a partial evaluation the share covers only the tasks evaluated; the B2 mark is for a full set.'}
+          ? 'Tahmini puanlar, resmî değil. Eksik görevli değerlendirmede eksik görevlerden aynı oranda puan alınmış sayılır; setin üçte ikisinden azı değerlendirildiyse grafikte yer almaz.'
+          : 'Estimates, not official. Where tasks are missing they count at the same rate; with less than two thirds of a set evaluated it is left out of the chart.'}
       </p>
     </section>
   );

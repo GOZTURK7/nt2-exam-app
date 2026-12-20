@@ -4,7 +4,7 @@ import type { SetEvalResult, SimDeel, SimSet } from '../../types';
 import type { SetEval } from '../../hooks/useSetEval';
 import { getAccessCode, type EvalErrorCode } from '../../services/evalService';
 import { vaardigheidsscoreTable } from '../../data/b2-spreken-scoring';
-import { needsNewRecording } from '../../services/setEvalService';
+import { MIN_PROJECTED_SHARE, estimatedScore, needsNewRecording, noEstimateReason } from '../../services/setEvalService';
 import AccessCodeField from './AccessCodeField';
 
 // The set's score at a glance, with the button that evaluates every task still without a
@@ -68,6 +68,68 @@ export function ScoreBar({ total, max }: { total: number; max: number }) {
   );
 }
 
+const FULL = vaardigheidsscoreTable.length - 1; // 132
+
+/**
+ * The set's score: the estimated vaardigheidsscore first where there is one (the scale of the
+ * real exam, 500 = B2), the points beside it; then the pass bar and what the estimate rests on.
+ */
+export function ScoreHeadline({ r, lang, big = false }: { r: SetEvalResult; lang: Lang; big?: boolean }) {
+  const tr = lang === 'tr';
+  const n = r.tasks.length;
+  const est = estimatedScore(r);
+  const why = noEstimateReason(r);
+  const passed = est !== null && est.score >= 500;
+  const mark = `500 = ${PASS_TOTAL}/${FULL}`;
+  const points = (
+    <p className="font-mono text-right">
+      <span className={`${est ? 'text-lg' : big ? 'text-4xl' : 'text-3xl'} font-black text-cyber-text`}>{r.total}</span>
+      <span className="text-sm text-cyber-muted"> / {r.complete ? r.fullMax : r.max}{est ? (tr ? ' puan' : ' points') : ''}</span>
+    </p>
+  );
+  const note = est?.projected
+    ? (tr
+      ? `${n} görevden ${r.scored} tanesi değerlendirildi. Yetkinlik puanı, eksik görevlerden de aynı oranda puan alınmış sayılarak tahmin edildi.`
+      : `${r.scored} of ${n} tasks evaluated. The skill score assumes the missing tasks score at the same rate.`)
+    : why === 'pronunciation'
+      ? (tr ? 'Bazı görevlerde telaffuz ölçülemedi, bu yüzden yetkinlik puanı tahmin edilemiyor.' : 'Pronunciation could not be measured for some tasks, so no skill score can be estimated.')
+      : why === 'too-few'
+        ? (tr
+          ? `${n} görevden ${r.scored} tanesi değerlendirildi. Yetkinlik puanı için setin en az üçte ikisi (${Math.ceil(FULL * MIN_PROJECTED_SHARE)}/${FULL} puan) değerlendirilmeli.`
+          : `${r.scored} of ${n} tasks evaluated. A skill score needs at least two thirds of the set (${Math.ceil(FULL * MIN_PROJECTED_SHARE)}/${FULL} points).`)
+        : null;
+  return (
+    <div className="flex flex-col gap-2">
+      {est ? (
+        <div className="flex items-end justify-between gap-3">
+          <p className="font-mono">
+            <span className="text-[8px] text-cyber-muted uppercase tracking-widest block">
+              {tr ? 'tahmini yetkinlik puanı' : 'estimated skill score'}
+            </span>
+            <span className={`${big ? 'text-4xl' : 'text-3xl'} font-black ${passed ? 'text-cyber-green' : 'text-cyber-orange'}`}>
+              ≈ {est.score}
+            </span>
+          </p>
+          {points}
+        </div>
+      ) : (
+        <div className="flex">{points}</div>
+      )}
+      {est && (
+        <>
+          <ScoreBar total={est.total} max={FULL} />
+          <p className={`font-mono text-[10px] ${passed ? 'text-cyber-green' : 'text-cyber-orange'}`}>
+            {tr
+              ? `${est.projected ? 'Tahmine göre ' : ''}B2 sınırının ${passed ? 'üstünde' : 'altında'} (sınır ${mark} puan)`
+              : `${est.projected ? 'Projected: ' : ''}${passed ? 'above' : 'below'} the B2 pass mark (${mark} points)`}
+          </p>
+        </>
+      )}
+      {note && <p className="font-mono text-[9px] text-cyber-muted leading-relaxed">{note}</p>}
+    </div>
+  );
+}
+
 export default function SetEvalCard({
   set, ev, lang, onOpenResult,
 }: { set: SimSet; ev: SetEval; lang: Lang; onOpenResult?: () => void }) {
@@ -80,7 +142,6 @@ export default function SetEvalCard({
   const flagged = r?.tasks.filter((t) => t.status === 'flagged').length ?? 0;
   const badRec = r?.tasks.filter(needsNewRecording).length ?? 0;
   const failed = (r?.tasks.filter((t) => t.status === 'error').length ?? 0) - badRec;
-  const isFullExam = r !== null && r.fullMax === vaardigheidsscoreTable.length - 1;
 
   return (
     <div className="bg-cyber-card border border-cyber-blue/30 rounded-xl p-4 flex flex-col gap-3">
@@ -95,43 +156,7 @@ export default function SetEvalCard({
 
       {r && r.scored > 0 ? (
         <div className="flex flex-col gap-2">
-          <div className="flex items-baseline justify-between gap-3">
-            <p className="font-mono">
-              <span className="text-3xl font-black text-cyber-text">{r.total}</span>
-              <span className="text-sm text-cyber-muted"> / {r.complete ? r.fullMax : r.max}</span>
-            </p>
-            {r.vaardigheidsscore !== null && (
-              <p className="font-mono text-right">
-                <span className="text-[8px] text-cyber-muted uppercase tracking-widest block">
-                  {tr ? 'yetkinlik puanı' : 'skill score'}
-                </span>
-                <span className={`text-xl font-black ${r.vaardigheidsscore >= 500 ? 'text-cyber-green' : 'text-cyber-orange'}`}>
-                  ≈ {r.vaardigheidsscore}
-                </span>
-              </p>
-            )}
-          </div>
-          {r.complete && isFullExam && (
-            <>
-              <ScoreBar total={r.total} max={r.fullMax} />
-              <p className={`font-mono text-[10px] ${r.total >= PASS_TOTAL ? 'text-cyber-green' : 'text-cyber-orange'}`}>
-                {r.total >= PASS_TOTAL
-                  ? (tr ? `B2 sınırının üstünde (sınır ${PASS_TOTAL} puan)` : `Above the B2 pass mark (${PASS_TOTAL} points)`)
-                  : (tr ? `B2 sınırının altında: ${PASS_TOTAL - r.total} puan daha gerekiyor` : `Below the B2 pass mark: ${PASS_TOTAL - r.total} more points needed`)}
-              </p>
-            </>
-          )}
-          {!r.complete && (
-            <p className="font-mono text-[9px] text-cyber-muted leading-relaxed">
-              {r.scored < n
-                ? (tr
-                  ? `${n} görevden ${r.scored} tanesi değerlendirildi. Tahmini yetkinlik puanı bütün görevler değerlendirilince görünür.`
-                  : `${r.scored} of ${n} tasks evaluated. The estimated skill score shows once every task is evaluated.`)
-                : (tr
-                  ? 'Bazı görevlerde telaffuz ölçülemedi, bu yüzden tahmini yetkinlik puanı hesaplanamıyor.'
-                  : 'Pronunciation could not be measured for some tasks, so no skill score can be estimated.')}
-            </p>
-          )}
+          <ScoreHeadline r={r} lang={lang} />
           <div className="grid grid-cols-3 gap-1.5">
             {deelTotals(r).map((d) => (
               <div key={d.deel} className="bg-cyber-dark border border-cyber-border rounded-lg px-2 py-1.5 text-center">
