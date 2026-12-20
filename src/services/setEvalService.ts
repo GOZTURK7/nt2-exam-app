@@ -33,6 +33,14 @@ export const DEEL_MAX: Record<SimDeel, number> = { 'Deel 1': 3, 'Deel 2': 13, 'D
 const FATAL: EvalErrorCode[] = ['no-code', 'bad-code', 'not-configured', 'quota', 'llm-auth', 'llm-error'];
 const MAX_PARALLEL_SCORES = 2;
 
+/** Faults of the recording itself: sending it again fails the same way; the task has to be recorded again. */
+const RECORDING_FAULTS: EvalErrorCode[] = ['convert', 'too-short', 'too-long', 'too-large', 'bad-audio'];
+
+/** Whether the task failed because of its recording, so only a new recording can fix it. */
+export function needsNewRecording(t: SetEvalTask): boolean {
+  return t.status === 'error' && RECORDING_FAULTS.includes(t.errorCode as EvalErrorCode);
+}
+
 const asEvalError = (e: unknown) => (e instanceof EvalError ? e : new EvalError('server', String(e)));
 
 function taskFromScore(t: ExamSimTask, rec: SimRecording, s: ScoreResult): SetEvalTask {
@@ -81,10 +89,23 @@ async function knownTask(t: ExamSimTask, rec: SimRecording | undefined): Promise
   return s ? taskFromScore(t, rec, s) : { ...base, status: 'not-evaluated', recordingId: rec.id };
 }
 
+/**
+ * Every task as the device knows it. A recording that failed because of the recording itself
+ * (in the last stored result, or in `also`) stays failed: sending it again would fail the same way.
+ */
+async function knownTasks(set: SimSet, recs: Record<string, SimRecording>, also?: SetEvalResult | null): Promise<SetEvalTask[]> {
+  const last = (await listSetResults(set.key).catch(() => [])).at(-1);
+  const faulty = new Map([...(last?.tasks ?? []), ...(also?.tasks ?? [])].filter(needsNewRecording).map((t) => [t.recordingId, t]));
+  return Promise.all(set.tasks.map(async (t) => {
+    const k = await knownTask(t, recs[t.id]);
+    return k.status === 'not-evaluated' && faulty.has(k.recordingId) ? faulty.get(k.recordingId)! : k;
+  }));
+}
+
 /** The set as it stands on the device now: the newest recording of each task and its score. */
 export async function currentSetResult(set: SimSet): Promise<SetEvalResult> {
   const recs = await latestSimRecordings(set.key);
-  return summarize(set.key, await Promise.all(set.tasks.map((t) => knownTask(t, recs[t.id]))));
+  return summarize(set.key, await knownTasks(set, recs));
 }
 
 /** Earlier set evaluations kept on the device, oldest first. */
@@ -156,10 +177,11 @@ async function run(set: SimSet, lang: 'tr' | 'en') {
   const lock = await keepScreenOn();
   try {
     const recs = await latestSimRecordings(set.key);
-    const tasks = await Promise.all(set.tasks.map((t) => knownTask(t, recs[t.id])));
+    // The last run's result is still in the state until this run publishes its own.
+    const tasks = await knownTasks(set, recs, states.get(set.key)?.result);
     const needsWork = (i: number) => {
       const t = tasks[i];
-      return recs[set.tasks[i].id] !== undefined && t.status !== 'flagged' && !(t.status === 'scored' && !t.outdated);
+      return recs[set.tasks[i].id] !== undefined && t.status !== 'flagged' && !needsNewRecording(t) && !(t.status === 'scored' && !t.outdated);
     };
     const planned = set.tasks.filter((_, i) => needsWork(i)).length;
     let finished = 0;

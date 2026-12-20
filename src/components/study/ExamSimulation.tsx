@@ -11,6 +11,7 @@ import { useAudioRecorder } from '../../hooks/useAudioRecorder';
 import TaskTable from './TaskTable';
 import TranscribePanel from './TranscribePanel';
 import SetEvalCard from './SetEvalCard';
+import SetResultScreen from './SetResultScreen';
 import { useSetEval, type SetEval } from '../../hooks/useSetEval';
 import { useProgressStore } from '../../store/useProgressStore';
 import { saveSimRecording, listSimRecordings } from '../../services/simRecordingService';
@@ -21,7 +22,7 @@ interface Props {
   onClose: () => void;
 }
 
-type Phase = 'year-select' | 'intro' | 'listening' | 'preparing' | 'recording' | 'done' | 'finished';
+type Phase = 'year-select' | 'intro' | 'listening' | 'preparing' | 'recording' | 'done' | 'finished' | 'result';
 type ListenStep = 'instr' | 'prompt';
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
@@ -61,6 +62,8 @@ export default function ExamSimulation({ onClose }: Props) {
   const [savedRecs,  setSavedRecs]  = useState<Record<string, SimRecording[]>>({});
   const [lastRec,    setLastRec]    = useState<SimRecording | null>(null);
   const saveTokenRef = useRef(0);
+  // The overview the result screen was opened from, to go back to.
+  const [resultFrom, setResultFrom] = useState<'intro' | 'finished'>('intro');
 
   // The set's evaluation; read again from the device whenever its overview is shown.
   const ev = useSetEval(selectedSet);
@@ -350,9 +353,22 @@ export default function ExamSimulation({ onClose }: Props) {
         recordings={savedRecs}
         set={selectedSet}
         ev={ev}
+        onOpenResult={() => { setResultFrom('intro'); setPhase('result'); }}
         onBack={() => { setPhase('year-select'); setTasks([]); setSavedRecs({}); }}
         onStart={(fromIdx) => { clearSave(); setTaskIdx(fromIdx); saveProgress(fromIdx); beginTask(tasks[fromIdx]); }}
         onRestart={() => { clearSave(); saveProgress(0); setTaskIdx(0); beginTask(tasks[0]); }}
+      />
+    );
+  }
+
+  // ── RESULT ───────────────────────────────────────────────────────────────
+  if (phase === 'result' && selectedSet && ev.result) {
+    return (
+      <SetResultScreen
+        set={selectedSet}
+        result={ev.result}
+        lang={lang}
+        onBack={() => setPhase(resultFrom)}
       />
     );
   }
@@ -376,7 +392,12 @@ export default function ExamSimulation({ onClose }: Props) {
         </p>
         {selectedSet && (
           <div className="w-full max-w-sm">
-            <SetEvalCard set={selectedSet} ev={ev} lang={lang} />
+            <SetEvalCard
+              set={selectedSet}
+              ev={ev}
+              lang={lang}
+              onOpenResult={() => { setResultFrom('finished'); setPhase('result'); }}
+            />
           </div>
         )}
         <button
@@ -698,6 +719,7 @@ interface IntroProps {
   recordings: Record<string, SimRecording[]>;
   set: SimSet | null;
   ev: SetEval;
+  onOpenResult: () => void;
   onBack: () => void;
   onStart: (fromIdx: number) => void;
   onRestart: () => void;
@@ -790,7 +812,7 @@ function SavedRecording({ rec, count, lang }: { rec: SimRecording; count: number
 
 function IntroScreen({
   lang, yearLabel, tasks, total, savedTaskIdx,
-  deelCounts, recordings, set, ev, onBack, onStart, onRestart,
+  deelCounts, recordings, set, ev, onOpenResult, onBack, onStart, onRestart,
 }: IntroProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
@@ -833,7 +855,7 @@ function IntroScreen({
       </div>
 
       {/* Set evaluation */}
-      {set && <SetEvalCard set={set} ev={ev} lang={lang} />}
+      {set && <SetEvalCard set={set} ev={ev} lang={lang} onOpenResult={onOpenResult} />}
 
       {/* Task list — expandable */}
       <div className="flex flex-col gap-2">

@@ -21,9 +21,9 @@ import {
 
 type Lang = 'tr' | 'en';
 
-const MODEL_LABEL: Record<ScoreModel, string> = { opus: 'Opus 5.5', sonnet: 'Sonnet 5.5', haiku: 'Haiku 5.5' };
+export const MODEL_LABEL: Record<ScoreModel, string> = { opus: 'Opus 5.5', sonnet: 'Sonnet 5.5', haiku: 'Haiku 5.5' };
 
-const CRITERION_LABEL: Record<ScoreCriterion['key'], string> = {
+export const CRITERION_LABEL: Record<ScoreCriterion['key'], string> = {
   inhoud: 'inhoud',
   woordZinsvorming: 'woord- en zinsvorming',
   woordkeus: 'woordkeus',
@@ -70,7 +70,8 @@ function CriterionRow({ c, lang }: { c: ScoreCriterion; lang: Lang }) {
   );
 }
 
-function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; flagged: boolean }) {
+/** One task's full score: criteria, asked elements, errors, feedback. Also used by the set result. */
+export function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; flagged: boolean }) {
   const tr = lang === 'tr';
   return (
     <div className="flex flex-col gap-3">

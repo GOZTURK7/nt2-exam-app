@@ -4,6 +4,7 @@ import type { SetEvalResult, SimDeel, SimSet } from '../../types';
 import type { SetEval } from '../../hooks/useSetEval';
 import { getAccessCode, type EvalErrorCode } from '../../services/evalService';
 import { vaardigheidsscoreTable } from '../../data/b2-spreken-scoring';
+import { needsNewRecording } from '../../services/setEvalService';
 import AccessCodeField from './AccessCodeField';
 
 // The set's score at a glance, with the button that evaluates every task still without a
@@ -24,9 +25,14 @@ const ERROR_TEXT: Partial<Record<EvalErrorCode, Record<Lang, string>>> = {
   network:          { tr: 'Bağlantı koptu.', en: 'The connection dropped.' },
 };
 
-/** Tasks a run would still send: no score yet, an error last time, or scored under old instructions. */
+/**
+ * Tasks a run would still send: no score yet, an error last time (not one of the recording
+ * itself), or scored under old instructions.
+ */
 export function tasksToDo(r: SetEvalResult | null): number {
-  return r?.tasks.filter((t) => t.status === 'not-evaluated' || t.status === 'error' || (t.status === 'scored' && t.outdated)).length ?? 0;
+  return r?.tasks.filter((t) =>
+    t.status === 'not-evaluated' || (t.status === 'error' && !needsNewRecording(t)) || (t.status === 'scored' && t.outdated),
+  ).length ?? 0;
 }
 
 export function deelTotals(r: SetEvalResult) {
@@ -72,7 +78,8 @@ export default function SetEvalCard({
   const todo = tasksToDo(r);
   const missing = r?.tasks.filter((t) => t.status === 'no-recording').length ?? 0;
   const flagged = r?.tasks.filter((t) => t.status === 'flagged').length ?? 0;
-  const failed = r?.tasks.filter((t) => t.status === 'error').length ?? 0;
+  const badRec = r?.tasks.filter(needsNewRecording).length ?? 0;
+  const failed = (r?.tasks.filter((t) => t.status === 'error').length ?? 0) - badRec;
   const isFullExam = r !== null && r.fullMax === vaardigheidsscoreTable.length - 1;
 
   return (
@@ -147,6 +154,13 @@ export default function SetEvalCard({
       {failed > 0 && !ev.running && (
         <p className="font-mono text-[9px] text-cyber-orange leading-relaxed">
           {tr ? `${failed} görev değerlendirilemedi; tekrar basınca yeniden denenir.` : `${failed} task(s) could not be evaluated; a new tap tries again.`}
+        </p>
+      )}
+      {badRec > 0 && !ev.running && (
+        <p className="font-mono text-[9px] text-cyber-orange leading-relaxed">
+          {tr
+            ? `${badRec} görevin kaydı okunamadı ya da süresi uygun değil (en az 1 sn). Bu görevi yeniden kaydet.`
+            : `${badRec} task recording(s) could not be read or have the wrong length (1 s minimum). Record that task again.`}
         </p>
       )}
 

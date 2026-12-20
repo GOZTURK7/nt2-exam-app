@@ -84,7 +84,8 @@ export class EvalError extends Error {
   }
 }
 
-const MAX_SEC = 130; // same limit as the server
+const MIN_SEC = 1;   // same limits as the server: a shorter or longer recording is not sent
+const MAX_SEC = 130;
 
 // ── Access code ──────────────────────────────────────────────────────────────
 
@@ -268,6 +269,7 @@ export function transcribeRecording(rec: SimRecording): Promise<TranscriptResult
     let wav: Blob;
     try {
       const converted = await toWav16kMono(rec.blob);
+      if (converted.durationSec < MIN_SEC) throw new EvalError('too-short');
       if (converted.durationSec > MAX_SEC) throw new EvalError('too-long');
       wav = converted.wav;
     } catch (e) {
