@@ -49,11 +49,27 @@ const MAX_WORDS = 1200;
 const MIN_WORDS = 3; // fewer: precondition 0 without calling Claude
 const UNSURE_ACC = 40; // Azure word accuracy below this: listed to Claude as a possible recognition error
 const MAX_UNSURE = 30;
+const PAUSE_SEC = 0.6; // a longer gap between two words is shown to Claude as "…"
 
 // Provisional thresholds, to be set by calibration (CLAUDE.md, FAZ 0c).
 const UITSPRAAK_BANDS: [minPronScore: number, points: number][] = [[80, 3], [70, 2], [60, 1]];
 const TEMPO_MIN_WPM = 60;
 const FULL_TIME_MARGIN_SEC = 3;
+
+/**
+ * What Claude reads: the recognised words without the punctuation and capitals Azure adds, with
+ * "…" for a pause. Azure ends a sentence at a pause ("en er is ook. Een groot raam"), and the
+ * model then took the two halves for broken sentences; a listener hears no full stops either.
+ * The words are Azure's lexical form, so numbers are words ("vier stoelen", not "4 stoelen").
+ * Falls back to the display text when a word is missing (an older app).
+ */
+function spokenText(words: ScoreRequest['words'], displayText: string): string {
+  if (words.length === 0 || words.some((w) => !w.w)) return displayText;
+  const sorted = [...words].sort((a, b) => a.start - b.start);
+  return sorted
+    .map((w, i) => (i > 0 && w.start - sorted[i - 1].end > PAUSE_SEC ? `… ${w.w}` : w.w))
+    .join(' ');
+}
 
 // ── Request ──────────────────────────────────────────────────────────────────
 
@@ -62,7 +78,7 @@ interface ScoreRequest {
   model: ModelKey;
   lang: 'tr' | 'en';
   text: string;
-  words: { start: number; end: number }[];
+  words: { start: number; end: number; w?: string }[];
   unsureWords: string[];
   pronunciation: number | null;
 }
@@ -89,7 +105,7 @@ function parseRequest(raw: string): ScoreRequest | string {
   for (const w of words as unknown[]) {
     const ww = w as { start?: unknown; end?: unknown; w?: unknown; acc?: unknown };
     if (!w || !isNum(ww.start) || !isNum(ww.end)) return 'bad word timing';
-    cleanWords.push({ start: ww.start, end: ww.end });
+    cleanWords.push({ start: ww.start, end: ww.end, w: typeof ww.w === 'string' && ww.w.length <= 40 ? ww.w : undefined });
     // Optional: the word and Azure's accuracy, for the list of possible recognition errors.
     if (typeof ww.w === 'string' && ww.w.length <= 40 && isNum(ww.acc) && ww.acc < UNSURE_ACC && unsureWords.length < MAX_UNSURE) {
       unsureWords.push(ww.w);
@@ -208,7 +224,7 @@ async function askClaude(task: ServerTask, req: ScoreRequest, timing: Timing, ap
     ...(model.fallbacks ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
     system: [{ type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } }],
     output_config: { effort: 'medium', format: { type: 'json_schema', schema: outputSchema(task.deel, req.lang) } },
-    messages: [{ role: 'user', content: userMessage(task, timing, req.text, req.lang, req.unsureWords) }],
+    messages: [{ role: 'user', content: userMessage(task, timing, spokenText(req.words, req.text), req.lang, req.unsureWords) }],
   });
   const msg = await stream.finalMessage();
 

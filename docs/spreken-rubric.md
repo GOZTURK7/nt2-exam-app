@@ -61,6 +61,20 @@ Uygulamanın 7 setinin hepsi bu yapıya ve sürelere birebir uyuyor.
 - **`woordkeus`:** 1 = iyi ve/veya çeşitli kelime seçimi. 0 = yanlış ve/veya kısıtlı kelime seçimi.
   Örnekler: "een pot met dat spul" (doğrusu *een pot verf*); "één nummer kleiner" (doğrusu *één maat kleiner*).
 
+**Duraksama, yeniden başlama ve kendini düzeltme hata değildir (2026-12-20, bütün görevler).**
+- Aday cümleyi yarıda kesip baştan söylüyorsa ya da bir kelimeyi düzeltiyorsa, vardığı son hâl değerlendirilir.
+- Yarıda kesilip sonra tam söylenen başlangıç ne dilbilgisi hatası ne kelime hatası sayılır. `inhoud`'da da belirsiz nokta sayılmaz.
+- Hata yalnızca aday onu düzeltmeden bırakırsa sayılır.
+- Konuşmada doğal olan fiilsiz kısa ifadeler ("dus veel licht", "eerst de nek") de hata değildir.
+
+Neden:
+- Resmî modeller bu konuda bir şey söylemiyor.
+- CvTE'nin B2 tanımı küçük kaymaların "vaak hersteld" olduğunu söylüyor. Yani kendini düzeltmek B2'de beklenen bir davranış.
+- Akıcılık `uitspraak` ile ölçülüyor.
+- Haiku, Examen 2025 #2'de doğru ve tam söylenmiş bir talimatın önündeki bocalamayı kategori 2 hatası saydı ve `woord- en zinsvorming`'e 0 verdi.
+
+Kuralın katı kalan kısmı: aday hatayı düzeltmeden bırakırsa kısa görevde tek bir kategori 2 hatası yine 0 demektir.
+
 **Birden çok parça ya da gerekçe isteyen kısa görevler** (ör. "geef twee redenen", "beschrijf de
 situatie en uw voorstel"). Kural katı: talimatın istediği her şey açıkça varsa `inhoud` 1, biri
 eksikse 0. Süre kullanımı kısa görevde puanı değiştirmez.
@@ -351,6 +365,13 @@ Kural:
 - (2026-12-20) Talimata iki örnek daha eklendi, çünkü Haiku kuralı tek örnekle uygulamadı:
   "Oh ho je arm" (yerine "omhoog je armen" oturuyor) ve İngilizceye benzeyen "road rasters"
   (görevdeki "roosters"). İkisini de dil hatası saymıştı.
+
+**Değerlendirici Azure'un noktalamasını görmez (2026-12-20).**
+- Azure duraklamada cümleyi bitiriyor. Örnek: "…prikbord met de roosters en Er is ook. Een groot raam, dus veel licht."
+- Haiku, "noktalamaya değil dilbilgisine bak" talimatına rağmen iki yarımı bozuk cümle saydı. Model cevabını okuyan kullanıcı bu yüzden `woord- en zinsvorming`'den 0 aldı.
+- Artık sunucu, değerlendiriciye giden metni Azure'un kelimelerinden kuruyor: noktalama ve büyük harf yok, sayılar yazıyla ("vier stoelen"). 0,6 saniyeden uzun duraklama "…" ile işaretleniyor.
+- Talimat şunu söylüyor: duraklama cümle sonu değildir. Cümleler dilbilgisinden bulunur.
+- Kullanıcıya gösterilen metin değişmedi; o Azure'un noktalamalı hâli.
 
 **Hangi ölçüt nereden ölçülür:**
 - `tempo`: kelime zaman damgalarından (dakikadaki kelime, uzun duraksamalar).

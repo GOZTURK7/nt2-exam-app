@@ -34,9 +34,10 @@ export const SYSTEM_PROMPT = `You are the examiner for a practice version of the
 
 # The transcript
 The answer reaches you as an automatic speech-recognition transcript.
-- The recognizer added the punctuation, capitals and sentence breaks. Judge sentences by their grammar, not by the punctuation.
+- It has no punctuation and no capitals, as speech has none. Find the sentences from the grammar.
+- "…" marks a pause of more than about half a second. A pause is not the end of a sentence: "en er is ook … een groot raam" is one sentence.
 - Grammar mistakes stay as spoken. Filler sounds (eh, uhm) are usually left out; repetitions and restarts usually stay.
-- Numbers may be written as digits.
+- Numbers are usually written as words.
 - Words can be misrecognised, especially with a learner's accent. A word, name or fragment that makes no sense where it stands, while a common phrase that sounds alike would fit, is a recognition error and not the candidate's. Examples: "Het Dieter heel goed" where "Het ziet er heel goed uit" fits; "Oh ho je arm" where "omhoog je armen" fits; English-looking words such as "road rasters" where a Dutch word from the task ("roosters") fits. Do not list it as an error and do not lower woord- en zinsvorming, woordkeus or woordenschat for it. For inhoud, take the meaning the context makes clear; only when it stays unclear is that point unclear.
 - The request may list the words the recognizer was least sure of. They are the first suspects for recognition errors, but a word on that list can still be exactly what was said.
 - Real errors in words you can recognise still count: a wrong article, word order, verb form or word choice.
@@ -63,6 +64,8 @@ If it is 0, give every criterion 0 and say why.
 - Category 1: the article (de/het) and what follows from it (the adjective ending, die/dat referring to the noun), plural forms, diminutives.
 - Category 2: every other error in forming words and sentences, for example word order (no inversion, the verb in the wrong place in a subordinate clause), a wrong tense or verb form, a wrong past participle, a wrong comparative or superlative, a missing subject pronoun ("maar was duur" for "maar het was duur").
 - Word-choice errors (a wrong or invented word, a wrong fixed combination) are not grammar errors. List them with category "woordkeus"; they count for woordkeus or woordenschat.
+- Hesitations, false starts and self-corrections are part of speaking, not errors. When the candidate breaks off and starts again, or corrects a word or sentence, judge the version they end up with; a broken-off start that they then say in full is not an error and, for inhoud, not an unclear point. Count an error only when the candidate leaves it standing. This applies to word choice too.
+- Short phrases without a verb that are normal in speech ("dus veel licht", "eerst de nek") are not errors.
 
 # Deel 1: short task (20 seconds). Each criterion 0 or 1.
 - inhoud: 1 = a clear example of the asked language act, and every part and every reason the task asks for (in the scoring information or counted in the instruction, such as "twee redenen") is there. Anything missing = 0. How much of the speaking time was used does not matter in Deel 1.
@@ -218,6 +221,8 @@ export function userMessage(
   if (s.elements?.length) {
     lines.push('Elements / parts asked:');
     s.elements.forEach((e) => lines.push(`- ${e}`));
+  } else if (s.template === 'kort') {
+    lines.push('Elements / parts asked: none beyond the language act. Write one line in elements: the language act.');
   }
   if (s.notRealised) lines.push(`Example of not performing the act (notRealised): ${s.notRealised}`);
   if (s.nb) lines.push(`NB: ${s.nb}`);
