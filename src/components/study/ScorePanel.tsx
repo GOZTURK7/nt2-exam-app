@@ -14,7 +14,7 @@ import {
   type TranscriptResult,
 } from '../../services/evalService';
 
-// Evaluation, step 2 (test): rubric score of a transcribed recording by Claude. One score per
+// Evaluation, step 2: rubric score of a transcribed recording by Claude. One score per
 // recording, model and rubric version (after the instructions change, an old score can be
 // scored again with one tap). Haiku by default; Opus and Sonnet stay behind "other models", for
 // calibration (the server allows them only for some code holders).
@@ -164,8 +164,8 @@ function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; flagged:
 }
 
 export default function ScorePanel({
-  recording, transcript, lang, flagged,
-}: { recording: SimRecording; transcript: TranscriptResult; lang: Lang; flagged: boolean }) {
+  recording, transcript, lang, flagged, onScored,
+}: { recording: SimRecording; transcript: TranscriptResult; lang: Lang; flagged: boolean; onScored?: () => void }) {
   const [scores, setScores] = useState<Partial<Record<ScoreModel, ScoreResult>>>({});
   const [model, setModel] = useState<ScoreModel>(DEFAULT_SCORE_MODEL);
   const [showAll, setShowAll] = useState(false);
@@ -196,7 +196,7 @@ export default function ScorePanel({
     setBusy(m);
     setError(null);
     scoreRecording(recording, transcript, m, lang)
-      .then((r) => { if (currentId.current === id) setScores((s) => ({ ...s, [m]: r })); })
+      .then((r) => { if (currentId.current === id) setScores((s) => ({ ...s, [m]: r })); onScored?.(); })
       .catch((e: unknown) => {
         if (currentId.current === id) setError(e instanceof EvalError ? e : new EvalError('server', String(e)));
       })
@@ -210,7 +210,7 @@ export default function ScorePanel({
   return (
     <div className="flex flex-col gap-3 pt-3 border-t border-cyber-border">
       <p className="font-mono text-[8px] text-cyber-blue uppercase tracking-widest">
-        {tr ? 'Değerlendirme · test: puanlama' : 'Evaluation · test: scoring'}
+        {tr ? 'Değerlendirme · puan' : 'Evaluation · score'}
       </p>
 
       {/* Model choice (calibration): the same answer can be scored once by each model */}

@@ -1,0 +1,216 @@
+import { useState } from 'react';
+import { AlertCircle, ChevronRight, Gauge, Loader2 } from 'lucide-react';
+import type { SetEvalResult, SimDeel, SimSet } from '../../types';
+import type { SetEval } from '../../hooks/useSetEval';
+import { getAccessCode, type EvalErrorCode } from '../../services/evalService';
+import { vaardigheidsscoreTable } from '../../data/b2-spreken-scoring';
+import AccessCodeField from './AccessCodeField';
+
+// The set's score at a glance, with the button that evaluates every task still without a
+// score. Shown at the top of a set's task list and when a simulation is finished.
+
+type Lang = 'tr' | 'en';
+
+/** The lowest total whose estimated vaardigheidsscore is 500 (B2 passed): 74 of 132. */
+export const PASS_TOTAL = vaardigheidsscoreTable.findIndex((v) => v >= 500);
+
+const ERROR_TEXT: Partial<Record<EvalErrorCode, Record<Lang, string>>> = {
+  'no-code':        { tr: 'Önce erişim kodunu gir.', en: 'Enter your access code first.' },
+  'bad-code':       { tr: 'Erişim kodu geçersiz.', en: 'The access code is not valid.' },
+  'not-configured': { tr: 'Sunucu ayarı eksik.', en: 'Server settings are missing.' },
+  quota:            { tr: 'Ses servisinin ücretsiz kotası dolmuş olabilir.', en: "The speech service's free quota may be used up." },
+  'llm-auth':       { tr: 'Puanlama servisi anahtarı reddedildi.', en: 'The scoring service key was refused.' },
+  'llm-error':      { tr: 'Puanlama servisi hatası (kredi bitmiş olabilir).', en: 'Scoring service error (the credit may be used up).' },
+  network:          { tr: 'Bağlantı koptu.', en: 'The connection dropped.' },
+};
+
+/** Tasks a run would still send: no score yet, an error last time, or scored under old instructions. */
+export function tasksToDo(r: SetEvalResult | null): number {
+  return r?.tasks.filter((t) => t.status === 'not-evaluated' || t.status === 'error' || (t.status === 'scored' && t.outdated)).length ?? 0;
+}
+
+export function deelTotals(r: SetEvalResult) {
+  const out: { deel: SimDeel; total: number; max: number; scored: number; count: number }[] = [];
+  for (const deel of ['Deel 1', 'Deel 2', 'Deel 3'] as SimDeel[]) {
+    const all = r.tasks.filter((t) => t.deel === deel);
+    if (all.length === 0) continue;
+    const scored = all.filter((t) => t.status === 'scored');
+    out.push({
+      deel,
+      total: scored.reduce((s, t) => s + (t.total ?? 0), 0),
+      max: scored.reduce((s, t) => s + t.max, 0),
+      scored: scored.length,
+      count: all.length,
+    });
+  }
+  return out;
+}
+
+export function ScoreBar({ total, max }: { total: number; max: number }) {
+  const pct = max > 0 ? Math.min(100, (total / max) * 100) : 0;
+  const passPct = max > 0 ? (PASS_TOTAL / max) * 100 : 0;
+  const passed = total >= PASS_TOTAL;
+  return (
+    <div className="relative h-2 bg-cyber-border rounded-full">
+      <div
+        className={`h-full rounded-full ${passed ? 'bg-cyber-green' : 'bg-cyber-orange'}`}
+        style={{ width: `${pct}%` }}
+      />
+      {/* The pass mark: 74 of 132 */}
+      <div className="absolute -top-1 -bottom-1 w-0.5 bg-cyber-text/70 rounded" style={{ left: `${passPct}%` }} />
+    </div>
+  );
+}
+
+export default function SetEvalCard({
+  set, ev, lang, onOpenResult,
+}: { set: SimSet; ev: SetEval; lang: Lang; onOpenResult?: () => void }) {
+  const [hasCode, setHasCode] = useState(() => getAccessCode() !== '');
+  const tr = lang === 'tr';
+  const r = ev.result;
+  const n = set.tasks.length;
+  const todo = tasksToDo(r);
+  const missing = r?.tasks.filter((t) => t.status === 'no-recording').length ?? 0;
+  const flagged = r?.tasks.filter((t) => t.status === 'flagged').length ?? 0;
+  const failed = r?.tasks.filter((t) => t.status === 'error').length ?? 0;
+  const isFullExam = r !== null && r.fullMax === vaardigheidsscoreTable.length - 1;
+
+  return (
+    <div className="bg-cyber-card border border-cyber-blue/30 rounded-xl p-4 flex flex-col gap-3">
+      <div className="flex items-center justify-between">
+        <p className="font-mono text-[8px] text-cyber-blue uppercase tracking-widest">
+          {tr ? 'Set değerlendirmesi' : 'Set evaluation'}
+        </p>
+        <span className="font-mono text-[8px] text-cyber-muted border border-cyber-border px-1.5 py-0.5 rounded">
+          {tr ? 'tahmini' : 'estimate'}
+        </span>
+      </div>
+
+      {r && r.scored > 0 ? (
+        <div className="flex flex-col gap-2">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="font-mono">
+              <span className="text-3xl font-black text-cyber-text">{r.total}</span>
+              <span className="text-sm text-cyber-muted"> / {r.complete ? r.fullMax : r.max}</span>
+            </p>
+            {r.vaardigheidsscore !== null && (
+              <p className="font-mono text-right">
+                <span className="text-[8px] text-cyber-muted uppercase tracking-widest block">
+                  {tr ? 'yetkinlik puanı' : 'skill score'}
+                </span>
+                <span className={`text-xl font-black ${r.vaardigheidsscore >= 500 ? 'text-cyber-green' : 'text-cyber-orange'}`}>
+                  ≈ {r.vaardigheidsscore}
+                </span>
+              </p>
+            )}
+          </div>
+          {r.complete && isFullExam && (
+            <>
+              <ScoreBar total={r.total} max={r.fullMax} />
+              <p className={`font-mono text-[10px] ${r.total >= PASS_TOTAL ? 'text-cyber-green' : 'text-cyber-orange'}`}>
+                {r.total >= PASS_TOTAL
+                  ? (tr ? `B2 sınırının üstünde (sınır ${PASS_TOTAL} puan)` : `Above the B2 pass mark (${PASS_TOTAL} points)`)
+                  : (tr ? `B2 sınırının altında: ${PASS_TOTAL - r.total} puan daha gerekiyor` : `Below the B2 pass mark: ${PASS_TOTAL - r.total} more points needed`)}
+              </p>
+            </>
+          )}
+          {!r.complete && (
+            <p className="font-mono text-[9px] text-cyber-muted leading-relaxed">
+              {r.scored < n
+                ? (tr
+                  ? `${n} görevden ${r.scored} tanesi değerlendirildi. Tahmini yetkinlik puanı bütün görevler değerlendirilince görünür.`
+                  : `${r.scored} of ${n} tasks evaluated. The estimated skill score shows once every task is evaluated.`)
+                : (tr
+                  ? 'Bazı görevlerde telaffuz ölçülemedi, bu yüzden tahmini yetkinlik puanı hesaplanamıyor.'
+                  : 'Pronunciation could not be measured for some tasks, so no skill score can be estimated.')}
+            </p>
+          )}
+          <div className="grid grid-cols-3 gap-1.5">
+            {deelTotals(r).map((d) => (
+              <div key={d.deel} className="bg-cyber-dark border border-cyber-border rounded-lg px-2 py-1.5 text-center">
+                <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest">{d.deel}</p>
+                <p className="font-mono text-xs font-bold text-cyber-text">
+                  {d.scored > 0 ? `${d.total} / ${d.max}` : '–'}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <p className="text-xs text-cyber-muted leading-relaxed">
+          {missing === n
+            ? (tr ? 'Bu setin henüz kaydı yok. Görevleri kaydettikten sonra hepsini tek dokunuşla değerlendirebilirsin.' : 'No recordings for this set yet. Once you have recorded the tasks, you can evaluate them all with one tap.')
+            : (tr ? 'Henüz değerlendirilmiş görev yok.' : 'No task has been evaluated yet.')}
+        </p>
+      )}
+
+      {failed > 0 && !ev.running && (
+        <p className="font-mono text-[9px] text-cyber-orange leading-relaxed">
+          {tr ? `${failed} görev değerlendirilemedi; tekrar basınca yeniden denenir.` : `${failed} task(s) could not be evaluated; a new tap tries again.`}
+        </p>
+      )}
+
+      {(missing > 0 && missing < n) || flagged > 0 ? (
+        <p className="font-mono text-[9px] text-cyber-muted leading-relaxed">
+          {missing > 0 && missing < n && (tr ? `${missing} görevin kaydı yok. ` : `${missing} task(s) not recorded. `)}
+          {flagged > 0 && (tr ? `${flagged} görev "söylediğim değil" diye işaretli, değerlendirilmez.` : `${flagged} task(s) marked "not what I said" are left out.`)}
+        </p>
+      ) : null}
+
+      {/* Run */}
+      {ev.running ? (
+        <div className="flex flex-col gap-1.5">
+          <div className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-blue/50 text-cyber-blue bg-cyber-blue/10 font-mono text-xs font-bold uppercase tracking-wider">
+            <Loader2 size={14} className="animate-spin" />
+            {tr ? `Değerlendiriliyor · ${ev.finished}/${ev.planned}` : `Evaluating · ${ev.finished}/${ev.planned}`}
+          </div>
+          <p className="font-mono text-[9px] text-cyber-muted leading-relaxed">
+            {tr
+              ? 'Ekran açık kalsın. Uygulamada başka ekrana geçebilirsin; uygulama kapanırsa biten görevler kayıtlı kalır, tekrar basınca kaldığı yerden devam eder.'
+              : 'Keep the screen on. You can move to another screen in the app; if the app closes, finished tasks are kept and a new tap continues where it stopped.'}
+          </p>
+        </div>
+      ) : todo > 0 && (
+        !hasCode ? (
+          <div className="flex flex-col gap-1.5">
+            <p className="font-mono text-[9px] text-cyber-muted">
+              {tr ? 'Değerlendirme için erişim kodu gerekir.' : 'Evaluation needs an access code.'}
+            </p>
+            <AccessCodeField lang={lang} onSaved={() => setHasCode(getAccessCode() !== '')} />
+          </div>
+        ) : (
+          <button
+            onClick={() => ev.start(lang)}
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-blue text-cyber-blue bg-cyber-blue/10 font-mono text-xs font-bold uppercase tracking-wider hover:bg-cyber-blue/20 transition-all active:scale-[0.99]"
+          >
+            <Gauge size={14} />
+            {r && r.scored > 0
+              ? (tr ? `Kalan ${todo} görevi değerlendir` : `Evaluate the remaining ${todo}`)
+              : (tr ? `Seti değerlendir · ${todo} görev` : `Evaluate the set · ${todo} tasks`)}
+          </button>
+        )
+      )}
+
+      {ev.error && !ev.running && (
+        <div className="flex items-start gap-1.5 text-cyber-orange">
+          <AlertCircle size={12} className="shrink-0 mt-0.5" />
+          <p className="font-mono text-[10px]">
+            {ERROR_TEXT[ev.error.code]?.[lang] ?? (tr ? 'Değerlendirme yarıda kaldı.' : 'The evaluation stopped.')}
+            {' '}
+            {tr ? 'Biten görevler kayıtlı.' : 'Finished tasks are kept.'}
+          </p>
+        </div>
+      )}
+
+      {onOpenResult && r && r.scored > 0 && (
+        <button
+          onClick={onOpenResult}
+          className="self-end flex items-center gap-1 font-mono text-[10px] font-bold text-cyber-blue"
+        >
+          {tr ? 'Ayrıntılı sonuç' : 'Full result'}
+          <ChevronRight size={12} />
+        </button>
+      )}
+    </div>
+  );
+}

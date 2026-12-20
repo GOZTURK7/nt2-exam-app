@@ -3,17 +3,19 @@ import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft, Mic, Square, ChevronRight, CheckCircle2,
   AlertCircle, Eye, EyeOff, Calendar, ChevronDown, ChevronUp, ClipboardCheck, Target,
-  Image as ImageIcon, Play, Volume2, SkipForward, MessageSquare, Maximize2, X, Save,
+  Image as ImageIcon, Play, Volume2, SkipForward, MessageSquare, Maximize2, X, Save, Loader2, Flag,
 } from 'lucide-react';
 import { b2SprekenSets } from '../../data/b2-spreken-sets';
 import { withMedia } from '../../data/simMedia';
 import { useAudioRecorder } from '../../hooks/useAudioRecorder';
 import TaskTable from './TaskTable';
 import TranscribePanel from './TranscribePanel';
+import SetEvalCard from './SetEvalCard';
+import { useSetEval, type SetEval } from '../../hooks/useSetEval';
 import { useProgressStore } from '../../store/useProgressStore';
 import { saveSimRecording, listSimRecordings } from '../../services/simRecordingService';
 import type { LucideIcon } from 'lucide-react';
-import type { ExamSimTask, SimDeel, SimRecording, SimSet, SimSetKind } from '../../types';
+import type { ExamSimTask, SetEvalTask, SimDeel, SimRecording, SimSet, SimSetKind } from '../../types';
 
 interface Props {
   onClose: () => void;
@@ -59,6 +61,13 @@ export default function ExamSimulation({ onClose }: Props) {
   const [savedRecs,  setSavedRecs]  = useState<Record<string, SimRecording[]>>({});
   const [lastRec,    setLastRec]    = useState<SimRecording | null>(null);
   const saveTokenRef = useRef(0);
+
+  // The set's evaluation; read again from the device whenever its overview is shown.
+  const ev = useSetEval(selectedSet);
+  const refreshEval = ev.refresh;
+  useEffect(() => {
+    if (phase === 'intro' || phase === 'finished') refreshEval();
+  }, [phase, refreshEval]);
 
   const rafRef       = useRef<number>(0);
   const startRef     = useRef<number>(0);
@@ -339,6 +348,8 @@ export default function ExamSimulation({ onClose }: Props) {
         savedTaskIdx={savedTaskIdx}
         deelCounts={deelCounts}
         recordings={savedRecs}
+        set={selectedSet}
+        ev={ev}
         onBack={() => { setPhase('year-select'); setTasks([]); setSavedRecs({}); }}
         onStart={(fromIdx) => { clearSave(); setTaskIdx(fromIdx); saveProgress(fromIdx); beginTask(tasks[fromIdx]); }}
         onRestart={() => { clearSave(); saveProgress(0); setTaskIdx(0); beginTask(tasks[0]); }}
@@ -363,6 +374,11 @@ export default function ExamSimulation({ onClose }: Props) {
             ? `${total} görevin hepsini tamamladın. Kayıtların bu cihazda saklandı: sınavın görev listesinde her görevi açıp dinleyebilir, model cevapla karşılaştırabilirsin.`
             : `All ${total} tasks completed. Your recordings are saved on this device: open any task in the exam's task list to listen and compare with the model answer.`}
         </p>
+        {selectedSet && (
+          <div className="w-full max-w-sm">
+            <SetEvalCard set={selectedSet} ev={ev} lang={lang} />
+          </div>
+        )}
         <button
           onClick={() => { setPhase('year-select'); setTasks([]); }}
           className="font-mono text-sm font-bold text-cyber-blue border border-cyber-blue px-6 py-3 rounded-xl hover:bg-cyber-blue/10 transition-all"
@@ -680,6 +696,8 @@ interface IntroProps {
   savedTaskIdx: number;
   deelCounts: Record<string, number>;
   recordings: Record<string, SimRecording[]>;
+  set: SimSet | null;
+  ev: SetEval;
   onBack: () => void;
   onStart: (fromIdx: number) => void;
   onRestart: () => void;
@@ -725,6 +743,25 @@ function TaskImages({ task, lang }: { task: ExamSimTask; lang: 'tr' | 'en' }) {
   );
 }
 
+/** The task's score in the set evaluation, in the task list row. */
+function TaskScoreBadge({ task, running, lang }: { task: SetEvalTask; running: boolean; lang: 'tr' | 'en' }) {
+  if (running) return <Loader2 size={11} className="animate-spin text-cyber-blue" />;
+  if (task.status === 'flagged') {
+    return <Flag size={11} className="text-cyber-orange" aria-label={lang === 'tr' ? 'hatalı işaretli' : 'marked wrong'} />;
+  }
+  if (task.status === 'error') {
+    return <AlertCircle size={11} className="text-cyber-orange" aria-label={lang === 'tr' ? 'değerlendirilemedi' : 'not evaluated'} />;
+  }
+  if (task.status !== 'scored') return null;
+  const ratio = task.max > 0 ? (task.total ?? 0) / task.max : 0;
+  const color = ratio >= 0.67 ? 'text-cyber-green border-cyber-green/40' : ratio >= 0.4 ? 'text-cyber-yellow border-cyber-yellow/40' : 'text-cyber-orange border-cyber-orange/40';
+  return (
+    <span className={`font-mono text-[9px] font-bold border px-1.5 py-0.5 rounded ${color} ${task.outdated ? 'opacity-60' : ''}`}>
+      {task.total}/{task.max}
+    </span>
+  );
+}
+
 function SavedRecording({ rec, count, lang }: { rec: SimRecording; count: number; lang: 'tr' | 'en' }) {
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
@@ -753,7 +790,7 @@ function SavedRecording({ rec, count, lang }: { rec: SimRecording; count: number
 
 function IntroScreen({
   lang, yearLabel, tasks, total, savedTaskIdx,
-  deelCounts, recordings, onBack, onStart, onRestart,
+  deelCounts, recordings, set, ev, onBack, onStart, onRestart,
 }: IntroProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
@@ -795,6 +832,9 @@ function IntroScreen({
         ))}
       </div>
 
+      {/* Set evaluation */}
+      {set && <SetEvalCard set={set} ev={ev} lang={lang} />}
+
       {/* Task list — expandable */}
       <div className="flex flex-col gap-2">
         {tasks.map((t, i) => {
@@ -802,6 +842,7 @@ function IntroScreen({
           const hasMedia = t.imageUrls.length > 0 || t.imageLabels.length > 0;
           const hasTable = !!t.tableData;
           const recs = recordings[t.id] ?? [];
+          const evTask = ev.result?.tasks.find((x) => x.taskId === t.id);
           return (
             <div
               key={t.id}
@@ -822,6 +863,7 @@ function IntroScreen({
                   <p className="text-sm font-semibold text-cyber-text truncate">{t.topic}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
+                  {evTask && <TaskScoreBadge task={evTask} running={ev.running && ev.currentTaskId === t.id} lang={lang} />}
                   {recs.length > 0 && (
                     <Mic size={11} className="text-cyber-green" aria-label={lang === 'tr' ? 'kayıt var' : 'recorded'} />
                   )}
@@ -872,8 +914,9 @@ function IntroScreen({
                     </span>
                   </div>
 
-                  {/* Latest saved answer */}
+                  {/* Latest saved answer, and its evaluation (the one the set evaluation uses) */}
                   {recs.length > 0 && <SavedRecording rec={recs[0]} count={recs.length} lang={lang} />}
+                  {recs.length > 0 && <TranscribePanel recording={recs[0]} lang={lang} onChange={ev.refresh} />}
 
                   {/* Direct start button */}
                   <button

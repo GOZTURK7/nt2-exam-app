@@ -119,6 +119,45 @@ export interface SimSet {
   tasks: ExamSimTask[];
 }
 
+// ── Set evaluation (FAZ 0c) ─────────────────────────────────────────────────
+// The score of a set: each task's newest recording, scored by the default model. Kept on the
+// device with copied numbers, so a result outlives the recordings it came from (only the
+// newest few per task are kept).
+
+export type SetEvalTaskStatus = 'scored' | 'flagged' | 'no-recording' | 'not-evaluated' | 'error';
+
+export interface SetEvalTask {
+  taskId: string;
+  deel: SimDeel;
+  status: SetEvalTaskStatus;
+  /** The task's nominal maximum: Deel 1 = 3, Deel 2 = 13, Deel 3 = 16. */
+  max: number;
+  recordingId?: string;
+  total?: number;
+  /** False when a criterion could not be assessed (no pronunciation score). */
+  fullyAssessed?: boolean;
+  criteria?: { key: string; score: number | null; max: number; provisional?: boolean }[];
+  /** Scored under older instructions (RUBRIC_VERSION). */
+  outdated?: boolean;
+  errorCode?: string;
+}
+
+export interface SetEvalResult {
+  id: string;          // `${setKey}|${createdAt}`
+  setKey: string;
+  createdAt: number;
+  rubricVersion: string;
+  tasks: SetEvalTask[];
+  scored: number;      // tasks with a score
+  total: number;       // points of the scored tasks
+  max: number;         // nominal maximum of the scored tasks
+  fullMax: number;     // nominal maximum of the whole set (132 for a full exam)
+  /** Every task scored and every criterion assessed: only then is the table usable. */
+  complete: boolean;
+  /** Estimated vaardigheidsscore (vaardigheidsscoreTable); only when complete. */
+  vaardigheidsscore: number | null;
+}
+
 export interface ExamSchedule {
   skill: Skill;
   examDate: string;        // "YYYY-MM-DD"

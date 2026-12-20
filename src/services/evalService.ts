@@ -1,4 +1,4 @@
-import type { SimRecording } from '../types';
+import type { SetEvalResult, SimRecording } from '../types';
 import { toWav16kMono } from '../lib/wav';
 import { RUBRIC_VERSION } from '../../api/_lib/rubricVersion';
 
@@ -123,16 +123,19 @@ export function captureAccessCodeFromUrl() {
 const DB_NAME = 'nt2-eval';
 const STORE = 'transcripts';
 const SCORES = 'scores'; // key: `${recordingId}|${model}`
+const SET_RESULTS = 'setResults'; // key: `${setKey}|${createdAt}`, one row per set evaluation
+const BY_SET = 'bySet';
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 
 function openDB(): Promise<IDBDatabase> {
   if (!dbPromise) {
     dbPromise = new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, 2);
+      const req = indexedDB.open(DB_NAME, 3);
       req.onupgradeneeded = (e) => {
         if (e.oldVersion < 1) req.result.createObjectStore(STORE, { keyPath: 'recordingId' });
         if (e.oldVersion < 2) req.result.createObjectStore(SCORES, { keyPath: 'key' });
+        if (e.oldVersion < 3) req.result.createObjectStore(SET_RESULTS, { keyPath: 'id' }).createIndex(BY_SET, 'setKey');
       };
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => {
@@ -194,6 +197,31 @@ async function storeTranscript(recordingId: string, result: TranscriptResult) {
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
+}
+
+// ── Set results (history) ────────────────────────────────────────────────────
+
+/** Keeps one set evaluation. The numbers are copied, so it outlives its recordings. */
+export async function storeSetResult(result: SetEvalResult) {
+  const db = await openDB();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(SET_RESULTS, 'readwrite');
+    tx.objectStore(SET_RESULTS).put(result);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+/** Set evaluations on this device, oldest first: of one set, or of all sets. */
+export async function listSetResults(setKey?: string): Promise<SetEvalResult[]> {
+  const db = await openDB();
+  const rows = await new Promise<SetEvalResult[]>((resolve, reject) => {
+    const store = db.transaction(SET_RESULTS, 'readonly').objectStore(SET_RESULTS);
+    const req = setKey === undefined ? store.getAll() : store.index(BY_SET).getAll(setKey);
+    req.onsuccess = () => resolve(req.result as SetEvalResult[]);
+    req.onerror = () => reject(req.error);
+  });
+  return rows.sort((a, b) => a.createdAt - b.createdAt);
 }
 
 // ── Transcription ────────────────────────────────────────────────────────────

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, FileText, Flag, KeyRound, Loader2 } from 'lucide-react';
+import { AlertCircle, FileText, Flag, Loader2 } from 'lucide-react';
 import type { SimRecording } from '../../types';
 import ScorePanel from './ScorePanel';
+import AccessCodeField from './AccessCodeField';
 import {
   EvalError,
   cachedTranscript,
   getAccessCode,
-  setAccessCode,
   setTranscriptFlag,
   transcribeRecording,
   transcriptFlagged,
@@ -14,7 +14,7 @@ import {
   type TranscriptResult,
 } from '../../services/evalService';
 
-// Evaluation, step 1 (test): sends one saved recording for a verbatim transcript and
+// Evaluation, step 1: sends one saved recording for a verbatim transcript and
 // Azure's pronunciation scores. Once a recording has a result, it is shown from the device
 // and the button is gone, so the same recording is never sent twice. When the transcript is
 // not what was said, the user can mark it: scoring is then off for that recording.
@@ -48,13 +48,19 @@ function Score({ label, value }: { label: string; value: number | null }) {
   );
 }
 
-export default function TranscribePanel({ recording, lang }: { recording: SimRecording; lang: Lang }) {
+export default function TranscribePanel({
+  recording, lang, onChange,
+}: {
+  recording: SimRecording;
+  lang: Lang;
+  /** Called when the transcript, its flag or its score changes (the set summary is then stale). */
+  onChange?: () => void;
+}) {
   const [result, setResult] = useState<TranscriptResult | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<EvalError | null>(null);
   const [hasCode, setHasCode] = useState(() => getAccessCode() !== '');
   const [editingCode, setEditingCode] = useState(false);
-  const [codeInput, setCodeInput] = useState('');
   const [flagged, setFlagged] = useState(false);
   const currentId = useRef(recording.id);
 
@@ -75,12 +81,12 @@ export default function TranscribePanel({ recording, lang }: { recording: SimRec
   const toggleFlag = () => {
     const next = !flagged;
     setFlagged(next);
-    setTranscriptFlag(recording.id, next).catch((e) => console.error('[TranscribePanel] saving the flag failed', e));
+    setTranscriptFlag(recording.id, next)
+      .then(() => onChange?.())
+      .catch((e) => console.error('[TranscribePanel] saving the flag failed', e));
   };
 
-  const saveCode = () => {
-    setAccessCode(codeInput);
-    setCodeInput('');
+  const codeSaved = () => {
     setHasCode(getAccessCode() !== '');
     setEditingCode(false);
     setError(null);
@@ -92,7 +98,7 @@ export default function TranscribePanel({ recording, lang }: { recording: SimRec
     setBusy(true);
     setError(null);
     transcribeRecording(recording)
-      .then((r) => { if (currentId.current === id) setResult(r); })
+      .then((r) => { if (currentId.current === id) setResult(r); onChange?.(); })
       .catch((e: unknown) => {
         if (currentId.current !== id) return;
         const err = e instanceof EvalError ? e : new EvalError('server', String(e));
@@ -107,32 +113,11 @@ export default function TranscribePanel({ recording, lang }: { recording: SimRec
   return (
     <div className="bg-cyber-card border border-cyber-blue/30 rounded-xl p-4 flex flex-col gap-3">
       <p className="font-mono text-[8px] text-cyber-blue uppercase tracking-widest">
-        {lang === 'tr' ? 'Değerlendirme · test: yazıya dökme' : 'Evaluation · test: transcript'}
+        {lang === 'tr' ? 'Değerlendirme · yazıya döküm' : 'Evaluation · transcript'}
       </p>
 
-      {/* Access code: masked, so it does not show up on screenshots */}
       {!result && (!hasCode || editingCode ? (
-        <div className="flex gap-2">
-          <input
-            type="password"
-            value={codeInput}
-            onChange={(e) => setCodeInput(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter' && codeInput.trim()) saveCode(); }}
-            placeholder={lang === 'tr' ? 'Erişim kodu' : 'Access code'}
-            autoComplete="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            className="flex-1 min-w-0 bg-cyber-dark border border-cyber-border rounded-lg px-3 py-2 font-mono text-xs text-cyber-text placeholder:text-cyber-muted/60"
-          />
-          <button
-            onClick={saveCode}
-            disabled={!codeInput.trim()}
-            className="flex items-center gap-1.5 px-3 rounded-lg border border-cyber-blue text-cyber-blue font-mono text-[10px] font-bold uppercase tracking-wider disabled:opacity-40"
-          >
-            <KeyRound size={12} />
-            {lang === 'tr' ? 'Kaydet' : 'Save'}
-          </button>
-        </div>
+        <AccessCodeField lang={lang} onSaved={codeSaved} />
       ) : (
         <button
           onClick={() => setEditingCode(true)}
@@ -151,7 +136,7 @@ export default function TranscribePanel({ recording, lang }: { recording: SimRec
           {busy ? <Loader2 size={14} className="animate-spin" /> : <FileText size={14} />}
           {busy
             ? (lang === 'tr' ? 'Yazıya dökülüyor…' : 'Transcribing…')
-            : (lang === 'tr' ? 'Yazıya dök (test)' : 'Transcribe (test)')}
+            : (lang === 'tr' ? 'Yazıya dök' : 'Transcribe')}
         </button>
       )}
       {busy && (
@@ -218,7 +203,7 @@ export default function TranscribePanel({ recording, lang }: { recording: SimRec
               ? 'Azure ham puanları (0–100), sınav puanı değil. Sınav ölçütlerine çevrilmiş hâli aşağıda.'
               : 'Raw Azure scores (0–100), not an exam score. The exam criteria are below.'}
           </p>
-          <ScorePanel recording={recording} transcript={result} lang={lang} flagged={flagged} />
+          <ScorePanel recording={recording} transcript={result} lang={lang} flagged={flagged} onScored={onChange} />
         </div>
       )}
     </div>
