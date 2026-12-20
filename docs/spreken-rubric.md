@@ -389,6 +389,72 @@ Kural:
 
 ---
 
+## 10. Kalibrasyon günlüğü ve devam planı
+
+**Durum: park edildi (2026-12-20, kullanıcı kararı).**
+- Kullanıcının değerlendirmesi: "Bu değerlendirme sistemi bu kalibrasyonla şimdilik iş görür."
+- Önce uygulamanın geri kalanı yapılacak. Kalibrasyona 3–6 ay sonra bu bölümden devam edilebilir.
+- O sırada geçerli olan:
+  - model: Haiku 5.5 (Opus ve Sonnet yalnızca `EVAL_PREMIUM_HOLDERS`'a açık; değişken kurulmadı)
+  - talimat: `RUBRIC_VERSION` **2026-12-20.3**
+
+Devam ederken önce bu bölümü, sonra CLAUDE.md'deki 2026-12-19/20 kararlarını oku. Talimatı değiştirince
+`RUBRIC_VERSION`'ı yükselt (`api/_lib/rubricVersion.ts`) ve bu dokümanı da güncelle (talimat bu dokümanın
+İngilizcesi). Bütün testler Examen 2025'in görevleriyle, kullanıcının iPhone'unda, Vercel preview'da yapıldı.
+
+### 10.1 Test günlüğü
+
+| # | Tarih · talimat | Test | Sonuç | Olması gereken | Neden / ne yapıldı |
+|---|---|---|---|---|---|
+| 1 | 12-19 · (sürümsüz) | #1 (Deel 1) ve #13 (Deel 3), üç modelle | Deel 1 üçü 0/3; Deel 3 Opus 10, Sonnet 11, Haiku 10 /16 | — | Toplamlar aynı. Sonnet ve Haiku gerekçeleri Felemenkçe yazdı → dil şemaya ve isteğe yazıldı. Bu veriyle Haiku varsayılan oldu |
+| 2 | 12-20 · 2026-12-19.2 | Kullanıcının eşi #1, oğlu #2 (Haiku) | 0/3, 0/3 | 0/3, 0–1/3 | Cevaplar gerçekten zayıf. Ama iki kusur: resim tarifi kontrol listesine dönmüş (§3), yanlış duyma kuralı uygulanmamış ("Oh ho je arm", "road rasters") → 2026-12-20.1 |
+| 3 | 12-20 · 2026-12-20.1 | Kullanıcı #1 model cevabını okudu; #2 bocalayıp doğru söyledi | 2/3, 1/3 | 3/3, 3/3 | Azure duraklamada nokta koydu ("en Er is ook. Een groot raam") → wz 0. Bocalama kategori 2 sayıldı → noktalamasız metin + yeniden başlama kuralı (§3, §9) → 2026-12-20.2 |
+| 4 | 12-20 · 2026-12-20.2 | Aynı iki görev, yeni kayıtlar | 3/3 ✓, 2/3 | 3/3, 3/3 | #2'de "achter … over leunen" (duraksamayla bölünmüş kelime) woordkeus hatası sayıldı; kural wz'de uygulandı, woordkeus'ta uygulanmadı |
+| 5 | 12-20 · 2026-12-20.2 | Bilerek hatalı A, B, C (aşağıda) | A 2/3 ✓, B 2/3 ✓, C 3/3 ✗ | 2/3, 2/3, 2/3 | C'de "In mijn mening" hiç fark edilmedi; geri bildirim Felemenkçe yazıldı → toplu düzeltme, 2026-12-20.3 |
+
+**2026-12-20.3 hiç denenmedi.** Beklenen: C 2/3, bocalamalı #2 3/3, A ve B 2/3.
+
+### 10.2 Test metinleri (tekrar kullanılabilir)
+
+Akıcı okunur; duraksama olursa bocalama kuralına girer.
+
+| | Görev | Metin | Beklenen |
+|---|---|---|---|
+| Model #1 | Examen 2025 #1 | Uygulamadaki model cevabı | 3/3 |
+| Bocalama #2 | Examen 2025 #2 | Doğru talimat; başta yarım bırakılıp yeniden söylenen bir cümle ve "achter… over leunen" gibi bölünmüş bir kelime | 3/3 |
+| A | Examen 2025 #1 | *Hé, de nieuwe personeelsruimte is echt fijn. Links staat een koffiehoek met een machine. In het midden er staat een grote tafel met vier stoelen. Rechts hangt een prikbord met de roosters. Gisteren ik heb daar geluncht.* | inhoud 1, wz 0 (iki sözcük sırası hatası), woordkeus 1 → 2/3 |
+| B | Examen 2025 #2 | *Voor je nek moet je je hoofd langzaam naar links en naar rechts draaien. Dat is heel goed voor je nek. Je moet dat elke dag een paar keer doen.* | inhoud 0 (sırt egzersizi yok), wz 1, woordkeus 1 → 2/3 |
+| C | Examen 2025 #1 | *Het ziet er heel goed uit! Links is een koffiehoek, in het midden staat een tafel met vier stoelen en rechts hangt een prikbord. In mijn mening is het een fijne ruimte.* | Azure "Het ziet er heel goed uit" ve "In mijn mening" yazmalı (ikisi de 12-20'de ✓). inhoud 1, wz 1, woordkeus 0 → 2/3 |
+
+### 10.3 Bulgular
+
+**Azure (yazıya dökme):**
+- Kelime listesi adayın hatasını düzeltmedi: "In mijn mening" kaldı, "naar mijn mening" olmadı. "Het ziet er heel goed uit" kelime listesiyle doğru tanındı (ilk testte "Het Dieter heel goed" idi).
+- Duraklamada cümle bitiriyor. Bu hem hata uyduruyor ("en Er is ook. Een groot raam") hem hatayı gizliyor ("roosters gisteren. Ik heb daar geluncht" ekranda doğru görünüyor). Çözüm: Claude noktalamasız metin alıyor (§9). Ekrandaki metin noktalamalı; kullanıcı bunu bilmeli.
+- Görülen yanlış duymalar: "Dieter" (ziet er), "Oh ho" (omhoog), "road rasters" (roosters), "aan" (een), "trekken"/"strikken" (strekken), "achter een over" (achter… over; dolgu sesi "een" olmuş olabilir), başta hiç söylenmemiş kelimeler ("van je hoofd nemen", "raad").
+- "eh" gibi dolgu sesleri genelde siliniyor; sayılar ekranda rakam (Claude yazıyla görüyor).
+- Telaffuz puanı düşük kelimeler (< 60) çoğu zaman doğru duyulmuş ama zor kelimeler; < 40 olanlar Claude'a "emin olunmayan" diye gidiyor.
+
+**Haiku 5.5 (puanlama):**
+- Kuralları tutarsız uyguluyor: aynı cevapta yeniden başlama kuralını iki ölçütte uygulayıp üçüncüde unuttu.
+- Tek bir kelime hatasını kaçırabiliyor ("In mijn mening").
+- Dili zaman zaman kaçırıyor: gerekçeler Türkçe, geri bildirim Felemenkçe.
+- Resim tarifini madde listesine çevirmeye eğilimli. İstekte "yalnızca dil eylemi" yazınca düzeldi.
+- Deel 1'de gereksiz yere süre kullanımından söz ediyor (puanı etkilemiyor).
+- Toplam puanda sapma çoğunlukla 0 ya da 1 puan. Talimata somut örnek eklemek Haiku'ya yardım ediyor.
+- Bir görev Haiku ile yaklaşık 0,001–0,002 $.
+
+### 10.4 Devam planı (sırayla)
+
+1. **2026-12-20.3'ü dene:** C ve bocalamalı #2'yi yeniden kaydet (beklenenler §10.1). Değerlendirme paneli yalnızca yeni kaydın altında açılıyor; eski kayıtlar sonuç/geçmiş ekranı gelene kadar yeniden puanlanamıyor.
+2. **Model karşılaştırması:** Vercel'e `EVAL_PREMIUM_HOLDERS=gokhan` ekle → aynı kayıtları "Diğer modeller" ile Sonnet ve Opus'a puanlat. Haiku §10.3'teki hataları sürdürüp Sonnet yapmıyorsa varsayılanı Sonnet yapmayı düşün (bir set ~0,3 $, Haiku ~0,03 $). Kullanıcının ölçütü: "kalite pek farklı değilse fazla para verme."
+3. **Deel 2 ve Deel 3:** neredeyse hiç denenmedi (yalnızca #13 bir kez). Her şablon için (P, A, M, T, L) bir iyi, bir eksik cevap; Deel 3'te iki öğe + erken susma.
+4. **`uitspraak` ve `tempo` eşikleri** hâlâ geçici (`api/score.ts`: telaffuz 80/70/60 → 3/2/1, dakikada 60 kelime). Puanı bilinen kayıtlarla ayarlanmalı.
+5. **Kelime listesi:** görevdeki model cevabının kelimelerini eklemek "strekken" gibi kelimeleri kurtarır ama adayın gerçek kelime hatasını gizleyebilir. Önce hatalı cümle testiyle denenmeli.
+6. **Sabit test seti:** §10.2'deki metinlerin transkriptleri ve beklenen puanları bir dosyada tutulup her talimat değişikliğinde yeniden puanlatılabilir. Bilgisayarda API anahtarı tutulmadığı için bu ya preview'da bir test sayfasıyla ya da başka güvenli bir yolla yapılır.
+
+---
+
 ## Kaynaklar
 
 - CvTE, *Openbaar examen Spreken Programma II — Beoordelingsmodel*, 2023, 2024 ve 2025. Bu rubriğin
