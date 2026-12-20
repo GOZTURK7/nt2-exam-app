@@ -291,7 +291,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] `eval-pipeline` → main (kullanıcı onayı, 2026-12-20): canlıda doğrulandı (yeni paket yayında; kodsuz istek `/api/score` ve `/api/transcribe` → 401). Değerlendirme yalnızca erişim koduyla çalışır
 - [x] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı (dal `results-screen`, sahte isteklerle uçtan uca denendi)
 - [x] Sonuç geçmişi + gelişim görünümü (aynı dal)
-- [ ] `results-screen` preview'da kullanıcı testi → onayla main
+- [x] `results-screen` → main (kullanıcı onayı, 2026-12-20): canlıda doğrulandı (yeni paket yayında; kodsuz istek `/api/score` ve `/api/transcribe` → 401)
 
 **0d — Bölüm bazında alıştırma (0c'den sonra)**
 - [ ] "Sadece Deel 1/2/3" modu: tüm setlerden o Deel'in görevleri + park edilmiş Training setleri (`b2SprekenTrainingSets`); ayrı giriş noktası, sınav seçim ekranında değil
