@@ -12,11 +12,12 @@ import TaskTable from './TaskTable';
 import TranscribePanel from './TranscribePanel';
 import SetEvalCard from './SetEvalCard';
 import SetResultScreen from './SetResultScreen';
+import ProgressCard, { HistoryList } from './ProgressCard';
 import { useSetEval, type SetEval } from '../../hooks/useSetEval';
 import { useProgressStore } from '../../store/useProgressStore';
 import { saveSimRecording, listSimRecordings } from '../../services/simRecordingService';
 import type { LucideIcon } from 'lucide-react';
-import type { ExamSimTask, SetEvalTask, SimDeel, SimRecording, SimSet, SimSetKind } from '../../types';
+import type { ExamSimTask, SetEvalResult, SetEvalTask, SimDeel, SimRecording, SimSet, SimSetKind } from '../../types';
 
 interface Props {
   onClose: () => void;
@@ -62,8 +63,15 @@ export default function ExamSimulation({ onClose }: Props) {
   const [savedRecs,  setSavedRecs]  = useState<Record<string, SimRecording[]>>({});
   const [lastRec,    setLastRec]    = useState<SimRecording | null>(null);
   const saveTokenRef = useRef(0);
-  // The overview the result screen was opened from, to go back to.
-  const [resultFrom, setResultFrom] = useState<'intro' | 'finished'>('intro');
+  // The screen the result was opened from, to go back to; and an earlier result being viewed
+  // (otherwise the result screen shows the selected set as it stands).
+  const [resultFrom, setResultFrom] = useState<'intro' | 'finished' | 'year-select'>('intro');
+  const [viewing, setViewing] = useState<{ set: SimSet; result: SetEvalResult } | null>(null);
+  const openResult = (from: 'intro' | 'finished' | 'year-select', view: { set: SimSet; result: SetEvalResult } | null = null) => {
+    setViewing(view);
+    setResultFrom(from);
+    setPhase('result');
+  };
 
   // The set's evaluation; read again from the device whenever its overview is shown.
   const ev = useSetEval(selectedSet);
@@ -288,6 +296,8 @@ export default function ExamSimulation({ onClose }: Props) {
           </div>
         </div>
 
+        <ProgressCard lang={lang} sets={SETS} onOpen={(set, r) => openResult('year-select', { set, result: r })} />
+
         {KINDS.map((kind) => {
           const sets = SETS.filter((s) => s.kind === kind);
           if (!sets.length) return null;
@@ -353,7 +363,8 @@ export default function ExamSimulation({ onClose }: Props) {
         recordings={savedRecs}
         set={selectedSet}
         ev={ev}
-        onOpenResult={() => { setResultFrom('intro'); setPhase('result'); }}
+        onOpenResult={() => openResult('intro')}
+        onOpenHistory={(r) => selectedSet && openResult('intro', { set: selectedSet, result: r })}
         onBack={() => { setPhase('year-select'); setTasks([]); setSavedRecs({}); }}
         onStart={(fromIdx) => { clearSave(); setTaskIdx(fromIdx); saveProgress(fromIdx); beginTask(tasks[fromIdx]); }}
         onRestart={() => { clearSave(); saveProgress(0); setTaskIdx(0); beginTask(tasks[0]); }}
@@ -362,15 +373,17 @@ export default function ExamSimulation({ onClose }: Props) {
   }
 
   // ── RESULT ───────────────────────────────────────────────────────────────
-  if (phase === 'result' && selectedSet && ev.result) {
-    return (
-      <SetResultScreen
-        set={selectedSet}
-        result={ev.result}
-        lang={lang}
-        onBack={() => setPhase(resultFrom)}
-      />
-    );
+  if (phase === 'result') {
+    const view = viewing ?? (selectedSet && ev.result ? { set: selectedSet, result: ev.result } : null);
+    const back = () => { setViewing(null); setPhase(resultFrom); };
+    if (!view) {
+      return (
+        <div className="max-w-lg mx-auto px-4 py-6">
+          <button onClick={back} className="p-1.5 rounded-lg border border-cyber-border text-cyber-muted"><ArrowLeft size={16} /></button>
+        </div>
+      );
+    }
+    return <SetResultScreen set={view.set} result={view.result} lang={lang} onBack={back} historical={!!viewing} />;
   }
 
   // ── FINISHED ─────────────────────────────────────────────────────────────
@@ -396,7 +409,7 @@ export default function ExamSimulation({ onClose }: Props) {
               set={selectedSet}
               ev={ev}
               lang={lang}
-              onOpenResult={() => { setResultFrom('finished'); setPhase('result'); }}
+              onOpenResult={() => openResult('finished')}
             />
           </div>
         )}
@@ -720,6 +733,7 @@ interface IntroProps {
   set: SimSet | null;
   ev: SetEval;
   onOpenResult: () => void;
+  onOpenHistory: (r: SetEvalResult) => void;
   onBack: () => void;
   onStart: (fromIdx: number) => void;
   onRestart: () => void;
@@ -812,7 +826,7 @@ function SavedRecording({ rec, count, lang }: { rec: SimRecording; count: number
 
 function IntroScreen({
   lang, yearLabel, tasks, total, savedTaskIdx,
-  deelCounts, recordings, set, ev, onOpenResult, onBack, onStart, onRestart,
+  deelCounts, recordings, set, ev, onOpenResult, onOpenHistory, onBack, onStart, onRestart,
 }: IntroProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
@@ -856,6 +870,16 @@ function IntroScreen({
 
       {/* Set evaluation */}
       {set && <SetEvalCard set={set} ev={ev} lang={lang} onOpenResult={onOpenResult} />}
+
+      {/* The set's earlier evaluations */}
+      {ev.history.length > 0 && !ev.running && (
+        <div className="bg-cyber-card border border-cyber-border rounded-xl px-4 py-3">
+          <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest mb-1">
+            {lang === 'tr' ? 'Değerlendirme geçmişi' : 'Evaluation history'}
+          </p>
+          <HistoryList results={ev.history} lang={lang} onOpen={onOpenHistory} />
+        </div>
+      )}
 
       {/* Task list — expandable */}
       <div className="flex flex-col gap-2">

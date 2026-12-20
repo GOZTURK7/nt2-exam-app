@@ -18,6 +18,8 @@
   --c-orange:  234  88  12;  /* orange-600 */
   --c-muted:   107 114 128;  /* gray-500 */
   --c-text:    31   41  55;  /* gray-800 */
+  /* Chart series: checked against the card surface (dataviz validator, lightness + contrast) */
+  --c-chart:   37   99 235;  /* blue-600 */
 
   --shadow-yellow: rgba(217,119,6,0.12);
   --shadow-blue:   rgba(37,99,235,0.12);
@@ -48,6 +50,8 @@
   --c-orange:  251 146  60;
   --c-muted:   156 163 175;  /* gray-400 */
   --c-text:    249 250 251;  /* gray-50  */
+  /* The theme blue is too light for a chart line on gray-800; one step down */
+  --c-chart:   59  130 246;  /* blue-500 */
 
   --shadow-yellow: rgba(245,196,50,0.25);
   --shadow-blue:   rgba(96,165,250,0.25);

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { SetEvalResult, SimSet } from '../types';
-import type { EvalError } from '../services/evalService';
+import { listSetResults, type EvalError } from '../services/evalService';
 import { currentSetResult, startSetEval, subscribeSetEval, type SetEvalState } from '../services/setEvalService';
 
 export interface SetEval {
@@ -12,6 +12,8 @@ export interface SetEval {
   planned: number;
   finished: number;
   error: EvalError | null;
+  /** The set's earlier evaluations on this device, oldest first. */
+  history: SetEvalResult[];
   /** Reads the set again from the device (after a new recording or a single-task score). */
   refresh: () => void;
   start: (lang: 'tr' | 'en') => void;
@@ -35,6 +37,7 @@ function withRunErrors(device: SetEvalResult | null, run: SetEvalResult | null):
 export function useSetEval(set: SimSet | null): SetEval {
   const [state, setState] = useState<SetEvalState | null>(null);
   const [known, setKnown] = useState<SetEvalResult | null>(null);
+  const [history, setHistory] = useState<{ key: string; items: SetEvalResult[] } | null>(null);
   const key = set?.key ?? null;
 
   const refresh = useCallback(() => {
@@ -42,11 +45,15 @@ export function useSetEval(set: SimSet | null): SetEval {
     currentSetResult(set)
       .then((r) => setKnown((prev) => (r.setKey === set.key ? r : prev)))
       .catch((e) => console.error('[useSetEval] reading the set failed', e));
+    listSetResults(set.key)
+      .then((items) => setHistory({ key: set.key, items }))
+      .catch((e) => console.error('[useSetEval] reading the history failed', e));
   }, [set]);
 
   useEffect(() => {
     setKnown(null);
     setState(null);
+    setHistory(null);
     if (!key) return;
     return subscribeSetEval(key, setState);
   }, [key]);
@@ -65,6 +72,7 @@ export function useSetEval(set: SimSet | null): SetEval {
     planned: state?.planned ?? 0,
     finished: state?.finished ?? 0,
     error: state?.error ?? null,
+    history: history?.key === key ? history.items : [],
     refresh,
     start,
   };
