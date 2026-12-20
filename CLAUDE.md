@@ -118,6 +118,15 @@ Yeni içerik eklemek için: `/add-content` slash command'ı kullan.
     - Set değerlendirmesi görev başına ayrı çağrıyla yapılır, 13 görev tek isteğe konmaz. Tek istekte birçok örnek puanlatmak doğruluğu düşürüyor ve örneğin sıradaki yerine göre sonucu değiştirebiliyor (BatchPrompt, arXiv 2309.00384). Ayrı çağrıda her görev rubriğin tamamını ve yalnızca kendi cevabını görür. Ortak rubrik önbellekten okunduğu için tekrar maliyeti küçük.
     - İstemci: `evalService.scoreRecording(rec, transcript, model, lang)`; sonuç kayıt + model başına saklanır (IndexedDB `nt2-eval` → `scores`, sürüm 2). Aynı cevap her modelle bir kez puanlanabilir (kalibrasyon karşılaştırması). Panel: `ScorePanel.tsx`, yazıya dökme sonucunun altında; Haiku ile açılır, öteki modeller "Diğer modeller (kalibrasyon)" düğmesinin arkasında. Sonucun altında Azure'un emin olmadığı kelimeler gösterilir (yanlış duyma mı, dil hatası mı ayırt etmek için).
     - "Bu metin söylediğim değil" işareti: kullanıcı yazıya dökmeyi hatalı işaretleyebilir (`transcripts` kaydında `flagged`, yalnızca cihazda). İşaretli kayıt puanlanmaz; eski puanlar "güvenilir değil" uyarısıyla gösterilir. İşaret geri alınabilir.
+  - **Set değerlendirmesi** (`src/services/setEvalService.ts`, `useSetEval`, kart `SetEvalCard.tsx`): "Seti değerlendir" tek dokunuşla her görevin en son kaydını yazıya döker ve Haiku ile puanlar.
+    - Cihazda sonucu olan görev tekrar gönderilmez. Yazıya dökme sırayla (Azure F0 aynı anda bir istek), puanlama en çok 2 paralel. Otomatik tekrar deneme yok.
+    - Çalışma modülde yaşar: ekrandan çıkılınca durmaz. Ekran açık tutulur (Wake Lock).
+    - Ölümcül hata (kod yok/geçersiz, kota, Claude anahtarı/kredi) bütün turu durdurur. Biten görevler kalır; tekrar basınca kalanlar gider.
+    - Kaydın kendi hatası (WAV'a çevrilemedi, 1 sn'den kısa, 130 sn'den uzun, bozuk ses) "yeniden kaydet" olarak işaretlenir. O kayıt bir daha gönderilmez, sayfa yenilense de (saklı sonuçtan okunur). 1 sn alt sınırı tarayıcıda da kontrol edilir.
+    - Sonuç geçmişi: IndexedDB `nt2-eval` → `setResults` (sürüm 3). Aynı kayıtlarla yapılan tamamlama (tekrar deneme, yarım kalan tur) son satırın üstüne yazılır. Puanlanmış bir görevin yeni kaydı yeni satır açar.
+    - Yetkinlik puanı yalnızca 132 puanlık set bütünüyle puanlanınca (telaffuz dahil) gösterilir; kısmi sette toplam yalnızca puanlanan görevlerden.
+  - **Sonuç ekranı** (`SetResultScreen.tsx`): toplam + tahmini yetkinlik puanı + geçme çizgisi (74/132), Deel toplamları, ölçüt başına puan ve en çok puan kaybedilen ölçüt (uitspraak/tempo hariç), görev listesi; görev açılınca yazıya döküm ve tam değerlendirme (ağ isteği yok). Set girişindeki görev satırlarında puan rozeti; açılan görevde değerlendirme paneli (eski kayıtlar da buradan değerlendirilir).
+  - **Gelişim** (`ProgressCard.tsx`): sınav seçim ekranında "Gelişimim" kartı (değerlendirme yoksa gizli). Çizgi grafiği: her nokta bir set değerlendirmesinin puan yüzdesi; dolu nokta bütün set, boş nokta kısmi; kesikli çizgi B2 sınırı %56. Altındaki liste grafiğin tablo karşılığı; satır, o günkü sonucu açar. Set girişinde setin kendi geçmişi. Grafik rengi `--c-chart` (koyu temada mavi bir ton koyu: dataviz doğrulayıcısı).
   - Görev ya da puanlama verisi değişince: `npm run score:data` (sunucu kopyasını yeniler). `npm run content:check` kopya eskiyse uyarır.
 - **Zustand persist:** `useProgressStore` localStorage'a yazar
 
@@ -225,6 +234,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Açık: Azure "hoofd strekken"i "hoofd trekken" duymuş olabilir. Görevin kelime listesinde yalnızca "gestrekt" var. Model cevabının kelimelerini listeye eklemek yardım eder ama adayın gerçek kelime hatasını gizleyebilir; birebir yazıya dökme testinden sonra karar verilecek.
   - `RUBRIC_VERSION` 2026-12-20.2.
 - **2026-12-20 — Kalibrasyon park edildi (kullanıcı kararı):** "Bu değerlendirme sistemi bu kalibrasyonla şimdilik iş görür"; uygulamanın geri kalanına geçilir, kalibrasyona 3–6 ay sonra dönülebilir. Son durum: Haiku 5.5, talimat 2026-12-20.3 (bu sürüm denenmedi). Test günlüğü, tekrar kullanılabilir test metinleri, Azure/Haiku bulguları ve sıralı devam planı `docs/spreken-rubric.md` §10'da.
+- **2026-12-20 — Sonuç ekranı + geçmiş (kullanıcı onayı: "evet başla güzel görünüyor"):** dal `results-screen`. (1) tek dokunuşla set değerlendirmesi, (2) sonuç ekranı, (3) görev listesinde puanlar + açılan görevde değerlendirme paneli, (4) set geçmişi + "Gelişimim" grafiği, (5) "test" etiketleri kaldırıldı. Preview'da kullanıcı testi → onayla main.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
@@ -275,8 +285,9 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Preview testleri + ilk kalibrasyon turu (2026-12-19/20, talimat 2026-12-19.2 → 2026-12-20.3): bütün testler, test metinleri, bulgular ve devam planı `docs/spreken-rubric.md` §10'da. Birebir yazıya dökme testi geçti: kelime listesi "In mijn mening"i düzeltmedi, "Het ziet er heel goed uit" doğru tanındı
 - ⏸ **Kalibrasyon park edildi (2026-12-20, kullanıcı kararı)** — devam planı `docs/spreken-rubric.md` §10.4: (1) 2026-12-20.3 hiç denenmedi; (2) Sonnet/Opus karşılaştırması; (3) Deel 2/3 testleri; (4) `uitspraak`/`tempo` eşikleri; (5) kelime listesine model cevabı; (6) sabit test seti
 - [x] `eval-pipeline` → main (kullanıcı onayı, 2026-12-20): canlıda doğrulandı (yeni paket yayında; kodsuz istek `/api/score` ve `/api/transcribe` → 401). Değerlendirme yalnızca erişim koduyla çalışır
-- [ ] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı
-- [ ] Sonuç geçmişi + gelişim görünümü
+- [x] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı (dal `results-screen`, sahte isteklerle uçtan uca denendi)
+- [x] Sonuç geçmişi + gelişim görünümü (aynı dal)
+- [ ] `results-screen` preview'da kullanıcı testi → onayla main
 
 **0d — Bölüm bazında alıştırma (0c'den sonra)**
 - [ ] "Sadece Deel 1/2/3" modu: tüm setlerden o Deel'in görevleri + park edilmiş Training setleri (`b2SprekenTrainingSets`); ayrı giriş noktası, sınav seçim ekranında değil
