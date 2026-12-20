@@ -150,7 +150,7 @@ function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; 
           return (
             <g key={q.r.id}>
               <circle cx={q.x} cy={q.y} r={big ? 7 : 6} style={{ fill: SURFACE }} />
-              {!q.est.projected
+              {q.est.zeroed === 0
                 ? <circle cx={q.x} cy={q.y} r={big ? 5 : 4} style={{ fill: SERIES }} />
                 : <circle cx={q.x} cy={q.y} r={big ? 4 : 3} strokeWidth={2} style={{ fill: SURFACE, stroke: SERIES }} />}
             </g>
@@ -211,13 +211,13 @@ function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; 
         >
           <p className="font-mono text-sm font-black text-cyber-text">
             ≈ {a.p}
-            <span className="text-[10px] font-normal text-cyber-muted"> · {a.r.total} / {isFull(a.r) ? a.r.fullMax : a.r.max} {tr ? 'puan' : 'points'}</span>
+            <span className="text-[10px] font-normal text-cyber-muted"> · {a.r.total} / {a.r.fullMax} {tr ? 'puan' : 'points'}</span>
           </p>
           <p className="text-xs text-cyber-text/90 truncate">{titles.get(a.r.setKey) ?? a.r.setKey}</p>
           <p className="font-mono text-[9px] text-cyber-muted">{dateText(a.r.createdAt, lang, true)}</p>
           <p className="font-mono text-[9px] text-cyber-muted">
-            {a.est.projected
-              ? (tr ? `${a.r.scored}/${a.r.tasks.length} görevden tahmin` : `projected from ${a.r.scored}/${a.r.tasks.length} tasks`)
+            {a.est.zeroed > 0
+              ? (tr ? `${a.est.zeroed} görev 0 sayıldı` : `${a.est.zeroed} task(s) counted as 0`)
               : (tr ? 'bütün görevler' : 'every task')}
           </p>
         </div>
@@ -263,7 +263,7 @@ export function HistoryList({
             </span>
           </span>
           <span className="font-mono text-xs font-bold text-cyber-text tabular-nums shrink-0">
-            {r.total}<span className="text-[9px] font-normal text-cyber-muted"> / {isFull(r) ? r.fullMax : r.max}</span>
+            {r.total}<span className="text-[9px] font-normal text-cyber-muted"> / {r.fullMax}</span>
           </span>
           {(() => {
             const est = estimatedScore(r);
@@ -303,12 +303,12 @@ export default function ProgressCard({
 
   if (results.length === 0) return null;
   const titles = new Map(sets.map((s) => [s.key, s.title]));
-  // Only evaluations with an estimate are plotted (at least two thirds of the set evaluated).
+  // Evaluations without an estimate (pronunciation not measured) are not plotted.
   const plotted = results
     .map((r) => ({ r, est: estimatedScore(r) }))
     .filter((q): q is Point => q.est !== null);
   const chart = plotted.slice(-CHART_POINTS);
-  const anyProjected = chart.some((q) => q.est.projected);
+  const anyZeroed = chart.some((q) => q.est.zeroed > 0);
   const open = (r: SetEvalResult) => {
     const set = sets.find((s) => s.key === r.setKey);
     if (set) onOpen(set, r);
@@ -332,12 +332,12 @@ export default function ProgressCard({
       ) : (
         <p className="text-xs text-cyber-muted leading-relaxed">
           {tr
-            ? 'Grafik için bir setin en az üçte ikisi değerlendirilmeli.'
-            : 'The chart needs at least two thirds of a set evaluated.'}
+            ? 'Grafik için telaffuzu ölçülmüş bir set değerlendirmesi gerekiyor.'
+            : 'The chart needs a set evaluation with pronunciation measured.'}
         </p>
       )}
 
-      {anyProjected && (
+      {anyZeroed && (
         <div className="flex items-center gap-3 font-mono text-[9px] text-cyber-muted">
           <span className="flex items-center gap-1">
             <svg width="10" height="10" aria-hidden><circle cx="5" cy="5" r="4" style={{ fill: SERIES }} /></svg>
@@ -345,7 +345,7 @@ export default function ProgressCard({
           </span>
           <span className="flex items-center gap-1">
             <svg width="10" height="10" aria-hidden><circle cx="5" cy="5" r="3" strokeWidth={2} style={{ fill: SURFACE, stroke: SERIES }} /></svg>
-            {tr ? 'eksik görevler tahmin edildi' : 'missing tasks projected'}
+            {tr ? 'bazı görevler 0 sayıldı' : 'some tasks counted as 0'}
           </span>
         </div>
       )}
@@ -354,8 +354,8 @@ export default function ProgressCard({
 
       <p className="font-mono text-[8px] text-cyber-muted leading-relaxed">
         {tr
-          ? 'Tahmini puanlar, resmî değil. Eksik görevli değerlendirmede eksik görevlerden aynı oranda puan alınmış sayılır; setin üçte ikisinden azı değerlendirildiyse grafikte yer almaz.'
-          : 'Estimates, not official. Where tasks are missing they count at the same rate; with less than two thirds of a set evaluated it is left out of the chart.'}
+          ? 'Tahmini puanlar, resmî değil. Değerlendirilmemiş görev, sınavdaki gibi 0 puan sayılır.'
+          : 'Estimates, not official. A task not evaluated counts as 0 points, as in the exam.'}
       </p>
     </section>
   );

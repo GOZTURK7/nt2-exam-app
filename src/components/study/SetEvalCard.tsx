@@ -4,7 +4,7 @@ import type { SetEvalResult, SimDeel, SimSet } from '../../types';
 import type { SetEval } from '../../hooks/useSetEval';
 import { getAccessCode, type EvalErrorCode } from '../../services/evalService';
 import { vaardigheidsscoreTable } from '../../data/b2-spreken-scoring';
-import { MIN_PROJECTED_SHARE, estimatedScore, needsNewRecording, noEstimateReason } from '../../services/setEvalService';
+import { estimatedScore, needsNewRecording } from '../../services/setEvalService';
 import AccessCodeField from './AccessCodeField';
 
 // The set's score at a glance, with the button that evaluates every task still without a
@@ -44,7 +44,8 @@ export function deelTotals(r: SetEvalResult) {
     out.push({
       deel,
       total: scored.reduce((s, t) => s + (t.total ?? 0), 0),
-      max: scored.reduce((s, t) => s + t.max, 0),
+      // As in the exam, a task without a score counts as 0 of its points.
+      max: all.reduce((s, t) => s + t.max, 0),
       scored: scored.length,
       count: all.length,
     });
@@ -72,32 +73,29 @@ const FULL = vaardigheidsscoreTable.length - 1; // 132
 
 /**
  * The set's score: the estimated vaardigheidsscore first where there is one (the scale of the
- * real exam, 500 = B2), the points beside it; then the pass bar and what the estimate rests on.
+ * real exam, 500 = B2), the points beside it; then the pass bar. As in the exam, a task
+ * without a score counts as 0.
  */
 export function ScoreHeadline({ r, lang, big = false }: { r: SetEvalResult; lang: Lang; big?: boolean }) {
   const tr = lang === 'tr';
   const n = r.tasks.length;
   const est = estimatedScore(r);
-  const why = noEstimateReason(r);
+  const noPronunciation = !est && r.tasks.some((t) => t.status === 'scored' && !t.fullyAssessed);
   const passed = est !== null && est.score >= 500;
   const mark = `500 = ${PASS_TOTAL}/${FULL}`;
   const points = (
     <p className="font-mono text-right">
       <span className={`${est ? 'text-lg' : big ? 'text-4xl' : 'text-3xl'} font-black text-cyber-text`}>{r.total}</span>
-      <span className="text-sm text-cyber-muted"> / {r.complete ? r.fullMax : r.max}{est ? (tr ? ' puan' : ' points') : ''}</span>
+      <span className="text-sm text-cyber-muted"> / {est ? FULL : r.complete ? r.fullMax : r.max}{est ? (tr ? ' puan' : ' points') : ''}</span>
     </p>
   );
-  const note = est?.projected
+  const note = est && est.zeroed > 0
     ? (tr
-      ? `${n} görevden ${r.scored} tanesi değerlendirildi. Yetkinlik puanı, eksik görevlerden de aynı oranda puan alınmış sayılarak tahmin edildi.`
-      : `${r.scored} of ${n} tasks evaluated. The skill score assumes the missing tasks score at the same rate.`)
-    : why === 'pronunciation'
+      ? `${n} görevden ${r.scored} tanesi değerlendirildi; kalan ${est.zeroed} görev sınavdaki gibi 0 puan sayıldı.`
+      : `${r.scored} of ${n} tasks evaluated; the other ${est.zeroed} count as 0 points, as in the exam.`)
+    : noPronunciation
       ? (tr ? 'Bazı görevlerde telaffuz ölçülemedi, bu yüzden yetkinlik puanı tahmin edilemiyor.' : 'Pronunciation could not be measured for some tasks, so no skill score can be estimated.')
-      : why === 'too-few'
-        ? (tr
-          ? `${n} görevden ${r.scored} tanesi değerlendirildi. Yetkinlik puanı için setin en az üçte ikisi (${Math.ceil(FULL * MIN_PROJECTED_SHARE)}/${FULL} puan) değerlendirilmeli.`
-          : `${r.scored} of ${n} tasks evaluated. A skill score needs at least two thirds of the set (${Math.ceil(FULL * MIN_PROJECTED_SHARE)}/${FULL} points).`)
-        : null;
+      : null;
   return (
     <div className="flex flex-col gap-2">
       {est ? (
@@ -117,11 +115,11 @@ export function ScoreHeadline({ r, lang, big = false }: { r: SetEvalResult; lang
       )}
       {est && (
         <>
-          <ScoreBar total={est.total} max={FULL} />
+          <ScoreBar total={r.total} max={FULL} />
           <p className={`font-mono text-[10px] ${passed ? 'text-cyber-green' : 'text-cyber-orange'}`}>
             {tr
-              ? `${est.projected ? 'Tahmine göre ' : ''}B2 sınırının ${passed ? 'üstünde' : 'altında'} (sınır ${mark} puan)`
-              : `${est.projected ? 'Projected: ' : ''}${passed ? 'above' : 'below'} the B2 pass mark (${mark} points)`}
+              ? `B2 sınırının ${passed ? 'üstünde' : 'altında'} (sınır ${mark} puan)`
+              : `${passed ? 'Above' : 'Below'} the B2 pass mark (${mark} points)`}
           </p>
         </>
       )}

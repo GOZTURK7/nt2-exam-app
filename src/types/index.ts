@@ -154,7 +154,7 @@ export interface SetEvalResult {
   fullMax: number;     // nominal maximum of the whole set (132 for a full exam)
   /** Every task scored and every criterion assessed: only then is the table usable. */
   complete: boolean;
-  /** Estimated vaardigheidsscore (vaardigheidsscoreTable); only when complete. */
+  /** Estimated vaardigheidsscore, tasks without a score counted as 0 (`estimatedScore`). Results stored before 2026-12-20 have it only when complete: read it through `estimatedScore`. */
   vaardigheidsscore: number | null;
 }
 

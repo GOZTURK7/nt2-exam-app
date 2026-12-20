@@ -411,6 +411,7 @@ Devam ederken önce bu bölümü, sonra CLAUDE.md'deki 2026-12-19/20 kararların
 | 3 | 12-20 · 2026-12-20.1 | Kullanıcı #1 model cevabını okudu; #2 bocalayıp doğru söyledi | 2/3, 1/3 | 3/3, 3/3 | Azure duraklamada nokta koydu ("en Er is ook. Een groot raam") → wz 0. Bocalama kategori 2 sayıldı → noktalamasız metin + yeniden başlama kuralı (§3, §9) → 2026-12-20.2 |
 | 4 | 12-20 · 2026-12-20.2 | Aynı iki görev, yeni kayıtlar | 3/3 ✓, 2/3 | 3/3, 3/3 | #2'de "achter … over leunen" (duraksamayla bölünmüş kelime) woordkeus hatası sayıldı; kural wz'de uygulandı, woordkeus'ta uygulanmadı |
 | 5 | 12-20 · 2026-12-20.2 | Bilerek hatalı A, B, C (aşağıda) | A 2/3 ✓, B 2/3 ✓, C 3/3 ✗ | 2/3, 2/3, 2/3 | C'de "In mijn mening" hiç fark edilmedi; geri bildirim Felemenkçe yazıldı → toplu düzeltme, 2026-12-20.3 |
+| 6 | 12-20 · 2026-12-20.3 | Kullanıcı Examen 2025'i set olarak yaptı (12/13 görev, #11 kaydı yok), Haiku | 80/132 → ≈ 511 (eksik görev 0) | Kullanıcının gerçek sınav sonucu 529 | Tek veri noktası, makul. Ama 80'in 32'si geçici eşiklerden: `uitspraak` 24/24, `tempo` 8/8. Claude ölçütlerinde oran %55 (48/87); bu oranla ≈ 66/132 → ≈ 488. Eşik ayarı §10.4 madde 4 |
 
 **2026-12-20.3 hiç denenmedi.** Beklenen: C 2/3, bocalamalı #2 3/3, A ve B 2/3.
 
