@@ -315,3 +315,4 @@ Task-type modülleri, mock exam mode, score history, weak point tracking
 ## Sınav & Yayın
 - Sınav 25 Haziran 2026'da yapıldı; "büyük değişiklik yapma" kısıtı kalktı.
 - Canlı site: https://nt2-exam-app.vercel.app — `main`'e her push otomatik yayına çıkar. Büyük işler ayrı dalda yapılır, Vercel preview'da (telefonda) test edilir, sonra main'e alınır. Not: preview linkleri Vercel girişi ister (Deployment Protection: Standard); telefonda Vercel hesabıyla giriş yapılmalı.
+- **Preview ile canlının cihaz verisi ayrı** (2026-12-20): tarayıcı kayıtları, yazıya dökmeleri, puanları ve geçmişi adres başına tutar (IndexedDB, localStorage; erişim kodu da). Preview'da yapılan deneme canlıya geçmez; kullanıcının ilk tam set denemesi (≈ 511) böyle preview'da kaldı. Preview testinden önce kullanıcıya söylenir: gerçek çalışmayı canlıda yapsın, preview'da yalnızca deneme kaydı. Preview verisi de Safari'de 7 gün o adrese girilmezse silinebilir.
