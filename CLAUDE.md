@@ -274,7 +274,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Kalibrasyon turunun düzeltmeleri: resim tarifi kontrol listesi değil, Claude'a noktalamasız metin, bocalama hata değil, tek yanlış kalıp Deel 1 woordkeus 0, "yeniden puanla" (talimat sürümü başına bir kez), emin olunmayan kelimeler ekranda
 - [x] Preview testleri + ilk kalibrasyon turu (2026-12-19/20, talimat 2026-12-19.2 → 2026-12-20.3): bütün testler, test metinleri, bulgular ve devam planı `docs/spreken-rubric.md` §10'da. Birebir yazıya dökme testi geçti: kelime listesi "In mijn mening"i düzeltmedi, "Het ziet er heel goed uit" doğru tanındı
 - ⏸ **Kalibrasyon park edildi (2026-12-20, kullanıcı kararı)** — devam planı `docs/spreken-rubric.md` §10.4: (1) 2026-12-20.3 hiç denenmedi; (2) Sonnet/Opus karşılaştırması; (3) Deel 2/3 testleri; (4) `uitspraak`/`tempo` eşikleri; (5) kelime listesine model cevabı; (6) sabit test seti
-- [ ] `eval-pipeline` → main (kullanıcı onayıyla; canlıda değerlendirme yalnızca erişim koduyla çalışır)
+- [x] `eval-pipeline` → main (kullanıcı onayı, 2026-12-20): canlıda doğrulandı (yeni paket yayında; kodsuz istek `/api/score` ve `/api/transcribe` → 401). Değerlendirme yalnızca erişim koduyla çalışır
 - [ ] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı
 - [ ] Sonuç geçmişi + gelişim görünümü
 
