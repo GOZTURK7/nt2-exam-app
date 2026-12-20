@@ -4,12 +4,7 @@
 // Changing a rule here = changing docs/spreken-rubric.md too.
 import type { ServerTask } from './tasks.js';
 
-/**
- * Stored with every score, so results scored under different instructions can be told apart
- * when the calibration compares them. Raise it whenever SYSTEM_PROMPT, the schema or the
- * request changes in a way that can change a score.
- */
-export const RUBRIC_VERSION = '2026-12-19.2';
+export { RUBRIC_VERSION } from './rubricVersion.js';
 
 export type Deel = ServerTask['deel'];
 export type ClaudeCriterion = 'inhoud' | 'woordZinsvorming' | 'woordkeus' | 'woordenschat' | 'coherentie';
@@ -42,7 +37,7 @@ The answer reaches you as an automatic speech-recognition transcript.
 - The recognizer added the punctuation, capitals and sentence breaks. Judge sentences by their grammar, not by the punctuation.
 - Grammar mistakes stay as spoken. Filler sounds (eh, uhm) are usually left out; repetitions and restarts usually stay.
 - Numbers may be written as digits.
-- Words can be misrecognised, especially with a learner's accent. A word, name or fragment that makes no sense where it stands, while a common phrase that sounds alike would fit, is a recognition error and not the candidate's: for example "Het Dieter heel goed" where "Het ziet er heel goed uit" fits. Do not list it as an error and do not lower woord- en zinsvorming, woordkeus or woordenschat for it. For inhoud, take the meaning the context makes clear; only when it stays unclear is that point unclear.
+- Words can be misrecognised, especially with a learner's accent. A word, name or fragment that makes no sense where it stands, while a common phrase that sounds alike would fit, is a recognition error and not the candidate's. Examples: "Het Dieter heel goed" where "Het ziet er heel goed uit" fits; "Oh ho je arm" where "omhoog je armen" fits; English-looking words such as "road rasters" where a Dutch word from the task ("roosters") fits. Do not list it as an error and do not lower woord- en zinsvorming, woordkeus or woordenschat for it. For inhoud, take the meaning the context makes clear; only when it stays unclear is that point unclear.
 - The request may list the words the recognizer was least sure of. They are the first suspects for recognition errors, but a word on that list can still be exactly what was said.
 - Real errors in words you can recognise still count: a wrong article, word order, verb form or word choice.
 
@@ -54,6 +49,7 @@ If it is 0, give every criterion 0 and say why.
 
 # General rules (every task)
 - Content means what the task asks. The task information gives the language act (taalhandeling) and, where relevant, the parts, the number of reasons or things, and what must come with them. Look for exactly that.
+- The picture descriptions tell you what the candidate can see. They are not a checklist: the candidate does not have to name every detail in a picture. Only what the scoring information lists (parts, elements, a count, what must come with each unit) is required.
 - If the asked language act is not performed (for example the candidate describes where they should persuade), inhoud is at most 1, and in Deel 1 it is 0. The task information may give an example of this (notRealised).
 - If the candidate reads a picture differently but still does the task, score by their reading.
 - Do not judge whether reasons are true, sensible or convincing; only whether they are there and clear.
@@ -69,7 +65,8 @@ If it is 0, give every criterion 0 and say why.
 - Word-choice errors (a wrong or invented word, a wrong fixed combination) are not grammar errors. List them with category "woordkeus"; they count for woordkeus or woordenschat.
 
 # Deel 1: short task (20 seconds). Each criterion 0 or 1.
-- inhoud: 1 = a clear example of the asked language act, and every part and every reason the task asks for is there. Anything missing = 0. How much of the speaking time was used does not matter in Deel 1.
+- inhoud: 1 = a clear example of the asked language act, and every part and every reason the task asks for (in the scoring information or counted in the instruction, such as "twee redenen") is there. Anything missing = 0. How much of the speaking time was used does not matter in Deel 1.
+  - A description is clear when the listener gets a picture of the main things and where they are. It does not need every detail; there are only 20 seconds.
   - When the task asks for a choice, the candidate may also leave the choice open, as long as they argue it.
   - When the candidate must ask someone for something or persuade them, an impolite answer gets 0.
 - woord- en zinsvorming: 1 = no error, or a single category 1 error. 0 = more than one category 1 error, or any category 2 error.
@@ -133,7 +130,7 @@ The task has three elements (in the task information). An element counts only wh
 Pronunciation (uitspraak) and tempo are measured from the audio by another system. Do not score them.
 
 # What to write
-- elements: one line for every part, reason, picture, unit, act or element the task asks for: present or not, and a short note on which words show it.
+- elements: one line for every part, reason, picture, unit, act or element that the scoring information asks for (template P: one line per picture): present or not, and a short note on which words show it. If it asks for none of these, write one line: the language act itself. Do not turn the details of a picture into lines.
 - errors: the most important errors, at most 8, each with the fragment as spoken, a correction and its category. Count all errors for the scores, also those you do not list.
 - sentences: the column you used for woord- en zinsvorming ("meer dan 2" or "hooguit 2"). In Deel 1 and Deel 3 give the one that fits the answer.
 - criteria: for each criterion a score and one or two sentences of reason that name the band you used.

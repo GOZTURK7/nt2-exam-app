@@ -1,5 +1,6 @@
 import type { SimRecording } from '../types';
 import { toWav16kMono } from '../lib/wav';
+import { RUBRIC_VERSION } from '../../api/_lib/rubricVersion';
 
 // Evaluation of simulation recordings (FAZ 0c).
 // Step 1: verbatim transcript + Azure pronunciation scores, through /api/transcribe.
@@ -7,7 +8,8 @@ import { toWav16kMono } from '../lib/wav';
 //
 // Cost rules (CLAUDE.md, 2026-12-19): a recording is sent at most once. The result is kept
 // on the device per recording (a score per recording and model), a second tap while a
-// request runs joins that request, and nothing is retried automatically.
+// request runs joins that request, and nothing is retried automatically. A score can be asked
+// again only after the scoring instructions changed (RUBRIC_VERSION), once per version, by a tap.
 
 export interface TranscriptWord {
   w: string;
@@ -255,6 +257,11 @@ export function transcribeRecording(rec: SimRecording): Promise<TranscriptResult
 
 // ── Rubric score ─────────────────────────────────────────────────────────────
 
+/** Whether a score was made with the current scoring instructions. */
+export function isCurrentRubric(r: ScoreResult): boolean {
+  return r.rubricVersion === RUBRIC_VERSION;
+}
+
 /** Scores already on the device for a recording, by model. */
 export async function cachedScores(recordingId: string): Promise<Partial<Record<ScoreModel, ScoreResult>>> {
   const db = await openDB();
@@ -279,7 +286,7 @@ async function storeScore(recordingId: string, result: ScoreResult) {
   });
 }
 
-/** Scores a transcribed recording with one model; once per recording and model. */
+/** Scores a transcribed recording with one model; once per recording, model and rubric version. */
 export function scoreRecording(
   rec: SimRecording,
   transcript: TranscriptResult,
@@ -291,7 +298,7 @@ export function scoreRecording(
   if (running) return running;
   const job = (async () => {
     const cached = (await cachedScores(rec.id).catch(() => ({}) as Partial<Record<ScoreModel, ScoreResult>>))[model];
-    if (cached) return cached;
+    if (cached && isCurrentRubric(cached)) return cached;
     const body = JSON.stringify({
       taskId: rec.taskId,
       model,

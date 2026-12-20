@@ -65,6 +65,13 @@ Uygulamanın 7 setinin hepsi bu yapıya ve sürelere birebir uyuyor.
 situatie en uw voorstel"). Kural katı: talimatın istediği her şey açıkça varsa `inhoud` 1, biri
 eksikse 0. Süre kullanımı kısa görevde puanı değiştirmez.
 
+**Zorunlu olan yalnızca görev bilgisinde sayılan parçalardır; resim tarifi kontrol listesi değildir
+(2026-12-20).** Resmî 2025 #1 sadece "Duidelijke beschrijving van de nieuwe personeelsruimte" diyor,
+ayrıntı listesi yok. Bir tarif, dinleyici ana şeyleri ve yerlerini gözünde canlandırabiliyorsa
+açıktır; 20 saniyede resimdeki her ayrıntı beklenmez. Neden yazıldı: Haiku, Examen 2025 #1'de resim
+tarifindeki dört ayrıntıyı (kahve köşesi, masa, pano, pencere) tek tek "istenenler" listesine
+çevirdi ve katı kuralla birleştirince pencereyi söylemeyen bir cevap da 0 alacaktı.
+
 Neden katı:
 - Resmî 2024 #1'de 1 puan için iki parça birden isteniyor: "Duidelijke uitleg waarom men geen
   examen kan doen, **en** een oplossing daarvoor".
@@ -341,6 +348,9 @@ Kural:
   aksanlı söyleyişte doğru kelimeyi duyma olasılığı artar. Liste dilbilgisini düzeltmez; bunu birebir
   yazıya dökme testi doğrulayacak.
 - Kullanıcı yazıya dökmeyi "Bu metin söylediğim değil" diye işaretleyebilir. İşaretli kayıt puanlanmaz.
+- (2026-12-20) Talimata iki örnek daha eklendi, çünkü Haiku kuralı tek örnekle uygulamadı:
+  "Oh ho je arm" (yerine "omhoog je armen" oturuyor) ve İngilizceye benzeyen "road rasters"
+  (görevdeki "roosters"). İkisini de dil hatası saymıştı.
 
 **Hangi ölçüt nereden ölçülür:**
 - `tempo`: kelime zaman damgalarından (dakikadaki kelime, uzun duraksamalar).

@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { AlertCircle, Check, ChevronDown, Gauge, Loader2, X } from 'lucide-react';
+import { AlertCircle, Check, ChevronDown, Gauge, Loader2, RefreshCw, X } from 'lucide-react';
 import type { SimRecording } from '../../types';
 import {
   DEFAULT_SCORE_MODEL,
   EvalError,
   SCORE_MODELS,
   cachedScores,
+  isCurrentRubric,
   scoreRecording,
   type ScoreCriterion,
   type ScoreModel,
@@ -14,7 +15,8 @@ import {
 } from '../../services/evalService';
 
 // Evaluation, step 2 (test): rubric score of a transcribed recording by Claude. One score per
-// recording and model. Haiku by default; Opus and Sonnet stay behind "other models", for
+// recording, model and rubric version (after the instructions change, an old score can be
+// scored again with one tap). Haiku by default; Opus and Sonnet stay behind "other models", for
 // calibration (the server allows them only for some code holders).
 
 type Lang = 'tr' | 'en';
@@ -143,6 +145,13 @@ function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; flagged:
 
       {r.feedback && <p className="text-sm text-cyber-text/90 leading-relaxed">{r.feedback}</p>}
 
+      {r.unsureWords && r.unsureWords.length > 0 && (
+        <p className="font-mono text-[8px] text-cyber-muted leading-relaxed">
+          {tr ? 'Azure’un emin olmadığı kelimeler: ' : 'Words Azure was least sure of: '}
+          <span className="text-cyber-text/70">{r.unsureWords.join(', ')}</span>
+        </p>
+      )}
+
       <p className="font-mono text-[8px] text-cyber-muted leading-relaxed">
         {tr
           ? 'Tahmini puan, resmî puan değil. uitspraak ve tempo eşikleri henüz kalibre edilmedi.'
@@ -180,7 +189,8 @@ export default function ScorePanel({
   }, [recording.id]);
 
   const run = () => {
-    if (busy || flagged || scores[model]) return;
+    const have = scores[model];
+    if (busy || flagged || (have && isCurrentRubric(have))) return;
     const id = recording.id;
     const m = model;
     setBusy(m);
@@ -194,6 +204,7 @@ export default function ScorePanel({
   };
 
   const shown = scores[model];
+  const outdated = shown !== undefined && !isCurrentRubric(shown);
   const tr = lang === 'tr';
 
   return (
@@ -265,6 +276,21 @@ export default function ScorePanel({
             )}
           </div>
         </div>
+      )}
+
+      {outdated && !flagged && (
+        <button
+          onClick={run}
+          disabled={busy !== null}
+          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-cyber-yellow/60 text-cyber-yellow bg-cyber-yellow/10 font-mono text-[10px] font-bold uppercase tracking-wider hover:bg-cyber-yellow/20 transition-all disabled:opacity-40"
+        >
+          {busy === model ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />}
+          {busy === model
+            ? (tr ? 'Puanlanıyor…' : 'Scoring…')
+            : (tr
+              ? `Puanlama kuralları güncellendi · yeniden puanla (${MODEL_LABEL[model]})`
+              : `Scoring rules updated · score again (${MODEL_LABEL[model]})`)}
+        </button>
       )}
 
       {shown && <ResultView r={shown} lang={lang} flagged={flagged} />}
