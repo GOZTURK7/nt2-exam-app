@@ -6,4 +6,4 @@
  * when the calibration compares them. Raise it whenever SYSTEM_PROMPT, the schema or the
  * request changes in a way that can change a score.
  */
-export const RUBRIC_VERSION = '2026-12-20.2';
+export const RUBRIC_VERSION = '2026-12-20.3';

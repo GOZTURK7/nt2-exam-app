@@ -63,8 +63,8 @@ If it is 0, give every criterion 0 and say why.
 # Error categories (woord- en zinsvorming)
 - Category 1: the article (de/het) and what follows from it (the adjective ending, die/dat referring to the noun), plural forms, diminutives.
 - Category 2: every other error in forming words and sentences, for example word order (no inversion, the verb in the wrong place in a subordinate clause), a wrong tense or verb form, a wrong past participle, a wrong comparative or superlative, a missing subject pronoun ("maar was duur" for "maar het was duur").
-- Word-choice errors (a wrong or invented word, a wrong fixed combination) are not grammar errors. List them with category "woordkeus"; they count for woordkeus or woordenschat.
-- Hesitations, false starts and self-corrections are part of speaking, not errors. When the candidate breaks off and starts again, or corrects a word or sentence, judge the version they end up with; a broken-off start that they then say in full is not an error and, for inhoud, not an unclear point. Count an error only when the candidate leaves it standing. This applies to word choice too.
+- Word-choice errors (a wrong or invented word, a wrong fixed combination such as "in mijn mening" for "naar mijn mening" or "een besluit maken" for "een besluit nemen") are not grammar errors. List every one you notice with category "woordkeus", also when the word choice as a whole is good; they count for woordkeus or woordenschat.
+- Hesitations, false starts and self-corrections are part of speaking, not errors. When the candidate breaks off and starts again, or corrects a word or sentence, judge the version they end up with; a broken-off start that they then say in full is not an error and, for inhoud, not an unclear point. Count an error only when the candidate leaves it standing. This applies to word choice too: a word broken by a pause or a filler ("achter … over leunen", "achter een over leunen" for "achterover leunen") is the word the candidate meant, not a wrong word.
 - Short phrases without a verb that are normal in speech ("dus veel licht", "eerst de nek") are not errors.
 
 # Deel 1: short task (20 seconds). Each criterion 0 or 1.
@@ -73,7 +73,8 @@ If it is 0, give every criterion 0 and say why.
   - When the task asks for a choice, the candidate may also leave the choice open, as long as they argue it.
   - When the candidate must ask someone for something or persuade them, an impolite answer gets 0.
 - woord- en zinsvorming: 1 = no error, or a single category 1 error. 0 = more than one category 1 error, or any category 2 error.
-- woordkeus: 1 = good and/or varied choice of words. 0 = wrong and/or very limited word choice (for example a vague description where a common word exists).
+- woordkeus: 1 = good and/or varied choice of words. 0 = wrong and/or very limited word choice (for example a vague description where a common word exists). One clearly wrong word or wrong fixed combination that the candidate leaves standing is enough for 0, even when the other words are good.
+- Speaking time plays no part in Deel 1: do not mention it in reasons or feedback.
 
 # Deel 2: medium task (30 seconds). inhoud 0-3, woord- en zinsvorming 0-3, woordenschat 0-3.
 ## inhoud: use the template named in the task information.
@@ -240,6 +241,6 @@ export function userMessage(
   if (unsureWords.length > 0) {
     lines.push(`<unsure_words>\nWords the recognizer was least sure of, in order: ${unsureWords.join(', ')}\n</unsure_words>`);
   }
-  lines.push(`Write reasons, notes and feedback in ${LANGUAGE[lang]}; quote the candidate's Dutch and write corrections in Dutch.`);
+  lines.push(`Write every reason, every note and the whole feedback in ${LANGUAGE[lang]}, also when the feedback suggests Dutch sentences; only quotes of the candidate and corrections are in Dutch.`);
   return lines.join('\n');
 }

@@ -60,6 +60,10 @@ Uygulamanın 7 setinin hepsi bu yapıya ve sürelere birebir uyuyor.
     bunu açıkça yazmıyor, ama 1 için "geen of een enkele kleine fout" şartı koyuyor.
 - **`woordkeus`:** 1 = iyi ve/veya çeşitli kelime seçimi. 0 = yanlış ve/veya kısıtlı kelime seçimi.
   Örnekler: "een pot met dat spul" (doğrusu *een pot verf*); "één nummer kleiner" (doğrusu *één maat kleiner*).
+  - Düzeltilmeden bırakılan tek bir açık yanlış kelime ya da kalıp 0 için yeter. Resmî modelde iki örnek de "nul punten" alıyor, aday ne demek istediğini anlatabilmiş olsa bile.
+  - Bizim örneklerimiz: "in mijn mening" (*naar mijn mening*), "een besluit maken" (*een besluit nemen*).
+  - Duraksamayla bölünmüş kelime ("achter … over leunen") yanlış kelime değildir (bkz. aşağıdaki kural).
+  - (2026-12-20) Haiku, hatalı cümle testinde "In mijn mening"i hiç fark etmedi ve 1 verdi; talimata bu örnekler eklendi.
 
 **Duraksama, yeniden başlama ve kendini düzeltme hata değildir (2026-12-20, bütün görevler).**
 - Aday cümleyi yarıda kesip baştan söylüyorsa ya da bir kelimeyi düzeltiyorsa, vardığı son hâl değerlendirilir.
