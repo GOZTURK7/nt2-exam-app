@@ -220,6 +220,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Düzeltme (1): Claude'a noktalamasız metin, duraklama "…".
   - Düzeltme (2): yeniden başlama ve kendini düzeltme hata değil; adayın vardığı son hâl değerlendirilir; konuşmaya özgü fiilsiz kısa ifadeler hata değil (gerekçe: CvTE B2 tanımı "kleine afwijkingen worden vaak hersteld"; resmî modellerde aksine kural yok).
   - Katı kalan: düzeltilmeden bırakılan tek kategori 2 hatası Deel 1'de yine 0.
+  - **Kullanıcı onayladı (2026-12-20):** "yeniden başlayıp düzeltiyorsa ve içerik kurallara uygunsa, baştaki, ortadaki ya da sondaki bocalamadan puan kırmak mantıklı değil." Kural cevabın her yerindeki bocalamaya uygulanır.
   - Madde listesi olmayan Deel 1 görevinde istekte "yalnızca dil eylemi" yazıyor; Haiku yine de resim ayrıntılarından satır yapıyordu.
   - Açık: Azure "hoofd strekken"i "hoofd trekken" duymuş olabilir. Görevin kelime listesinde yalnızca "gestrekt" var. Model cevabının kelimelerini listeye eklemek yardım eder ama adayın gerçek kelime hatasını gizleyebilir; birebir yazıya dökme testinden sonra karar verilecek.
   - `RUBRIC_VERSION` 2026-12-20.2.
