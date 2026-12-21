@@ -69,7 +69,7 @@ ExamTask       { id, type, instructionTranslations: {nl,tr,en}, durationSeconds?
 ## İçerik Durumu
 | Level | Skill | Durum |
 |-------|-------|-------|
-| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 ses hazır, 6 resim bekliyor |
+| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
 | B2 | schrijven | Boş |
 | B2 | lezen | Boş |
 | B2 | luisteren | Boş |
@@ -344,7 +344,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 
 **0d — Bölüm bazında alıştırma (0c'den sonra)**
 - [x] "Sadece Deel 1/2/3" modu: 7 tam sınavın o Deel'deki görevleri, karışık sırayla; giriş Çalış sekmesinde (dal `deel-practice`, 2026-12-21; yerelde sahte istekle uçtan uca test) → main (kullanıcı onayı, 2026-12-21): canlıda doğrulandı (yeni paket; kodsuz `/api/access`, `/api/score`, `/api/transcribe` → 401)
-- [ ] Training Deel 3 (6 görev) → kullanıcı kararı A (2026-12-21): sınav biçiminde yeniden yazıldı (dal `training-deel-3`): görev metni, model cevap, puanlama taslağı, 6 ses, Deel 3 havuzu; yerelde sahte istekle uçtan uca test. Puanlama bilgisi onaylandı (2026-12-21). Kalan: 6 resim (kullanıcı, ChatGPT; `content-pipeline/images/training-deel-3.md`) → `images:import` + `images:review` → preview → main
+- [ ] Training Deel 3 (6 görev) → kullanıcı kararı A (2026-12-21): sınav biçiminde yeniden yazıldı (dal `training-deel-3`): görev metni, model cevap, puanlama taslağı, 6 ses, Deel 3 havuzu; yerelde sahte istekle uçtan uca test. Puanlama bilgisi onaylandı (2026-12-21). 6 resim (kullanıcı, ChatGPT) içe aktarıldı ve tek tek kontrol edildi: rakamlar ve yazılar birebir, logo yok (02a/03a/05a'da el eksendeki bir-iki etiketi örtüyor, değerler çubuklarda yazılı, bırakıldı). Kalan: preview → main
 
 **0e — Açık kalanlar (0d'den sonra)**
 - [ ] `uitspraak`/`tempo` eşiklerinin ayarı: tahmini puandaki en büyük yukarı sapma riski. İnsanın (ör. kullanıcının hocası) puanladığı kayıt gerekir; yoksa bekler (`docs/spreken-rubric.md` §10.4 madde 4)
