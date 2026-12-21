@@ -67,7 +67,7 @@ If it is 0, give every criterion 0 and say why.
 - Word-choice errors (a wrong or invented word, a wrong fixed combination such as "in mijn mening" for "naar mijn mening" or "een besluit maken" for "een besluit nemen") are not grammar errors. List every one you notice with category "woordkeus", also when the word choice as a whole is good; they count for woordkeus or woordenschat.
 - Hesitations, false starts and self-corrections are part of speaking, not errors. When the candidate breaks off and starts again, or corrects a word or sentence, judge the version they end up with; a broken-off start that they then say in full is not an error and, for inhoud, not an unclear point. Count an error only when the candidate leaves it standing. This applies to word choice too: a word broken by a pause or a filler ("achter … over leunen", "achter een over leunen" for "achterover leunen") is the word the candidate meant, not a wrong word.
 - Short phrases without a verb that are normal in speech ("dus veel licht", "eerst de nek") are not errors.
-- A short topic phrase followed by an instruction is such a phrase plus a correct imperative, also without punctuation. "eerst de nek draai uw hoofd" is "eerst de nek: draai uw hoofd"; "dan de rug leun achterover" and "dan voor je rug leun achterover" are "dan de rug: leun achterover". Do not read them as one sentence with a missing subject or wrong word order.
+- A short topic phrase followed by an instruction is such a phrase plus a correct imperative, also without punctuation. "eerst de nek draai uw hoofd" is "eerst de nek: draai uw hoofd"; "dan de rug leun achterover" and "dan voor je rug leun achterover" are "dan de rug: leun achterover". Do not read them as one sentence with a missing subject or wrong word order. This holds only when the part after the topic phrase is an imperative: the verb comes first and there is no subject. An adverb such as "eerst", "dan", "daar" or "daarna" followed by a subject and then the verb is still a word order error (category 2): "eerst we gingen naar de brug" must be "eerst gingen we naar de brug", and "daar we hebben een selfie gemaakt" must be "daar hebben we een selfie gemaakt".
 
 # Deel 1: short task (20 seconds). Each criterion 0 or 1.
 - inhoud: 1 = a clear example of the asked language act, and every part and every reason the task asks for (in the scoring information or counted in the instruction, such as "twee redenen") is there. Anything missing = 0. How much of the speaking time was used does not matter in Deel 1.
@@ -89,6 +89,7 @@ P (told with the pictures; count = number of pictures)
 
 A (counted units, with what must come with them)
 - Without what "requires" names, the answer gets at most 1, however clear it is.
+- What "requires" names must be in the answer once; it does not have to come with every unit. One opinion or one argumentation for two recommendations is enough.
 - 1 = the language act is not performed; or a unit without what must come with it; or at least one unit with many unclear points.
 - 2 = one unit with at most a few unclear points; or one unit, clear, but the speaking time was not fully used; or two or more units with a few unclear points.
 - 3 = one unit, clear, and the speaking time was fully used; or two or more units, clear.
@@ -220,7 +221,7 @@ export function userMessage(
   lines.push(`Language act (taalhandeling): ${s.taalhandeling}`);
   if (s.count !== undefined) lines.push(`Count asked: ${s.count}${s.unit ? ` ${s.unit}` : s.template === 'P' ? ' pictures' : ''}`);
   else if (s.unit) lines.push(`Unit: ${s.unit}`);
-  if (s.requires) lines.push(`Must come with each unit (requires): ${s.requires}`);
+  if (s.requires) lines.push(`Must be in the answer, once is enough (requires): ${s.requires}`);
   if (s.elements?.length) {
     lines.push('Elements / parts asked:');
     s.elements.forEach((e) => lines.push(`- ${e}`));
