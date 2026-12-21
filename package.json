@@ -12,7 +12,8 @@
     "images:import": "node --no-warnings scripts/media/import-images.mjs",
     "images:review": "node --no-warnings scripts/media/review-images.mjs",
     "audio:generate": "node --no-warnings scripts/media/generate-audio.mjs",
-    "score:data": "node --no-warnings scripts/export-score-data.mjs"
+    "score:data": "node --no-warnings scripts/export-score-data.mjs",
+    "icon:make": "node --no-warnings scripts/media/make-app-icon.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

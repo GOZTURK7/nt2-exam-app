@@ -40,6 +40,8 @@ src/
   types/           ← index.ts (tüm interface'ler)
   assets/sim/      ← Üretilmiş görev resimleri: {taskId}_{n}.webp
   assets/audio/    ← Üretilmiş sesler: {taskId}_instr.mp3 (görev metni), {taskId}_prompt.mp3 (replik)
+  assets/logo.svg  ← Uygulama logosu (üst çubuk + sekme ikonu); iPhone ana ekran ikonu `public/apple-touch-icon.png` bundan üretilir: `npm run icon:make`
+  assets/home-canal.svg ← Ana sayfadaki kanal evleri + yel değirmeni çizimi (açık ve koyu temada aynı dosya)
 api/               ← Vercel sunucu fonksiyonları (anahtarlar yalnızca burada, ortam değişkeninden): transcribe.ts, score.ts, access.ts (kod geçerli mi + yönetici mi; ücretli servis çağırmaz); _lib/ (rota değil): access.ts, rubric.ts (değerlendirici talimatı), phrases.ts (Azure kelime listesi), tasks.ts (ÜRETİLİR: `npm run score:data`). Kendi tsconfig.json'u var (NodeNext, göreli import'larda `.js`)
 docs/              ← Tasarım dokümanları (spreken-rubric.md: değerlendirme rubriği, kaynaklarıyla)
 scripts/           ← Tekrarlanan işler için script'ler (bkz. Medya Pipeline)
@@ -253,13 +255,14 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Ana sayfadaki Konuşma kartı **son değerlendirmenin** tahmini puanını gösterir (ortalama ya da en iyi değil; yeni kural yok).
   - Sonuç ekranında ölçütler **puan** olarak kalır (yüzde değil).
   - Gelişim grafiği deneme başına kalır (tasarımdaki ay ekseni yeni bir ortalama kuralı olurdu).
-  - Zil ve profil ikonu yok (karşılığı yok); kanal evleri çizimi şimdilik yok.
+  - Zil ve profil ikonu yok (karşılığı yok); kanal evleri çizimi şimdilik yok (2026-12-21'de eklendi, aşağıya bkz.).
 - **2026-12-21 — Canlıda okuma testi + yönetici test seti (kullanıcı kararı, dal `admin-eval`):** kullanıcı Examen 2025'i canlıda Claude'un yazdığı eksiksiz metinleri okuyarak yaptı: 106/132 ≈ 557 (12/13; #6 yanlışlıkla atlandı). İçerik 28/28. Deel 1'de üç görev doğru metne rağmen puan kaybetti: Haiku iki doğru yapıyı hata saydı ("links is een koffiehoek": *er* isteğe bağlı; "dan de rug leun achterover": konu + emir kipi), Azure iki kelimeyi emin görünerek yanlış duydu ("houd" → "gaat", "wat ze" → "wat is de"; kullanıcı kaydı dinleyerek doğruladı). Ayrıntılar `docs/spreken-rubric.md` §10.1 test 7. Kullanıcı: model karşılaştırması kullanıcılara açık olmamalı, "admin ekranında ben yapabilmeliyim"; testler kayıt almakla çok vakit alıyor. Karar: yönetici kontrolü + gizli kalibrasyon düğmesi + sabit test seti (profesyonel "eval" yöntemi), ardından talimat düzeltmesi test setinde eski/yeni karşılaştırılarak.
 - **2026-12-21 — Puanlamada kabul edilebilirlik eşiği (kullanıcı kararı):** amaç yüzde yüz değil, insan değerlendiriciye yakın sonuç. Kullanıcının gerekçesi: gerçek sınavda iki kişi dinler, geçti/kaldı kararında ayrılırlarsa üçüncüsü dinler; insanlar da her zaman aynı puanı vermez, mükemmeliyetçilik işi yerinde saydırır. Ama uygulamada sürekli 520 alıp sınavda 495'le kalmak (≈ 15 ham puan yukarı sapma) olmamalı.
   - **Puanlayıcı (test seti, Haiku 1×):** vakaların en az %90'ı uyumlu (27'de en az 25) **ve** bilerek hata konmuş vakaların hepsinde hata yakalanmış. Aşağı yönlü hata (fazla sıkı) kabul edilebilir, yukarı yönlü hata (fazla hoşgörülü) değil. Taban (2026-12-20.3) 25/27, kaçan ikisi aşağı yönde → geçiyor.
   - **Set tahmini:** geçme çizgisi yakınında insan değerlendirmesinden en çok ±10 yetkinlik puanı sapma (500 civarında 1 ham puan ≈ 2 puan, yani ≈ 5 ham puan); yukarı sapma daha ciddi. Ölçmek için aynı kaydı bir insanın da puanlaması gerekir (kullanıcının hocası, isteğe bağlı). Yüzdeyi yetkinlik puanına uygulamak yanıltır: 500'ün %10'u 50 puan.
   - Sonnet karşılaştırması yalnızca Haiku puanlayıcı eşiğinin altına düşerse yapılır (Sonnet turu ≈ Haiku'nun 20 katı).
   - Bilinen en büyük yukarı yönlü risk Claude değil, `uitspraak`/`tempo` eşikleri: okuma setinde 106 puanın 32'si bu ikisinden geldi, ikisi de tam puan. Telaffuz her görevde 3 yerine 2 olsa ≈ 8 ham puan ≈ 15 yetkinlik puanı. Test seti bunu ölçemez (metin); insanın puanladığı kayıt gerekir. 500 civarı için "sınırda" uyarısı ileride düşünülebilir (gösterilen sonucu değiştirir, kullanıcı kararı).
+- **2026-12-21 — Logo + ana sayfa çizimi (kullanıcı isteği, dal `logo`):** ChatGPT tasarımındaki açık kitap logosu (turuncu + mavi sayfa) ve kanal evleri + yel değirmeni çizimi. Kullanıcı "ChatGPT'ye ürettireyim ya da sen yap, hangisi sağlıklıysa" dedi; Claude SVG olarak çizdi. Gerekçe: her ekranda keskin, ~5 KB, açık ve koyu temada aynı dosya, ChatGPT'ye gidip gelmeden düzeltilebilir. Beğenilmezse ChatGPT'de üretilip içe aktarılır. Logo artık sekme ikonu ve iPhone ana ekran ikonu (önceden ikon yoktu; iOS bu ikon için SVG almadığı için PNG üretiliyor). Gerçek bina, logo ya da marka yok.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
@@ -318,6 +321,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 **Tasarım (2026-12-21, 0d'den önce)**
 - [x] Sakin tema + 4 sekme + Ana sayfa / Çalış / Diğer ekranları + sonuç ve simülasyon ekranlarının sadeleşmesi (dal `redesign`; yerelde açık/koyu/dar ekran görüntüleri ve uçtan uca set testi geçti)
 - [x] Preview'da kullanıcı testi → onayla main (kullanıcı onayı, 2026-12-21: "baktım beğendim"; canlıda doğrulandı: yeni paket yayında, kodsuz `/api/score` → 401)
+- [ ] Logo + ana sayfa çizimi + uygulama ikonu (dal `logo`, 2026-12-21; yerelde açık/koyu/dar ekran görüntüleri) → preview'da kullanıcı testi → onayla main
 
 **0d — Bölüm bazında alıştırma (0c'den sonra)**
 - [ ] "Sadece Deel 1/2/3" modu: tüm setlerden o Deel'in görevleri + park edilmiş Training setleri (`b2SprekenTrainingSets`); ayrı giriş noktası, sınav seçim ekranında değil

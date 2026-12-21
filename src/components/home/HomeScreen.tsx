@@ -9,6 +9,7 @@ import { b2SprekenSets } from '../../data/b2-spreken-sets';
 import { ScoreBar } from '../study/SetEvalCard';
 import { SKILLS, SKILL_STYLE } from '../../lib/skills';
 import type { Skill, Level, ProgramDay, ExamSchedule, SetEvalResult } from '../../types';
+import canalUrl from '../../assets/home-canal.svg';
 
 interface Props {
   lang: 'tr' | 'en';
@@ -155,9 +156,18 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
   return (
     <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-4">
 
-      <div className="flex items-center gap-2 px-1">
-        <h2 className="text-2xl font-bold text-cyber-text">{tr ? 'Hoş geldin!' : 'Welcome!'}</h2>
-        <span className="px-2 py-0.5 rounded-lg bg-cyber-purple/10 text-cyber-purple text-xs font-bold">{currentLevel}</span>
+      {/* Greeting, with the canal houses and windmill on the right (decoration only) */}
+      <div className="relative flex items-end min-h-[76px] -mb-1">
+        <img
+          src={canalUrl}
+          alt=""
+          aria-hidden="true"
+          className="absolute right-0 bottom-0 w-[36%] min-[360px]:w-[46%] max-w-[190px] pointer-events-none select-none"
+        />
+        <div className="relative flex items-center gap-2 px-1 pb-1">
+          <h2 className="text-2xl font-bold text-cyber-text">{tr ? 'Hoş geldin!' : 'Welcome!'}</h2>
+          <span className="px-2 py-0.5 rounded-lg bg-cyber-purple/10 text-cyber-purple text-xs font-bold">{currentLevel}</span>
+        </div>
       </div>
 
       {/* ── Speaking: the latest estimated skill score ── */}

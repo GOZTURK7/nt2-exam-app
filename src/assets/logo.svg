@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- NT2 Prep logo: an open book, orange (Dutch) and blue pages on a navy cover. -->
+  <path d="M2 15 C12 12.5 23 13.5 32 18 C41 13.5 52 12.5 62 15 L62 54 C52 51 41 51.5 32 57 C23 51.5 12 51 2 54 Z" fill="#1E3A8A"/>
+  <path d="M30 15 C22 10 12 9.5 5 12 L5 50 C12 47.5 22 48 30 52.5 Z" fill="#F28C28"/>
+  <path d="M34 15 C42 10 52 9.5 59 12 L59 50 C52 47.5 42 48 34 52.5 Z" fill="#2563EB"/>
+  <path d="M10 20 C15 18.5 20 19 25 21 M10 27 C15 25.5 20 26 25 28 M10 34 C15 32.5 20 33 25 35" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <path d="M39 21 C44 19 49 18.5 54 20 M39 28 C44 26 49 25.5 54 27 M39 35 C44 33 49 32.5 54 34" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>
