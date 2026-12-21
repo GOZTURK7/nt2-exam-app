@@ -339,7 +339,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Renk paleti bütün uygulamaya (kullanıcı seçimi, 2026-12-21; dal `logo`): ana düğme ev turuncusu #FCA434, koyu tema lacivert, logo mavisi rozet + seçili sekme, uyarı rengi kırmızımsı. Yerelde açık/koyu tam tur ekran görüntüleri; logo ile birlikte canlıda (2026-12-21)
 
 **0d — Bölüm bazında alıştırma (0c'den sonra)**
-- [x] "Sadece Deel 1/2/3" modu: 7 tam sınavın o Deel'deki görevleri, karışık sırayla; giriş Çalış sekmesinde (dal `deel-practice`, 2026-12-21; yerelde sahte istekle uçtan uca test) → preview'da kullanıcı testi → onayla main
+- [x] "Sadece Deel 1/2/3" modu: 7 tam sınavın o Deel'deki görevleri, karışık sırayla; giriş Çalış sekmesinde (dal `deel-practice`, 2026-12-21; yerelde sahte istekle uçtan uca test) → main (kullanıcı onayı, 2026-12-21): canlıda doğrulandı (yeni paket; kodsuz `/api/access`, `/api/score`, `/api/transcribe` → 401)
 - [ ] Training Deel 3 (6 görev): biçimi sınavdan farklı, puanlama bilgisi ve sunucu verisi yok → kullanıcı kararı (sınav biçimine çevirmek mi, Deel 2 benzeri ek görüş görevi mi, çıkarmak mı); sonra resim (1) + ses (6)
 
 **0e — Açık kalanlar (0d'den sonra)**
