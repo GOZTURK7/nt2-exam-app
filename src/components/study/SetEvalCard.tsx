@@ -5,6 +5,7 @@ import type { SetEval } from '../../hooks/useSetEval';
 import { getAccessCode, type EvalErrorCode } from '../../services/evalService';
 import { vaardigheidsscoreTable } from '../../data/b2-spreken-scoring';
 import { estimatedScore, needsNewRecording } from '../../services/setEvalService';
+import { isAdminState, useEvalAccess } from '../../hooks/useEvalAccess';
 import AccessCodeField from './AccessCodeField';
 
 // The set's score at a glance, with the button that evaluates every task still without a
@@ -27,11 +28,11 @@ const ERROR_TEXT: Partial<Record<EvalErrorCode, Record<Lang, string>>> = {
 
 /**
  * Tasks a run would still send: no score yet, an error last time (not one of the recording
- * itself), or scored under old instructions.
+ * itself), or, for the admin only, scored under old instructions.
  */
-export function tasksToDo(r: SetEvalResult | null): number {
+export function tasksToDo(r: SetEvalResult | null, rescoreOutdated = false): number {
   return r?.tasks.filter((t) =>
-    t.status === 'not-evaluated' || (t.status === 'error' && !needsNewRecording(t)) || (t.status === 'scored' && t.outdated),
+    t.status === 'not-evaluated' || (t.status === 'error' && !needsNewRecording(t)) || (t.status === 'scored' && t.outdated && rescoreOutdated),
   ).length ?? 0;
 }
 
@@ -136,7 +137,9 @@ export default function SetEvalCard({
   const tr = lang === 'tr';
   const r = ev.result;
   const n = set.tasks.length;
-  const todo = tasksToDo(r);
+  // Only the admin scores answers again after the instructions changed (user decision 2026-12-21).
+  const admin = isAdminState(useEvalAccess(hasCode ? getAccessCode() : ''));
+  const todo = tasksToDo(r, admin);
   const missing = r?.tasks.filter((t) => t.status === 'no-recording').length ?? 0;
   const flagged = r?.tasks.filter((t) => t.status === 'flagged').length ?? 0;
   const badRec = r?.tasks.filter(needsNewRecording).length ?? 0;
@@ -218,7 +221,7 @@ export default function SetEvalCard({
           </div>
         ) : (
           <button
-            onClick={() => ev.start(lang)}
+            onClick={() => ev.start(lang, admin)}
             className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-blue text-cyber-blue bg-cyber-blue/10 tabular-nums text-xs font-bold hover:bg-cyber-blue/20 transition-all active:scale-[0.99]"
           >
             <Gauge size={14} />

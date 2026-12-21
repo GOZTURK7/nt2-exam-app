@@ -16,7 +16,8 @@ export interface SetEval {
   history: SetEvalResult[];
   /** Reads the set again from the device (after a new recording or a single-task score). */
   refresh: () => void;
-  start: (lang: 'tr' | 'en') => void;
+  /** `rescoreOutdated`: admin only, also score again what older instructions scored. */
+  start: (lang: 'tr' | 'en', rescoreOutdated?: boolean) => void;
 }
 
 /**
@@ -62,7 +63,7 @@ export function useSetEval(set: SimSet | null): SetEval {
   const running = state?.running ?? false;
   useEffect(() => { if (!running) refresh(); }, [running, refresh]);
 
-  const start = useCallback((lang: 'tr' | 'en') => { if (set) startSetEval(set, lang); }, [set]);
+  const start = useCallback((lang: 'tr' | 'en', rescoreOutdated = false) => { if (set) startSetEval(set, lang, rescoreOutdated); }, [set]);
 
   const deviceResult = known?.setKey === key ? known : null;
   return {

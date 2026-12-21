@@ -282,7 +282,8 @@ export default function ScorePanel({
         </div>
       )}
 
-      {outdated && !flagged && (
+      {/* Only the admin scores an answer again (user decision 2026-12-21); a user takes the task again instead. */}
+      {outdated && !flagged && admin && (
         <button
           onClick={run}
           disabled={busy !== null}

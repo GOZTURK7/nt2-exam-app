@@ -181,19 +181,22 @@ async function keepScreenOn(): Promise<WakeLockLike | null> {
 }
 
 /**
- * Evaluates a set: every task whose newest recording has no current score is transcribed and
- * scored. Does nothing while a run of the same set is going. The result is kept in the history
- * when at least one task has a score.
+ * Evaluates a set: every task whose newest recording has no score yet is transcribed and
+ * scored. A score from older instructions (RUBRIC_VERSION) is sent again only when
+ * `rescoreOutdated` is set, which only the admin does (user decision 2026-12-21: a user's
+ * answer is scored once; to get a new score they take the exam again). Does nothing while a
+ * run of the same set is going. The result is kept in the history when at least one task has
+ * a score.
  */
-export function startSetEval(set: SimSet, lang: 'tr' | 'en'): void {
+export function startSetEval(set: SimSet, lang: 'tr' | 'en', rescoreOutdated = false): void {
   if (states.get(set.key)?.running) return;
   publish(set.key, { running: true, currentTaskId: null, planned: 0, finished: 0, error: null });
-  run(set, lang)
+  run(set, lang, rescoreOutdated)
     .catch((e) => publish(set.key, { error: asEvalError(e) }))
     .finally(() => publish(set.key, { running: false, currentTaskId: null }));
 }
 
-async function run(set: SimSet, lang: 'tr' | 'en') {
+async function run(set: SimSet, lang: 'tr' | 'en', rescoreOutdated: boolean) {
   const lock = await keepScreenOn();
   try {
     const recs = await latestSimRecordings(set.key);
@@ -201,7 +204,7 @@ async function run(set: SimSet, lang: 'tr' | 'en') {
     const tasks = await knownTasks(set, recs, states.get(set.key)?.result);
     const needsWork = (i: number) => {
       const t = tasks[i];
-      return recs[set.tasks[i].id] !== undefined && t.status !== 'flagged' && !needsNewRecording(t) && !(t.status === 'scored' && !t.outdated);
+      return recs[set.tasks[i].id] !== undefined && t.status !== 'flagged' && !needsNewRecording(t) && !(t.status === 'scored' && !(t.outdated && rescoreOutdated));
     };
     const planned = set.tasks.filter((_, i) => needsWork(i)).length;
     let finished = 0;

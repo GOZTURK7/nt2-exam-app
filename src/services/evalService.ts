@@ -9,7 +9,8 @@ import { RUBRIC_VERSION } from '../../api/_lib/rubricVersion';
 // Cost rules (CLAUDE.md, 2026-12-19): a recording is sent at most once. The result is kept
 // on the device per recording (a score per recording and model), a second tap while a
 // request runs joins that request, and nothing is retried automatically. A score can be asked
-// again only after the scoring instructions changed (RUBRIC_VERSION), once per version, by a tap.
+// again only after the scoring instructions changed (RUBRIC_VERSION), once per version, by a tap,
+// and only by the admin (user decision 2026-12-21).
 
 export interface TranscriptWord {
   w: string;

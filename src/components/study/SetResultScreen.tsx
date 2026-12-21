@@ -106,7 +106,7 @@ function TaskRow({ n, task, topic, lang }: { n: number; task: SetEvalTask; topic
           <p className="text-sm font-semibold text-cyber-text truncate">{topic}</p>
         </div>
         {task.status === 'scored' ? (
-          <span className={`tabular-nums text-sm font-bold shrink-0 ${color} ${task.outdated ? 'opacity-60' : ''}`}>
+          <span className={`tabular-nums text-sm font-bold shrink-0 ${color}`}>
             {task.total}<span className="text-[10px] text-cyber-muted font-normal"> / {task.max}</span>
           </span>
         ) : (

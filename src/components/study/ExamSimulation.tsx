@@ -805,7 +805,7 @@ function TaskScoreBadge({ task, running, lang }: { task: SetEvalTask; running: b
   const ratio = task.max > 0 ? (task.total ?? 0) / task.max : 0;
   const color = ratio >= 0.67 ? 'text-cyber-green border-cyber-green/40' : ratio >= 0.4 ? 'text-cyber-yellow border-cyber-yellow/40' : 'text-cyber-orange border-cyber-orange/40';
   return (
-    <span className={`tabular-nums text-[11px] font-bold border px-1.5 py-0.5 rounded ${color} ${task.outdated ? 'opacity-60' : ''}`}>
+    <span className={`tabular-nums text-[11px] font-bold border px-1.5 py-0.5 rounded ${color}`}>
       {task.total}/{task.max}
     </span>
   );
