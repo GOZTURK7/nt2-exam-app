@@ -328,8 +328,8 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 **Tasarım (2026-12-21, 0d'den önce)**
 - [x] Sakin tema + 4 sekme + Ana sayfa / Çalış / Diğer ekranları + sonuç ve simülasyon ekranlarının sadeleşmesi (dal `redesign`; yerelde açık/koyu/dar ekran görüntüleri ve uçtan uca set testi geçti)
 - [x] Preview'da kullanıcı testi → onayla main (kullanıcı onayı, 2026-12-21: "baktım beğendim"; canlıda doğrulandı: yeni paket yayında, kodsuz `/api/score` → 401)
-- [ ] Logo (kitap + lale) + ana sayfa çizimi + uygulama ikonu (dal `logo`, 2026-12-21; yerelde açık/koyu/dar ekran görüntüleri) → preview'da kullanıcı testi → onayla main
-- [x] Renk paleti bütün uygulamaya (kullanıcı seçimi, 2026-12-21; dal `logo`): ana düğme ev turuncusu #FCA434, koyu tema lacivert, logo mavisi rozet + seçili sekme, uyarı rengi kırmızımsı. Yerelde açık/koyu tam tur ekran görüntüleri; logo ile birlikte preview testi → main
+- [x] Logo (kitap + lale) + ana sayfa çizimi + uygulama ikonu + Programma I/II alt başlığı (dal `logo`, 2026-12-21) → main (kullanıcı onayı, 2026-12-21): canlıda doğrulandı (yeni paket, başlık "NT2 Prep", ikon, palet; kodsuz `/api/access`, `/api/score`, `/api/transcribe` → 401)
+- [x] Renk paleti bütün uygulamaya (kullanıcı seçimi, 2026-12-21; dal `logo`): ana düğme ev turuncusu #FCA434, koyu tema lacivert, logo mavisi rozet + seçili sekme, uyarı rengi kırmızımsı. Yerelde açık/koyu tam tur ekran görüntüleri; logo ile birlikte canlıda (2026-12-21)
 
 **0d — Bölüm bazında alıştırma (0c'den sonra)**
 - [ ] "Sadece Deel 1/2/3" modu: tüm setlerden o Deel'in görevleri + park edilmiş Training setleri (`b2SprekenTrainingSets`); ayrı giriş noktası, sınav seçim ekranında değil
