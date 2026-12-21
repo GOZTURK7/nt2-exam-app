@@ -81,6 +81,12 @@
   --drop-yellow: none;
 }
 
+/* The logo's navy (src/components/ui/Logo.tsx): a lighter blue on the dark page. */
+.logo-blue-fill { fill: #124B91; }
+.logo-blue-stroke { stroke: #124B91; }
+[data-theme="dark"] .logo-blue-fill { fill: #5B8FD9; }
+[data-theme="dark"] .logo-blue-stroke { stroke: #5B8FD9; }
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;

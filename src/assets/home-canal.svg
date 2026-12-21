@@ -1,70 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 100">
-  <!-- Home screen picture: canal houses and a windmill. Colours read on the light and the dark page. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
+  <!-- Home screen picture, after the user's reference: trees, three canal houses, a windmill on a
+       bridged quay, water. Soft blues and one orange house; reads on the light and the dark page. -->
   <defs>
     <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
       <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".28" stop-color="#fff" stop-opacity="1"/>
+      <stop offset=".3" stop-color="#fff" stop-opacity="1"/>
     </linearGradient>
-    <mask id="m"><rect width="220" height="100" fill="url(#fade)"/></mask>
-    <g id="blade">
-      <line x1="166" y1="42" x2="166" y2="12" stroke="#2F4FA8" stroke-width="1.6"/>
-      <rect x="166.8" y="13.5" width="6" height="24" fill="#EAF2FF" stroke="#2F4FA8" stroke-width="1"/>
-      <path d="M166.8 18.5 h6 M166.8 23.5 h6 M166.8 28.5 h6 M166.8 33.5 h6 M169.8 13.5 v24" stroke="#2F4FA8" stroke-width=".6"/>
-    </g>
+    <mask id="m"><rect width="200" height="100" fill="url(#fade)"/></mask>
+    <path id="blade" d="M162 37 L162 13 Q162 11.5 163.5 11.5 L168 11.5 Q169.5 11.5 169.5 13 L169.5 32 Z"/>
   </defs>
   <g mask="url(#m)">
-    <!-- water and quay -->
-    <rect x="0" y="86" width="220" height="14" fill="#3B82F6" fill-opacity=".16"/>
-    <rect x="0" y="85" width="220" height="2" fill="#3B82F6" fill-opacity=".35"/>
-    <path d="M10 93 q4 -2 8 0 t8 0 M48 96 q4 -2 8 0 t8 0 M140 93 q4 -2 8 0 t8 0 M188 96 q4 -2 8 0 t8 0" stroke="#3B82F6" stroke-opacity=".4" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-    <path d="M117 90.5 L133 90.5 L130 94.5 L120 94.5 Z" fill="#F28C28"/>
+    <!-- trees and hills, far left -->
+    <path d="M8 86 C10 79 17 77 21 80 C23 73 31 71 35 76 C38 70 47 70 50 76 C54 73 61 75 63 81 C66 80 70 82 71 86 Z" fill="#3B82F6" fill-opacity=".16"/>
+    <path d="M30 86 C32 81 38 79 41 82 C44 77 51 77 54 81 C57 79 62 81 63 86 Z" fill="#3B82F6" fill-opacity=".14"/>
 
-    <!-- tree -->
-    <rect x="20.5" y="72" width="2.5" height="14" fill="#3B82F6" fill-opacity=".45"/>
-    <circle cx="21.8" cy="68" r="8.5" fill="#3B82F6" fill-opacity=".28"/>
+    <!-- water -->
+    <path d="M0 87 C30 84 60 90 95 87 C130 84 165 89 200 86 V100 H0 Z" fill="#3B82F6" fill-opacity=".14"/>
+    <path d="M0 92 C35 89 70 95 105 92 C140 89 170 94 200 91 V100 H0 Z" fill="#3B82F6" fill-opacity=".12"/>
 
-    <!-- house A: bell gable, light blue -->
-    <path d="M30 86 V52 C30 46 34 46 34 42 V38 C34 33.5 44 33.5 44 38 V42 C44 46 48 46 48 52 V86 Z" fill="#A9C8F5"/>
-    <g fill="#FFFFFF" fill-opacity=".9"><rect x="33.5" y="55" width="4" height="5"/><rect x="40.5" y="55" width="4" height="5"/><rect x="33.5" y="64" width="4" height="5"/><rect x="40.5" y="64" width="4" height="5"/><rect x="37.5" y="40" width="3" height="4"/></g>
-    <rect x="37" y="76" width="4" height="10" fill="#6E93E6"/>
+    <!-- house 1: medium blue, neck gable -->
+    <path d="M70 87 V58 Q70 54.5 73.5 54.5 V50 Q79 43 84.5 50 V54.5 Q88 54.5 88 58 V87 Z" fill="#3E69C2"/>
+    <rect x="78.3" y="42.5" width="1.4" height="5" fill="#3E69C2"/>
+    <g fill="#EAF2FF"><rect x="72.8" y="59" width="4.2" height="5"/><rect x="81" y="59" width="4.2" height="5"/><rect x="72.8" y="68" width="4.2" height="5"/><rect x="81" y="68" width="4.2" height="5"/><rect x="77.3" y="49" width="3.4" height="3.6"/></g>
+    <rect x="77" y="78" width="4" height="9" fill="#2B4E98"/>
 
-    <!-- house B: step gable, blue -->
-    <path d="M48 86 V44 H48 V38 H51 V32 H54 V26 H62 V32 H65 V38 H68 V86 Z" fill="#4F7FE0"/>
-    <rect x="57" y="22.5" width="2" height="3.5" fill="#2F4FA8"/>
-    <g fill="#EAF2FF"><rect x="51" y="47" width="5" height="6"/><rect x="60" y="47" width="5" height="6"/><rect x="51" y="57" width="5" height="6"/><rect x="60" y="57" width="5" height="6"/><rect x="51" y="67" width="5" height="6"/><rect x="60" y="67" width="5" height="6"/><rect x="55.5" y="29" width="5" height="5"/></g>
-    <rect x="55.5" y="77" width="5" height="9" fill="#2F4FA8"/>
+    <!-- house 2: dark blue, tall bell gable -->
+    <path d="M88 87 V46 Q88 42 91.5 42 V37 Q91.5 33.5 94.5 33.5 Q97 27 99.5 33.5 Q102.5 33.5 102.5 37 V42 Q106 42 106 46 V87 Z" fill="#2D4E9E"/>
+    <rect x="96.3" y="26.5" width="1.4" height="5" fill="#2D4E9E"/>
+    <g fill="#EAF2FF"><rect x="90.5" y="47" width="4.2" height="5.5"/><rect x="99.3" y="47" width="4.2" height="5.5"/><rect x="90.5" y="56.5" width="4.2" height="5.5"/><rect x="99.3" y="56.5" width="4.2" height="5.5"/><rect x="90.5" y="66" width="4.2" height="5.5"/><rect x="99.3" y="66" width="4.2" height="5.5"/><rect x="95.3" y="36.5" width="3.4" height="3.6"/></g>
+    <rect x="95" y="77" width="4" height="10" fill="#1E3A7A"/>
 
-    <!-- house C: pointed gable, orange -->
-    <path d="M68 86 V40 L77 27 L86 40 V86 Z" fill="#F28C28"/>
-    <circle cx="77" cy="35" r="2.2" fill="#FFF4E8"/>
-    <g fill="#FFF4E8"><rect x="70.5" y="44" width="5" height="6"/><rect x="78.5" y="44" width="5" height="6"/><rect x="70.5" y="54" width="5" height="6"/><rect x="78.5" y="54" width="5" height="6"/><rect x="70.5" y="64" width="5" height="6"/><rect x="78.5" y="64" width="5" height="6"/></g>
-    <rect x="74.5" y="76" width="5" height="10" fill="#B85E12"/>
+    <!-- house 3: light orange, step gable -->
+    <path d="M106 87 V50 H106 V46 H108.5 V42 H111 V38 H118 V42 H120.5 V46 H123 V87 Z" fill="#F6B26B"/>
+    <rect x="113.8" y="34.5" width="1.4" height="3.5" fill="#E8964A"/>
+    <g fill="#FFF3E6"><rect x="108.4" y="51" width="4.2" height="5"/><rect x="116.4" y="51" width="4.2" height="5"/><rect x="108.4" y="60" width="4.2" height="5"/><rect x="116.4" y="60" width="4.2" height="5"/><rect x="108.4" y="69" width="4.2" height="5"/><rect x="116.4" y="69" width="4.2" height="5"/><rect x="112.8" y="41.5" width="3.4" height="3"/></g>
+    <rect x="112.5" y="78" width="4" height="9" fill="#D9853A"/>
 
-    <!-- house D: neck gable, navy -->
-    <path d="M86 86 V50 Q86 46 90 46 V42 Q94 37.5 98 42 V46 Q102 46 102 50 V86 Z" fill="#2F4FA8"/>
-    <g fill="#EAF2FF"><rect x="88.5" y="55" width="4.5" height="5.5"/><rect x="95.5" y="55" width="4.5" height="5.5"/><rect x="88.5" y="64.5" width="4.5" height="5.5"/><rect x="95.5" y="64.5" width="4.5" height="5.5"/><rect x="92.5" y="44" width="3" height="3.5"/></g>
-    <rect x="92" y="77" width="4" height="9" fill="#1E3A8A"/>
-
-    <!-- house E: small, light orange -->
-    <path d="M102 86 V60 L109 52 L116 60 V86 Z" fill="#F7B267"/>
-    <g fill="#FFF4E8"><rect x="104.5" y="63.5" width="3.5" height="4.5"/><rect x="110" y="63.5" width="3.5" height="4.5"/><rect x="104.5" y="71" width="3.5" height="4.5"/></g>
-    <rect x="110" y="77" width="3.5" height="9" fill="#B85E12"/>
-
-    <!-- birds -->
-    <path transform="translate(-18 -5)" d="M122 22 q2.5 -2.5 5 0 q2.5 -2.5 5 0 M134 15 q2 -2 4 0 q2 -2 4 0" stroke="#64748B" stroke-opacity=".7" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <!-- quay with a bridge arch -->
+    <path d="M132 87 V79 Q150 74 194 77 V87 H185 Q185 80.5 177 80.5 Q169 80.5 169 87 Z" fill="#3B82F6" fill-opacity=".32"/>
+    <path d="M132 79 Q150 74 194 77" stroke="#7FA6E8" stroke-width="1.2" fill="none"/>
 
     <!-- windmill -->
-    <g transform="translate(-16 0)">
-    <path d="M156 86 L159.5 46 H172.5 L176 86 Z" fill="#6E93E6"/>
-    <rect x="153.5" y="63" width="25" height="2.2" rx="1" fill="#2F4FA8"/>
-    <path d="M163 86 V79 Q166 75.5 169 79 V86 Z" fill="#EAF2FF"/>
-    <rect x="164" y="52" width="4" height="5" fill="#EAF2FF"/>
-    <path d="M157.5 47 Q166 35.5 174.5 47 Z" fill="#2F4FA8"/>
-    <use href="#blade" transform="rotate(20 166 42)"/>
-    <use href="#blade" transform="rotate(110 166 42)"/>
-    <use href="#blade" transform="rotate(200 166 42)"/>
-    <use href="#blade" transform="rotate(290 166 42)"/>
-    <circle cx="166" cy="42" r="2.6" fill="#1E3A8A"/>
+    <path d="M155 78 L158.5 42 H165.5 L169 78 Z" fill="#6C9BE6"/>
+    <path d="M157.5 43 Q162 34.5 166.5 43 Z" fill="#4F7FD6"/>
+    <path d="M159.5 78 V72 Q162 69 164.5 72 V78 Z" fill="#EAF2FF"/>
+    <rect x="160.5" y="52" width="3" height="4" fill="#EAF2FF"/>
+    <g fill="#7FA8EE">
+      <use href="#blade" transform="rotate(30 162 40)"/>
+      <use href="#blade" transform="rotate(120 162 40)"/>
+      <use href="#blade" transform="rotate(210 162 40)"/>
+      <use href="#blade" transform="rotate(300 162 40)"/>
     </g>
+    <g stroke="#4F7FD6" stroke-width="1.3">
+      <line x1="162" y1="40" x2="162" y2="11" transform="rotate(30 162 40)"/>
+      <line x1="162" y1="40" x2="162" y2="11" transform="rotate(120 162 40)"/>
+      <line x1="162" y1="40" x2="162" y2="11" transform="rotate(210 162 40)"/>
+      <line x1="162" y1="40" x2="162" y2="11" transform="rotate(300 162 40)"/>
+    </g>
+    <circle cx="162" cy="40" r="2.4" fill="#2D4E9E"/>
   </g>
 </svg>

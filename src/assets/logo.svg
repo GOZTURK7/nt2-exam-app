@@ -1,8 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- NT2 Prep logo: an open book, orange (Dutch) and blue pages on a navy cover. -->
-  <path d="M2 15 C12 12.5 23 13.5 32 18 C41 13.5 52 12.5 62 15 L62 54 C52 51 41 51.5 32 57 C23 51.5 12 51 2 54 Z" fill="#1E3A8A"/>
-  <path d="M30 15 C22 10 12 9.5 5 12 L5 50 C12 47.5 22 48 30 52.5 Z" fill="#F28C28"/>
-  <path d="M34 15 C42 10 52 9.5 59 12 L59 50 C52 47.5 42 48 34 52.5 Z" fill="#2563EB"/>
-  <path d="M10 20 C15 18.5 20 19 25 21 M10 27 C15 25.5 20 26 25 28 M10 34 C15 32.5 20 33 25 35" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>
-  <path d="M39 21 C44 19 49 18.5 54 20 M39 28 C44 26 49 25.5 54 27 M39 35 C44 33 49 32.5 54 34" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 0 58 58">
+  <!-- NT2 Prep mark: an open book (blue and orange pages) with a tulip rising from the spine. -->
+  <!-- left pages, blue -->
+  <path d="M30.5 40 C24 30 14 22 4 20 L6 33 C15 33 24 38 30.5 48 Z" fill="#124B91"/>
+  <path d="M30.5 51 C23 43 13 38 5 37.5 L5.6 41.5 C13 42 23 47 30.5 54.5 Z" fill="#124B91"/>
+  <!-- right pages, orange -->
+  <path d="M33.5 40 C40 30 50 22 60 20 L58 33 C49 33 40 38 33.5 48 Z" fill="#FF7900"/>
+  <path d="M33.5 51 C41 43 51 38 59 37.5 L58.4 41.5 C51 42 41 47 33.5 54.5 Z" fill="#FF7900"/>
+  <!-- stem -->
+  <path d="M32 46 V21" stroke="#124B91" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- tulip -->
+  <path d="M22.5 6.5 C24.6 8.6 26.6 9.8 28.2 10.6 C29 7.4 30.4 5 32 3 C33.6 5 35 7.4 35.8 10.6 C37.4 9.8 39.4 8.6 41.5 6.5 C42.4 15 38.6 21.6 32 22 C25.4 21.6 21.6 15 22.5 6.5 Z" fill="#FF7900"/>
+  <path d="M28.2 10.6 C28.4 15.4 29.8 19.2 32 22 M35.8 10.6 C35.6 15.4 34.2 19.2 32 22" stroke="#D96400" stroke-width="1.2" fill="none" stroke-linecap="round"/>
 </svg>
