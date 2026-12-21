@@ -62,7 +62,7 @@ export function ScoreBar({ total, max, fill }: { total: number; max: number; fil
   return (
     <div className="relative h-2 bg-cyber-border rounded-full">
       <div
-        className={`h-full rounded-full ${fill ?? (passed ? 'bg-cyber-green' : 'bg-cyber-orange')}`}
+        className={`h-full rounded-full ${fill ?? (passed ? 'bg-cyber-green' : 'bg-cyber-warn')}`}
         style={{ width: `${pct}%` }}
       />
       {/* The pass mark: 74 of 132 */}
@@ -106,7 +106,7 @@ export function ScoreHeadline({ r, lang, big = false }: { r: SetEvalResult; lang
             <span className="text-[11px] text-cyber-muted block">
               {tr ? 'Tahmini yetkinlik puanı' : 'Estimated skill score'}
             </span>
-            <span className={`${big ? 'text-4xl' : 'text-3xl'} font-bold ${passed ? 'text-cyber-green' : 'text-cyber-orange'}`}>
+            <span className={`${big ? 'text-4xl' : 'text-3xl'} font-bold ${passed ? 'text-cyber-green' : 'text-cyber-warn'}`}>
               ≈ {est.score}
             </span>
           </p>
@@ -118,7 +118,7 @@ export function ScoreHeadline({ r, lang, big = false }: { r: SetEvalResult; lang
       {est && (
         <>
           <ScoreBar total={r.total} max={FULL} />
-          <p className={`tabular-nums text-[10px] ${passed ? 'text-cyber-green' : 'text-cyber-orange'}`}>
+          <p className={`tabular-nums text-[10px] ${passed ? 'text-cyber-green' : 'text-cyber-warn'}`}>
             {tr
               ? `B2 sınırının ${passed ? 'üstünde' : 'altında'} (sınır ${mark} puan)`
               : `${passed ? 'Above' : 'Below'} the B2 pass mark (${mark} points)`}
@@ -179,12 +179,12 @@ export default function SetEvalCard({
       )}
 
       {failed > 0 && !ev.running && (
-        <p className="tabular-nums text-[11px] text-cyber-orange leading-relaxed">
+        <p className="tabular-nums text-[11px] text-cyber-warn leading-relaxed">
           {tr ? `${failed} görev değerlendirilemedi; tekrar basınca yeniden denenir.` : `${failed} task(s) could not be evaluated; a new tap tries again.`}
         </p>
       )}
       {badRec > 0 && !ev.running && (
-        <p className="tabular-nums text-[11px] text-cyber-orange leading-relaxed">
+        <p className="tabular-nums text-[11px] text-cyber-warn leading-relaxed">
           {tr
             ? `${badRec} görevin kaydı okunamadı ya da süresi uygun değil (en az 1 sn). Bu görevi yeniden kaydet.`
             : `${badRec} task recording(s) could not be read or have the wrong length (1 s minimum). Record that task again.`}
@@ -233,7 +233,7 @@ export default function SetEvalCard({
       )}
 
       {ev.error && !ev.running && (
-        <div className="flex items-start gap-1.5 text-cyber-orange">
+        <div className="flex items-start gap-1.5 text-cyber-warn">
           <AlertCircle size={12} className="shrink-0 mt-0.5" />
           <p className="tabular-nums text-[10px]">
             {ERROR_TEXT[ev.error.code]?.[lang] ?? (tr ? 'Değerlendirme yarıda kaldı.' : 'The evaluation stopped.')}

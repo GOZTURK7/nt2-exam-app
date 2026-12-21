@@ -30,7 +30,7 @@ export default function BottomNav({ activeTab, onTabChange, lang }: BottomNavPro
               className={`
                 relative flex-1 flex flex-col items-center justify-center gap-1
                 py-2.5 transition-colors duration-200 active:scale-95
-                ${isActive ? 'text-cyber-text' : 'text-cyber-muted hover:text-cyber-text'}
+                ${isActive ? 'text-cyber-brand' : 'text-cyber-muted hover:text-cyber-text'}
               `}
             >
               <Icon size={21} strokeWidth={isActive ? 2.4 : 1.8} />

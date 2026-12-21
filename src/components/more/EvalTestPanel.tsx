@@ -279,7 +279,7 @@ export default function EvalTestPanel({ lang }: { lang: Lang }) {
       {running ? (
         <button
           onClick={() => { stopRef.current = true; }}
-          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-cyber-orange/60 text-cyber-orange bg-cyber-orange/10 text-xs font-bold"
+          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-cyber-warn/60 text-cyber-warn bg-cyber-warn/10 text-xs font-bold"
         >
           <Square size={13} />
           {tr ? `Durdur · ${run?.results.length ?? 0}/${total}` : `Stop · ${run?.results.length ?? 0}/${total}`}
@@ -310,8 +310,8 @@ export default function EvalTestPanel({ lang }: { lang: Lang }) {
                 {tr
                   ? `${summary.casesOk}/${summary.outcomes.length} vaka tam uyumlu · ${summary.critOk}/${summary.critAll} ölçüt`
                   : `${summary.casesOk}/${summary.outcomes.length} cases match · ${summary.critOk}/${summary.critAll} criteria`}
-                {summary.unstable > 0 && <span className="text-cyber-orange">{tr ? ` · ${summary.unstable} kararsız` : ` · ${summary.unstable} unstable`}</span>}
-                {summary.errors > 0 && <span className="text-cyber-orange">{tr ? ` · ${summary.errors} hata` : ` · ${summary.errors} errors`}</span>}
+                {summary.unstable > 0 && <span className="text-cyber-warn">{tr ? ` · ${summary.unstable} kararsız` : ` · ${summary.unstable} unstable`}</span>}
+                {summary.errors > 0 && <span className="text-cyber-warn">{tr ? ` · ${summary.errors} hata` : ` · ${summary.errors} errors`}</span>}
               </p>
               <p className="text-[11px] text-cyber-muted tabular-nums">
                 {MODEL_LABEL[run.model]}
@@ -354,20 +354,20 @@ export default function EvalTestPanel({ lang }: { lang: Lang }) {
                   <button onClick={() => setOpen(isOpen ? null : c.id)} className="w-full flex items-start gap-2 text-left">
                     {o.pass
                       ? <Check size={14} className="shrink-0 mt-0.5 text-cyber-green" />
-                      : <X size={14} className="shrink-0 mt-0.5 text-cyber-orange" />}
+                      : <X size={14} className="shrink-0 mt-0.5 text-cyber-warn" />}
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-semibold text-cyber-text truncate">
                         {c.id} <span className="font-normal text-cyber-muted">· {shortTask(c.taskId)}</span>
                         {runs.length > 1 && (
-                          <span className={`ml-1.5 tabular-nums ${o.pass ? 'text-cyber-green' : 'text-cyber-orange'}`}>{o.okRuns}/{runs.length}</span>
+                          <span className={`ml-1.5 tabular-nums ${o.pass ? 'text-cyber-green' : 'text-cyber-warn'}`}>{o.okRuns}/{runs.length}</span>
                         )}
                       </p>
                       {o.errorRuns === runs.length ? (
-                        <p className="text-[11px] text-cyber-orange break-all">{runs[0].error}</p>
+                        <p className="text-[11px] text-cyber-warn break-all">{runs[0].error}</p>
                       ) : (
                         <p className="text-[11px] tabular-nums text-cyber-muted">
                           {checks.map((k, i) => (
-                            <span key={k.key} className={k.ok.every(Boolean) ? '' : 'text-cyber-orange font-semibold'}>
+                            <span key={k.key} className={k.ok.every(Boolean) ? '' : 'text-cyber-warn font-semibold'}>
                               {i > 0 && ' · '}
                               {SHORT[k.key]} {k.expected}→{gotText(k.got)}
                             </span>
@@ -390,7 +390,7 @@ export default function EvalTestPanel({ lang }: { lang: Lang }) {
                         <ul className="flex flex-col gap-0.5">
                           {r.errors.map((e, i) => (
                             <li key={i}>
-                              <span className="text-cyber-orange line-through decoration-cyber-orange/50">{e.fragment}</span>
+                              <span className="text-cyber-warn line-through decoration-cyber-warn/50">{e.fragment}</span>
                               <span className="text-cyber-muted"> → </span>
                               <span className="text-cyber-green">{e.correction}</span>
                               <span className="text-cyber-muted"> ({e.category})</span>

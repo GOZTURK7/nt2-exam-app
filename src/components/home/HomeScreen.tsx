@@ -166,7 +166,7 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
         />
         <div className="relative flex items-center gap-2 px-1 pb-1">
           <h2 className="text-2xl font-bold text-cyber-text">{tr ? 'Hoş geldin!' : 'Welcome!'}</h2>
-          <span className="px-2 py-0.5 rounded-lg bg-cyber-purple/10 text-cyber-purple text-xs font-bold">{currentLevel}</span>
+          <span className="px-2 py-0.5 rounded-lg bg-cyber-brandsoft text-cyber-brand text-xs font-bold">{currentLevel}</span>
         </div>
       </div>
 
@@ -240,7 +240,7 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
             <TodayRow
               key={`o_${skill}_${day.dayNumber}`}
               onClick={() => onDaySelect(day, skill)}
-              icon={<AlertCircle size={16} className="text-cyber-orange" />}
+              icon={<AlertCircle size={16} className="text-cyber-warn" />}
               title={day.titleTranslations[lang] ?? day.titleTranslations.en}
               sub={tr ? `Gün ${day.dayNumber} · ${daysLate} gün gecikmiş` : `Day ${day.dayNumber} · ${daysLate}d overdue`}
             />

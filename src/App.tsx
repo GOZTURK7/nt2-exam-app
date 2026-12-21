@@ -36,7 +36,7 @@ export default function App() {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', isDark ? '#111827' : '#f5f7fb');
+      metaTheme.setAttribute('content', isDark ? '#0e1a2e' : '#f5f7fb');
     }
   }, [isDark]);
 

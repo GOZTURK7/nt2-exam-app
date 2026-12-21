@@ -86,7 +86,7 @@ function TaskRow({ n, task, topic, lang }: { n: number; task: SetEvalTask; topic
   const tr = lang === 'tr';
   const canOpen = task.status === 'scored' && !!task.recordingId;
   const ratio = task.max > 0 ? (task.total ?? 0) / task.max : 0;
-  const color = ratio >= 0.67 ? 'text-cyber-green' : ratio >= 0.4 ? 'text-cyber-yellow' : 'text-cyber-orange';
+  const color = ratio >= 0.67 ? 'text-cyber-green' : ratio >= 0.4 ? 'text-cyber-yellow' : 'text-cyber-warn';
   const status: Record<Exclude<SetEvalTask['status'], 'scored'>, string> = {
     'no-recording': tr ? 'kayıt yok' : 'not recorded',
     'not-evaluated': tr ? 'değerlendirilmedi' : 'not evaluated',
@@ -111,8 +111,8 @@ function TaskRow({ n, task, topic, lang }: { n: number; task: SetEvalTask; topic
           </span>
         ) : (
           <span className="flex items-center gap-1 tabular-nums text-[11px] text-cyber-muted shrink-0">
-            {task.status === 'flagged' && <Flag size={10} className="text-cyber-orange" />}
-            {task.status === 'error' && <AlertCircle size={10} className="text-cyber-orange" />}
+            {task.status === 'flagged' && <Flag size={10} className="text-cyber-warn" />}
+            {task.status === 'error' && <AlertCircle size={10} className="text-cyber-warn" />}
             {task.status === 'no-recording' && <Mic size={10} />}
             {needsNewRecording(task) ? (tr ? 'yeniden kaydet' : 'record again') : status[task.status]}
           </span>
@@ -193,7 +193,7 @@ export default function SetResultScreen({
             return (
               <div key={c.key} className="flex flex-col gap-1">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className={`text-xs ${isWeakest ? 'text-cyber-orange font-bold' : 'text-cyber-text'}`}>
+                  <span className={`text-xs ${isWeakest ? 'text-cyber-warn font-bold' : 'text-cyber-text'}`}>
                     {label(c.key)}
                     {c.provisional && <span className="text-cyber-muted font-normal"> *</span>}
                   </span>
@@ -201,7 +201,7 @@ export default function SetResultScreen({
                 </div>
                 <div className="h-1.5 bg-cyber-border rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full ${isWeakest ? 'bg-cyber-orange' : c.provisional ? 'bg-cyber-muted' : 'bg-cyber-blue'}`}
+                    className={`h-full rounded-full ${isWeakest ? 'bg-cyber-warn' : c.provisional ? 'bg-cyber-muted' : 'bg-cyber-blue'}`}
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -211,8 +211,8 @@ export default function SetResultScreen({
           {weakest && (
             <p className="text-xs text-cyber-text/90 leading-relaxed pt-1">
               {tr
-                ? <>En çok puan kaybettiğin ölçüt: <span className="text-cyber-orange font-semibold">{label(weakest.key)}</span> ({weakest.max - weakest.score} puan). Görevleri açıp hatalara ve geri bildirime bakabilirsin.</>
-                : <>Where you lost most points: <span className="text-cyber-orange font-semibold">{label(weakest.key)}</span> ({weakest.max - weakest.score} points). Open the tasks to see the errors and feedback.</>}
+                ? <>En çok puan kaybettiğin ölçüt: <span className="text-cyber-warn font-semibold">{label(weakest.key)}</span> ({weakest.max - weakest.score} puan). Görevleri açıp hatalara ve geri bildirime bakabilirsin.</>
+                : <>Where you lost most points: <span className="text-cyber-warn font-semibold">{label(weakest.key)}</span> ({weakest.max - weakest.score} points). Open the tasks to see the errors and feedback.</>}
             </p>
           )}
           {criteria.some((c) => c.provisional) && (

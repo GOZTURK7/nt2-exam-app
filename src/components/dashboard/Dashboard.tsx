@@ -53,7 +53,7 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onR
     const remaining = days.length - completedCount;
     if (daysLeft > 0) {
       const perDay = remaining / daysLeft;
-      const color = perDay > 1.5 ? 'text-cyber-orange' : perDay > 1.0 ? 'text-cyber-yellow' : 'text-cyber-text';
+      const color = perDay > 1.5 ? 'text-cyber-warn' : perDay > 1.0 ? 'text-cyber-yellow' : 'text-cyber-text';
       intensity = (
         <div className="flex items-center justify-between text-xs">
           <span className="text-cyber-muted">{t('dashboard.intensityLabel')}</span>

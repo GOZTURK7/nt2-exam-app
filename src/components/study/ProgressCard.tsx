@@ -268,7 +268,7 @@ export function HistoryList({
           {(() => {
             const est = estimatedScore(r);
             return est && (
-              <span className={`tabular-nums text-[10px] font-bold shrink-0 ${est.score >= PASS ? 'text-cyber-green' : 'text-cyber-orange'}`}>
+              <span className={`tabular-nums text-[10px] font-bold shrink-0 ${est.score >= PASS ? 'text-cyber-green' : 'text-cyber-warn'}`}>
                 ≈ {est.score}
               </span>
             );

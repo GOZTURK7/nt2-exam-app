@@ -20,6 +20,9 @@ const config: Config = {
           text:    'rgb(var(--c-text)    / <alpha-value>)',
           accent:  'rgb(var(--c-accent)  / <alpha-value>)',
           onaccent:'rgb(var(--c-onaccent) / <alpha-value>)',
+          brand:   'rgb(var(--c-brand)   / <alpha-value>)',
+          brandsoft:'rgb(var(--c-brandsoft) / <alpha-value>)',
+          warn:    'rgb(var(--c-warn)    / <alpha-value>)',
         },
       },
       fontFamily: {

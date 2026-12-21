@@ -3,9 +3,12 @@
 @tailwind utilities;
 
 /* Calm theme (2026-12-21): light blue-gray page, white cards with a soft shadow, navy text,
-   one muted color per skill (Spreken violet, Schrijven blue, Lezen green, Luisteren orange)
-   and one yellow accent for the main button of a screen. The class names keep the old
-   "cyber" prefix so every component reads the same variables. */
+   one muted color per skill (Spreken violet, Schrijven blue, Lezen green, Luisteren orange).
+   Palette (user's choice, 2026-12-21): the main button of a screen is the orange of the home
+   picture's house (#FCA434) with navy text; the logo's blue (#124B91) marks the level badge
+   and the selected tab; a warning red marks errors, the weakest criterion and scores below
+   the pass line, so orange keeps one meaning. The dark theme is navy, not gray.
+   The class names keep the old "cyber" prefix so every component reads the same variables. */
 
 /* ── Light theme (default) ───────────────────────────────────────────────── */
 :root {
@@ -24,11 +27,16 @@
   --c-orange:  194  65  12;  /* orange-700: Luisteren, below the pass line */
   --c-muted:   100 116 139;  /* slate-500 */
   --c-text:    30   42  74;  /* navy #1E2A4A */
-  /* The main button: yellow fill with navy text */
-  --c-accent:   250 204  21; /* yellow-400 */
+  /* The main button: house orange with navy text (7.1:1) */
+  --c-accent:   252 164  52; /* #FCA434 */
   --c-onaccent: 30   42  74;
   /* Chart series: violet, checked against the card surface (dataviz validator) */
   --c-chart:   124  58 237;  /* violet-600 */
+  /* Brand blue (the logo): level badge, selected tab. 7.6:1 on the soft fill. */
+  --c-brand:      18  75 145; /* #124B91 */
+  --c-brandsoft: 232 241 255; /* #E8F1FF */
+  /* Warning: errors, weakest criterion, below the pass line, stop and "again" buttons */
+  --c-warn:      185  28  28; /* red-700 #B91C1C, 6.5:1 on white */
 
   --card-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 4px 14px rgba(16,24,40,0.05);
 
@@ -49,24 +57,28 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --c-dark:    17   24  39;  /* #111827 */
-  --c-surface: 31   41  55;
-  --c-card:    31   41  55;  /* #1F2937 */
-  --c-border:  55   65  81;
+  /* Navy surfaces from the logo's blue; every text color keeps at least 4.5:1 on the card */
+  --c-dark:    14   26  46;  /* #0E1A2E */
+  --c-surface: 22   38  63;
+  --c-card:    22   38  63;  /* #16263F */
+  --c-border:  42   61  92;  /* #2A3D5C */
   --c-royal:   99  155 255;
-  --c-yellow:  245 196  50;
+  --c-yellow:  252 164  52;  /* the accent's orange as the warm highlight, 7.6:1 */
   --c-blue:    96  165 250;
   --c-green:   74  222 128;
   --c-purple:  167 139 250;
   --c-orange:  251 146  60;
-  --c-muted:   156 163 175;
-  --c-text:    243 244 246;
-  --c-accent:   250 204  21;
-  --c-onaccent: 17   24  39;
-  /* violet-400 is too light for a chart line on #1F2937; one step down */
+  --c-muted:   163 177 198;  /* #A3B1C6, 7.0:1 */
+  --c-text:    238 242 248;
+  --c-accent:   252 164  52; /* #FCA434 */
+  --c-onaccent: 14   26  46; /* 8.7:1 */
+  /* violet-400 is too light for a chart line; violet-500 passes on #16263F (dataviz validator) */
   --c-chart:   139  92 246;  /* violet-500 */
+  --c-brand:     141 179 236; /* #8DB3EC, 5.6:1 on the soft fill */
+  --c-brandsoft:  33  55  88; /* #213758 */
+  --c-warn:      248 113 113; /* red-400 #F87171, 5.5:1 */
 
-  --card-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  --card-shadow: 0 1px 2px rgba(0,0,0,0.3);
 
   --shadow-yellow: var(--card-shadow);
   --shadow-blue:   var(--card-shadow);

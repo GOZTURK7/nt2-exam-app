@@ -320,9 +320,9 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
 
       {/* Error banner */}
       {error && (
-        <div className="w-full flex items-start gap-2 bg-cyber-card border border-cyber-orange/50 rounded-xl p-3">
-          <AlertCircle size={15} className="text-cyber-orange shrink-0 mt-0.5" />
-          <p className="text-xs text-cyber-orange leading-relaxed">
+        <div className="w-full flex items-start gap-2 bg-cyber-card border border-cyber-warn/50 rounded-xl p-3">
+          <AlertCircle size={15} className="text-cyber-warn shrink-0 mt-0.5" />
+          <p className="text-xs text-cyber-warn leading-relaxed">
             {error === 'NotAllowedError' || error === 'mic'
               ? t('errors.audioPermission')
               : `${t('errors.audioGeneric')} (${error})`}
@@ -372,9 +372,9 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
         <button
           onClick={handleStopEarly}
           className="flex items-center gap-2 px-7 py-3 rounded-xl
-            bg-cyber-orange/10 border border-cyber-orange text-cyber-orange
+            bg-cyber-warn/10 border border-cyber-warn text-cyber-warn
             tabular-nums text-sm font-bold
-            hover:bg-cyber-orange/20 transition-all active:scale-95"
+            hover:bg-cyber-warn/20 transition-all active:scale-95"
         >
           <Square size={18} fill="currentColor" />
           {t('spreken.recording.stop')}

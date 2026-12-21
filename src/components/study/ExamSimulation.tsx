@@ -613,7 +613,7 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
           {isRecording && (
             <button
               onClick={stopEarly}
-              className="flex items-center gap-2 px-6 py-3 rounded-2xl border border-cyber-orange/50 text-cyber-orange bg-cyber-orange/10 text-sm font-bold hover:bg-cyber-orange/20 transition-all"
+              className="flex items-center gap-2 px-6 py-3 rounded-2xl border border-cyber-warn/50 text-cyber-warn bg-cyber-warn/10 text-sm font-bold hover:bg-cyber-warn/20 transition-all"
             >
               <Square size={14} fill="currentColor" />
               {lang === 'tr' ? 'Durdur' : 'Stop'}
@@ -624,9 +624,9 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
 
       {/* Error */}
       {error && (
-        <div className="flex items-start gap-2 bg-cyber-card border border-cyber-orange/50 rounded-xl p-3">
-          <AlertCircle size={14} className="text-cyber-orange shrink-0 mt-0.5" />
-          <p className="text-xs text-cyber-orange">
+        <div className="flex items-start gap-2 bg-cyber-card border border-cyber-warn/50 rounded-xl p-3">
+          <AlertCircle size={14} className="text-cyber-warn shrink-0 mt-0.5" />
+          <p className="text-xs text-cyber-warn">
             {error === 'NotAllowedError'
               ? (lang === 'tr' ? 'Mikrofon erişimi reddedildi.' : 'Microphone access denied.')
               : (lang === 'tr' ? `Kayıt başlatılamadı (${error}).` : `Could not start recording (${error}).`)}
@@ -657,7 +657,7 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
               {saveState !== 'idle' && (
                 <p
                   className={`flex items-center gap-1.5 mt-2 tabular-nums text-[11px] ${
-                    saveState === 'error' ? 'text-cyber-orange' : saveState === 'saved' ? 'text-cyber-green' : 'text-cyber-muted'
+                    saveState === 'error' ? 'text-cyber-warn' : saveState === 'saved' ? 'text-cyber-green' : 'text-cyber-muted'
                   }`}
                 >
                   {saveState === 'error' ? <AlertCircle size={11} /> : <Save size={11} />}
@@ -796,14 +796,14 @@ function TaskImages({ task, lang }: { task: ExamSimTask; lang: 'tr' | 'en' }) {
 function TaskScoreBadge({ task, running, lang }: { task: SetEvalTask; running: boolean; lang: 'tr' | 'en' }) {
   if (running) return <Loader2 size={11} className="animate-spin text-cyber-blue" />;
   if (task.status === 'flagged') {
-    return <Flag size={11} className="text-cyber-orange" aria-label={lang === 'tr' ? 'hatalı işaretli' : 'marked wrong'} />;
+    return <Flag size={11} className="text-cyber-warn" aria-label={lang === 'tr' ? 'hatalı işaretli' : 'marked wrong'} />;
   }
   if (task.status === 'error') {
-    return <AlertCircle size={11} className="text-cyber-orange" aria-label={lang === 'tr' ? 'değerlendirilemedi' : 'not evaluated'} />;
+    return <AlertCircle size={11} className="text-cyber-warn" aria-label={lang === 'tr' ? 'değerlendirilemedi' : 'not evaluated'} />;
   }
   if (task.status !== 'scored') return null;
   const ratio = task.max > 0 ? (task.total ?? 0) / task.max : 0;
-  const color = ratio >= 0.67 ? 'text-cyber-green border-cyber-green/40' : ratio >= 0.4 ? 'text-cyber-yellow border-cyber-yellow/40' : 'text-cyber-orange border-cyber-orange/40';
+  const color = ratio >= 0.67 ? 'text-cyber-green border-cyber-green/40' : ratio >= 0.4 ? 'text-cyber-yellow border-cyber-yellow/40' : 'text-cyber-warn border-cyber-warn/40';
   return (
     <span className={`tabular-nums text-[11px] font-bold border px-1.5 py-0.5 rounded ${color}`}>
       {task.total}/{task.max}

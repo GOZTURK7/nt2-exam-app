@@ -13,7 +13,7 @@ interface Props {
 
 const RATING_STYLES = [
   null,
-  'border-cyber-orange text-cyber-orange bg-cyber-orange/10 hover:bg-cyber-orange/20',
+  'border-cyber-warn text-cyber-warn bg-cyber-warn/10 hover:bg-cyber-warn/20',
   'border-cyber-yellow text-cyber-yellow bg-cyber-yellow/10 hover:bg-cyber-yellow/20',
   'border-cyber-blue   text-cyber-blue   bg-cyber-blue/10   hover:bg-cyber-blue/20',
   'border-cyber-green  text-cyber-green  bg-cyber-green/10  hover:bg-cyber-green/20',
@@ -158,7 +158,7 @@ export default function ReviewSession({ onClose }: Props) {
       <div className="flex items-center gap-2">
         <span className={`tabular-nums text-[10px] px-2 py-0.5 rounded-md border ${
           card.phase === 'new'      ? 'border-cyber-muted  text-cyber-muted'  :
-          card.phase === 'learning' ? 'border-cyber-orange text-cyber-orange' :
+          card.phase === 'learning' ? 'border-cyber-yellow text-cyber-yellow' :
                                      'border-cyber-green  text-cyber-green'
         }`}>
           {card.phase === 'new'

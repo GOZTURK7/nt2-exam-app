@@ -3,7 +3,7 @@ type Variant = 'primary' | 'secondary' | 'danger' | 'success';
 const VARIANTS: Record<Variant, string> = {
   primary:   'border-cyber-yellow/40 text-cyber-yellow bg-cyber-yellow/10',
   secondary: 'border-cyber-blue/40   text-cyber-blue   bg-cyber-blue/10',
-  danger:    'border-cyber-orange/40 text-cyber-orange bg-cyber-orange/10',
+  danger:    'border-cyber-warn/40 text-cyber-warn bg-cyber-warn/10',
   success:   'border-cyber-green/40  text-cyber-green  bg-cyber-green/10',
 };
 

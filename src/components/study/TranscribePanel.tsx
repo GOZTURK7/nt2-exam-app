@@ -146,7 +146,7 @@ export default function TranscribePanel({
       )}
 
       {error && (
-        <div className="flex items-start gap-1.5 text-cyber-orange">
+        <div className="flex items-start gap-1.5 text-cyber-warn">
           <AlertCircle size={12} className="shrink-0 mt-0.5" />
           <div>
             <p className="tabular-nums text-[10px]">{ERROR_TEXT[error.code]?.[lang] ?? ERROR_TEXT.server![lang]}</p>
@@ -159,14 +159,14 @@ export default function TranscribePanel({
 
       {result && (
         <div className="flex flex-col gap-2.5">
-          <p className={`text-sm leading-relaxed ${flagged ? 'text-cyber-muted line-through decoration-cyber-orange/40' : 'text-cyber-text/90'}`}>
+          <p className={`text-sm leading-relaxed ${flagged ? 'text-cyber-muted line-through decoration-cyber-warn/40' : 'text-cyber-text/90'}`}>
             {result.text || (lang === 'tr' ? '(konuşma bulunamadı)' : '(no speech found)')}
           </p>
           {/* The recognizer can mishear a learner; a wrong transcript would give a wrong score */}
           <button
             onClick={toggleFlag}
             className={`self-start flex items-center gap-1 tabular-nums text-[11px] underline underline-offset-2 ${
-              flagged ? 'text-cyber-orange' : 'text-cyber-muted'
+              flagged ? 'text-cyber-warn' : 'text-cyber-muted'
             }`}
           >
             <Flag size={10} />
@@ -191,7 +191,7 @@ export default function TranscribePanel({
               </p>
               <div className="flex flex-wrap gap-1">
                 {weak.map((w, i) => (
-                  <span key={i} className="tabular-nums text-[10px] px-1.5 py-0.5 rounded border border-cyber-orange/40 text-cyber-orange">
+                  <span key={i} className="tabular-nums text-[10px] px-1.5 py-0.5 rounded border border-cyber-warn/40 text-cyber-warn">
                     {w.w} <span className="text-cyber-muted">{Math.round(w.acc!)}</span>
                   </span>
                 ))}

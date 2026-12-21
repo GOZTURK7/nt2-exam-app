@@ -95,7 +95,7 @@ export default function MoreScreen() {
             {!hasCode
               ? <KeyRound size={17} className="text-cyber-muted shrink-0" />
               : access.status === 'bad'
-                ? <AlertCircle size={17} className="text-cyber-orange shrink-0" />
+                ? <AlertCircle size={17} className="text-cyber-warn shrink-0" />
                 : <CheckCircle2 size={17} className="text-cyber-green shrink-0" />}
             <span className="flex-1 text-sm text-cyber-text">
               {!hasCode
@@ -119,7 +119,7 @@ export default function MoreScreen() {
           {hasCode && changing && (
             <button
               onClick={() => { setAccessCode(''); setCode(''); setChanging(false); }}
-              className="self-start text-xs text-cyber-orange"
+              className="self-start text-xs text-cyber-warn"
             >
               {tr ? 'Kodu bu cihazdan sil' : 'Remove the code from this device'}
             </button>

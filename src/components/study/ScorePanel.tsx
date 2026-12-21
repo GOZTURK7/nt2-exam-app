@@ -61,7 +61,7 @@ function CriterionRow({ c, lang }: { c: ScoreCriterion; lang: Lang }) {
         <p className="tabular-nums text-[11px] text-cyber-muted">
           {CRITERION_LABEL[c.key]}
           {c.provisional && (
-            <span className="ml-1.5 text-cyber-orange normal-case tracking-normal">
+            <span className="ml-1.5 text-cyber-warn normal-case tracking-normal">
               {lang === 'tr' ? '· geçici eşik' : '· provisional'}
             </span>
           )}
@@ -78,7 +78,7 @@ export function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; f
   return (
     <div className="flex flex-col gap-3">
       {flagged && (
-        <p className="text-xs text-cyber-orange">
+        <p className="text-xs text-cyber-warn">
           {tr
             ? 'Yazıya dökmeyi hatalı işaretledin: bu puan güvenilir değil.'
             : 'You marked the transcript as wrong: this score is not reliable.'}
@@ -96,7 +96,7 @@ export function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; f
       </div>
 
       {r.precondition === 0 && (
-        <p className="text-xs text-cyber-orange">
+        <p className="text-xs text-cyber-warn">
           {tr ? 'Ön koşul sağlanmadı: cevap değerlendirilemedi.' : 'Precondition not met: the answer could not be scored.'}
         </p>
       )}
@@ -115,7 +115,7 @@ export function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; f
               <li key={i} className="flex gap-1.5 text-xs leading-snug">
                 {e.present
                   ? <Check size={12} className="shrink-0 mt-0.5 text-cyber-green" />
-                  : <X size={12} className="shrink-0 mt-0.5 text-cyber-orange" />}
+                  : <X size={12} className="shrink-0 mt-0.5 text-cyber-warn" />}
                 <span className="text-cyber-text/85">
                   {e.element}
                   {e.note && <span className="text-cyber-muted"> — {e.note}</span>}
@@ -134,7 +134,7 @@ export function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; f
           <ul className="flex flex-col gap-1">
             {r.errors.map((e, i) => (
               <li key={i} className="text-xs leading-snug">
-                <span className="text-cyber-orange line-through decoration-cyber-orange/50">{e.fragment}</span>
+                <span className="text-cyber-warn line-through decoration-cyber-warn/50">{e.fragment}</span>
                 <span className="text-cyber-muted"> → </span>
                 <span className="text-cyber-green">{e.correction}</span>
                 <span className="tabular-nums text-[10px] text-cyber-muted ml-1.5">
@@ -237,7 +237,7 @@ export default function ScorePanel({
       )}
 
       {!shown && flagged && (
-        <p className="text-xs text-cyber-orange leading-relaxed">
+        <p className="text-xs text-cyber-warn leading-relaxed">
           {tr
             ? 'Puanlama kapalı: metin söylediğini yansıtmıyorsa puan da yanlış olur. Görevi yeniden kaydedip tekrar dene.'
             : 'Scoring is off: a wrong transcript gives a wrong score. Record the task again and retry.'}
@@ -271,7 +271,7 @@ export default function ScorePanel({
       )}
 
       {error && (
-        <div className="flex items-start gap-1.5 text-cyber-orange">
+        <div className="flex items-start gap-1.5 text-cyber-warn">
           <AlertCircle size={12} className="shrink-0 mt-0.5" />
           <div>
             <p className="tabular-nums text-[10px]">{ERROR_TEXT[error.code]?.[lang] ?? (tr ? 'Sunucu hatası.' : 'Server error.')}</p>

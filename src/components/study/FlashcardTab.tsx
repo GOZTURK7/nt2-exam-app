@@ -12,7 +12,7 @@ interface FlashcardTabProps {
 
 const RATING_STYLES = [
   null,
-  'border-cyber-orange text-cyber-orange bg-cyber-orange/10 hover:bg-cyber-orange/20',
+  'border-cyber-warn text-cyber-warn bg-cyber-warn/10 hover:bg-cyber-warn/20',
   'border-cyber-yellow text-cyber-yellow bg-cyber-yellow/10 hover:bg-cyber-yellow/20',
   'border-cyber-blue   text-cyber-blue   bg-cyber-blue/10   hover:bg-cyber-blue/20',
   'border-cyber-green  text-cyber-green  bg-cyber-green/10  hover:bg-cyber-green/20',
@@ -20,7 +20,7 @@ const RATING_STYLES = [
 
 const DOT_RATED = [
   '',
-  'bg-cyber-orange',
+  'bg-cyber-warn',
   'bg-cyber-yellow/70',
   'bg-cyber-blue',
   'bg-cyber-green',
