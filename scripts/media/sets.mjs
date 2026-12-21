@@ -11,10 +11,11 @@ export const PIPELINE_DIR = path.join(ROOT, 'content-pipeline');
 const dataUrl = (f) => pathToFileURL(path.join(ROOT, 'src/data', f)).href;
 
 /** All sets in app order: [{ key, label, tasks }]. key is used on the command line.
- *  Comes from src/data/b2-spreken-sets.ts, the same list the app shows. */
+ *  Comes from src/data/b2-spreken-sets.ts: the exams the app shows, then the training sets
+ *  (their tasks are in the practice per Deel). */
 export async function loadSets() {
-  const { b2SprekenSets } = await import(dataUrl('b2-spreken-sets.ts'));
-  return b2SprekenSets.map((s) => ({ key: s.key, label: s.title, tasks: s.tasks }));
+  const { b2SprekenSets, b2SprekenTrainingSets } = await import(dataUrl('b2-spreken-sets.ts'));
+  return [...b2SprekenSets, ...b2SprekenTrainingSets].map((s) => ({ key: s.key, label: s.title, tasks: s.tasks }));
 }
 
 export async function getSet(key) {

@@ -815,4 +815,65 @@ export const taskScoring: Record<string, TaskScoring> = {
     ],
     status: 'approved',
   },
+  // ─── Training Deel 3 ───────────────────────────────────────────────────────────
+  sim_b2_d3_14: {
+    template: 'lang',
+    taalhandeling: 'De directie de resultaten van een enquête onder medewerkers over thuiswerken presenteren en een advies geven, aan de hand van de grafiek.',
+    elements: [
+      'Beschrijving van de grafiek: waar medewerkers het liefst werken, 2019 tegenover 2025 (volledig op kantoor 60% → 25%, deels thuis en deels op kantoor 30% → 55%, volledig thuis 10% → 20%)',
+      'Twee opvallende veranderingen benoemen (bijv. de daling van volledig op kantoor, de stijging van deels thuis)',
+      'Een advies aan de directie over thuiswerken, met twee argumenten',
+    ],
+    status: 'draft',
+  },
+  sim_b2_d3_15: {
+    template: 'lang',
+    taalhandeling: 'Ouders op een ouderavond de resultaten van een onderzoek naar het gebruik van sociale media door jongeren presenteren, aan de hand van de grafiek.',
+    elements: [
+      'Beschrijving van de grafiek: tijd op sociale media per dag (jongeren 12–16 jaar), 2016 tegenover 2024 (minder dan 1 uur 40% → 15%, 1 tot 3 uur 45% → 45%, meer dan 3 uur 15% → 40%)',
+      'Twee mogelijke gevolgen van deze ontwikkeling voor jongeren',
+      'Bij elk gevolg een tip voor de ouders',
+    ],
+    status: 'draft',
+  },
+  sim_b2_d3_16: {
+    template: 'lang',
+    taalhandeling: 'De directie de resultaten van een proef met een vierdaagse werkweek presenteren en een advies geven, aan de hand van de grafiek.',
+    elements: [
+      'Beschrijving van de resultaten aan de hand van de grafiek, vóór tegenover tijdens de proef (ziekteverzuim 6% → 4%, medewerkers tevreden 65% → 85%, klanten tevreden over de bereikbaarheid 90% → 75%)',
+      'Een voordeel en een nadeel van de vierdaagse werkweek voor het bedrijf',
+      'Een advies of het bedrijf doorgaat met de vierdaagse werkweek, met twee argumenten',
+    ],
+    status: 'draft',
+  },
+  sim_b2_d3_17: {
+    template: 'lang',
+    taalhandeling: 'De gemeenteraad twee plannen voor het busvervoer presenteren, ze vergelijken en een aanbeveling geven, aan de hand van de afbeelding en de tabel.',
+    elements: [
+      'Beide plannen presenteren: wat houden plan A (gratis bus) en plan B (vaker rijden en nieuwe lijnen) in',
+      'De plannen vergelijken (verschillen, voor- en nadelen)',
+      'Een aanbeveling voor een van de plannen, met twee argumenten',
+    ],
+    status: 'draft',
+  },
+  sim_b2_d3_18: {
+    template: 'lang',
+    taalhandeling: 'Collega\'s de resultaten van een onderzoek onder mantelzorgers presenteren, aan de hand van de grafiek.',
+    elements: [
+      'Beschrijving van de grafiek: mantelzorgers die zich zwaar belast voelen, per leeftijdsgroep (18–34 jaar 20%, 35–54 jaar 40%, 55–74 jaar 30%, 75 jaar en ouder 25%)',
+      'Twee mogelijke oorzaken waardoor mantelzorgers zich zwaar belast voelen',
+      'Twee manieren waarop de organisatie mantelzorgers kan helpen',
+    ],
+    status: 'draft',
+  },
+  sim_b2_d3_19: {
+    template: 'lang',
+    taalhandeling: 'In een cursus een presentatie geven over het plan voor een hogere vliegbelasting, aan de hand van de grafiek.',
+    elements: [
+      'Beschrijving van de grafiek: CO2-uitstoot door vervoer per vervoermiddel (auto 45%, vliegtuig 30%, vrachtwagen 20%, trein 5%)',
+      'Een mening over een hogere vliegbelasting, met twee argumenten',
+      'Een nadeel van het plan en een oplossing daarvoor',
+    ],
+    status: 'draft',
+  },
 };

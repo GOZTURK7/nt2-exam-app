@@ -1,5 +1,6 @@
 // Writes the task data the scoring function needs (api/_lib/tasks.ts) from src/data:
-// the sets on the exam screen, the other person's lines and the per-task scoring info.
+// all sets (the exams and the training sets of the practice per Deel), the other person's
+// lines and the per-task scoring info.
 // The server owns this data, so a request only names a task id.
 // Usage: npm run score:data            (write the file)
 //        npm run score:data -- --check (exit 1 if the file is out of date; content:check runs this)

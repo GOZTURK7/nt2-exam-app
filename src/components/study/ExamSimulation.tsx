@@ -912,7 +912,14 @@ function IntroScreen({
       {practice && (
         <div className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card px-4 py-3 flex flex-col gap-1.5">
           <p className="text-sm text-cyber-text">
-            {lang === 'tr' ? `${total} görev, bütün sınavlardan, karışık sırayla.` : `${total} tasks from all exams, in shuffled order.`}
+            {(() => {
+              // Deel 3 also holds the Training Deel 3 tasks: say how many come from the exams.
+              const extra = tasks.filter((t) => taskSource(t.id).startsWith('Training')).length;
+              if (!extra) return lang === 'tr' ? `${total} görev, bütün sınavlardan, karışık sırayla.` : `${total} tasks from all exams, in shuffled order.`;
+              return lang === 'tr'
+                ? `${total} görev, karışık sırayla: ${total - extra} tanesi bütün sınavlardan, ${extra} tanesi ek alıştırma (Training Deel 3).`
+                : `${total} tasks in shuffled order: ${total - extra} from all exams, ${extra} extra practice tasks (Training Deel 3).`;
+            })()}
           </p>
           <p className="text-xs text-cyber-muted leading-relaxed">
             {lang === 'tr'

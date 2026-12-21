@@ -214,94 +214,107 @@ const oefenexamen1Tasks: ExamSimTask[] = [
 ];
 
 // ─── Training Deel 3 ──────────────────────────────────────────────────────────
-// Extra Deel 3 görevleri — uzun konuşma pratiği
+// 6 extra Deel 3 tasks in the exam format (2 min preparation, 2 min speaking, a graph or two
+// plans, three elements), for the Deel 3 practice (deelPractice.ts). Rewritten 2026-12-21 from
+// short opinion tasks (10 s / 60 s, no picture). Our own texts, not from an exam.
 
 const trainingDeel3Tasks: ExamSimTask[] = [
   {
     id: 'sim_b2_d3_14',
     deel: 'Deel 3',
-    topic: 'Thuiswerken',
+    topic: 'Thuiswerken – grafiek',
     instructionNl:
-      'Steeds meer mensen werken (deels) thuis. Uw leidinggevende vraagt naar uw mening: is thuiswerken beter dan werken op kantoor, of juist niet? Geef uw mening en onderbouw die met twee argumenten.',
-    imageUrls: [],
-    imageLabels: [],
+      'U werkt op de afdeling personeelszaken van een groot bedrijf. U presenteert aan de directie de resultaten van een enquête onder de medewerkers over thuiswerken. Beschrijf de grafiek, noem twee opvallende veranderingen en geef de directie een advies over thuiswerken, met twee argumenten.',
+    imageUrls: [p(14)],
+    imageLabels: [
+      'Staafdiagram "Waar werken medewerkers het liefst?" (enquête onder medewerkers): Volledig op kantoor: 60% (2019) → 25% (2025). Deels thuis, deels op kantoor: 30% (2019) → 55% (2025). Volledig thuis: 10% (2019) → 20% (2025).',
+    ],
     tableData: null,
-    prepSeconds: 10,
-    speakSeconds: 60,
+    prepSeconds: 120,
+    speakSeconds: 120,
     modelAnswer:
-      'Naar mijn mening is een combinatie van thuiswerken en op kantoor werken het beste. Allereerst is thuiswerken heel efficiënt, omdat u geen reistijd heeft en u beter kunt concentreren. Maar tegelijkertijd is samenwerken en sociale contacten op kantoor ook heel belangrijk voor de teamgeest en creativiteit. Ik denk dan ook dat twee of drie dagen thuis en de rest op kantoor ideaal is.',
+      'Goedemorgen allemaal. Ik presenteer vandaag de resultaten van onze enquête over thuiswerken. In de grafiek ziet u waar onze medewerkers het liefst werken, in 2019 en in 2025. Wat meteen opvalt, is dat de groep die volledig op kantoor wil werken sterk is gedaald, van zestig naar vijfentwintig procent. Een tweede opvallende verandering is dat de meeste medewerkers nu een combinatie willen: deels thuis en deels op kantoor. Die groep is gestegen van dertig naar vijfenvijftig procent. Volledig thuiswerken is ook populairder geworden, maar blijft met twintig procent een kleinere groep. Mijn advies aan de directie is daarom om hybride werken de standaard te maken, bijvoorbeeld twee dagen thuis en drie dagen op kantoor. Ten eerste sluit dat aan bij wat de meeste medewerkers willen, en tevreden medewerkers blijven langer bij het bedrijf. Ten tweede besparen we kosten, omdat we minder werkplekken nodig hebben. Wel raad ik aan om per team vaste kantoordagen af te spreken, zodat collega\'s elkaar regelmatig blijven zien. Dank u wel voor uw aandacht.',
   },
   {
     id: 'sim_b2_d3_15',
     deel: 'Deel 3',
-    topic: 'Sociale media en jongeren',
+    topic: 'Sociale media en jongeren – grafiek',
     instructionNl:
-      'Er wordt veel gediscussieerd over de invloed van sociale media op jongeren. Sommigen zeggen dat het slecht is, anderen vinden het juist positief. Wat is uw mening? Gebruik minimaal twee argumenten.',
-    imageUrls: [],
-    imageLabels: [],
+      'U bent mentor op een middelbare school. Op een ouderavond presenteert u de resultaten van een onderzoek naar het gebruik van sociale media door jongeren. Beschrijf de grafiek, noem twee mogelijke gevolgen van deze ontwikkeling voor jongeren en geef de ouders bij elk gevolg een tip.',
+    imageUrls: [p(15)],
+    imageLabels: [
+      'Staafdiagram "Tijd op sociale media per dag, jongeren 12–16 jaar": Minder dan 1 uur: 40% (2016) → 15% (2024). 1 tot 3 uur: 45% (2016) → 45% (2024). Meer dan 3 uur: 15% (2016) → 40% (2024).',
+    ],
     tableData: null,
-    prepSeconds: 10,
-    speakSeconds: 60,
+    prepSeconds: 120,
+    speakSeconds: 120,
     modelAnswer:
-      'Ik ben van mening dat sociale media voor jongeren meer nadelen dan voordelen heeft. Ten eerste zorgt het voor veel vergelijkingsdruk: jongeren zien alleen de mooie kanten van andermans leven, wat kan leiden tot onzekerheid en zelfs depressie. Bovendien brengen jongeren zo veel tijd door op hun telefoon dat ze minder bewegen en slechter slapen. Toch wil ik ook eerlijk zijn: sociale media kan jongeren verbinden en een gevoel van gemeenschap geven. Maar per saldo denk ik dat ouders en scholen jongeren moeten leren bewuster en kritischer met deze platformen om te gaan.',
+      'Goedenavond, beste ouders. Ik wil u graag iets vertellen over een onderzoek naar sociale media. De grafiek laat zien hoeveel tijd jongeren van twaalf tot zestien jaar per dag op sociale media zitten, in 2016 en in 2024. In 2016 zat veertig procent minder dan een uur per dag op sociale media. Nu is dat nog maar vijftien procent. De groep die meer dan drie uur per dag online is, is juist gestegen van vijftien naar veertig procent. De middelste groep, één tot drie uur, is gelijk gebleven. Deze ontwikkeling kan gevolgen hebben. Het eerste gevolg is dat jongeren slechter slapen, omdat ze \'s avonds laat nog op hun telefoon kijken. Mijn tip is: spreek af dat de telefoon \'s nachts niet in de slaapkamer ligt. Het tweede gevolg is dat jongeren minder bewegen en minder buiten zijn. Daarom raad ik u aan om uw kind te stimuleren om te sporten, of om samen iets buiten te doen, bijvoorbeeld in het weekend. Ik hoop dat u hier thuis iets mee kunt. Dank u wel.',
   },
   {
     id: 'sim_b2_d3_16',
     deel: 'Deel 3',
-    topic: 'Vierdaagse werkweek',
+    topic: 'Vierdaagse werkweek – grafiek',
     instructionNl:
-      'In verschillende landen wordt de vierdaagse werkweek getest. Werknemers werken vier dagen per week in plaats van vijf, maar krijgen hetzelfde salaris. Wat vindt u hiervan? Geef uw mening met twee argumenten.',
-    imageUrls: [],
-    imageLabels: [],
+      'Uw bedrijf heeft een half jaar een proef gedaan met een vierdaagse werkweek: de medewerkers werkten vier dagen per week voor hetzelfde salaris. U presenteert de resultaten aan de directie. Beschrijf de resultaten aan de hand van de grafiek, noem een voordeel en een nadeel van de vierdaagse werkweek voor het bedrijf en adviseer de directie of het bedrijf ermee door moet gaan, met twee argumenten.',
+    imageUrls: [p(16)],
+    imageLabels: [
+      'Staafdiagram "Resultaten proef vierdaagse werkweek", twee balken per onderdeel ("Vóór de proef" en "Tijdens de proef"): Ziekteverzuim: 6% → 4%. Medewerkers tevreden: 65% → 85%. Klanten tevreden over de bereikbaarheid: 90% → 75%.',
+    ],
     tableData: null,
-    prepSeconds: 10,
-    speakSeconds: 60,
+    prepSeconds: 120,
+    speakSeconds: 120,
     modelAnswer:
-      'Ik sta positief tegenover de vierdaagse werkweek. Onderzoek laat zien dat mensen met een dag extra vrij productiever zijn op de dagen dat ze wél werken. Bovendien verbetert het de werk-privébalans aanzienlijk, waardoor mensen minder snel opgebrand raken. Ik begrijp de bezorgdheid van werkgevers over de kosten, maar als de productiviteit gelijk blijft of zelfs stijgt, is dat argument minder sterk. Al met al denk ik dat de voordelen voor zowel werknemers als werkgevers opwegen tegen de nadelen.',
+      'Goedemiddag. Zoals u weet, hebben we een half jaar een proef gedaan met een vierdaagse werkweek. In de grafiek ziet u drie resultaten, vóór en tijdens de proef. Het ziekteverzuim is gedaald van zes naar vier procent. Het aantal tevreden medewerkers is gestegen van vijfenzestig naar vijfentachtig procent. Maar de klanten zijn minder tevreden over onze bereikbaarheid: dat cijfer is gedaald van negentig naar vijfenzeventig procent. Een duidelijk voordeel voor het bedrijf is dus dat medewerkers minder vaak ziek zijn, waardoor er minder werk blijft liggen. Een nadeel is dat klanten ons minder goed kunnen bereiken, omdat er op sommige dagen minder mensen aanwezig zijn. Mijn advies is om door te gaan met de vierdaagse werkweek. Ten eerste zijn tevreden medewerkers gemotiveerder en zoeken ze minder snel een andere baan. Ten tweede is het probleem van de bereikbaarheid goed op te lossen: we kunnen een rooster maken, zodat er elke werkdag genoeg collega\'s aanwezig zijn. Dank u wel.',
   },
   {
     id: 'sim_b2_d3_17',
     deel: 'Deel 3',
-    topic: 'Gratis openbaar vervoer',
+    topic: 'Busvervoer – twee plannen',
     instructionNl:
-      'De gemeente overweegt het openbaar vervoer gratis te maken voor iedereen. Er zijn voor- en nadelen. Wat vindt u: is gratis openbaar vervoer een goed idee? Geef uw mening en onderbouw die.',
-    imageUrls: [],
-    imageLabels: [],
-    tableData: null,
-    prepSeconds: 10,
-    speakSeconds: 60,
+      'U werkt bij de gemeente. De gemeente wil dat meer inwoners de bus nemen in plaats van de auto. Er zijn twee plannen: de bus gratis maken voor iedereen, of de bus vaker laten rijden en nieuwe buslijnen openen. U presenteert beide plannen aan de gemeenteraad, vergelijkt ze en geeft uw aanbeveling met twee argumenten.',
+    imageUrls: [p(17)],
+    imageLabels: [
+      'Twee helften naast elkaar. Links het kopje "Plan A": een stadsbus met op het bord boven de voorruit "Gratis", mensen stappen in zonder kaartje. Rechts het kopje "Plan B": een eenvoudige stadsplattegrond met vier gekleurde buslijnen en een bushalte met een bord "Elke 10 minuten".',
+    ],
+    tableData:
+      'Plan A – Gratis bus: geen kaartje meer nodig, de bus rijdt zoals nu elke 30 minuten, verwachting 25% meer reizigers, kosten € 5 miljoen per jaar\nPlan B – Vaker en meer lijnen: kaartje blijft € 2,50, de bus rijdt elke 10 minuten, twee nieuwe lijnen naar de buitenwijken, verwachting 20% meer reizigers, kosten € 5 miljoen per jaar',
+    prepSeconds: 120,
+    speakSeconds: 120,
     modelAnswer:
-      'Ik vind gratis openbaar vervoer een goed idee, maar wel met kanttekeningen. Het grote voordeel is dat meer mensen de auto laten staan, waardoor er minder files en uitstoot zijn. Aan de andere kant kost het de gemeente veel geld, en dat geld kan ook gebruikt worden voor betere of frequentere verbindingen. Mijn voorkeur gaat dan ook uit naar betaalbaar en toegankelijk openbaar vervoer in combinatie met stevige investeringen in de kwaliteit ervan.',
+      'Geachte leden van de gemeenteraad. De gemeente wil dat meer inwoners de bus nemen in plaats van de auto. Daarvoor zijn er twee plannen. Plan A is de bus gratis maken voor iedereen. De bus blijft dan elke dertig minuten rijden, en we verwachten vijfentwintig procent meer reizigers. Plan B is de bus vaker laten rijden, namelijk elke tien minuten, en twee nieuwe lijnen openen naar de buitenwijken. Het kaartje blijft dan twee euro vijftig. Bij dit plan verwachten we twintig procent meer reizigers. Als we de plannen vergelijken, kosten ze allebei vijf miljoen euro per jaar. Plan A trekt iets meer reizigers, maar plan B maakt de bus echt beter. Ik raad daarom plan B aan. Ten eerste is voor veel mensen niet de prijs het probleem, maar dat ze lang moeten wachten of dat er geen bus in hun wijk komt. Ten tweede helpt plan B vooral mensen in de buitenwijken, die nu vaak geen andere keus hebben dan de auto. Dank u wel.',
   },
   {
     id: 'sim_b2_d3_18',
     deel: 'Deel 3',
-    topic: 'Mantelzorg of professionele zorg',
+    topic: 'Mantelzorg – grafiek',
     instructionNl:
-      'Steeds meer mensen zorgen thuis voor een ziek of oud familielid in plaats van professionele zorg in te schakelen. Wat vindt u beter: mantelzorg door familie of professionele zorg? Geef uw mening met twee argumenten.',
-    imageUrls: [],
-    imageLabels: [],
+      'U werkt bij een welzijnsorganisatie. U presenteert aan uw collega\'s de resultaten van een onderzoek onder mantelzorgers: mensen die thuis zorgen voor een ziek of oud familielid. Beschrijf de grafiek, noem twee mogelijke oorzaken waardoor mantelzorgers zich zwaar belast voelen en leg uit op welke twee manieren uw organisatie mantelzorgers kan helpen.',
+    imageUrls: [p(18)],
+    imageLabels: [
+      'Staafdiagram "Mantelzorgers die zich zwaar belast voelen, per leeftijdsgroep" (2024): 18–34 jaar: 20%. 35–54 jaar: 40%. 55–74 jaar: 30%. 75 jaar en ouder: 25%.',
+    ],
     tableData: null,
-    prepSeconds: 10,
-    speakSeconds: 60,
+    prepSeconds: 120,
+    speakSeconds: 120,
     modelAnswer:
-      'Dit is een moeilijke vraag, maar ik denk dat professionele zorg in veel gevallen beter is voor de zorgbehoevende. Professionele zorgverleners hebben de juiste opleiding en kunnen de juiste zorg bieden, ook in moeilijke situaties. Bovendien kan mantelzorg zwaar zijn voor de mantelzorger zelf, waardoor ook hij of zij overbelast kan raken. De ideale situatie is een combinatie: professionele zorg voor de medische taken en familie voor het emotionele contact.',
+      'Beste collega\'s. Ik wil jullie de resultaten laten zien van een onderzoek onder mantelzorgers. De grafiek laat per leeftijdsgroep zien hoeveel mantelzorgers zich zwaar belast voelen. Bij de jongste groep, van achttien tot vierendertig jaar, is dat twintig procent. De groep van vijfendertig tot vierenvijftig jaar scoort het hoogst: veertig procent voelt zich zwaar belast. Daarna daalt het weer, naar dertig procent bij de groep van vijfenvijftig tot vierenzeventig, en vijfentwintig procent bij de oudste groep. Er zijn verschillende oorzaken. Ten eerste combineren veel mantelzorgers de zorg met een baan, en vaak ook met eigen kinderen. Daardoor hebben ze bijna geen tijd voor zichzelf. Ten tweede is de zorg vaak ook emotioneel zwaar, omdat je ziet dat iemand van wie je houdt achteruitgaat. Hoe kunnen wij helpen? In de eerste plaats kunnen we vrijwilligers inzetten die de zorg een dag per week overnemen, zodat de mantelzorger even rust heeft. In de tweede plaats kunnen we gespreksgroepen organiseren, waar mantelzorgers ervaringen delen en tips krijgen. Bedankt voor jullie aandacht.',
   },
   {
     id: 'sim_b2_d3_19',
     deel: 'Deel 3',
-    topic: 'Vliegbelasting',
+    topic: 'Vliegbelasting – grafiek',
     instructionNl:
-      'De overheid wil vliegen duurder maken door een hogere vliegbelasting. Sommige mensen zijn het daarmee eens, anderen niet. Wat is uw standpunt? Gebruik de grafiek en geef twee argumenten.',
+      'U volgt een cursus over duurzaamheid. De overheid wil de belasting op vliegtickets verhogen. U houdt in de cursus een presentatie over dit plan. Beschrijf de grafiek, geef uw mening over een hogere vliegbelasting met twee argumenten en noem een nadeel van het plan en een oplossing daarvoor.',
     imageUrls: [p(19)],
     imageLabels: [
-      'Grafiek: CO2-uitstoot transport NL: Auto 45%, Vliegtuig 30%, Vrachtauto 20%, Trein 5%.',
+      'Cirkeldiagram "CO2-uitstoot door vervoer": Auto: 45%. Vliegtuig: 30%. Vrachtwagen: 20%. Trein: 5%.',
     ],
     tableData: null,
-    prepSeconds: 10,
-    speakSeconds: 60,
+    prepSeconds: 120,
+    speakSeconds: 120,
     modelAnswer:
-      'Als we naar de grafiek kijken, zien we dat vliegtuigen dertig procent van de totale CO2-uitstoot van transport voor hun rekening nemen. Ik ben dan ook voorstander van een hogere vliegbelasting. Ten eerste stimuleert het mensen om vaker de trein te nemen voor kortere afstanden. Ten tweede zorgt de extra belastingopbrengst ervoor dat de overheid kan investeren in duurzamere alternatieven. Ik begrijp dat het pijn doet voor mensen met een laag inkomen, maar vrijstelling voor vluchtroutes zonder treinverbinding kan dat probleem deels oplossen.',
+      'Goedemorgen allemaal. Mijn presentatie gaat over het plan van de overheid om vliegen duurder te maken. Eerst de grafiek. Die laat zien welk deel van de CO2-uitstoot door vervoer van welk vervoermiddel komt. Het grootste deel, vijfenveertig procent, komt van auto\'s. Daarna volgen vliegtuigen met dertig procent en vrachtwagens met twintig procent. De trein is met maar vijf procent veruit het schoonst. Ik ben voor een hogere vliegbelasting, en wel om twee redenen. Ten eerste is vliegen verantwoordelijk voor bijna een derde van de uitstoot, terwijl een vliegticket nu vaak goedkoper is dan een treinkaartje. Dat vind ik niet eerlijk. Ten tweede kan de overheid het geld van de belasting gebruiken om de trein naar het buitenland sneller en goedkoper te maken. Een nadeel van het plan is wel dat een vakantie duurder wordt voor gezinnen met een laag inkomen. Een oplossing zou kunnen zijn dat de belasting alleen hoger wordt voor mensen die vaak vliegen, bijvoorbeeld vanaf de derde vlucht per jaar. Dank u wel.',
   },
 ];
 

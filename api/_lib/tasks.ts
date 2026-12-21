@@ -1889,6 +1889,138 @@ export const TASKS: Record<string, ServerTask> = {
       ]
     },
     "scoringApproved": true
+  },
+  "sim_b2_d3_14": {
+    "setKey": "training-deel-3",
+    "deel": "Deel 3",
+    "topic": "Thuiswerken – grafiek",
+    "instructionNl": "U werkt op de afdeling personeelszaken van een groot bedrijf. U presenteert aan de directie de resultaten van een enquête onder de medewerkers over thuiswerken. Beschrijf de grafiek, noem twee opvallende veranderingen en geef de directie een advies over thuiswerken, met twee argumenten.",
+    "promptNl": null,
+    "imageLabels": [
+      "Staafdiagram \"Waar werken medewerkers het liefst?\" (enquête onder medewerkers): Volledig op kantoor: 60% (2019) → 25% (2025). Deels thuis, deels op kantoor: 30% (2019) → 55% (2025). Volledig thuis: 10% (2019) → 20% (2025)."
+    ],
+    "tableData": null,
+    "speakSeconds": 120,
+    "scoring": {
+      "template": "lang",
+      "taalhandeling": "De directie de resultaten van een enquête onder medewerkers over thuiswerken presenteren en een advies geven, aan de hand van de grafiek.",
+      "elements": [
+        "Beschrijving van de grafiek: waar medewerkers het liefst werken, 2019 tegenover 2025 (volledig op kantoor 60% → 25%, deels thuis en deels op kantoor 30% → 55%, volledig thuis 10% → 20%)",
+        "Twee opvallende veranderingen benoemen (bijv. de daling van volledig op kantoor, de stijging van deels thuis)",
+        "Een advies aan de directie over thuiswerken, met twee argumenten"
+      ]
+    },
+    "scoringApproved": false
+  },
+  "sim_b2_d3_15": {
+    "setKey": "training-deel-3",
+    "deel": "Deel 3",
+    "topic": "Sociale media en jongeren – grafiek",
+    "instructionNl": "U bent mentor op een middelbare school. Op een ouderavond presenteert u de resultaten van een onderzoek naar het gebruik van sociale media door jongeren. Beschrijf de grafiek, noem twee mogelijke gevolgen van deze ontwikkeling voor jongeren en geef de ouders bij elk gevolg een tip.",
+    "promptNl": null,
+    "imageLabels": [
+      "Staafdiagram \"Tijd op sociale media per dag, jongeren 12–16 jaar\": Minder dan 1 uur: 40% (2016) → 15% (2024). 1 tot 3 uur: 45% (2016) → 45% (2024). Meer dan 3 uur: 15% (2016) → 40% (2024)."
+    ],
+    "tableData": null,
+    "speakSeconds": 120,
+    "scoring": {
+      "template": "lang",
+      "taalhandeling": "Ouders op een ouderavond de resultaten van een onderzoek naar het gebruik van sociale media door jongeren presenteren, aan de hand van de grafiek.",
+      "elements": [
+        "Beschrijving van de grafiek: tijd op sociale media per dag (jongeren 12–16 jaar), 2016 tegenover 2024 (minder dan 1 uur 40% → 15%, 1 tot 3 uur 45% → 45%, meer dan 3 uur 15% → 40%)",
+        "Twee mogelijke gevolgen van deze ontwikkeling voor jongeren",
+        "Bij elk gevolg een tip voor de ouders"
+      ]
+    },
+    "scoringApproved": false
+  },
+  "sim_b2_d3_16": {
+    "setKey": "training-deel-3",
+    "deel": "Deel 3",
+    "topic": "Vierdaagse werkweek – grafiek",
+    "instructionNl": "Uw bedrijf heeft een half jaar een proef gedaan met een vierdaagse werkweek: de medewerkers werkten vier dagen per week voor hetzelfde salaris. U presenteert de resultaten aan de directie. Beschrijf de resultaten aan de hand van de grafiek, noem een voordeel en een nadeel van de vierdaagse werkweek voor het bedrijf en adviseer de directie of het bedrijf ermee door moet gaan, met twee argumenten.",
+    "promptNl": null,
+    "imageLabels": [
+      "Staafdiagram \"Resultaten proef vierdaagse werkweek\", twee balken per onderdeel (\"Vóór de proef\" en \"Tijdens de proef\"): Ziekteverzuim: 6% → 4%. Medewerkers tevreden: 65% → 85%. Klanten tevreden over de bereikbaarheid: 90% → 75%."
+    ],
+    "tableData": null,
+    "speakSeconds": 120,
+    "scoring": {
+      "template": "lang",
+      "taalhandeling": "De directie de resultaten van een proef met een vierdaagse werkweek presenteren en een advies geven, aan de hand van de grafiek.",
+      "elements": [
+        "Beschrijving van de resultaten aan de hand van de grafiek, vóór tegenover tijdens de proef (ziekteverzuim 6% → 4%, medewerkers tevreden 65% → 85%, klanten tevreden over de bereikbaarheid 90% → 75%)",
+        "Een voordeel en een nadeel van de vierdaagse werkweek voor het bedrijf",
+        "Een advies of het bedrijf doorgaat met de vierdaagse werkweek, met twee argumenten"
+      ]
+    },
+    "scoringApproved": false
+  },
+  "sim_b2_d3_17": {
+    "setKey": "training-deel-3",
+    "deel": "Deel 3",
+    "topic": "Busvervoer – twee plannen",
+    "instructionNl": "U werkt bij de gemeente. De gemeente wil dat meer inwoners de bus nemen in plaats van de auto. Er zijn twee plannen: de bus gratis maken voor iedereen, of de bus vaker laten rijden en nieuwe buslijnen openen. U presenteert beide plannen aan de gemeenteraad, vergelijkt ze en geeft uw aanbeveling met twee argumenten.",
+    "promptNl": null,
+    "imageLabels": [
+      "Twee helften naast elkaar. Links het kopje \"Plan A\": een stadsbus met op het bord boven de voorruit \"Gratis\", mensen stappen in zonder kaartje. Rechts het kopje \"Plan B\": een eenvoudige stadsplattegrond met vier gekleurde buslijnen en een bushalte met een bord \"Elke 10 minuten\"."
+    ],
+    "tableData": "Plan A – Gratis bus: geen kaartje meer nodig, de bus rijdt zoals nu elke 30 minuten, verwachting 25% meer reizigers, kosten € 5 miljoen per jaar\nPlan B – Vaker en meer lijnen: kaartje blijft € 2,50, de bus rijdt elke 10 minuten, twee nieuwe lijnen naar de buitenwijken, verwachting 20% meer reizigers, kosten € 5 miljoen per jaar",
+    "speakSeconds": 120,
+    "scoring": {
+      "template": "lang",
+      "taalhandeling": "De gemeenteraad twee plannen voor het busvervoer presenteren, ze vergelijken en een aanbeveling geven, aan de hand van de afbeelding en de tabel.",
+      "elements": [
+        "Beide plannen presenteren: wat houden plan A (gratis bus) en plan B (vaker rijden en nieuwe lijnen) in",
+        "De plannen vergelijken (verschillen, voor- en nadelen)",
+        "Een aanbeveling voor een van de plannen, met twee argumenten"
+      ]
+    },
+    "scoringApproved": false
+  },
+  "sim_b2_d3_18": {
+    "setKey": "training-deel-3",
+    "deel": "Deel 3",
+    "topic": "Mantelzorg – grafiek",
+    "instructionNl": "U werkt bij een welzijnsorganisatie. U presenteert aan uw collega's de resultaten van een onderzoek onder mantelzorgers: mensen die thuis zorgen voor een ziek of oud familielid. Beschrijf de grafiek, noem twee mogelijke oorzaken waardoor mantelzorgers zich zwaar belast voelen en leg uit op welke twee manieren uw organisatie mantelzorgers kan helpen.",
+    "promptNl": null,
+    "imageLabels": [
+      "Staafdiagram \"Mantelzorgers die zich zwaar belast voelen, per leeftijdsgroep\" (2024): 18–34 jaar: 20%. 35–54 jaar: 40%. 55–74 jaar: 30%. 75 jaar en ouder: 25%."
+    ],
+    "tableData": null,
+    "speakSeconds": 120,
+    "scoring": {
+      "template": "lang",
+      "taalhandeling": "Collega's de resultaten van een onderzoek onder mantelzorgers presenteren, aan de hand van de grafiek.",
+      "elements": [
+        "Beschrijving van de grafiek: mantelzorgers die zich zwaar belast voelen, per leeftijdsgroep (18–34 jaar 20%, 35–54 jaar 40%, 55–74 jaar 30%, 75 jaar en ouder 25%)",
+        "Twee mogelijke oorzaken waardoor mantelzorgers zich zwaar belast voelen",
+        "Twee manieren waarop de organisatie mantelzorgers kan helpen"
+      ]
+    },
+    "scoringApproved": false
+  },
+  "sim_b2_d3_19": {
+    "setKey": "training-deel-3",
+    "deel": "Deel 3",
+    "topic": "Vliegbelasting – grafiek",
+    "instructionNl": "U volgt een cursus over duurzaamheid. De overheid wil de belasting op vliegtickets verhogen. U houdt in de cursus een presentatie over dit plan. Beschrijf de grafiek, geef uw mening over een hogere vliegbelasting met twee argumenten en noem een nadeel van het plan en een oplossing daarvoor.",
+    "promptNl": null,
+    "imageLabels": [
+      "Cirkeldiagram \"CO2-uitstoot door vervoer\": Auto: 45%. Vliegtuig: 30%. Vrachtwagen: 20%. Trein: 5%."
+    ],
+    "tableData": null,
+    "speakSeconds": 120,
+    "scoring": {
+      "template": "lang",
+      "taalhandeling": "In een cursus een presentatie geven over het plan voor een hogere vliegbelasting, aan de hand van de grafiek.",
+      "elements": [
+        "Beschrijving van de grafiek: CO2-uitstoot door vervoer per vervoermiddel (auto 45%, vliegtuig 30%, vrachtwagen 20%, trein 5%)",
+        "Een mening over een hogere vliegbelasting, met twee argumenten",
+        "Een nadeel van het plan en een oplossing daarvoor"
+      ]
+    },
+    "scoringApproved": false
   }
 };
 

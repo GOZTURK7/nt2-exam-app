@@ -153,8 +153,17 @@ export const useProgressStore = create<ProgressStore>()(
         set((state) => ({ simProgress: { ...state.simProgress, [setKey]: idx }, lastSimKey: setKey })),
 
       practiceOrder: {},
+      // A different order (start again, or the task list changed) starts from the beginning:
+      // the old position would point into another order.
       setPracticeOrder: (key, taskIds) =>
-        set((state) => ({ practiceOrder: { ...state.practiceOrder, [key]: taskIds } })),
+        set((state) => {
+          const prev = state.practiceOrder[key];
+          const changed = !!prev && prev.join('|') !== taskIds.join('|');
+          return {
+            practiceOrder: { ...state.practiceOrder, [key]: taskIds },
+            ...(changed ? { simProgress: { ...state.simProgress, [key]: 0 } } : {}),
+          };
+        }),
 
       // ── Reset ────────────────────────────────────────────────────────────
       resetProgress: () =>
