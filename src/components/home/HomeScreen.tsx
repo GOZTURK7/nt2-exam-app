@@ -9,7 +9,7 @@ import { b2SprekenSets } from '../../data/b2-spreken-sets';
 import { ScoreBar } from '../study/SetEvalCard';
 import { SKILLS, SKILL_STYLE } from '../../lib/skills';
 import type { Skill, Level, ProgramDay, ExamSchedule, SetEvalResult } from '../../types';
-import canalUrl from '../../assets/home-canal.svg';
+import canalUrl from '../../assets/home-canal.webp';
 
 interface Props {
   lang: 'tr' | 'en';
