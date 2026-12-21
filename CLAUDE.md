@@ -306,7 +306,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 
 **Tasarım (2026-12-21, 0d'den önce)**
 - [x] Sakin tema + 4 sekme + Ana sayfa / Çalış / Diğer ekranları + sonuç ve simülasyon ekranlarının sadeleşmesi (dal `redesign`; yerelde açık/koyu/dar ekran görüntüleri ve uçtan uca set testi geçti)
-- [ ] Preview'da kullanıcı testi → onayla main
+- [x] Preview'da kullanıcı testi → onayla main (kullanıcı onayı, 2026-12-21: "baktım beğendim"; canlıda doğrulandı: yeni paket yayında, kodsuz `/api/score` → 401)
 
 **0d — Bölüm bazında alıştırma (0c'den sonra)**
 - [ ] "Sadece Deel 1/2/3" modu: tüm setlerden o Deel'in görevleri + park edilmiş Training setleri (`b2SprekenTrainingSets`); ayrı giriş noktası, sınav seçim ekranında değil
