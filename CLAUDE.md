@@ -270,6 +270,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Logonun mavisi seviye rozetinde (açık mavi zeminle) ve seçili alt sekmede.
   - Turuncu artık "dokun, ilerle" demek; "zayıf/hata" anlamındaki bütün turuncular ayrı uyarı rengine (`cyber-warn`) geçti. Dinleme becerisinin turuncusu aynı. Kart tekrarında "öğreniliyor" etiketi uyarı değil, sıcak vurgu.
   - Açık turuncu #FFF3E6 henüz kullanılmadı. Sekme başlığı "NT2 Prep", tarayıcı çubuğu rengi koyu temada #0E1A2E.
+- **2026-12-21 — FAZ 0'dan sonraki sıra (kullanıcı onayı: "sırayı onaylıyorum"):** 0d → (insan puanı varsa) uitspraak/tempo ayarı → B2 Schrijven → Lezen + Luisteren → yayına hazırlık → hesap/ödeme. Gerekçe: Schrijven spreken altyapısını doğrudan kullanır ve sınav hazırlığına en çok değer katar; eski FAZ 1–2 (Supabase, auth) merkezi saklamanın ertelenmesiyle (2026-12-19) sıranın sonuna gitti; eski plan diğer becerilerin içeriğini ve yayın öncesi zorunlu işleri hiç içermiyordu. Ayrıntı: Ürün Yol Haritası → "FAZ 0'dan sonraki sıra".
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
@@ -335,20 +336,17 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [ ] "Sadece Deel 1/2/3" modu: tüm setlerden o Deel'in görevleri + park edilmiş Training setleri (`b2SprekenTrainingSets`); ayrı giriş noktası, sınav seçim ekranında değil
 - [ ] Training Deel 3'ün resmi (1) ve sesleri (6) bu modla birlikte üretilir
 
-### FAZ 1 — Task Type Sistemi + Supabase Şeması
-T1-T10 task taxonomy, `ExamStructureTemplate` tipi, Supabase tabloları:
-`speaking_tasks`, `prompts`, `images`, `vocabulary`, `user_progress`
+**0e — Açık kalanlar (0d'den sonra)**
+- [ ] `uitspraak`/`tempo` eşiklerinin ayarı: tahmini puandaki en büyük yukarı sapma riski. İnsanın (ör. kullanıcının hocası) puanladığı kayıt gerekir; yoksa bekler (`docs/spreken-rubric.md` §10.4 madde 4)
 
-### FAZ 2 — Auth + İçerik Migrasyonu
-Supabase Auth (email + Google), statik TS dosyaları → Supabase tablolarına
+### FAZ 0'dan sonraki sıra (kullanıcı onayı, 2026-12-21)
+1. **B2 Schrijven:** görevler + rubrik (CvTE modelleri) + değerlendirme. Spreken'in rubrik + Claude altyapısı doğrudan kullanılır (eski "FAZ 3"ün schrijven kısmı).
+2. **B2 Lezen ve Luisteren:** çoktan seçmeli, otomatik doğru/yanlış puanlama (yapay zekâ gerekmez); sonuç geçmişi ve gelişim ekranı tekrar kullanılır. Metin ve sesler bizim yazdığımız özgün içerik (gerçek sınav metinleri CvTE telifi). B1 ondan sonra.
+3. **Yayına hazırlık (herkese açmadan önce zorunlu):** 2021–2025 görev metinleri kendi metinlerimizle yeniden yazılır (gerekirse resimler de); gerçek kurum adları çıkar; "DUO/CvTE ile bağlantılı değildir" notu; marka adı kontrolü (BOIP/EUIPO, mağaza, alan adı); ücretli kullanımda Vercel Pro + kullanıcı başına değerlendirme sınırı (bkz. 2026-12-17 maliyet notu).
+4. **Hesap, ödeme, merkezi saklama** (eski FAZ 1–2: Supabase şeması, auth, içerik taşıma): ancak gerçek kullanıcı gelince; merkezi saklama 2026-12-19 kararıyla 1–2 yıl ertelendi.
+5. **Kişiye uyarlanan alıştırma** (eski FAZ 4): zayıf nokta takibi, görev tipi modülleri.
 
-### FAZ 3 — AI Feedback Engine
-OpenAI Whisper (transkript) + GPT-4o (yapısal geri bildirim, B2 değerlendirmesi). Spreken kısmı FAZ 0c'de öne çekildi; burada schrijven'e genişletilir.
-
-### FAZ 4 — Pattern Training + Adaptive
-Task-type modülleri, mock exam mode, score history, weak point tracking
-
-**Tahmini:** ~15 oturum, ~240k token, 6-7 hafta
+Eski plandaki "FAZ 3: OpenAI Whisper + GPT-4o" geçersiz; değerlendirme Azure Speech + Claude ile (2026-12-17 kararı).
 
 ## Sınav & Yayın
 - Sınav 25 Haziran 2026'da yapıldı; "büyük değişiklik yapma" kısıtı kalktı.
