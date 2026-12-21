@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft } from 'lucide-react';
-import type { ProgramDay, Skill } from './types';
+import type { ProgramDay, SimDeel, Skill } from './types';
 import AppBar from './components/layout/AppBar';
 import BottomNav from './components/layout/BottomNav';
 import type { MainTab } from './components/layout/BottomNav';
@@ -23,6 +23,8 @@ export default function App() {
   const [selectedDay, setSelectedDay] = useState<ProgramDay | null>(null);
   const [reviewOpen,  setReviewOpen]  = useState(false);
   const [dictOpen,    setDictOpen]    = useState(false);
+  // Practice per Deel (0d), opened from Study; shown over the tabs like the review
+  const [practiceDeel, setPracticeDeel] = useState<SimDeel | null>(null);
   // True while an exam set is open in the Exams tab: the tab bar is hidden, as in an overlay.
   const [inExam,      setInExam]      = useState(false);
   const isDark = useThemeStore((s) => s.isDark);
@@ -46,7 +48,7 @@ export default function App() {
   };
   const onImmersiveChange = useCallback((v: boolean) => setInExam(v), []);
 
-  const isOverlay = !!selectedDay || reviewOpen || dictOpen;
+  const isOverlay = !!selectedDay || reviewOpen || dictOpen || !!practiceDeel;
 
   const handleDaySelect = (day: ProgramDay, skill: Skill) => {
     setActiveSkill(skill);
@@ -79,6 +81,11 @@ export default function App() {
             </div>
             <VocabDictionary />
           </div>
+        ) : practiceDeel ? (
+          <ExamSimulation
+            practice={practiceDeel}
+            onClose={() => { setPracticeDeel(null); window.scrollTo(0, 0); }}
+          />
         ) : activeTab === 'home' ? (
           <HomeScreen
             lang={lang}
@@ -96,6 +103,7 @@ export default function App() {
             onReviewOpen={() => setReviewOpen(true)}
             onDictionaryOpen={() => setDictOpen(true)}
             onGoToSettings={() => goTo('more')}
+            onPracticeOpen={(deel) => { setPracticeDeel(deel); window.scrollTo(0, 0); }}
           />
         ) : activeTab === 'exams' ? (
           <ExamSimulation

@@ -2,9 +2,10 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RotateCcw, BookMarked, ChevronDown, ChevronUp, ChevronRight, Layers, CalendarDays } from 'lucide-react';
+import { PRACTICE_DEELS, practiceKey, practicePool } from '../../data/deelPractice';
 import { useProgressStore } from '../../store/useProgressStore';
 import { useContentStore } from '../../store/useContentStore';
-import type { ProgramDay, Skill } from '../../types';
+import type { ProgramDay, SimDeel, Skill } from '../../types';
 import DayList from './DayList';
 import StudyPlan from './StudyPlan';
 import TopicFrequency from './TopicFrequency';
@@ -17,12 +18,16 @@ interface DashboardProps {
   onReviewOpen: () => void;
   onDictionaryOpen: () => void;
   onGoToSettings: () => void;
+  onPracticeOpen: (deel: SimDeel) => void;
 }
 
 const CARD = 'bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card';
 
-/** The "Study" tab: words, the day program, practice per Deel (coming with 0d) and topic frequency. */
-export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onReviewOpen, onDictionaryOpen, onGoToSettings }: DashboardProps) {
+/** "5 sn" / "2 dk" (tr), "5 s" / "2 min" (en). */
+const dur = (s: number, tr: boolean) => (s < 60 ? `${s} ${tr ? 'sn' : 's'}` : `${s / 60} ${tr ? 'dk' : 'min'}`);
+
+/** The "Study" tab: words, the day program, practice per Deel (0d) and topic frequency. */
+export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onReviewOpen, onDictionaryOpen, onGoToSettings, onPracticeOpen }: DashboardProps) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as 'tr' | 'en';
   const tr = lang === 'tr';
@@ -31,6 +36,7 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onR
 
   const currentLevel    = useProgressStore((s) => s.currentLevel);
   const completedDays   = useProgressStore((s) => s.completedDays);
+  const simProgress     = useProgressStore((s) => s.simProgress);
   const getDueCards     = useProgressStore((s) => s.getDueCards);
   const getExamSchedule = useProgressStore((s) => s.getExamSchedule);
   const getDays         = useContentStore((s) => s.getDays);
@@ -176,15 +182,55 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onR
       {/* ── Practice per Deel (0d) ── */}
       <section className="flex flex-col gap-2">
         <h3 className="text-sm font-bold text-cyber-text px-1">{tr ? 'Deel alıştırması' : 'Practice per Deel'}</h3>
-        <div className={`${CARD} flex items-center gap-3 px-4 py-3.5 opacity-60`}>
-          <span className="w-9 h-9 rounded-xl bg-cyber-purple/10 text-cyber-purple flex items-center justify-center shrink-0">
-            <Layers size={17} />
-          </span>
-          <span className="flex-1 min-w-0">
-            <span className="block text-sm font-semibold text-cyber-text">{tr ? 'Deel 1, 2 ve 3 görevleri tek tek' : 'Deel 1, 2 and 3 tasks one by one'}</span>
-            <span className="block text-[11px] text-cyber-muted">{tr ? 'Yakında' : 'Coming soon'}</span>
-          </span>
-        </div>
+        {currentLevel === 'B2' ? (
+          <>
+            <p className="text-xs text-cyber-muted px-1">
+              {tr
+                ? 'Bir Deel\'in bütün sınavlardaki görevleri, karışık sırayla, tek tek. Sınavlardaki ilerlemeni etkilemez.'
+                : 'All tasks of one Deel from every exam, shuffled, one by one. Does not change your exam progress.'}
+            </p>
+            <ul className={`${CARD} divide-y divide-cyber-border/70`}>
+              {PRACTICE_DEELS.map((deel) => {
+                const pool = practicePool(deel);
+                const first = pool[0];
+                const done = Math.min(simProgress[practiceKey(deel)] ?? 0, pool.length);
+                return (
+                  <li key={deel}>
+                    <button onClick={() => onPracticeOpen(deel)} className="w-full flex items-center gap-3 px-4 py-3.5 text-left hover:bg-cyber-dark/50 transition-colors">
+                      <span className="w-9 h-9 rounded-xl bg-cyber-purple/10 text-cyber-purple flex items-center justify-center shrink-0 text-sm font-bold tabular-nums">
+                        {deel.slice(-1)}
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-sm font-semibold text-cyber-text">{deel}</span>
+                        <span className="block text-[11px] text-cyber-muted tabular-nums">
+                          {tr
+                            ? `${pool.length} görev · ${dur(first.prepSeconds, tr)} hazırlık · ${dur(first.speakSeconds, tr)} konuşma`
+                            : `${pool.length} tasks · ${dur(first.prepSeconds, tr)} prep · ${dur(first.speakSeconds, tr)} speaking`}
+                          {done > 0 && (
+                            <span className={done >= pool.length ? 'text-cyber-green' : 'text-cyber-yellow'}>
+                              {' · '}{done}/{pool.length}
+                            </span>
+                          )}
+                        </span>
+                      </span>
+                      <ChevronRight size={16} className="text-cyber-muted shrink-0" />
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        ) : (
+          <div className={`${CARD} flex items-center gap-3 px-4 py-3.5 opacity-60`}>
+            <span className="w-9 h-9 rounded-xl bg-cyber-purple/10 text-cyber-purple flex items-center justify-center shrink-0">
+              <Layers size={17} />
+            </span>
+            <span className="flex-1 min-w-0">
+              <span className="block text-sm font-semibold text-cyber-text">{tr ? 'Deel 1, 2 ve 3 görevleri tek tek' : 'Deel 1, 2 and 3 tasks one by one'}</span>
+              <span className="block text-[11px] text-cyber-muted">{tr ? 'B1 için yakında' : 'Coming soon for B1'}</span>
+            </span>
+          </div>
+        )}
       </section>
 
       {/* ── Topic frequency ── */}

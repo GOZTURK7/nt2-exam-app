@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { b2SprekenSets } from '../../data/b2-spreken-sets';
 import { withMedia } from '../../data/simMedia';
+import { practiceSet, practiceKey, taskSource } from '../../data/deelPractice';
 import { useAudioRecorder } from '../../hooks/useAudioRecorder';
 import TaskTable from './TaskTable';
 import TranscribePanel from './TranscribePanel';
@@ -25,6 +26,8 @@ interface Props {
   embedded?: boolean;
   /** Called with true while a set is open (intro, tasks, result), so the app can hide its tab bar. */
   onImmersiveChange?: (immersive: boolean) => void;
+  /** Practice per Deel (0d): opens straight into this Deel's shuffled task list; no set evaluation. */
+  practice?: SimDeel;
 }
 
 type Phase = 'year-select' | 'intro' | 'listening' | 'preparing' | 'recording' | 'done' | 'finished' | 'result';
@@ -47,17 +50,25 @@ const KIND_ICON: Record<SimSetKind, LucideIcon> = {
   training: Target,
 };
 
-export default function ExamSimulation({ onClose, embedded = false, onImmersiveChange }: Props) {
+export default function ExamSimulation({ onClose, embedded = false, onImmersiveChange, practice }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as 'tr' | 'en';
 
   const simProgress    = useProgressStore((s) => s.simProgress);
   const setSimProgress = useProgressStore((s) => s.setSimProgress);
+  const setPracticeOrder = useProgressStore((s) => s.setPracticeOrder);
 
-  const [selectedSet, setSelectedSet] = useState<SimSet | null>(null);
-  const [tasks,       setTasks]       = useState<ExamSimTask[]>([]);
+  // A practice opens on its task list, in the order kept on the device (see deelPractice.ts).
+  const [selectedSet, setSelectedSet] = useState<SimSet | null>(() =>
+    practice ? practiceSet(practice, useProgressStore.getState().practiceOrder[practiceKey(practice)]) : null);
+  const [tasks,       setTasks]       = useState<ExamSimTask[]>(() => selectedSet?.tasks ?? []);
   const [taskIdx,    setTaskIdx]    = useState(0);
-  const [phase,      setPhase]      = useState<Phase>('year-select');
+  const [phase,      setPhase]      = useState<Phase>(practice ? 'intro' : 'year-select');
+
+  // Keep the practice order, so the learner continues where they stopped.
+  useEffect(() => {
+    if (practice && selectedSet) setPracticeOrder(selectedSet.key, selectedSet.tasks.map((t) => t.id));
+  }, [practice, selectedSet, setPracticeOrder]);
   const [timeLeft,   setTimeLeft]   = useState(0);
   const [showModel,  setShowModel]  = useState(false);
 
@@ -81,7 +92,8 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
   useEffect(() => () => onImmersiveChange?.(false), [onImmersiveChange]);
 
   // The set's evaluation; read again from the device whenever its overview is shown.
-  const ev = useSetEval(selectedSet);
+  // A practice has no set evaluation: the 500-scale estimate exists only for a full exam.
+  const ev = useSetEval(practice ? null : selectedSet);
   const refreshEval = ev.refresh;
   useEffect(() => {
     if (phase === 'intro' || phase === 'finished') refreshEval();
@@ -193,6 +205,15 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
       .catch((e) => console.error('[ExamSimulation] loading recordings failed', e));
     return () => { alive = false; };
   }, [phase, setKey]);
+
+  // Practice: a new shuffled order (start again). Returns the tasks to start from.
+  const reshuffle = (): ExamSimTask[] => {
+    if (!practice) return tasks;
+    const s = practiceSet(practice);
+    setSelectedSet(s);
+    setTasks(s.tasks);
+    return s.tasks;
+  };
 
   const handleSetSelect = (set: SimSet) => {
     setSelectedSet(set);
@@ -377,11 +398,19 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
         recordings={savedRecs}
         set={selectedSet}
         ev={ev}
+        practice={!!practice}
         onOpenResult={() => openResult('intro')}
         onOpenHistory={(r) => selectedSet && openResult('intro', { set: selectedSet, result: r })}
-        onBack={() => { setPhase('year-select'); setTasks([]); setSavedRecs({}); }}
+        onBack={() => {
+          if (practice) { onClose(); return; }
+          setPhase('year-select'); setTasks([]); setSavedRecs({});
+        }}
         onStart={(fromIdx) => { clearSave(); setTaskIdx(fromIdx); saveProgress(fromIdx); beginTask(tasks[fromIdx]); }}
-        onRestart={() => { clearSave(); saveProgress(0); setTaskIdx(0); beginTask(tasks[0]); }}
+        onRestart={() => {
+          clearSave();
+          const list = reshuffle();
+          saveProgress(0); setTaskIdx(0); beginTask(list[0]);
+        }}
       />
     );
   }
@@ -409,14 +438,20 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
           className="text-cyber-green"
         />
         <p className="tabular-nums text-xl font-bold text-cyber-green" style={{ textShadow: 'var(--glow-green)' }}>
-          {lang === 'tr' ? 'Simülasyon tamamlandı!' : 'Simulation complete!'}
+          {practice
+            ? (lang === 'tr' ? 'Alıştırma tamamlandı!' : 'Practice complete!')
+            : (lang === 'tr' ? 'Simülasyon tamamlandı!' : 'Simulation complete!')}
         </p>
         <p className="tabular-nums text-xs text-cyber-muted text-center max-w-xs">
-          {lang === 'tr'
-            ? `${total} görevin hepsini tamamladın. Kayıtların bu cihazda saklandı: sınavın görev listesinde her görevi açıp dinleyebilir, model cevapla karşılaştırabilirsin.`
-            : `All ${total} tasks completed. Your recordings are saved on this device: open any task in the exam's task list to listen and compare with the model answer.`}
+          {practice
+            ? (lang === 'tr'
+              ? `${practice} görevlerinin hepsini (${total}) yaptın. Kayıtların bu cihazda: görev listesinde her görevi açıp dinleyebilir, değerlendirebilir, model cevapla karşılaştırabilirsin.`
+              : `You did all ${total} ${practice} tasks. Your recordings are on this device: open any task in the list to listen, evaluate it and compare with the model answer.`)
+            : (lang === 'tr'
+              ? `${total} görevin hepsini tamamladın. Kayıtların bu cihazda saklandı: sınavın görev listesinde her görevi açıp dinleyebilir, model cevapla karşılaştırabilirsin.`
+              : `All ${total} tasks completed. Your recordings are saved on this device: open any task in the exam's task list to listen and compare with the model answer.`)}
         </p>
-        {selectedSet && (
+        {selectedSet && !practice && (
           <div className="w-full max-w-sm">
             <SetEvalCard
               set={selectedSet}
@@ -427,16 +462,20 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
           </div>
         )}
         <button
-          onClick={() => { setPhase('year-select'); setTasks([]); }}
+          onClick={practice ? () => setPhase('intro') : () => { setPhase('year-select'); setTasks([]); }}
           className="tabular-nums text-sm font-bold text-cyber-blue border border-cyber-blue px-6 py-3 rounded-xl hover:bg-cyber-blue/10 transition-all"
         >
-          {lang === 'tr' ? 'Başka Sınav Seç' : 'Choose Another Exam'}
+          {practice
+            ? (lang === 'tr' ? 'Görev Listesine Dön' : 'Back to the Task List')
+            : (lang === 'tr' ? 'Başka Sınav Seç' : 'Choose Another Exam')}
         </button>
         <button
           onClick={onClose}
           className="tabular-nums text-xs text-cyber-muted hover:text-cyber-text transition-all"
         >
-          {lang === 'tr' ? 'Ana Sayfaya Dön' : 'Back to Home'}
+          {practice
+            ? (lang === 'tr' ? "Çalış'a Dön" : 'Back to Study')
+            : (lang === 'tr' ? 'Ana Sayfaya Dön' : 'Back to Home')}
         </button>
       </div>
     );
@@ -471,7 +510,7 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
               {yearLabel} · {lang === 'tr' ? `Görev ${taskIdx + 1} / ${total}` : `Task ${taskIdx + 1} / ${total}`}
             </span>
             <span className={`tabular-nums text-[11px] font-bold px-2 py-0.5 rounded-md border bg-transparent ${DEEL_COLOR[task.deel]}`}>
-              {task.deel}
+              {practice ? taskSource(task.id) : task.deel}
             </span>
           </div>
           <div className="h-1 bg-cyber-border rounded-full overflow-hidden">
@@ -745,6 +784,8 @@ interface IntroProps {
   recordings: Record<string, SimRecording[]>;
   set: SimSet | null;
   ev: SetEval;
+  /** Practice per Deel: no Deel summary, no set evaluation, rows show where a task comes from. */
+  practice: boolean;
   onOpenResult: () => void;
   onOpenHistory: (r: SetEvalResult) => void;
   onBack: () => void;
@@ -839,7 +880,7 @@ function SavedRecording({ rec, count, lang }: { rec: SimRecording; count: number
 
 function IntroScreen({
   lang, yearLabel, tasks, total, savedTaskIdx,
-  deelCounts, recordings, set, ev, onOpenResult, onOpenHistory, onBack, onStart, onRestart,
+  deelCounts, recordings, set, ev, practice, onOpenResult, onOpenHistory, onBack, onStart, onRestart,
 }: IntroProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
@@ -860,12 +901,29 @@ function IntroScreen({
             B2 · Spreken · {yearLabel}
           </p>
           <h2 className="text-sm font-bold text-cyber-text">
-            {lang === 'tr' ? 'Sınav Simülasyonu' : 'Exam Simulation'}
+            {practice
+              ? (lang === 'tr' ? 'Deel alıştırması' : 'Practice per Deel')
+              : (lang === 'tr' ? 'Sınav Simülasyonu' : 'Exam Simulation')}
           </h2>
         </div>
       </div>
 
+      {/* Practice: what this list is */}
+      {practice && (
+        <div className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card px-4 py-3 flex flex-col gap-1.5">
+          <p className="text-sm text-cyber-text">
+            {lang === 'tr' ? `${total} görev, bütün sınavlardan, karışık sırayla.` : `${total} tasks from all exams, in shuffled order.`}
+          </p>
+          <p className="text-xs text-cyber-muted leading-relaxed">
+            {lang === 'tr'
+              ? 'Her görevden sonra kaydını yazıya döküp puanlayabilirsin (erişim koduyla). Tahmini yetkinlik puanı (B2 sınırı 500) yalnızca 13 görevli tam sınavda hesaplanır; burada görevin kendi puanı görünür. Alıştırma, sınavlardaki ilerlemeni etkilemez.'
+              : 'After each task you can transcribe and score your answer (with an access code). The estimated skill score (B2 line 500) exists only for a full 13-task exam; here you see the task\'s own score. Practice does not change your exam progress.'}
+          </p>
+        </div>
+      )}
+
       {/* Deel summary cards */}
+      {!practice && (
       <div className="grid grid-cols-3 gap-3">
         {(['Deel 1', 'Deel 2', 'Deel 3'] as SimDeel[]).map((d) => (
           <div
@@ -880,12 +938,13 @@ function IntroScreen({
           </div>
         ))}
       </div>
+      )}
 
       {/* Set evaluation */}
-      {set && <SetEvalCard set={set} ev={ev} lang={lang} onOpenResult={onOpenResult} />}
+      {set && !practice && <SetEvalCard set={set} ev={ev} lang={lang} onOpenResult={onOpenResult} />}
 
       {/* The set's earlier evaluations */}
-      {ev.history.length > 0 && !ev.running && (
+      {!practice && ev.history.length > 0 && !ev.running && (
         <div className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card px-4 py-3">
           <p className="text-sm font-bold text-cyber-text mb-1">
             {lang === 'tr' ? 'Değerlendirme geçmişi' : 'Evaluation history'}
@@ -912,7 +971,7 @@ function IntroScreen({
                 <span className="tabular-nums text-[11px] text-cyber-muted w-4 shrink-0">{i + 1}</span>
                 <div className="flex-1 min-w-0">
                   <p className={`tabular-nums text-[11px] ${DEEL_COLOR[t.deel].split(' ')[1]}`}>
-                    {t.deel}
+                    {practice ? taskSource(t.id) : t.deel}
                   </p>
                   <p className="text-sm font-semibold text-cyber-text truncate">{t.topic}</p>
                 </div>
@@ -1007,7 +1066,9 @@ function IntroScreen({
             onClick={onRestart}
             className="w-full py-3 rounded-xl border border-cyber-border text-cyber-muted tabular-nums text-sm font-bold hover:border-cyber-muted hover:text-cyber-text transition-all active:scale-[0.99]"
           >
-            {lang === 'tr' ? 'Baştan Başlat' : 'Restart'}
+            {practice
+              ? (lang === 'tr' ? 'Karıştır ve Baştan Başla' : 'Shuffle and Restart')
+              : (lang === 'tr' ? 'Baştan Başlat' : 'Restart')}
           </button>
         </div>
       ) : savedTaskIdx >= total ? (
@@ -1015,14 +1076,18 @@ function IntroScreen({
           onClick={onRestart}
           className="w-full py-3.5 rounded-xl bg-cyber-green/10 border border-cyber-green text-cyber-green tabular-nums text-sm font-bold hover:bg-cyber-green/20 transition-all active:scale-[0.99]"
         >
-          {lang === 'tr' ? 'Tekrar Başlat ✓ Tamamlandı' : 'Restart ✓ Completed'}
+          {practice
+            ? (lang === 'tr' ? 'Karıştır ve Tekrar Başla ✓ Tamamlandı' : 'Shuffle and Restart ✓ Completed')
+            : (lang === 'tr' ? 'Tekrar Başlat ✓ Tamamlandı' : 'Restart ✓ Completed')}
         </button>
       ) : (
         <button
           onClick={() => onStart(0)}
           className="w-full py-3.5 rounded-xl bg-cyber-accent text-cyber-onaccent tabular-nums text-sm font-bold hover:opacity-90 transition-all active:scale-[0.99]"
         >
-          {lang === 'tr' ? 'Simülasyonu Başlat' : 'Start Simulation'}
+          {practice
+            ? (lang === 'tr' ? 'Alıştırmayı Başlat' : 'Start Practice')
+            : (lang === 'tr' ? 'Simülasyonu Başlat' : 'Start Simulation')}
         </button>
       )}
     </div>

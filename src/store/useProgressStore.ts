@@ -40,6 +40,10 @@ interface ProgressStore extends UserProgress {
   lastSimKey: string | null;
   setSimProgress: (setKey: string, idx: number) => void;
 
+  // Practice per Deel (0d): the shuffled task order per practice key ('deel-1' …)
+  practiceOrder: Record<string, string[]>;
+  setPracticeOrder: (key: string, taskIds: string[]) => void;
+
   // Reset
   resetProgress: () => void;
 }
@@ -148,9 +152,13 @@ export const useProgressStore = create<ProgressStore>()(
       setSimProgress: (setKey, idx) =>
         set((state) => ({ simProgress: { ...state.simProgress, [setKey]: idx }, lastSimKey: setKey })),
 
+      practiceOrder: {},
+      setPracticeOrder: (key, taskIds) =>
+        set((state) => ({ practiceOrder: { ...state.practiceOrder, [key]: taskIds } })),
+
       // ── Reset ────────────────────────────────────────────────────────────
       resetProgress: () =>
-        set({ ...DEFAULT_STATE, currentLevel: get().currentLevel, simProgress: {}, lastSimKey: null }),
+        set({ ...DEFAULT_STATE, currentLevel: get().currentLevel, simProgress: {}, lastSimKey: null, practiceOrder: {} }),
     }),
     {
       name: 'nt2-progress',
@@ -211,6 +219,7 @@ export const useProgressStore = create<ProgressStore>()(
         examSchedules: state.examSchedules,
         simProgress: state.simProgress,
         lastSimKey: state.lastSimKey,
+        practiceOrder: state.practiceOrder,
       }),
     }
   )
