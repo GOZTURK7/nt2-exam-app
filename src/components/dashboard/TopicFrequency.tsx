@@ -54,10 +54,10 @@ export default function TopicFrequency({ lang, defaultOpen = false }: Props) {
         className="w-full flex items-center justify-between px-4 py-3 bg-cyber-card border border-cyber-border rounded-xl hover:border-cyber-muted/50 transition-all"
       >
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs font-bold text-cyber-text uppercase tracking-wider">
+          <span className="tabular-nums text-xs font-bold text-cyber-text">
             {lang === 'tr' ? 'Konu Frekans Analizi' : 'Topic Frequency Analysis'}
           </span>
-          <span className="font-mono text-[8px] text-cyber-muted/60 border border-cyber-border rounded px-1 py-0.5 uppercase tracking-wider">
+          <span className="tabular-nums text-[10px] text-cyber-muted/60 border border-cyber-border rounded px-1 py-0.5">
             B2
           </span>
         </div>
@@ -72,7 +72,7 @@ export default function TopicFrequency({ lang, defaultOpen = false }: Props) {
           {/* Source note */}
           <div className="flex items-start gap-2 px-4 py-2.5 bg-cyber-card/50 border-b border-cyber-border/40">
             <Info size={11} className="text-cyber-muted/60 shrink-0 mt-0.5" />
-            <p className="font-mono text-[8px] text-cyber-muted/60 leading-relaxed">
+            <p className="tabular-nums text-[10px] text-cyber-muted/60 leading-relaxed">
               {lang === 'tr'
                 ? '2021–2023 DUO açık sınavları ve CvTE konu tanımlarına dayalı tahmin. Resmi yüzde verisi yayınlanmamaktadır.'
                 : 'Estimate based on 2021–2023 DUO public exams and CvTE domain descriptions. No official frequency statistics are published.'}
@@ -84,7 +84,7 @@ export default function TopicFrequency({ lang, defaultOpen = false }: Props) {
             {([3, 2, 1] as FreqTier[]).map((t) => (
               <div key={t} className="flex items-center gap-1.5">
                 <Dots tier={t} />
-                <span className={`font-mono text-[8px] uppercase tracking-wider ${TIER_LABEL[t].color}`}>
+                <span className={`tabular-nums text-[10px] ${TIER_LABEL[t].color}`}>
                   {lang === 'tr' ? TIER_LABEL[t].tr : TIER_LABEL[t].en}
                 </span>
               </div>
@@ -105,7 +105,7 @@ export default function TopicFrequency({ lang, defaultOpen = false }: Props) {
                     <p className="text-sm font-semibold text-cyber-text leading-snug">
                       {topic.nl}
                     </p>
-                    <p className="font-mono text-[9px] text-cyber-muted mt-0.5">
+                    <p className="tabular-nums text-[11px] text-cyber-muted mt-0.5">
                       {lang === 'tr' ? topic.tr : topic.en}
                     </p>
                   </div>
@@ -115,7 +115,7 @@ export default function TopicFrequency({ lang, defaultOpen = false }: Props) {
                     {(['sp', 'lz', 'sw', 'ls'] as SkillCode[]).map((sk) => (
                       <span
                         key={sk}
-                        className={`font-mono text-[7px] font-bold border rounded px-1 py-0.5 uppercase ${
+                        className={`tabular-nums text-[10px] font-bold border rounded px-1 py-0.5 ${
                           topic.skills.includes(sk)
                             ? SKILL_COLOR[sk]
                             : 'text-cyber-border border-cyber-border/20 opacity-30'
@@ -130,7 +130,7 @@ export default function TopicFrequency({ lang, defaultOpen = false }: Props) {
                 {/* Expanded: example subtopics */}
                 {expanded === topic.id && (
                   <div className="px-4 pb-3 -mt-1">
-                    <p className="font-mono text-[8px] text-cyber-muted/70 italic leading-relaxed pl-5 border-l border-cyber-border">
+                    <p className="tabular-nums text-[10px] text-cyber-muted/70 italic leading-relaxed pl-5 border-l border-cyber-border">
                       {topic.examplesNl}
                     </p>
                   </div>

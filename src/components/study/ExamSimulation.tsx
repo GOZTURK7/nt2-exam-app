@@ -21,6 +21,10 @@ import type { ExamSimTask, SetEvalResult, SetEvalTask, SimDeel, SimRecording, Si
 
 interface Props {
   onClose: () => void;
+  /** Shown as the Exams tab: the set selection has no back button. */
+  embedded?: boolean;
+  /** Called with true while a set is open (intro, tasks, result), so the app can hide its tab bar. */
+  onImmersiveChange?: (immersive: boolean) => void;
 }
 
 type Phase = 'year-select' | 'intro' | 'listening' | 'preparing' | 'recording' | 'done' | 'finished' | 'result';
@@ -28,9 +32,9 @@ type ListenStep = 'instr' | 'prompt';
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
 const DEEL_COLOR: Record<SimDeel, string> = {
-  'Deel 1': 'border-cyber-blue   text-cyber-blue',
-  'Deel 2': 'border-cyber-yellow text-cyber-yellow',
-  'Deel 3': 'border-cyber-purple text-cyber-purple',
+  'Deel 1': 'border-cyber-border text-cyber-muted',
+  'Deel 2': 'border-cyber-border text-cyber-muted',
+  'Deel 3': 'border-cyber-border text-cyber-muted',
 };
 
 const CIRCUMFERENCE = 2 * Math.PI * 40;
@@ -43,7 +47,7 @@ const KIND_ICON: Record<SimSetKind, LucideIcon> = {
   training: Target,
 };
 
-export default function ExamSimulation({ onClose }: Props) {
+export default function ExamSimulation({ onClose, embedded = false, onImmersiveChange }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as 'tr' | 'en';
 
@@ -72,6 +76,9 @@ export default function ExamSimulation({ onClose }: Props) {
     setResultFrom(from);
     setPhase('result');
   };
+
+  useEffect(() => { onImmersiveChange?.(phase !== 'year-select'); }, [phase, onImmersiveChange]);
+  useEffect(() => () => onImmersiveChange?.(false), [onImmersiveChange]);
 
   // The set's evaluation; read again from the device whenever its overview is shown.
   const ev = useSetEval(selectedSet);
@@ -286,15 +293,24 @@ export default function ExamSimulation({ onClose }: Props) {
   if (phase === 'year-select') {
     return (
       <div className="max-w-lg mx-auto px-4 py-6 flex flex-col gap-5">
-        <div className="flex items-center gap-3">
-          <button onClick={onClose} className="p-1.5 rounded-lg border border-cyber-border text-cyber-muted hover:text-cyber-text transition-all">
-            <ArrowLeft size={16} />
-          </button>
-          <div>
-            <p className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest">B2 · Spreken</p>
-            <h2 className="text-sm font-bold text-cyber-text">{t('simulation.chooseExam')}</h2>
+        {embedded ? (
+          <div className="px-1">
+            <h2 className="text-2xl font-bold text-cyber-text">{lang === 'tr' ? 'Sınavlar' : 'Exams'}</h2>
+            <p className="text-xs text-cyber-muted mt-0.5">
+              {lang === 'tr' ? 'B2 Spreken · tam sınav: 13 görev, puanlı' : 'B2 Spreken · full exam: 13 tasks, scored'}
+            </p>
           </div>
-        </div>
+        ) : (
+          <div className="flex items-center gap-3">
+            <button onClick={onClose} className="p-1.5 rounded-lg border border-cyber-border text-cyber-muted hover:text-cyber-text transition-all">
+              <ArrowLeft size={16} />
+            </button>
+            <div>
+              <p className="tabular-nums text-[11px] text-cyber-muted">B2 · Spreken</p>
+              <h2 className="text-sm font-bold text-cyber-text">{t('simulation.chooseExam')}</h2>
+            </div>
+          </div>
+        )}
 
         <ProgressCard lang={lang} sets={SETS} onOpen={(set, r) => openResult('year-select', { set, result: r })} />
 
@@ -304,7 +320,7 @@ export default function ExamSimulation({ onClose }: Props) {
           const KindIcon = KIND_ICON[kind];
           return (
             <section key={kind} className="flex flex-col gap-2.5">
-              <h3 className="font-mono text-[10px] text-cyber-muted uppercase tracking-widest px-1">
+              <h3 className="text-sm font-bold text-cyber-text px-1">
                 {t(`simulation.groups.${kind}`)}
               </h3>
               <div className="grid grid-cols-2 gap-3">
@@ -314,20 +330,18 @@ export default function ExamSimulation({ onClose }: Props) {
                     <button
                       key={set.key}
                       onClick={() => handleSetSelect(set)}
-                      className="
-                        bg-cyber-card border border-cyber-border rounded-xl p-4
-                        text-left hover:border-cyber-yellow/60 transition-all active:scale-[0.98]
-                        flex flex-col gap-1.5
-                      "
+                      className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card p-4
+                        text-left hover:border-cyber-purple/50 transition-all active:scale-[0.98]
+                        flex flex-col gap-1.5"
                     >
                       <div className="flex items-center gap-2">
                         <KindIcon size={12} className="text-cyber-muted shrink-0" />
-                        <span className="font-mono text-[9px] text-cyber-muted uppercase tracking-wider">
+                        <span className="tabular-nums text-[11px] text-cyber-muted">
                           {t(`simulation.kind.${kind}`)}
                         </span>
                       </div>
-                      <p className="font-mono text-lg font-black text-cyber-text leading-tight">{set.title}</p>
-                      <p className="font-mono text-[9px] text-cyber-muted">
+                      <p className="text-base font-bold text-cyber-text leading-tight">{set.title}</p>
+                      <p className="tabular-nums text-[11px] text-cyber-muted">
                         {t('simulation.tasks', { count: set.tasks.length })}
                         {done > 0 && (
                           <span className={done >= set.tasks.length ? 'text-cyber-green' : 'text-cyber-yellow'}>
@@ -393,12 +407,11 @@ export default function ExamSimulation({ onClose }: Props) {
         <CheckCircle2
           size={52}
           className="text-cyber-green"
-          style={{ filter: 'drop-shadow(0 0 14px rgb(var(--c-green)))' }}
         />
-        <p className="font-mono text-xl font-black text-cyber-green" style={{ textShadow: 'var(--glow-green)' }}>
+        <p className="tabular-nums text-xl font-bold text-cyber-green" style={{ textShadow: 'var(--glow-green)' }}>
           {lang === 'tr' ? 'Simülasyon tamamlandı!' : 'Simulation complete!'}
         </p>
-        <p className="font-mono text-xs text-cyber-muted text-center max-w-xs">
+        <p className="tabular-nums text-xs text-cyber-muted text-center max-w-xs">
           {lang === 'tr'
             ? `${total} görevin hepsini tamamladın. Kayıtların bu cihazda saklandı: sınavın görev listesinde her görevi açıp dinleyebilir, model cevapla karşılaştırabilirsin.`
             : `All ${total} tasks completed. Your recordings are saved on this device: open any task in the exam's task list to listen and compare with the model answer.`}
@@ -415,13 +428,13 @@ export default function ExamSimulation({ onClose }: Props) {
         )}
         <button
           onClick={() => { setPhase('year-select'); setTasks([]); }}
-          className="font-mono text-sm font-bold text-cyber-blue border border-cyber-blue px-6 py-3 rounded-xl hover:bg-cyber-blue/10 transition-all"
+          className="tabular-nums text-sm font-bold text-cyber-blue border border-cyber-blue px-6 py-3 rounded-xl hover:bg-cyber-blue/10 transition-all"
         >
           {lang === 'tr' ? 'Başka Sınav Seç' : 'Choose Another Exam'}
         </button>
         <button
           onClick={onClose}
-          className="font-mono text-xs text-cyber-muted hover:text-cyber-text transition-all"
+          className="tabular-nums text-xs text-cyber-muted hover:text-cyber-text transition-all"
         >
           {lang === 'tr' ? 'Ana Sayfaya Dön' : 'Back to Home'}
         </button>
@@ -437,7 +450,7 @@ export default function ExamSimulation({ onClose }: Props) {
   const dashOffset = CIRCUMFERENCE * (1 - progress);
   const isPrepping  = phase === 'preparing';
   const isRecording = phase === 'recording';
-  const ringColor   = isRecording ? '#e8ff47' : isPrepping ? '#4a9eff' : '#2a3a4a';
+  const ringColor   = isRecording ? 'rgb(var(--c-purple))' : isPrepping ? 'rgb(var(--c-blue))' : 'rgb(var(--c-border))';
 
   const yearLabel = setTitle;
 
@@ -454,10 +467,10 @@ export default function ExamSimulation({ onClose }: Props) {
         </button>
         <div className="flex-1">
           <div className="flex items-center justify-between mb-1">
-            <span className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest">
+            <span className="tabular-nums text-[11px] text-cyber-muted">
               {yearLabel} · {lang === 'tr' ? `Görev ${taskIdx + 1} / ${total}` : `Task ${taskIdx + 1} / ${total}`}
             </span>
-            <span className={`font-mono text-[9px] font-bold px-2 py-0.5 rounded-md border bg-transparent ${DEEL_COLOR[task.deel]}`}>
+            <span className={`tabular-nums text-[11px] font-bold px-2 py-0.5 rounded-md border bg-transparent ${DEEL_COLOR[task.deel]}`}>
               {task.deel}
             </span>
           </div>
@@ -472,7 +485,7 @@ export default function ExamSimulation({ onClose }: Props) {
 
       {/* Topic */}
       <div>
-        <p className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest mb-0.5">
+        <p className="tabular-nums text-[11px] text-cyber-muted mb-0.5">
           {lang === 'tr' ? 'Konu' : 'Topic'}
         </p>
         <h3 className="text-base font-bold text-cyber-text">{task.topic}</h3>
@@ -490,11 +503,11 @@ export default function ExamSimulation({ onClose }: Props) {
                 key={i}
                 className="shrink-0 snap-start h-36 w-52 rounded-xl border border-dashed border-cyber-border/60 bg-cyber-card flex flex-col justify-between p-3"
               >
-                <span className="font-mono text-[8px] text-cyber-muted uppercase tracking-wider">
+                <span className="tabular-nums text-[10px] text-cyber-muted">
                   Plaatje {i + 1}
                 </span>
                 <p className="text-xs text-cyber-text/80 leading-snug">{label}</p>
-                <span className="font-mono text-[7px] text-cyber-muted/40 italic">
+                <span className="tabular-nums text-[10px] text-cyber-muted/40 italic">
                   {lang === 'tr' ? 'resim hazırlanıyor' : 'image pending'}
                 </span>
               </div>
@@ -513,7 +526,7 @@ export default function ExamSimulation({ onClose }: Props) {
                   }`}
                   loading="lazy"
                 />
-                <span className="absolute bottom-1 left-1 font-mono text-[8px] bg-cyber-dark/80 text-cyber-muted px-1.5 py-0.5 rounded">
+                <span className="absolute bottom-1 left-1 tabular-nums text-[10px] bg-cyber-dark/80 text-cyber-muted px-1.5 py-0.5 rounded">
                   P{i + 1}
                 </span>
                 <span className="absolute top-1.5 right-1.5 p-1 rounded-md bg-cyber-dark/70 text-cyber-text/80">
@@ -530,7 +543,7 @@ export default function ExamSimulation({ onClose }: Props) {
 
       {/* Instruction */}
       <div className="bg-cyber-card border border-cyber-border rounded-xl p-4">
-        <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest mb-2">
+        <p className="tabular-nums text-[10px] text-cyber-muted mb-2">
           {lang === 'tr' ? 'Görev' : 'Task'}
         </p>
         <p className="text-sm text-cyber-text leading-relaxed">{task.instructionNl}</p>
@@ -540,14 +553,14 @@ export default function ExamSimulation({ onClose }: Props) {
       {phase === 'listening' && (
         <div className="flex items-center gap-3 bg-cyber-card border border-cyber-blue/50 rounded-xl p-4">
           <Volume2 size={20} className="text-cyber-blue animate-pulse shrink-0" />
-          <p className="flex-1 font-mono text-xs text-cyber-blue">
+          <p className="flex-1 tabular-nums text-xs text-cyber-blue">
             {listenStep === 'instr'
               ? (lang === 'tr' ? 'Görev okunuyor…' : 'Reading the task…')
               : (lang === 'tr' ? 'Karşı taraf konuşuyor…' : 'The other person is speaking…')}
           </p>
           <button
             onClick={skipListening}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-cyber-border text-cyber-muted hover:text-cyber-text font-mono text-[10px] uppercase tracking-wider transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-cyber-border text-cyber-muted hover:text-cyber-text tabular-nums text-[10px] transition-all"
           >
             <SkipForward size={12} />
             {lang === 'tr' ? 'Atla' : 'Skip'}
@@ -560,7 +573,7 @@ export default function ExamSimulation({ onClose }: Props) {
         <div className="flex flex-col items-center gap-3">
           <div className="relative flex items-center justify-center">
             <svg width="108" height="108" viewBox="0 0 108 108" className="-rotate-90" aria-hidden>
-              <circle cx="54" cy="54" r="40" fill="none" strokeWidth="6" stroke="rgba(42,58,74,1)" />
+              <circle cx="54" cy="54" r="40" fill="none" strokeWidth="6" style={{ stroke: 'rgb(var(--c-border))' }} />
               <circle
                 cx="54" cy="54" r="40" fill="none" strokeWidth="6" strokeLinecap="round"
                 strokeDasharray={CIRCUMFERENCE}
@@ -570,12 +583,12 @@ export default function ExamSimulation({ onClose }: Props) {
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span
-                className={`font-mono text-3xl font-black ${isRecording ? 'text-cyber-yellow' : 'text-cyber-blue'}`}
+                className={`tabular-nums text-3xl font-bold ${isRecording ? 'text-cyber-purple' : 'text-cyber-blue'}`}
                 style={{ textShadow: isRecording ? 'var(--glow-yellow)' : 'var(--glow-blue)' }}
               >
                 {timeLeft}
               </span>
-              <span className={`font-mono text-[8px] uppercase tracking-widest mt-0.5 ${isRecording ? 'text-cyber-yellow/70' : 'text-cyber-blue/70'}`}>
+              <span className={`text-[11px] mt-0.5 ${isRecording ? 'text-cyber-purple' : 'text-cyber-blue'}`}>
                 {isPrepping
                   ? (lang === 'tr' ? 'hazırlık' : 'prepare')
                   : (lang === 'tr' ? 'konuş' : 'speak')}
@@ -590,7 +603,7 @@ export default function ExamSimulation({ onClose }: Props) {
                 const ok = await start();
                 if (ok) { setTimeLeft(task.speakSeconds); setPhase('recording'); }
               }}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl border border-cyber-yellow text-cyber-yellow bg-cyber-yellow/10 font-mono text-xs font-bold uppercase tracking-wider hover:bg-cyber-yellow/20 transition-all"
+              className="flex items-center gap-2 px-6 py-3 rounded-2xl bg-cyber-accent text-cyber-onaccent text-sm font-bold hover:opacity-90 transition-all"
             >
               <Mic size={14} />
               {lang === 'tr' ? 'Hemen Başla' : 'Start Now'}
@@ -600,7 +613,7 @@ export default function ExamSimulation({ onClose }: Props) {
           {isRecording && (
             <button
               onClick={stopEarly}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-xl border border-cyber-orange text-cyber-orange bg-cyber-orange/10 font-mono text-xs font-bold uppercase tracking-wider hover:bg-cyber-orange/20 transition-all"
+              className="flex items-center gap-2 px-6 py-3 rounded-2xl border border-cyber-orange/50 text-cyber-orange bg-cyber-orange/10 text-sm font-bold hover:bg-cyber-orange/20 transition-all"
             >
               <Square size={14} fill="currentColor" />
               {lang === 'tr' ? 'Durdur' : 'Stop'}
@@ -625,7 +638,7 @@ export default function ExamSimulation({ onClose }: Props) {
       {phase !== 'done' && phase !== 'listening' && !isPrepping && !isRecording && (
         <button
           onClick={startTask}
-          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-yellow text-cyber-yellow bg-cyber-yellow/10 font-mono text-sm font-bold uppercase tracking-wider hover:bg-cyber-yellow/20 transition-all"
+          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-yellow text-cyber-yellow bg-cyber-yellow/10 tabular-nums text-sm font-bold hover:bg-cyber-yellow/20 transition-all"
         >
           <Mic size={16} />
           {lang === 'tr' ? 'Görevi Başlat' : 'Start Task'}
@@ -637,13 +650,13 @@ export default function ExamSimulation({ onClose }: Props) {
         <div className="flex flex-col gap-3">
           {audioUrl && (
             <div className="bg-cyber-card border border-cyber-green/30 rounded-xl p-4">
-              <p className="font-mono text-[8px] text-cyber-green uppercase tracking-widest mb-2">
+              <p className="tabular-nums text-[10px] text-cyber-green mb-2">
                 {lang === 'tr' ? 'Kaydın' : 'Your recording'}
               </p>
               <audio src={audioUrl} controls className="w-full" style={{ colorScheme: 'inherit' }} />
               {saveState !== 'idle' && (
                 <p
-                  className={`flex items-center gap-1.5 mt-2 font-mono text-[9px] uppercase tracking-wider ${
+                  className={`flex items-center gap-1.5 mt-2 tabular-nums text-[11px] ${
                     saveState === 'error' ? 'text-cyber-orange' : saveState === 'saved' ? 'text-cyber-green' : 'text-cyber-muted'
                   }`}
                 >
@@ -664,7 +677,7 @@ export default function ExamSimulation({ onClose }: Props) {
             <div className="flex items-start gap-2 bg-cyber-card border border-cyber-border rounded-xl p-4">
               <MessageSquare size={14} className="text-cyber-muted shrink-0 mt-0.5" />
               <div>
-                <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest mb-1">
+                <p className="tabular-nums text-[10px] text-cyber-muted mb-1">
                   {lang === 'tr' ? 'Karşı tarafın söylediği' : 'What the other person said'}
                 </p>
                 <p className="text-sm text-cyber-text/90 leading-relaxed">{task.promptNl}</p>
@@ -674,7 +687,7 @@ export default function ExamSimulation({ onClose }: Props) {
 
           <button
             onClick={() => setShowModel((v) => !v)}
-            className="flex items-center justify-between w-full px-4 py-3 rounded-xl border border-cyber-purple text-cyber-purple bg-cyber-purple/5 font-mono text-xs font-bold uppercase tracking-wider hover:bg-cyber-purple/10 transition-all"
+            className="flex items-center justify-between w-full px-4 py-3 rounded-xl border border-cyber-purple text-cyber-purple bg-cyber-purple/5 tabular-nums text-xs font-bold hover:bg-cyber-purple/10 transition-all"
           >
             <span>{lang === 'tr' ? 'Model Cevabı' : 'Model Answer'}</span>
             {showModel ? <EyeOff size={14} /> : <Eye size={14} />}
@@ -689,7 +702,7 @@ export default function ExamSimulation({ onClose }: Props) {
 
           <button
             onClick={nextTask}
-            className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-cyber-yellow text-cyber-dark font-mono text-sm font-black uppercase tracking-wider hover:opacity-90 transition-all active:scale-[0.99]"
+            className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-cyber-accent text-cyber-onaccent tabular-nums text-sm font-bold hover:opacity-90 transition-all active:scale-[0.99]"
           >
             {taskIdx + 1 >= total
               ? (lang === 'tr' ? 'Tamamla' : 'Finish')
@@ -753,11 +766,11 @@ function TaskImages({ task, lang }: { task: ExamSimTask; lang: 'tr' | 'en' }) {
             key={i}
             className="shrink-0 snap-start h-28 w-44 rounded-xl border border-dashed border-cyber-border/60 bg-cyber-dark flex flex-col justify-between p-2.5"
           >
-            <span className="font-mono text-[7px] text-cyber-muted uppercase tracking-wider">
+            <span className="tabular-nums text-[10px] text-cyber-muted">
               Plaatje {i + 1}
             </span>
             <p className="text-[10px] text-cyber-text/80 leading-snug">{label}</p>
-            <span className="font-mono text-[7px] text-cyber-muted/40 italic">
+            <span className="tabular-nums text-[10px] text-cyber-muted/40 italic">
               {lang === 'tr' ? 'resim bekleniyor' : 'image pending'}
             </span>
           </div>
@@ -769,7 +782,7 @@ function TaskImages({ task, lang }: { task: ExamSimTask; lang: 'tr' | 'en' }) {
               className="h-28 w-auto rounded-xl border border-cyber-border object-cover"
               loading="lazy"
             />
-            <span className="absolute bottom-1 left-1 font-mono text-[7px] bg-cyber-dark/80 text-cyber-muted px-1 py-0.5 rounded">
+            <span className="absolute bottom-1 left-1 tabular-nums text-[10px] bg-cyber-dark/80 text-cyber-muted px-1 py-0.5 rounded">
               P{i + 1}
             </span>
           </div>
@@ -792,7 +805,7 @@ function TaskScoreBadge({ task, running, lang }: { task: SetEvalTask; running: b
   const ratio = task.max > 0 ? (task.total ?? 0) / task.max : 0;
   const color = ratio >= 0.67 ? 'text-cyber-green border-cyber-green/40' : ratio >= 0.4 ? 'text-cyber-yellow border-cyber-yellow/40' : 'text-cyber-orange border-cyber-orange/40';
   return (
-    <span className={`font-mono text-[9px] font-bold border px-1.5 py-0.5 rounded ${color} ${task.outdated ? 'opacity-60' : ''}`}>
+    <span className={`tabular-nums text-[11px] font-bold border px-1.5 py-0.5 rounded ${color} ${task.outdated ? 'opacity-60' : ''}`}>
       {task.total}/{task.max}
     </span>
   );
@@ -811,7 +824,7 @@ function SavedRecording({ rec, count, lang }: { rec: SimRecording; count: number
   const secs = Math.round(rec.durationMs / 1000);
   return (
     <div className="bg-cyber-dark border border-cyber-green/30 rounded-xl p-3">
-      <p className="font-mono text-[8px] text-cyber-green uppercase tracking-widest mb-1.5">
+      <p className="tabular-nums text-[10px] text-cyber-green mb-1.5">
         {lang === 'tr' ? `Son kaydın · ${when} · ${secs} sn` : `Your last answer · ${when} · ${secs}s`}
         {count > 1 && (
           <span className="text-cyber-muted">
@@ -843,7 +856,7 @@ function IntroScreen({
           <ArrowLeft size={16} />
         </button>
         <div>
-          <p className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest">
+          <p className="tabular-nums text-[11px] text-cyber-muted">
             B2 · Spreken · {yearLabel}
           </p>
           <h2 className="text-sm font-bold text-cyber-text">
@@ -857,11 +870,11 @@ function IntroScreen({
         {(['Deel 1', 'Deel 2', 'Deel 3'] as SimDeel[]).map((d) => (
           <div
             key={d}
-            className={`bg-cyber-card border rounded-xl p-3 text-center ${DEEL_COLOR[d].split(' ')[0]} ${DEEL_COLOR[d].split(' ')[1]}`}
+            className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card p-3 text-center"
           >
-            <p className={`font-mono text-xs font-bold ${DEEL_COLOR[d].split(' ')[1]}`}>{d}</p>
-            <p className="font-mono text-2xl font-black text-cyber-text mt-1">{deelCounts[d] ?? 0}</p>
-            <p className="font-mono text-[8px] text-cyber-muted mt-0.5 uppercase tracking-wider">
+            <p className={`tabular-nums text-xs font-bold ${DEEL_COLOR[d].split(' ')[1]}`}>{d}</p>
+            <p className="tabular-nums text-2xl font-bold text-cyber-text mt-1">{deelCounts[d] ?? 0}</p>
+            <p className="tabular-nums text-[10px] text-cyber-muted mt-0.5">
               {lang === 'tr' ? 'görev' : 'tasks'}
             </p>
           </div>
@@ -873,8 +886,8 @@ function IntroScreen({
 
       {/* The set's earlier evaluations */}
       {ev.history.length > 0 && !ev.running && (
-        <div className="bg-cyber-card border border-cyber-border rounded-xl px-4 py-3">
-          <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest mb-1">
+        <div className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card px-4 py-3">
+          <p className="text-sm font-bold text-cyber-text mb-1">
             {lang === 'tr' ? 'Değerlendirme geçmişi' : 'Evaluation history'}
           </p>
           <HistoryList results={ev.history} lang={lang} onOpen={onOpenHistory} />
@@ -882,7 +895,7 @@ function IntroScreen({
       )}
 
       {/* Task list — expandable */}
-      <div className="flex flex-col gap-2">
+      <ul className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card divide-y divide-cyber-border/70 overflow-hidden">
         {tasks.map((t, i) => {
           const isOpen = expandedId === t.id;
           const hasMedia = t.imageUrls.length > 0 || t.imageLabels.length > 0;
@@ -890,20 +903,15 @@ function IntroScreen({
           const recs = recordings[t.id] ?? [];
           const evTask = ev.result?.tasks.find((x) => x.taskId === t.id);
           return (
-            <div
-              key={t.id}
-              className={`bg-cyber-card border rounded-xl overflow-hidden transition-all ${
-                isOpen ? 'border-cyber-yellow/50' : 'border-cyber-border'
-              }`}
-            >
+            <li key={t.id} className={isOpen ? 'bg-cyber-purple/[0.03]' : ''}>
               {/* Card header — always visible, tap to toggle */}
               <button
                 onClick={() => toggle(t.id)}
                 className="w-full flex items-center gap-3 px-4 py-3 text-left"
               >
-                <span className="font-mono text-[9px] text-cyber-muted w-4 shrink-0">{i + 1}</span>
+                <span className="tabular-nums text-[11px] text-cyber-muted w-4 shrink-0">{i + 1}</span>
                 <div className="flex-1 min-w-0">
-                  <p className={`font-mono text-[9px] uppercase ${DEEL_COLOR[t.deel].split(' ')[1]}`}>
+                  <p className={`tabular-nums text-[11px] ${DEEL_COLOR[t.deel].split(' ')[1]}`}>
                     {t.deel}
                   </p>
                   <p className="text-sm font-semibold text-cyber-text truncate">{t.topic}</p>
@@ -914,17 +922,17 @@ function IntroScreen({
                     <Mic size={11} className="text-cyber-green" aria-label={lang === 'tr' ? 'kayıt var' : 'recorded'} />
                   )}
                   {hasMedia && (
-                    <ImageIcon size={11} className="text-cyber-blue/70" />
+                    <ImageIcon size={12} className="text-cyber-muted" />
                   )}
                   {hasTable && (
-                    <span className="font-mono text-[8px] text-cyber-purple/70 border border-cyber-purple/30 px-1 rounded">
+                    <span className="text-[10px] text-cyber-muted border border-cyber-border px-1 rounded">
                       tbl
                     </span>
                   )}
                   {t.prepSeconds > 0 && (
-                    <span className="font-mono text-[9px] text-cyber-blue">{t.prepSeconds}s</span>
+                    <span className="tabular-nums text-[11px] text-cyber-muted">{t.prepSeconds}s</span>
                   )}
-                  <span className="font-mono text-[9px] text-cyber-yellow">{t.speakSeconds}s</span>
+                  <span className="tabular-nums text-[11px] text-cyber-muted">{t.speakSeconds}s</span>
                   {isOpen
                     ? <ChevronUp size={13} className="text-cyber-muted ml-1" />
                     : <ChevronDown size={13} className="text-cyber-muted ml-1" />}
@@ -936,7 +944,7 @@ function IntroScreen({
                 <div className="border-t border-cyber-border/40 px-4 pb-4 flex flex-col gap-3">
                   {/* Instruction */}
                   <div className="pt-3">
-                    <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest mb-1.5">
+                    <p className="tabular-nums text-[10px] text-cyber-muted mb-1.5">
                       {lang === 'tr' ? 'Görev (Hollandaca)' : 'Task (Dutch)'}
                     </p>
                     <p className="text-sm text-cyber-text leading-relaxed">{t.instructionNl}</p>
@@ -951,11 +959,11 @@ function IntroScreen({
                   {/* Timing row */}
                   <div className="flex items-center gap-3 pt-1">
                     {t.prepSeconds > 0 && (
-                      <span className="font-mono text-[9px] text-cyber-blue border border-cyber-blue/30 bg-cyber-blue/5 px-2 py-1 rounded-lg">
+                      <span className="tabular-nums text-[11px] text-cyber-blue border border-cyber-blue/30 bg-cyber-blue/5 px-2 py-1 rounded-lg">
                         {t.prepSeconds}s {lang === 'tr' ? 'hazırlık' : 'prep'}
                       </span>
                     )}
-                    <span className="font-mono text-[9px] text-cyber-yellow border border-cyber-yellow/30 bg-cyber-yellow/5 px-2 py-1 rounded-lg">
+                    <span className="tabular-nums text-[11px] text-cyber-yellow border border-cyber-yellow/30 bg-cyber-yellow/5 px-2 py-1 rounded-lg">
                       {t.speakSeconds}s {lang === 'tr' ? 'konuşma' : 'speak'}
                     </span>
                   </div>
@@ -967,12 +975,10 @@ function IntroScreen({
                   {/* Direct start button */}
                   <button
                     onClick={() => onStart(i)}
-                    className="
-                      w-full flex items-center justify-center gap-2 py-2.5 rounded-xl
-                      border border-cyber-yellow bg-cyber-yellow/10 text-cyber-yellow
-                      font-mono text-xs font-bold uppercase tracking-wider
-                      hover:bg-cyber-yellow/20 transition-all active:scale-[0.99]
-                    "
+                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl
+                      border border-cyber-purple/40 bg-cyber-purple/5 text-cyber-purple
+                      text-xs font-bold
+                      hover:bg-cyber-purple/10 transition-all active:scale-[0.99]"
                   >
                     <Play size={13} />
                     {lang === 'tr'
@@ -981,17 +987,17 @@ function IntroScreen({
                   </button>
                 </div>
               )}
-            </div>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
       {/* Start / continue buttons */}
       {savedTaskIdx > 0 && savedTaskIdx < total ? (
         <div className="flex flex-col gap-3">
           <button
             onClick={() => onStart(savedTaskIdx)}
-            className="w-full py-3.5 rounded-xl bg-cyber-yellow text-cyber-dark font-mono text-sm font-black uppercase tracking-wider hover:opacity-90 transition-all active:scale-[0.99]"
+            className="w-full py-3.5 rounded-xl bg-cyber-accent text-cyber-onaccent tabular-nums text-sm font-bold hover:opacity-90 transition-all active:scale-[0.99]"
           >
             {lang === 'tr'
               ? `Kaldığın Yerden Devam Et — Görev ${savedTaskIdx + 1}/${total}`
@@ -999,7 +1005,7 @@ function IntroScreen({
           </button>
           <button
             onClick={onRestart}
-            className="w-full py-3 rounded-xl border border-cyber-border text-cyber-muted font-mono text-sm font-bold uppercase tracking-wider hover:border-cyber-muted hover:text-cyber-text transition-all active:scale-[0.99]"
+            className="w-full py-3 rounded-xl border border-cyber-border text-cyber-muted tabular-nums text-sm font-bold hover:border-cyber-muted hover:text-cyber-text transition-all active:scale-[0.99]"
           >
             {lang === 'tr' ? 'Baştan Başlat' : 'Restart'}
           </button>
@@ -1007,14 +1013,14 @@ function IntroScreen({
       ) : savedTaskIdx >= total ? (
         <button
           onClick={onRestart}
-          className="w-full py-3.5 rounded-xl bg-cyber-green/10 border border-cyber-green text-cyber-green font-mono text-sm font-black uppercase tracking-wider hover:bg-cyber-green/20 transition-all active:scale-[0.99]"
+          className="w-full py-3.5 rounded-xl bg-cyber-green/10 border border-cyber-green text-cyber-green tabular-nums text-sm font-bold hover:bg-cyber-green/20 transition-all active:scale-[0.99]"
         >
           {lang === 'tr' ? 'Tekrar Başlat ✓ Tamamlandı' : 'Restart ✓ Completed'}
         </button>
       ) : (
         <button
           onClick={() => onStart(0)}
-          className="w-full py-3.5 rounded-xl bg-cyber-yellow text-cyber-dark font-mono text-sm font-black uppercase tracking-wider hover:opacity-90 transition-all active:scale-[0.99]"
+          className="w-full py-3.5 rounded-xl bg-cyber-accent text-cyber-onaccent tabular-nums text-sm font-bold hover:opacity-90 transition-all active:scale-[0.99]"
         >
           {lang === 'tr' ? 'Simülasyonu Başlat' : 'Start Simulation'}
         </button>

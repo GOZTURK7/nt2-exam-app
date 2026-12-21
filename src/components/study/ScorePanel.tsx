@@ -52,11 +52,11 @@ const ERROR_TEXT: Partial<Record<EvalError['code'], Record<Lang, string>>> = {
 function CriterionRow({ c, lang }: { c: ScoreCriterion; lang: Lang }) {
   return (
     <div className="flex gap-2.5">
-      <div className="shrink-0 w-11 text-center font-mono text-xs font-bold text-cyber-text bg-cyber-dark border border-cyber-border rounded-md py-1">
+      <div className="shrink-0 w-11 text-center tabular-nums text-xs font-bold text-cyber-text bg-cyber-dark border border-cyber-border rounded-md py-1">
         {c.score === null ? '–' : c.score}<span className="text-cyber-muted font-normal">/{c.max}</span>
       </div>
       <div className="min-w-0">
-        <p className="font-mono text-[9px] text-cyber-muted uppercase tracking-wider">
+        <p className="tabular-nums text-[11px] text-cyber-muted">
           {CRITERION_LABEL[c.key]}
           {c.provisional && (
             <span className="ml-1.5 text-cyber-orange normal-case tracking-normal">
@@ -83,10 +83,10 @@ export function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; f
         </p>
       )}
       <div className="flex items-end justify-between">
-        <p className="font-mono text-2xl font-black text-cyber-text">
+        <p className="tabular-nums text-2xl font-bold text-cyber-text">
           {r.total}<span className="text-sm text-cyber-muted font-bold"> / {r.max}</span>
         </p>
-        <p className="font-mono text-[9px] text-cyber-muted text-right">
+        <p className="tabular-nums text-[11px] text-cyber-muted text-right">
           {tr ? 'tahmini · ' : 'estimate · '}
           {MODEL_LABEL[r.model]}
           {r.usage && ` · ≈ $${r.usage.costUsd.toFixed(3)}`}
@@ -105,7 +105,7 @@ export function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; f
 
       {r.elements.length > 0 && (
         <div>
-          <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest mb-1">
+          <p className="tabular-nums text-[10px] text-cyber-muted mb-1">
             {tr ? 'İstenenler' : 'What the task asks'}
           </p>
           <ul className="flex flex-col gap-1">
@@ -126,7 +126,7 @@ export function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; f
 
       {r.errors.length > 0 && (
         <div>
-          <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest mb-1">
+          <p className="tabular-nums text-[10px] text-cyber-muted mb-1">
             {tr ? 'Hatalar' : 'Errors'}
           </p>
           <ul className="flex flex-col gap-1">
@@ -135,7 +135,7 @@ export function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; f
                 <span className="text-cyber-orange line-through decoration-cyber-orange/50">{e.fragment}</span>
                 <span className="text-cyber-muted"> → </span>
                 <span className="text-cyber-green">{e.correction}</span>
-                <span className="font-mono text-[8px] text-cyber-muted ml-1.5">
+                <span className="tabular-nums text-[10px] text-cyber-muted ml-1.5">
                   {e.category === 'woordkeus' ? 'woordkeus' : tr ? `kat. ${e.category}` : `cat. ${e.category}`}
                 </span>
               </li>
@@ -147,13 +147,13 @@ export function ResultView({ r, lang, flagged }: { r: ScoreResult; lang: Lang; f
       {r.feedback && <p className="text-sm text-cyber-text/90 leading-relaxed">{r.feedback}</p>}
 
       {r.unsureWords && r.unsureWords.length > 0 && (
-        <p className="font-mono text-[8px] text-cyber-muted leading-relaxed">
+        <p className="tabular-nums text-[10px] text-cyber-muted leading-relaxed">
           {tr ? 'Azure’un emin olmadığı kelimeler: ' : 'Words Azure was least sure of: '}
           <span className="text-cyber-text/70">{r.unsureWords.join(', ')}</span>
         </p>
       )}
 
-      <p className="font-mono text-[8px] text-cyber-muted leading-relaxed">
+      <p className="tabular-nums text-[10px] text-cyber-muted leading-relaxed">
         {tr
           ? 'Tahmini puan, resmî puan değil. uitspraak ve tempo eşikleri henüz kalibre edilmedi.'
           : 'An estimate, not an official score. The uitspraak and tempo thresholds are not calibrated yet.'}
@@ -210,7 +210,7 @@ export default function ScorePanel({
 
   return (
     <div className="flex flex-col gap-3 pt-3 border-t border-cyber-border">
-      <p className="font-mono text-[8px] text-cyber-blue uppercase tracking-widest">
+      <p className="tabular-nums text-[10px] text-cyber-blue">
         {tr ? 'Değerlendirme · puan' : 'Evaluation · score'}
       </p>
 
@@ -222,7 +222,7 @@ export default function ScorePanel({
               key={m}
               onClick={() => { setModel(m); setError(null); }}
               disabled={busy !== null}
-              className={`flex items-center justify-center gap-1 py-1.5 rounded-lg border font-mono text-[10px] font-bold transition-all disabled:opacity-50 ${
+              className={`flex items-center justify-center gap-1 py-1.5 rounded-lg border tabular-nums text-[10px] font-bold transition-all disabled:opacity-50 ${
                 model === m ? 'border-cyber-blue text-cyber-blue bg-cyber-blue/10' : 'border-cyber-border text-cyber-muted'
               }`}
             >
@@ -244,7 +244,7 @@ export default function ScorePanel({
         <button
           onClick={run}
           disabled={busy !== null}
-          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-blue text-cyber-blue bg-cyber-blue/10 font-mono text-xs font-bold uppercase tracking-wider hover:bg-cyber-blue/20 transition-all disabled:opacity-40"
+          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-blue text-cyber-blue bg-cyber-blue/10 tabular-nums text-xs font-bold hover:bg-cyber-blue/20 transition-all disabled:opacity-40"
         >
           {busy === model ? <Loader2 size={14} className="animate-spin" /> : <Gauge size={14} />}
           {busy === model
@@ -253,14 +253,14 @@ export default function ScorePanel({
         </button>
       )}
       {busy && (
-        <p className="font-mono text-[9px] text-cyber-muted">
+        <p className="tabular-nums text-[11px] text-cyber-muted">
           {tr ? 'Genelde 10–60 saniye sürer. Sayfadan çıkma.' : 'Usually takes 10–60 seconds. Stay on this page.'}
         </p>
       )}
       {!showAll && !busy && (
         <button
           onClick={() => setShowAll(true)}
-          className="self-start flex items-center gap-1 font-mono text-[9px] text-cyber-muted underline underline-offset-2"
+          className="self-start flex items-center gap-1 tabular-nums text-[11px] text-cyber-muted underline underline-offset-2"
         >
           <ChevronDown size={10} />
           {tr ? 'Diğer modeller (kalibrasyon)' : 'Other models (calibration)'}
@@ -271,9 +271,9 @@ export default function ScorePanel({
         <div className="flex items-start gap-1.5 text-cyber-orange">
           <AlertCircle size={12} className="shrink-0 mt-0.5" />
           <div>
-            <p className="font-mono text-[10px]">{ERROR_TEXT[error.code]?.[lang] ?? (tr ? 'Sunucu hatası.' : 'Server error.')}</p>
+            <p className="tabular-nums text-[10px]">{ERROR_TEXT[error.code]?.[lang] ?? (tr ? 'Sunucu hatası.' : 'Server error.')}</p>
             {error.message !== error.code && (
-              <p className="font-mono text-[8px] text-cyber-muted break-all mt-0.5">{error.message}</p>
+              <p className="tabular-nums text-[10px] text-cyber-muted break-all mt-0.5">{error.message}</p>
             )}
           </div>
         </div>
@@ -283,7 +283,7 @@ export default function ScorePanel({
         <button
           onClick={run}
           disabled={busy !== null}
-          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-cyber-yellow/60 text-cyber-yellow bg-cyber-yellow/10 font-mono text-[10px] font-bold uppercase tracking-wider hover:bg-cyber-yellow/20 transition-all disabled:opacity-40"
+          className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-cyber-yellow/60 text-cyber-yellow bg-cyber-yellow/10 tabular-nums text-[10px] font-bold hover:bg-cyber-yellow/20 transition-all disabled:opacity-40"
         >
           {busy === model ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />}
           {busy === model

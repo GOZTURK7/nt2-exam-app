@@ -23,12 +23,12 @@ export default function AccessCodeField({ lang, onSaved }: { lang: 'tr' | 'en'; 
         autoComplete="off"
         autoCapitalize="none"
         spellCheck={false}
-        className="flex-1 min-w-0 bg-cyber-dark border border-cyber-border rounded-lg px-3 py-2 font-mono text-xs text-cyber-text placeholder:text-cyber-muted/60"
+        className="flex-1 min-w-0 bg-cyber-dark border border-cyber-border rounded-lg px-3 py-2 tabular-nums text-xs text-cyber-text placeholder:text-cyber-muted/60"
       />
       <button
         onClick={save}
         disabled={!value.trim()}
-        className="flex items-center gap-1.5 px-3 rounded-lg border border-cyber-blue text-cyber-blue font-mono text-[10px] font-bold uppercase tracking-wider disabled:opacity-40"
+        className="flex items-center gap-1.5 px-3 rounded-lg border border-cyber-blue text-cyber-blue tabular-nums text-[10px] font-bold disabled:opacity-40"
       >
         <KeyRound size={12} />
         {lang === 'tr' ? 'Kaydet' : 'Save'}

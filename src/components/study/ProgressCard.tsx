@@ -122,12 +122,12 @@ function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; 
         {TICKS.filter((v) => v !== PASS).map((p) => (
           <g key={p}>
             <line x1={PAD.left} x2={width - PAD.right} y1={y(p)} y2={y(p)} strokeWidth={1} style={{ stroke: 'rgb(var(--c-border))' }} />
-            <text x={PAD.left - 6} y={y(p) + 3} textAnchor="end" fontSize={9} className="font-mono tabular-nums" style={{ fill: 'rgb(var(--c-muted))' }}>
+            <text x={PAD.left - 6} y={y(p) + 3} textAnchor="end" fontSize={9} className="tabular-nums tabular-nums" style={{ fill: 'rgb(var(--c-muted))' }}>
               {p}
             </text>
           </g>
         ))}
-        <text x={PAD.left - 6} y={yPass + 3} textAnchor="end" fontSize={9} className="font-mono tabular-nums" style={{ fill: 'rgb(var(--c-muted))' }}>
+        <text x={PAD.left - 6} y={yPass + 3} textAnchor="end" fontSize={9} className="tabular-nums tabular-nums" style={{ fill: 'rgb(var(--c-muted))' }}>
           {PASS}
         </text>
 
@@ -136,7 +136,7 @@ function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; 
           x1={PAD.left} x2={width - PAD.right} y1={yPass} y2={yPass}
           strokeWidth={1.5} strokeDasharray="6 4" style={{ stroke: 'rgb(var(--c-muted))' }}
         />
-        <text x={passLabel.x} y={passLabel.base} textAnchor={passLabel.anchor} fontSize={9} className="font-mono" style={{ fill: 'rgb(var(--c-muted))' }}>
+        <text x={passLabel.x} y={passLabel.base} textAnchor={passLabel.anchor} fontSize={9} className="tabular-nums" style={{ fill: 'rgb(var(--c-muted))' }}>
           {passText}
         </text>
 
@@ -164,18 +164,18 @@ function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; 
           textAnchor={lastLabel.anchor}
           fontSize={10}
           fontWeight={700}
-          className="font-mono"
+          className="tabular-nums"
           style={{ fill: 'rgb(var(--c-text))' }}
         >
           {lastText}
         </text>}
 
         {/* X axis: first and last date */}
-        <text x={n === 1 ? pts[0].x : pts[0].x - 4} y={HEIGHT - 4} textAnchor={n === 1 ? 'middle' : 'start'} fontSize={9} className="font-mono" style={{ fill: 'rgb(var(--c-muted))' }}>
+        <text x={n === 1 ? pts[0].x : pts[0].x - 4} y={HEIGHT - 4} textAnchor={n === 1 ? 'middle' : 'start'} fontSize={9} className="tabular-nums" style={{ fill: 'rgb(var(--c-muted))' }}>
           {dateText(pts[0].r.createdAt, lang)}
         </text>
         {n > 1 && (
-          <text x={last.x + 4} y={HEIGHT - 4} textAnchor="end" fontSize={9} className="font-mono" style={{ fill: 'rgb(var(--c-muted))' }}>
+          <text x={last.x + 4} y={HEIGHT - 4} textAnchor="end" fontSize={9} className="tabular-nums" style={{ fill: 'rgb(var(--c-muted))' }}>
             {dateText(last.r.createdAt, lang)}
           </text>
         )}
@@ -209,13 +209,13 @@ function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; 
           className="pointer-events-none absolute z-10 w-48 bg-cyber-surface border border-cyber-border rounded-lg shadow-lg px-2.5 py-2"
           style={{ left: tipLeft, top: tipTop }}
         >
-          <p className="font-mono text-sm font-black text-cyber-text">
+          <p className="tabular-nums text-sm font-bold text-cyber-text">
             ≈ {a.p}
             <span className="text-[10px] font-normal text-cyber-muted"> · {a.r.total} / {a.r.fullMax} {tr ? 'puan' : 'points'}</span>
           </p>
           <p className="text-xs text-cyber-text/90 truncate">{titles.get(a.r.setKey) ?? a.r.setKey}</p>
-          <p className="font-mono text-[9px] text-cyber-muted">{dateText(a.r.createdAt, lang, true)}</p>
-          <p className="font-mono text-[9px] text-cyber-muted">
+          <p className="tabular-nums text-[11px] text-cyber-muted">{dateText(a.r.createdAt, lang, true)}</p>
+          <p className="tabular-nums text-[11px] text-cyber-muted">
             {a.est.zeroed > 0
               ? (tr ? `${a.est.zeroed} görev 0 sayıldı` : `${a.est.zeroed} task(s) counted as 0`)
               : (tr ? 'bütün görevler' : 'every task')}
@@ -256,19 +256,19 @@ export function HistoryList({
             <span className="text-xs text-cyber-text truncate">
               {titles ? (titles.get(r.setKey) ?? r.setKey) : dateText(r.createdAt, lang, true)}
             </span>
-            <span className="font-mono text-[9px] text-cyber-muted truncate">
+            <span className="tabular-nums text-[11px] text-cyber-muted truncate">
               {titles ? dateText(r.createdAt, lang, true) : null}
               {!isFull(r) && <>{titles ? ' · ' : ''}{tr ? `${r.scored}/${r.tasks.length} görev` : `${r.scored}/${r.tasks.length} tasks`}</>}
               {isFull(r) && !titles && (tr ? 'bütün görevler' : 'every task')}
             </span>
           </span>
-          <span className="font-mono text-xs font-bold text-cyber-text tabular-nums shrink-0">
-            {r.total}<span className="text-[9px] font-normal text-cyber-muted"> / {r.fullMax}</span>
+          <span className="tabular-nums text-xs font-bold text-cyber-text tabular-nums shrink-0">
+            {r.total}<span className="text-[11px] font-normal text-cyber-muted"> / {r.fullMax}</span>
           </span>
           {(() => {
             const est = estimatedScore(r);
             return est && (
-              <span className={`font-mono text-[10px] font-bold shrink-0 ${est.score >= PASS ? 'text-cyber-green' : 'text-cyber-orange'}`}>
+              <span className={`tabular-nums text-[10px] font-bold shrink-0 ${est.score >= PASS ? 'text-cyber-green' : 'text-cyber-orange'}`}>
                 ≈ {est.score}
               </span>
             );
@@ -277,7 +277,7 @@ export function HistoryList({
         </button>
       ))}
       {rows.length > limit && (
-        <button onClick={() => setAll((v) => !v)} className="self-start font-mono text-[10px] text-cyber-blue pt-1">
+        <button onClick={() => setAll((v) => !v)} className="self-start tabular-nums text-[10px] text-cyber-blue pt-1">
           {all ? (tr ? 'Daha az göster' : 'Show less') : (tr ? `Tümünü göster (${rows.length})` : `Show all (${rows.length})`)}
         </button>
       )}
@@ -315,12 +315,12 @@ export default function ProgressCard({
   };
 
   return (
-    <section className="bg-cyber-card border border-cyber-border rounded-xl p-4 flex flex-col gap-3">
+    <section className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card p-4 flex flex-col gap-3">
       <div className="flex items-center gap-2">
-        <TrendingUp size={14} className="text-cyber-blue" />
+        <TrendingUp size={16} className="text-cyber-purple" />
         <div>
           <h3 className="text-sm font-bold text-cyber-text">{tr ? 'Gelişimim' : 'My progress'}</h3>
-          <p className="font-mono text-[9px] text-cyber-muted">
+          <p className="tabular-nums text-[11px] text-cyber-muted">
             {tr ? 'Tahmini yetkinlik puanın (500 = B2)' : 'Your estimated skill score (500 = B2)'}
             {plotted.length > CHART_POINTS && (tr ? ` · son ${CHART_POINTS}` : ` · last ${CHART_POINTS}`)}
           </p>
@@ -338,7 +338,7 @@ export default function ProgressCard({
       )}
 
       {anyZeroed && (
-        <div className="flex items-center gap-3 font-mono text-[9px] text-cyber-muted">
+        <div className="flex items-center gap-3 tabular-nums text-[11px] text-cyber-muted">
           <span className="flex items-center gap-1">
             <svg width="10" height="10" aria-hidden><circle cx="5" cy="5" r="4" style={{ fill: SERIES }} /></svg>
             {tr ? 'bütün görevler' : 'every task'}
@@ -352,7 +352,7 @@ export default function ProgressCard({
 
       <HistoryList results={results} lang={lang} titles={titles} onOpen={open} />
 
-      <p className="font-mono text-[8px] text-cyber-muted leading-relaxed">
+      <p className="tabular-nums text-[10px] text-cyber-muted leading-relaxed">
         {tr
           ? 'Tahmini puanlar, resmî değil. Değerlendirilmemiş görev, sınavdaki gibi 0 puan sayılır.'
           : 'Estimates, not official. A task not evaluated counts as 0 points, as in the exam.'}

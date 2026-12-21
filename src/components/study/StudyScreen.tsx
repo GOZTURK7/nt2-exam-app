@@ -38,16 +38,14 @@ export default function StudyScreen({ day, skill, onBack }: StudyScreenProps) {
           <button
             onClick={onBack}
             aria-label={t('common.back')}
-            className="
-              p-1.5 rounded-lg border border-cyber-border
+            className="p-1.5 rounded-lg border border-cyber-border
               text-cyber-muted hover:text-cyber-text hover:border-cyber-muted
-              transition-all active:scale-90
-            "
+              transition-all active:scale-90"
           >
             <ArrowLeft size={16} />
           </button>
           <div className="min-w-0">
-            <p className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest">
+            <p className="tabular-nums text-[11px] text-cyber-muted">
               {t('common.day')} {day.dayNumber}
               {isCompleted && (
                 <span className="ml-2 text-cyber-green">✓</span>
@@ -66,10 +64,10 @@ export default function StudyScreen({ day, skill, onBack }: StudyScreenProps) {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`
-                flex-1 py-2.5 font-mono text-xs font-bold uppercase tracking-wider
+                flex-1 py-2.5 tabular-nums text-xs font-bold
                 border-b-2 transition-all duration-200
                 ${activeTab === tab
-                  ? 'border-cyber-yellow text-cyber-yellow'
+                  ? 'border-cyber-purple text-cyber-purple'
                   : 'border-transparent text-cyber-muted hover:text-cyber-text'
                 }
               `}

@@ -19,9 +19,9 @@ import { needsNewRecording } from '../../services/setEvalService';
 type Lang = 'tr' | 'en';
 
 const DEEL_TEXT: Record<SimDeel, string> = {
-  'Deel 1': 'text-cyber-blue',
-  'Deel 2': 'text-cyber-yellow',
-  'Deel 3': 'text-cyber-purple',
+  'Deel 1': 'text-cyber-muted',
+  'Deel 2': 'text-cyber-muted',
+  'Deel 3': 'text-cyber-muted',
 };
 
 interface CriterionSum { key: string; score: number; max: number; provisional: boolean }
@@ -68,7 +68,7 @@ function TaskDetail({ recordingId, lang }: { recordingId: string; lang: Lang }) 
     <div className="flex flex-col gap-3 pt-3">
       {data.text !== null && (
         <div>
-          <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest mb-1">
+          <p className="tabular-nums text-[10px] text-cyber-muted mb-1">
             {lang === 'tr' ? 'Söylediğin (yazıya döküm)' : 'What you said (transcript)'}
           </p>
           <p className="text-sm text-cyber-text/90 leading-relaxed">{data.text || '–'}</p>
@@ -94,23 +94,23 @@ function TaskRow({ n, task, topic, lang }: { n: number; task: SetEvalTask; topic
     error: tr ? 'hata' : 'error',
   };
   return (
-    <div className="bg-cyber-card border border-cyber-border rounded-xl overflow-hidden">
+    <li>
       <button
         onClick={() => canOpen && setOpen((o) => !o)}
         className="w-full flex items-center gap-3 px-4 py-3 text-left"
         disabled={!canOpen}
       >
-        <span className="font-mono text-[9px] text-cyber-muted w-4 shrink-0">{n}</span>
+        <span className="tabular-nums text-[11px] text-cyber-muted w-4 shrink-0">{n}</span>
         <div className="flex-1 min-w-0">
-          <p className={`font-mono text-[9px] uppercase ${DEEL_TEXT[task.deel]}`}>{task.deel}</p>
+          <p className={`tabular-nums text-[11px] ${DEEL_TEXT[task.deel]}`}>{task.deel}</p>
           <p className="text-sm font-semibold text-cyber-text truncate">{topic}</p>
         </div>
         {task.status === 'scored' ? (
-          <span className={`font-mono text-sm font-black shrink-0 ${color} ${task.outdated ? 'opacity-60' : ''}`}>
+          <span className={`tabular-nums text-sm font-bold shrink-0 ${color} ${task.outdated ? 'opacity-60' : ''}`}>
             {task.total}<span className="text-[10px] text-cyber-muted font-normal"> / {task.max}</span>
           </span>
         ) : (
-          <span className="flex items-center gap-1 font-mono text-[9px] text-cyber-muted shrink-0">
+          <span className="flex items-center gap-1 tabular-nums text-[11px] text-cyber-muted shrink-0">
             {task.status === 'flagged' && <Flag size={10} className="text-cyber-orange" />}
             {task.status === 'error' && <AlertCircle size={10} className="text-cyber-orange" />}
             {task.status === 'no-recording' && <Mic size={10} />}
@@ -124,7 +124,7 @@ function TaskRow({ n, task, topic, lang }: { n: number; task: SetEvalTask; topic
           <TaskDetail recordingId={task.recordingId} lang={lang} />
         </div>
       )}
-    </div>
+    </li>
   );
 }
 
@@ -149,24 +149,22 @@ export default function SetResultScreen({
       <div className="flex items-center gap-3">
         <button
           onClick={onBack}
-          className="p-1.5 rounded-lg border border-cyber-border text-cyber-muted hover:text-cyber-text transition-all"
+          className="p-1.5 rounded-xl border border-cyber-border text-cyber-muted hover:text-cyber-text transition-all"
         >
           <ArrowLeft size={16} />
         </button>
         <div className="flex-1">
-          <p className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest">
-            B2 · Spreken · {set.title}
-          </p>
-          <h2 className="text-sm font-bold text-cyber-text">{tr ? 'Sonuç' : 'Result'}</h2>
+          <h2 className="text-lg font-bold text-cyber-text leading-tight">{set.title} · {tr ? 'Sonuç' : 'Result'}</h2>
+          <p className="text-xs text-cyber-muted">B2 Spreken</p>
         </div>
-        <span className="font-mono text-[8px] text-cyber-muted border border-cyber-border px-1.5 py-0.5 rounded">
+        <span className="text-[11px] text-cyber-muted bg-cyber-border/50 px-2 py-0.5 rounded-lg">
           {tr ? 'tahmini' : 'estimate'}
         </span>
       </div>
 
       {/* Total */}
-      <div className="bg-cyber-card border border-cyber-blue/30 rounded-xl p-4 flex flex-col gap-3">
-        <p className="font-mono text-[9px] text-cyber-muted">
+      <div className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card p-4 flex flex-col gap-3">
+        <p className="tabular-nums text-[11px] text-cyber-muted">
           {historical
             ? (tr ? `Değerlendirme: ${when}` : `Evaluated: ${when}`)
             : (tr ? 'Her görevin son kaydına göre' : "From each task's newest recording")}
@@ -174,10 +172,10 @@ export default function SetResultScreen({
         <ScoreHeadline r={r} lang={lang} big />
         <div className="grid grid-cols-3 gap-1.5">
           {deelTotals(r).map((d) => (
-            <div key={d.deel} className="bg-cyber-dark border border-cyber-border rounded-lg px-2 py-1.5 text-center">
-              <p className={`font-mono text-[8px] uppercase tracking-widest ${DEEL_TEXT[d.deel]}`}>{d.deel}</p>
-              <p className="font-mono text-xs font-bold text-cyber-text">{d.scored > 0 ? `${d.total} / ${d.max}` : '–'}</p>
-              <p className="font-mono text-[7px] text-cyber-muted">{tr ? `${d.scored}/${d.count} görev` : `${d.scored}/${d.count} tasks`}</p>
+            <div key={d.deel} className="bg-cyber-dark rounded-xl px-2 py-2 text-center">
+              <p className="text-[11px] text-cyber-muted">{d.deel}</p>
+              <p className="tabular-nums text-sm font-bold text-cyber-text">{d.scored > 0 ? `${d.total} / ${d.max}` : '–'}</p>
+              <p className="tabular-nums text-[10px] text-cyber-muted">{tr ? `${d.scored}/${d.count} görev` : `${d.scored}/${d.count} tasks`}</p>
             </div>
           ))}
         </div>
@@ -185,21 +183,21 @@ export default function SetResultScreen({
 
       {/* Criteria */}
       {criteria.length > 0 && (
-        <div className="bg-cyber-card border border-cyber-border rounded-xl p-4 flex flex-col gap-2.5">
-          <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest">
+        <div className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card p-4 flex flex-col gap-2.5">
+          <h3 className="text-sm font-bold text-cyber-text">
             {tr ? 'Ölçütlere göre' : 'By criterion'}
-          </p>
+          </h3>
           {criteria.map((c) => {
             const pct = c.max > 0 ? (c.score / c.max) * 100 : 0;
             const isWeakest = weakest?.key === c.key;
             return (
               <div key={c.key} className="flex flex-col gap-1">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className={`font-mono text-[10px] ${isWeakest ? 'text-cyber-orange font-bold' : 'text-cyber-text/85'}`}>
+                  <span className={`text-xs ${isWeakest ? 'text-cyber-orange font-bold' : 'text-cyber-text'}`}>
                     {label(c.key)}
                     {c.provisional && <span className="text-cyber-muted font-normal"> *</span>}
                   </span>
-                  <span className="font-mono text-[10px] text-cyber-muted">{c.score} / {c.max}</span>
+                  <span className="tabular-nums text-xs text-cyber-muted">{c.score} / {c.max}</span>
                 </div>
                 <div className="h-1.5 bg-cyber-border rounded-full overflow-hidden">
                   <div
@@ -218,7 +216,7 @@ export default function SetResultScreen({
             </p>
           )}
           {criteria.some((c) => c.provisional) && (
-            <p className="font-mono text-[8px] text-cyber-muted">
+            <p className="tabular-nums text-[10px] text-cyber-muted">
               {tr ? '* telaffuz ve tempo: eşikler henüz ayarlanmadı' : '* pronunciation and tempo: thresholds not calibrated yet'}
             </p>
           )}
@@ -227,13 +225,15 @@ export default function SetResultScreen({
 
       {/* Tasks */}
       <div className="flex flex-col gap-2">
-        <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest">{tr ? 'Görevler' : 'Tasks'}</p>
-        {r.tasks.map((t, i) => (
-          <TaskRow key={t.taskId} n={i + 1} task={t} topic={topics.get(t.taskId) ?? t.taskId} lang={lang} />
-        ))}
+        <h3 className="text-sm font-bold text-cyber-text px-1">{tr ? 'Görevler' : 'Tasks'}</h3>
+        <ul className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card divide-y divide-cyber-border/70 overflow-hidden">
+          {r.tasks.map((t, i) => (
+            <TaskRow key={t.taskId} n={i + 1} task={t} topic={topics.get(t.taskId) ?? t.taskId} lang={lang} />
+          ))}
+        </ul>
       </div>
 
-      <p className="font-mono text-[8px] text-cyber-muted leading-relaxed">
+      <p className="tabular-nums text-[10px] text-cyber-muted leading-relaxed">
         {tr
           ? `Tahmini puan, resmî puan değil. Puanlama: ${MODEL_LABEL[DEFAULT_SCORE_MODEL]} · talimat ${r.rubricVersion}. Geçme sınırı CvTE'nin 2024 ve 2025 tablolarının ortalamasından.`
           : `An estimate, not an official score. Scored by ${MODEL_LABEL[DEFAULT_SCORE_MODEL]} · instructions ${r.rubricVersion}. The pass mark is the average of CvTE's 2024 and 2025 tables.`}

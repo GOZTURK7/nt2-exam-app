@@ -15,9 +15,11 @@ NT2 Staatsexamen Programma II (B2) sınav hazırlık uygulaması. Kişisel kulla
 ```
 src/
   components/
-    dashboard/     ← Ana ekran, skill kartları, gün listesi
-    study/         ← FlashcardTab, ExamTab (timer + kayıt), ExamSimulation (deneme setleri), StudyScreen
-    layout/        ← AppBar, BottomNav
+    home/          ← Ana sayfa (HomeScreen: Konuşma kartı, Bugün listesi, beceri kutuları)
+    dashboard/     ← "Çalış" sekmesi (Dashboard.tsx: kelimeler, günlük program, Deel alıştırması, konu sıklığı), gün listesi, sınav tarihi kartı
+    study/         ← FlashcardTab, ExamTab (timer + kayıt), ExamSimulation ("Sınavlar" sekmesi + deneme setleri), StudyScreen
+    more/          ← "Diğer" sekmesi (MoreScreen: ayarlar, sınav tarihi, erişim kodu, puan/veri açıklaması)
+    layout/        ← AppBar (yalnızca uygulama adı), BottomNav (4 sekme)
     ui/            ← Paylaşılan UI bileşenleri
   data/
     content.ts              ← ExamContent ana nesnesi (import hub)
@@ -31,7 +33,7 @@ src/
     {level}-{skill}.ts      ← Yeni içerik dosyaları bu formatta eklenir
   hooks/           ← useAudioRecorder
   i18n/locales/    ← en.json, tr.json
-  lib/             ← tokens.ts (renk sabitleri), wav.ts (kaydı 16 kHz mono WAV'a çevirir)
+  lib/             ← tokens.ts (renk sabitleri), skills.ts (beceri başına ikon + renk sınıfları), wav.ts (kaydı 16 kHz mono WAV'a çevirir)
   services/        ← audioService.ts (IndexedDB), simRecordingService.ts, evalService.ts (değerlendirme istemcisi)
   store/           ← useProgressStore.ts
   types/           ← index.ts (tüm interface'ler)
@@ -126,7 +128,8 @@ Yeni içerik eklemek için: `/add-content` slash command'ı kullan.
     - Sonuç geçmişi: IndexedDB `nt2-eval` → `setResults` (sürüm 3). Aynı kayıtlarla yapılan tamamlama (tekrar deneme, yarım kalan tur) son satırın üstüne yazılır. Puanlanmış bir görevin yeni kaydı yeni satır açar.
     - Yetkinlik puanı (`estimatedScore`): sınavdaki gibi puanı olmayan görev 0 sayılır; toplam /132 tablodan çevrilir. Ekranda "kalan N görev 0 puan sayıldı" yazar. Telaffuzu ölçülmemiş görev varsa gösterilmez. Saklı eski sonuçlar için de görev listesinden hesaplanır.
   - **Sonuç ekranı** (`SetResultScreen.tsx`): toplam + tahmini yetkinlik puanı + geçme çizgisi (74/132), Deel toplamları, ölçüt başına puan ve en çok puan kaybedilen ölçüt (uitspraak/tempo hariç), görev listesi; görev açılınca yazıya döküm ve tam değerlendirme (ağ isteği yok). Set girişindeki görev satırlarında puan rozeti; açılan görevde değerlendirme paneli (eski kayıtlar da buradan değerlendirilir).
-  - **Gelişim** (`ProgressCard.tsx`): sınav seçim ekranında "Gelişimim" kartı (değerlendirme yoksa gizli). Çizgi grafiği: her nokta bir set değerlendirmesinin tahmini yetkinlik puanı (250–750 ölçeği); dolu nokta bütün set, boş nokta bazı görevleri 0 sayılmış değerlendirme; kesikli çizgi B2 sınırı 500. Telaffuzu ölçülmemiş değerlendirme grafikte yok, listede var. Altındaki liste grafiğin tablo karşılığı; satır, o günkü sonucu açar. Set girişinde setin kendi geçmişi. Grafik rengi `--c-chart` (koyu temada mavi bir ton koyu: dataviz doğrulayıcısı).
+  - **Gelişim** (`ProgressCard.tsx`): Sınavlar sekmesinde (sınav seçim ekranı) "Gelişimim" kartı (değerlendirme yoksa gizli). Çizgi grafiği: her nokta bir set değerlendirmesinin tahmini yetkinlik puanı (250–750 ölçeği); dolu nokta bütün set, boş nokta bazı görevleri 0 sayılmış değerlendirme; kesikli çizgi B2 sınırı 500. Telaffuzu ölçülmemiş değerlendirme grafikte yok, listede var. Altındaki liste grafiğin tablo karşılığı; satır, o günkü sonucu açar. Set girişinde setin kendi geçmişi. Grafik rengi `--c-chart`: Konuşma moru (açık #7c3aed, koyu #8b5cf6; ikisi de dataviz doğrulayıcısından geçti). Ana sayfadaki Konuşma kartı aynı geçmişin son tahminini gösterir (grafiğin son noktası).
+- **Tema (2026-12-21):** renkler `src/index.css` değişkenlerinde, sınıf adları eski `cyber-*` önekini koruyor (her bileşen aynı değişkenleri okur). Açık: sayfa #F5F7FB, beyaz kart + yumuşak gölge (`shadow-card` = `--card-shadow`), lacivert yazı #1E2A4A. Koyu: #111827 / kart #1F2937. Beceri renkleri yalnızca küçük öğelerde: Konuşma mor, Yazma mavi, Okuma yeşil, Dinleme turuncu (`src/lib/skills.ts` → `SKILL_STYLE`). Ekranın ana düğmesi tek sarı vurgu: `bg-cyber-accent text-cyber-onaccent`. Açık temada yazı renkleri beyaz üstünde en az 4,5:1 (amber/yeşil/turuncu -700 tonları). Daktilo yazı tipi, büyük harfli başlıklar ve 7–9 px yazılar kaldırıldı (en küçük yazı 10 px).
   - Görev ya da puanlama verisi değişince: `npm run score:data` (sunucu kopyasını yeniler). `npm run content:check` kopya eskiyse uyarır.
 - **Zustand persist:** `useProgressStore` localStorage'a yazar
 
@@ -239,6 +242,14 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - **Eksik görev 0 sayılır (kullanıcı kararı, 2026-12-20):** Claude önce kendi başına "setin üçte ikisi değerlendirildiyse eksikleri aynı oranda say" kuralını koymuştu (eşik keyfi, kaynağı yok). Kullanıcı sınavdaki kuralı seçti: cevapsız görev 0 puan. Gerekçe: denemeler hep aynı yapıda (3 Deel, 13 görev), "az görevli deneme" diye bir şey yok. Bir sonraki benzer kararda (tahmin, eşik, varsayım) önce kullanıcıya sorulur.
   - Tek veri noktası: kullanıcı gerçek sınavı 529 ile geçti; uygulamadaki ilk set denemesi (12/13 görev) 80/132 → ≈ 511 (eksik görev 0). Kullanıcı modeli makul buldu.
   - Dikkat: aynı denemede 80 puanın 32'si `uitspraak` (24/24) ve `tempo`dan (8/8). Bunların eşikleri geçici ve cömert; Claude'un puanladığı ölçütlerde oran %55 (48/87). Bu oranla toplam ≈ 66/132 → ≈ 488 olurdu, yani geçti/kaldı bu eşiklere bağlı. Eşik ayarı kalibrasyon planında (`docs/spreken-rubric.md` §10.4 madde 4).
+- **2026-12-21 — Yeni tasarım (kullanıcı kararı, dal `redesign`):** kullanıcı ChatGPT'ye yaptırdığı sakin tasarımı (yumuşak kartlar, beceri başına soluk renk, tek sarı vurgu) uygulamaya geçirmek istedi. Kararlar:
+  - **4 sekme:** Ana sayfa / Çalış / Sınavlar / Diğer. Tasarımdaki 5 sekmeyi (ayrı "Oefenen") kullanıcı sordu; Claude önce 5'i önermiş, sonra "Çalış ile Alıştırma arasındaki sınır bulanık" diye 4'ü önerdi, kullanıcı onayladı. Ayrım: Çalış puansız (kelimeler + günlük program + Deel alıştırması), Sınavlar tam sınav ve puanlı. 0d'nin Deel alıştırması Çalış'ın içine gelir.
+  - Üst çubukta yalnızca uygulama adı; dil, tema, seviye, sınav tarihi ve erişim kodu Diğer'de.
+  - İçeriği olmayan beceriler (Yazma, Okuma, Dinleme) soluk kutu + "yakında"; tasarımdaki uydurma yüzdeler kullanılmadı.
+  - Ana sayfadaki Konuşma kartı **son değerlendirmenin** tahmini puanını gösterir (ortalama ya da en iyi değil; yeni kural yok).
+  - Sonuç ekranında ölçütler **puan** olarak kalır (yüzde değil).
+  - Gelişim grafiği deneme başına kalır (tasarımdaki ay ekseni yeni bir ortalama kuralı olurdu).
+  - Zil ve profil ikonu yok (karşılığı yok); kanal evleri çizimi şimdilik yok.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
@@ -292,6 +303,10 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı (dal `results-screen`, sahte isteklerle uçtan uca denendi)
 - [x] Sonuç geçmişi + gelişim görünümü (aynı dal)
 - [x] `results-screen` → main (kullanıcı onayı, 2026-12-20): canlıda doğrulandı (yeni paket yayında; kodsuz istek `/api/score` ve `/api/transcribe` → 401)
+
+**Tasarım (2026-12-21, 0d'den önce)**
+- [x] Sakin tema + 4 sekme + Ana sayfa / Çalış / Diğer ekranları + sonuç ve simülasyon ekranlarının sadeleşmesi (dal `redesign`; yerelde açık/koyu/dar ekran görüntüleri ve uçtan uca set testi geçti)
+- [ ] Preview'da kullanıcı testi → onayla main
 
 **0d — Bölüm bazında alıştırma (0c'den sonra)**
 - [ ] "Sadece Deel 1/2/3" modu: tüm setlerden o Deel'in görevleri + park edilmiş Training setleri (`b2SprekenTrainingSets`); ayrı giriş noktası, sınav seçim ekranında değil

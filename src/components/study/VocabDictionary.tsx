@@ -52,7 +52,7 @@ export default function VocabDictionary() {
 
       {/* Header */}
       <div className="flex items-center justify-between">
-        <p className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest">
+        <p className="tabular-nums text-[11px] text-cyber-muted">
           {t('flashcard.allWords')} · {filtered.length} {t('dictionary.wordCount')}
         </p>
       </div>
@@ -71,17 +71,15 @@ export default function VocabDictionary() {
             }
           }}
           placeholder={t('dictionary.search')}
-          className="
-            w-full pl-9 pr-4 py-2.5 rounded-xl bg-cyber-card border border-cyber-border
+          className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-cyber-card border border-cyber-border
             text-sm text-cyber-text placeholder:text-cyber-muted/50
-            font-mono focus:outline-none focus:border-cyber-blue transition-colors
-          "
+            tabular-nums focus:outline-none focus:border-cyber-blue transition-colors"
         />
       </div>
 
       {/* No results */}
       {groups.size === 0 && (
-        <p className="text-center font-mono text-xs text-cyber-muted py-8">
+        <p className="text-center tabular-nums text-xs text-cyber-muted py-8">
           {t('dictionary.noResults')}
         </p>
       )}
@@ -98,10 +96,10 @@ export default function VocabDictionary() {
                 className="w-full flex items-center justify-between px-4 py-3 hover:bg-cyber-surface/60 transition-colors"
               >
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-mono text-[10px] text-cyber-yellow uppercase tracking-wider truncate">
+                  <span className="tabular-nums text-[10px] text-cyber-yellow truncate">
                     {categoryLabel(cat, lang)}
                   </span>
-                  <span className="font-mono text-[9px] text-cyber-muted shrink-0">
+                  <span className="tabular-nums text-[11px] text-cyber-muted shrink-0">
                     {words.length}
                   </span>
                 </div>
@@ -148,7 +146,7 @@ export default function VocabDictionary() {
                         {/* Expanded examples */}
                         {isExpanded && (
                           <div className="px-4 pb-4 flex flex-col gap-2 bg-cyber-surface/30">
-                            <p className="font-mono text-[8px] text-cyber-muted/60 uppercase tracking-widest pt-1">
+                            <p className="tabular-nums text-[10px] text-cyber-muted/60 pt-1">
                               {t('flashcard.examples')}
                             </p>
                             {(word.examples && word.examples.length > 0

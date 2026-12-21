@@ -14,7 +14,7 @@ interface BadgeProps {
 
 export default function Badge({ variant = 'primary', children }: BadgeProps) {
   return (
-    <span className={`inline-flex items-center gap-1 font-mono text-[8px] font-bold uppercase tracking-wider border px-1.5 py-0.5 rounded-md ${VARIANTS[variant]}`}>
+    <span className={`inline-flex items-center gap-1 tabular-nums text-[10px] font-bold border px-1.5 py-0.5 rounded-md ${VARIANTS[variant]}`}>
       {children}
     </span>
   );

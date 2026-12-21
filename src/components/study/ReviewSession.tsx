@@ -79,12 +79,12 @@ export default function ReviewSession({ onClose }: Props) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-24 px-8">
         <CheckCircle2 size={44} className="text-cyber-green" />
-        <p className="font-mono text-sm text-cyber-muted text-center">
+        <p className="tabular-nums text-sm text-cyber-muted text-center">
           {lang === 'tr' ? 'Tekrar edilecek kart yok.' : 'No cards due for review.'}
         </p>
         <button
           onClick={onClose}
-          className="font-mono text-xs text-cyber-blue border border-cyber-blue px-4 py-2 rounded-xl hover:bg-cyber-blue/10 transition-all"
+          className="tabular-nums text-xs text-cyber-blue border border-cyber-blue px-4 py-2 rounded-xl hover:bg-cyber-blue/10 transition-all"
         >
           {t('common.back')}
         </button>
@@ -102,17 +102,17 @@ export default function ReviewSession({ onClose }: Props) {
           style={{ filter: 'drop-shadow(0 0 12px rgb(var(--c-green)))' }}
         />
         <p
-          className="font-mono text-xl font-black text-cyber-green"
+          className="tabular-nums text-xl font-bold text-cyber-green"
           style={{ textShadow: 'var(--glow-green)' }}
         >
           {lang === 'tr' ? 'Oturum tamamlandı!' : 'Session complete!'}
         </p>
-        <p className="font-mono text-xs text-cyber-muted">
+        <p className="tabular-nums text-xs text-cyber-muted">
           {doneCount} {lang === 'tr' ? 'kart incelendi' : 'cards reviewed'}
         </p>
         <button
           onClick={onClose}
-          className="font-mono text-xs text-cyber-blue border border-cyber-blue px-5 py-2.5 rounded-xl hover:bg-cyber-blue/10 transition-all"
+          className="tabular-nums text-xs text-cyber-blue border border-cyber-blue px-5 py-2.5 rounded-xl hover:bg-cyber-blue/10 transition-all"
         >
           {t('common.back')}
         </button>
@@ -138,10 +138,10 @@ export default function ReviewSession({ onClose }: Props) {
         </button>
         <div className="flex-1">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest">
+            <span className="tabular-nums text-[11px] text-cyber-muted">
               {lang === 'tr' ? 'Tekrar' : 'Review'} · {doneCount + 1} / {total}
             </span>
-            <span className="font-mono text-[9px] text-cyber-muted">
+            <span className="tabular-nums text-[11px] text-cyber-muted">
               {queue.length} {lang === 'tr' ? 'kaldı' : 'left'}
             </span>
           </div>
@@ -156,7 +156,7 @@ export default function ReviewSession({ onClose }: Props) {
 
       {/* Phase + concrete badges */}
       <div className="flex items-center gap-2">
-        <span className={`font-mono text-[8px] uppercase tracking-wider px-2 py-0.5 rounded-md border ${
+        <span className={`tabular-nums text-[10px] px-2 py-0.5 rounded-md border ${
           card.phase === 'new'      ? 'border-cyber-muted  text-cyber-muted'  :
           card.phase === 'learning' ? 'border-cyber-orange text-cyber-orange' :
                                      'border-cyber-green  text-cyber-green'
@@ -168,7 +168,7 @@ export default function ReviewSession({ onClose }: Props) {
               : (lang === 'tr' ? 'Tekrar'  : 'Review')}
         </span>
         {concrete && (
-          <span className="inline-flex items-center gap-1 font-mono text-[8px] font-bold uppercase text-cyber-yellow bg-cyber-yellow/10 border border-cyber-yellow/40 px-2 py-0.5 rounded-md">
+          <span className="inline-flex items-center gap-1 tabular-nums text-[10px] font-bold text-cyber-yellow bg-cyber-yellow/10 border border-cyber-yellow/40 px-2 py-0.5 rounded-md">
             <Zap size={7} />
             {t('flashcard.concrete')}
           </span>
@@ -200,16 +200,16 @@ export default function ReviewSession({ onClose }: Props) {
                 : 'bg-cyber-card border-cyber-border'
             }`}
           >
-            <p className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest">
+            <p className="tabular-nums text-[11px] text-cyber-muted">
               {categoryLabel(word.category, lang)}
             </p>
             <h2
-              className={`text-3xl font-black text-center leading-snug ${concrete ? 'text-cyber-yellow' : 'text-cyber-text'}`}
+              className={`text-3xl font-bold text-center leading-snug ${concrete ? 'text-cyber-yellow' : 'text-cyber-text'}`}
               style={concrete ? { textShadow: '0 0 20px rgba(232,255,71,0.4)' } : {}}
             >
               {word.nl}
             </h2>
-            <p className="font-mono text-[10px] text-cyber-muted/60 mt-2">
+            <p className="tabular-nums text-[10px] text-cyber-muted/60 mt-2">
               {t('flashcard.tapToFlip')}
             </p>
           </div>
@@ -220,7 +220,7 @@ export default function ReviewSession({ onClose }: Props) {
             className="absolute inset-0 rounded-2xl border border-cyber-blue/50 bg-cyber-surface flex flex-col p-6 overflow-auto gap-3"
           >
             <div>
-              <p className="font-mono text-[8px] text-cyber-muted/60 uppercase tracking-widest mb-1">
+              <p className="tabular-nums text-[10px] text-cyber-muted/60 mb-1">
                 {lang === 'tr' ? 'Türkçe' : 'Meaning'}
               </p>
               <p className="text-xl font-bold text-cyber-blue leading-snug">
@@ -230,7 +230,7 @@ export default function ReviewSession({ onClose }: Props) {
 
             {word.examples && word.examples.length > 0 ? (
               <div className="border-t border-cyber-border/40 pt-3 flex flex-col gap-2">
-                <p className="font-mono text-[8px] text-cyber-muted/60 uppercase tracking-widest">
+                <p className="tabular-nums text-[10px] text-cyber-muted/60">
                   {t('flashcard.examples')}
                 </p>
                 {word.examples.map((ex, i) => (
@@ -241,7 +241,7 @@ export default function ReviewSession({ onClose }: Props) {
               </div>
             ) : word.context ? (
               <div className="border-t border-cyber-border/40 pt-3">
-                <p className="font-mono text-[8px] text-cyber-muted/60 uppercase tracking-widest mb-2">
+                <p className="tabular-nums text-[10px] text-cyber-muted/60 mb-2">
                   {t('flashcard.example')}
                 </p>
                 <p className="text-sm text-cyber-text/80 italic leading-relaxed border-l-2 border-cyber-blue/30 pl-3">
@@ -263,13 +263,13 @@ export default function ReviewSession({ onClose }: Props) {
               disabled={rated}
               className={`
                 flex-1 flex flex-col items-center py-2.5 rounded-xl border
-                font-mono text-xs font-bold uppercase tracking-wider
+                tabular-nums text-xs font-bold
                 transition-all active:scale-95 disabled:opacity-50
                 ${RATING_STYLES[rating]}
               `}
             >
               <span>{t(`flashcard.${RATING_KEYS[idx]}`)}</span>
-              <span className="text-[9px] opacity-60 mt-0.5">{previews[rating]}</span>
+              <span className="text-[11px] opacity-60 mt-0.5">{previews[rating]}</span>
             </button>
           ))}
         </div>

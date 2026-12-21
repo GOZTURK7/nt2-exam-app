@@ -181,7 +181,7 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
   const dashOffset = CIRCUMFERENCE * (1 - progress);
 
   const ringColor =
-    isSpeaking ? TOKENS.yellow :
+    isSpeaking ? TOKENS.purple :
     isPrepping  ? TOKENS.blue   :
     isDone      ? TOKENS.green  : TOKENS.border;
 
@@ -193,16 +193,16 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
 
       {/* Exam type + duration badge */}
       <div className="w-full flex items-center gap-2">
-        <span className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest">
+        <span className="tabular-nums text-[11px] text-cyber-muted">
           {day.examType}
         </span>
         <div className="flex-1 h-px bg-cyber-border/40" />
         {prepDuration > 0 && (
-          <span className="font-mono text-[9px] text-cyber-blue/70 uppercase tracking-widest">
+          <span className="tabular-nums text-[11px] text-cyber-blue/70">
             prep {prepDuration}s
           </span>
         )}
-        <span className="font-mono text-[9px] text-cyber-yellow/70 uppercase tracking-widest ml-1">
+        <span className="tabular-nums text-[11px] text-cyber-yellow/70 ml-1">
           speak {speakDuration}s
         </span>
       </div>
@@ -210,7 +210,7 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
       {/* Practice images */}
       {day.examTask.imageUrls && day.examTask.imageUrls.length > 0 && (
         <div className="w-full">
-          <p className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest mb-2">
+          <p className="tabular-nums text-[11px] text-cyber-muted mb-2">
             {t('exam.practiceImages')}
           </p>
           <div className="flex gap-3 overflow-x-auto pb-1 snap-x snap-mandatory">
@@ -230,7 +230,7 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
       {/* Instruction card */}
       <div className="w-full bg-cyber-card border border-cyber-border rounded-2xl p-4 flex flex-col gap-3">
         <div>
-          <p className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest mb-1.5">
+          <p className="tabular-nums text-[11px] text-cyber-muted mb-1.5">
             {t('spreken.examTask')}
           </p>
           {instructionNl && (
@@ -239,7 +239,7 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
         </div>
         {instruction && instruction !== instructionNl && (
           <div className="border-t border-cyber-border/40 pt-2.5">
-            <p className="font-mono text-[8px] text-cyber-muted/60 uppercase tracking-widest mb-1">
+            <p className="tabular-nums text-[10px] text-cyber-muted/60 mb-1">
               {lang === 'tr' ? 'Türkçe' : 'Translation'}
             </p>
             <p className="text-xs text-cyber-muted leading-relaxed">{instruction}</p>
@@ -278,19 +278,19 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           {simState === 'idle' && (
             <>
-              <span className="font-mono text-3xl font-black text-cyber-muted">{speakDuration}</span>
-              <span className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest mt-1">sec</span>
+              <span className="tabular-nums text-3xl font-bold text-cyber-muted">{speakDuration}</span>
+              <span className="tabular-nums text-[11px] text-cyber-muted mt-1">sec</span>
             </>
           )}
           {simState === 'preparing' && (
             <>
               <span
-                className="font-mono text-4xl font-black text-cyber-blue"
+                className="tabular-nums text-4xl font-bold text-cyber-blue"
                 style={{ textShadow: 'var(--glow-blue)' }}
               >
                 {prepLeft}
               </span>
-              <span className="font-mono text-[9px] text-cyber-blue/70 uppercase tracking-widest mt-1">
+              <span className="tabular-nums text-[11px] text-cyber-blue/70 mt-1">
                 {t('spreken.timer.prepare')}
               </span>
             </>
@@ -298,19 +298,18 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
           {simState === 'recording' && (
             <>
               <span
-                className="font-mono text-4xl font-black text-cyber-yellow"
-                style={{ textShadow: 'var(--glow-yellow)' }}
+                className="tabular-nums text-4xl font-bold text-cyber-purple"
               >
                 {timeLeft}
               </span>
-              <span className="font-mono text-[9px] text-cyber-yellow/70 uppercase tracking-widest mt-1">
+              <span className="text-[11px] text-cyber-purple mt-1">
                 {t('spreken.timer.speak')}
               </span>
             </>
           )}
           {simState === 'done' && (
             <span
-              className="font-mono text-sm font-black text-cyber-green"
+              className="tabular-nums text-sm font-bold text-cyber-green"
               style={{ textShadow: 'var(--glow-green)' }}
             >
               {t('common.done')}
@@ -336,12 +335,10 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
       {simState === 'idle' && (
         <button
           onClick={handleStart}
-          className="
-            flex items-center gap-2 px-7 py-3 rounded-xl
-            bg-cyber-yellow/10 border border-cyber-yellow text-cyber-yellow
-            font-mono text-sm font-bold uppercase tracking-wider
-            hover:bg-cyber-yellow/20 transition-all active:scale-95 shadow-neon-yellow
-          "
+          className="flex items-center gap-2 px-7 py-3 rounded-xl
+            bg-cyber-accent text-cyber-onaccent
+            text-sm font-bold
+            hover:opacity-90 transition-all active:scale-95"
         >
           <Mic size={18} />
           {t('spreken.recording.record')}
@@ -350,7 +347,7 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
 
       {simState === 'preparing' && (
         <div className="flex flex-col items-center gap-3">
-          <p className="font-mono text-xs text-cyber-blue/70 text-center">
+          <p className="tabular-nums text-xs text-cyber-blue/70 text-center">
             {t('spreken.timer.ready')}
           </p>
           <button
@@ -360,12 +357,10 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
               const ok = await start();
               if (ok) setSimState('recording');
             }}
-            className="
-              flex items-center gap-2 px-7 py-3 rounded-xl
-              bg-cyber-yellow/10 border border-cyber-yellow text-cyber-yellow
-              font-mono text-sm font-bold uppercase tracking-wider
-              hover:bg-cyber-yellow/20 transition-all active:scale-95
-            "
+            className="flex items-center gap-2 px-7 py-3 rounded-xl
+              bg-cyber-accent text-cyber-onaccent
+              text-sm font-bold
+              hover:opacity-90 transition-all active:scale-95"
           >
             <Mic size={18} />
             {t('spreken.timer.go')}
@@ -376,12 +371,10 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
       {simState === 'recording' && (
         <button
           onClick={handleStopEarly}
-          className="
-            flex items-center gap-2 px-7 py-3 rounded-xl
+          className="flex items-center gap-2 px-7 py-3 rounded-xl
             bg-cyber-orange/10 border border-cyber-orange text-cyber-orange
-            font-mono text-sm font-bold uppercase tracking-wider
-            hover:bg-cyber-orange/20 transition-all active:scale-95
-          "
+            tabular-nums text-sm font-bold
+            hover:bg-cyber-orange/20 transition-all active:scale-95"
         >
           <Square size={18} fill="currentColor" />
           {t('spreken.recording.stop')}
@@ -394,7 +387,7 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
           {/* Audio player */}
           {displayUrl ? (
             <div className="bg-cyber-card border border-cyber-green/30 rounded-2xl p-4">
-              <p className="font-mono text-[9px] text-cyber-green uppercase tracking-widest mb-3">
+              <p className="tabular-nums text-[11px] text-cyber-green mb-3">
                 {isSaving ? t('common.loading') : t('spreken.recording.saved')}
               </p>
               <audio
@@ -406,7 +399,7 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
             </div>
           ) : (
             <div className="bg-cyber-card border border-cyber-border rounded-2xl p-4 text-center">
-              <p className="font-mono text-xs text-cyber-muted">{t('common.loading')}</p>
+              <p className="tabular-nums text-xs text-cyber-muted">{t('common.loading')}</p>
             </div>
           )}
 
@@ -414,24 +407,20 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
           <div className="flex gap-3">
             <button
               onClick={handleReset}
-              className="
-                flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl
                 border border-cyber-border text-cyber-muted
-                font-mono text-xs font-bold uppercase tracking-wider
-                hover:border-cyber-muted hover:text-cyber-text transition-all active:scale-95
-              "
+                tabular-nums text-xs font-bold
+                hover:border-cyber-muted hover:text-cyber-text transition-all active:scale-95"
             >
               <Trash2 size={13} />
               {t('spreken.recording.delete')}
             </button>
             <button
               onClick={handleStart}
-              className="
-                flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl
                 border border-cyber-blue text-cyber-blue bg-cyber-blue/10
-                font-mono text-xs font-bold uppercase tracking-wider
-                hover:bg-cyber-blue/20 transition-all active:scale-95
-              "
+                tabular-nums text-xs font-bold
+                hover:bg-cyber-blue/20 transition-all active:scale-95"
             >
               <Mic size={13} />
               {t('common.retry')}
@@ -444,7 +433,7 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
               onClick={() => { if (!isCompleted) onComplete(); }}
               className={`
                 w-full flex items-center justify-center gap-2 py-3 rounded-xl
-                font-mono text-sm font-bold uppercase tracking-wider transition-all active:scale-95
+                tabular-nums text-sm font-bold transition-all active:scale-95
                 ${isCompleted
                   ? 'border border-cyber-green/40 text-cyber-green/50 bg-cyber-green/5 cursor-default'
                   : 'border border-cyber-green text-cyber-green bg-cyber-green/10 hover:bg-cyber-green/20'
@@ -469,7 +458,7 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
             onClick={() => setPhrasesOpen((v) => !v)}
             className="w-full flex items-center justify-between px-4 py-2.5 bg-cyber-card border border-cyber-border rounded-xl hover:border-cyber-muted/50 transition-all"
           >
-            <span className="font-mono text-[9px] text-cyber-muted uppercase tracking-widest">
+            <span className="tabular-nums text-[11px] text-cyber-muted">
               {lang === 'tr' ? 'Kullanabileceğiniz kalıplar' : 'Useful phrases'}
               <span className="ml-2 text-cyber-yellow/60">{day.functionalPhrases.length}</span>
             </span>
@@ -482,7 +471,7 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
               {day.functionalPhrases.map((p) => (
                 <div key={p.id} className="px-4 py-2.5 bg-cyber-card/60">
                   <p className="text-[13px] font-semibold text-cyber-text">{p.nl}</p>
-                  <p className="font-mono text-[10px] text-cyber-blue mt-0.5">
+                  <p className="tabular-nums text-[10px] text-cyber-blue mt-0.5">
                     {p.translations[lang] ?? p.translations.tr ?? p.translations.en ?? ''}
                   </p>
                 </div>

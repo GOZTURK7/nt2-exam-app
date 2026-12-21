@@ -33,7 +33,7 @@ export default function DayList({ skill, level, onDaySelect }: DayListProps) {
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <ul className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card divide-y divide-cyber-border/70">
       {days.map((day) => {
         const dayId = buildDayId(level, skill, day.dayNumber);
         const completed = isDayCompleted(dayId);
@@ -49,6 +49,6 @@ export default function DayList({ skill, level, onDaySelect }: DayListProps) {
           />
         );
       })}
-    </div>
+    </ul>
   );
 }

@@ -18,7 +18,7 @@ export default function Button({ variant = 'primary', className = '', children, 
     <button
       className={`
         flex items-center gap-2 px-4 py-2 rounded-xl border
-        font-mono text-sm font-bold uppercase tracking-wider
+        tabular-nums text-sm font-bold
         transition-all active:scale-95 ${VARIANTS[variant]} ${className}
       `}
       {...props}

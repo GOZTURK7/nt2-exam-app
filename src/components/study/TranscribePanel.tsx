@@ -42,8 +42,8 @@ const WEAK_WORD = 60; // Azure accuracy below this is shown as a weak word
 function Score({ label, value }: { label: string; value: number | null }) {
   return (
     <div className="bg-cyber-dark border border-cyber-border rounded-lg px-2 py-1.5 text-center">
-      <p className="font-mono text-[7px] text-cyber-muted uppercase tracking-widest">{label}</p>
-      <p className="font-mono text-sm font-bold text-cyber-text">{value === null ? '–' : Math.round(value)}</p>
+      <p className="tabular-nums text-[10px] text-cyber-muted">{label}</p>
+      <p className="tabular-nums text-sm font-bold text-cyber-text">{value === null ? '–' : Math.round(value)}</p>
     </div>
   );
 }
@@ -112,7 +112,7 @@ export default function TranscribePanel({
 
   return (
     <div className="bg-cyber-card border border-cyber-blue/30 rounded-xl p-4 flex flex-col gap-3">
-      <p className="font-mono text-[8px] text-cyber-blue uppercase tracking-widest">
+      <p className="tabular-nums text-[10px] text-cyber-blue">
         {lang === 'tr' ? 'Değerlendirme · yazıya döküm' : 'Evaluation · transcript'}
       </p>
 
@@ -121,7 +121,7 @@ export default function TranscribePanel({
       ) : (
         <button
           onClick={() => setEditingCode(true)}
-          className="self-start font-mono text-[9px] text-cyber-muted underline underline-offset-2"
+          className="self-start tabular-nums text-[11px] text-cyber-muted underline underline-offset-2"
         >
           {lang === 'tr' ? 'Erişim kodu kayıtlı · değiştir' : 'Access code saved · change'}
         </button>
@@ -131,7 +131,7 @@ export default function TranscribePanel({
         <button
           onClick={run}
           disabled={busy || !hasCode}
-          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-blue text-cyber-blue bg-cyber-blue/10 font-mono text-xs font-bold uppercase tracking-wider hover:bg-cyber-blue/20 transition-all disabled:opacity-40"
+          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-blue text-cyber-blue bg-cyber-blue/10 tabular-nums text-xs font-bold hover:bg-cyber-blue/20 transition-all disabled:opacity-40"
         >
           {busy ? <Loader2 size={14} className="animate-spin" /> : <FileText size={14} />}
           {busy
@@ -140,7 +140,7 @@ export default function TranscribePanel({
         </button>
       )}
       {busy && (
-        <p className="font-mono text-[9px] text-cyber-muted">
+        <p className="tabular-nums text-[11px] text-cyber-muted">
           {lang === 'tr' ? '2 dakikalık kayıtta 1–2 dakika sürebilir. Sayfadan çıkma.' : 'A 2-minute answer can take 1–2 minutes. Stay on this page.'}
         </p>
       )}
@@ -149,9 +149,9 @@ export default function TranscribePanel({
         <div className="flex items-start gap-1.5 text-cyber-orange">
           <AlertCircle size={12} className="shrink-0 mt-0.5" />
           <div>
-            <p className="font-mono text-[10px]">{ERROR_TEXT[error.code]?.[lang] ?? ERROR_TEXT.server![lang]}</p>
+            <p className="tabular-nums text-[10px]">{ERROR_TEXT[error.code]?.[lang] ?? ERROR_TEXT.server![lang]}</p>
             {error.message !== error.code && (
-              <p className="font-mono text-[8px] text-cyber-muted break-all mt-0.5">{error.message}</p>
+              <p className="tabular-nums text-[10px] text-cyber-muted break-all mt-0.5">{error.message}</p>
             )}
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function TranscribePanel({
           {/* The recognizer can mishear a learner; a wrong transcript would give a wrong score */}
           <button
             onClick={toggleFlag}
-            className={`self-start flex items-center gap-1 font-mono text-[9px] underline underline-offset-2 ${
+            className={`self-start flex items-center gap-1 tabular-nums text-[11px] underline underline-offset-2 ${
               flagged ? 'text-cyber-orange' : 'text-cyber-muted'
             }`}
           >
@@ -174,7 +174,7 @@ export default function TranscribePanel({
               ? (lang === 'tr' ? 'Hatalı olarak işaretlendi · geri al' : 'Marked as wrong · undo')
               : (lang === 'tr' ? 'Bu metin söylediğim değil' : 'This is not what I said')}
           </button>
-          <p className="font-mono text-[9px] text-cyber-muted">
+          <p className="tabular-nums text-[11px] text-cyber-muted">
             {lang === 'tr'
               ? `${result.wordCount} kelime · ${result.wordsPerMinute ?? '–'} kelime/dk · kayıt ${Math.round(result.audioSec)} sn`
               : `${result.wordCount} words · ${result.wordsPerMinute ?? '–'} words/min · ${Math.round(result.audioSec)} s recorded`}
@@ -186,19 +186,19 @@ export default function TranscribePanel({
           </div>
           {weak.length > 0 && (
             <div>
-              <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest mb-1">
+              <p className="tabular-nums text-[10px] text-cyber-muted mb-1">
                 {lang === 'tr' ? `Zayıf telaffuz (< ${WEAK_WORD})` : `Weak pronunciation (< ${WEAK_WORD})`}
               </p>
               <div className="flex flex-wrap gap-1">
                 {weak.map((w, i) => (
-                  <span key={i} className="font-mono text-[10px] px-1.5 py-0.5 rounded border border-cyber-orange/40 text-cyber-orange">
+                  <span key={i} className="tabular-nums text-[10px] px-1.5 py-0.5 rounded border border-cyber-orange/40 text-cyber-orange">
                     {w.w} <span className="text-cyber-muted">{Math.round(w.acc!)}</span>
                   </span>
                 ))}
               </div>
             </div>
           )}
-          <p className="font-mono text-[8px] text-cyber-muted leading-relaxed">
+          <p className="tabular-nums text-[10px] text-cyber-muted leading-relaxed">
             {lang === 'tr'
               ? 'Azure ham puanları (0–100), sınav puanı değil. Sınav ölçütlerine çevrilmiş hâli aşağıda.'
               : 'Raw Azure scores (0–100), not an exam score. The exam criteria are below.'}

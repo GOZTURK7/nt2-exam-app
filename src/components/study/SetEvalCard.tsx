@@ -53,14 +53,15 @@ export function deelTotals(r: SetEvalResult) {
   return out;
 }
 
-export function ScoreBar({ total, max }: { total: number; max: number }) {
+/** The total against the pass mark. `fill` replaces the pass/fail color (the home card uses the skill color). */
+export function ScoreBar({ total, max, fill }: { total: number; max: number; fill?: string }) {
   const pct = max > 0 ? Math.min(100, (total / max) * 100) : 0;
   const passPct = max > 0 ? (PASS_TOTAL / max) * 100 : 0;
   const passed = total >= PASS_TOTAL;
   return (
     <div className="relative h-2 bg-cyber-border rounded-full">
       <div
-        className={`h-full rounded-full ${passed ? 'bg-cyber-green' : 'bg-cyber-orange'}`}
+        className={`h-full rounded-full ${fill ?? (passed ? 'bg-cyber-green' : 'bg-cyber-orange')}`}
         style={{ width: `${pct}%` }}
       />
       {/* The pass mark: 74 of 132 */}
@@ -84,8 +85,8 @@ export function ScoreHeadline({ r, lang, big = false }: { r: SetEvalResult; lang
   const passed = est !== null && est.score >= 500;
   const mark = `500 = ${PASS_TOTAL}/${FULL}`;
   const points = (
-    <p className="font-mono text-right">
-      <span className={`${est ? 'text-lg' : big ? 'text-4xl' : 'text-3xl'} font-black text-cyber-text`}>{r.total}</span>
+    <p className="tabular-nums text-right">
+      <span className={`${est ? 'text-lg' : big ? 'text-4xl' : 'text-3xl'} font-bold text-cyber-text`}>{r.total}</span>
       <span className="text-sm text-cyber-muted"> / {est ? FULL : r.complete ? r.fullMax : r.max}{est ? (tr ? ' puan' : ' points') : ''}</span>
     </p>
   );
@@ -100,11 +101,11 @@ export function ScoreHeadline({ r, lang, big = false }: { r: SetEvalResult; lang
     <div className="flex flex-col gap-2">
       {est ? (
         <div className="flex items-end justify-between gap-3">
-          <p className="font-mono">
-            <span className="text-[8px] text-cyber-muted uppercase tracking-widest block">
-              {tr ? 'tahmini yetkinlik puanı' : 'estimated skill score'}
+          <p className="tabular-nums">
+            <span className="text-[11px] text-cyber-muted block">
+              {tr ? 'Tahmini yetkinlik puanı' : 'Estimated skill score'}
             </span>
-            <span className={`${big ? 'text-4xl' : 'text-3xl'} font-black ${passed ? 'text-cyber-green' : 'text-cyber-orange'}`}>
+            <span className={`${big ? 'text-4xl' : 'text-3xl'} font-bold ${passed ? 'text-cyber-green' : 'text-cyber-orange'}`}>
               ≈ {est.score}
             </span>
           </p>
@@ -116,14 +117,14 @@ export function ScoreHeadline({ r, lang, big = false }: { r: SetEvalResult; lang
       {est && (
         <>
           <ScoreBar total={r.total} max={FULL} />
-          <p className={`font-mono text-[10px] ${passed ? 'text-cyber-green' : 'text-cyber-orange'}`}>
+          <p className={`tabular-nums text-[10px] ${passed ? 'text-cyber-green' : 'text-cyber-orange'}`}>
             {tr
               ? `B2 sınırının ${passed ? 'üstünde' : 'altında'} (sınır ${mark} puan)`
               : `${passed ? 'Above' : 'Below'} the B2 pass mark (${mark} points)`}
           </p>
         </>
       )}
-      {note && <p className="font-mono text-[9px] text-cyber-muted leading-relaxed">{note}</p>}
+      {note && <p className="tabular-nums text-[11px] text-cyber-muted leading-relaxed">{note}</p>}
     </div>
   );
 }
@@ -142,12 +143,12 @@ export default function SetEvalCard({
   const failed = (r?.tasks.filter((t) => t.status === 'error').length ?? 0) - badRec;
 
   return (
-    <div className="bg-cyber-card border border-cyber-blue/30 rounded-xl p-4 flex flex-col gap-3">
+    <div className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <p className="font-mono text-[8px] text-cyber-blue uppercase tracking-widest">
+        <p className="tabular-nums text-[10px] text-cyber-blue">
           {tr ? 'Set değerlendirmesi' : 'Set evaluation'}
         </p>
-        <span className="font-mono text-[8px] text-cyber-muted border border-cyber-border px-1.5 py-0.5 rounded">
+        <span className="tabular-nums text-[10px] text-cyber-muted border border-cyber-border px-1.5 py-0.5 rounded">
           {tr ? 'tahmini' : 'estimate'}
         </span>
       </div>
@@ -158,8 +159,8 @@ export default function SetEvalCard({
           <div className="grid grid-cols-3 gap-1.5">
             {deelTotals(r).map((d) => (
               <div key={d.deel} className="bg-cyber-dark border border-cyber-border rounded-lg px-2 py-1.5 text-center">
-                <p className="font-mono text-[8px] text-cyber-muted uppercase tracking-widest">{d.deel}</p>
-                <p className="font-mono text-xs font-bold text-cyber-text">
+                <p className="tabular-nums text-[10px] text-cyber-muted">{d.deel}</p>
+                <p className="tabular-nums text-xs font-bold text-cyber-text">
                   {d.scored > 0 ? `${d.total} / ${d.max}` : '–'}
                 </p>
               </div>
@@ -175,12 +176,12 @@ export default function SetEvalCard({
       )}
 
       {failed > 0 && !ev.running && (
-        <p className="font-mono text-[9px] text-cyber-orange leading-relaxed">
+        <p className="tabular-nums text-[11px] text-cyber-orange leading-relaxed">
           {tr ? `${failed} görev değerlendirilemedi; tekrar basınca yeniden denenir.` : `${failed} task(s) could not be evaluated; a new tap tries again.`}
         </p>
       )}
       {badRec > 0 && !ev.running && (
-        <p className="font-mono text-[9px] text-cyber-orange leading-relaxed">
+        <p className="tabular-nums text-[11px] text-cyber-orange leading-relaxed">
           {tr
             ? `${badRec} görevin kaydı okunamadı ya da süresi uygun değil (en az 1 sn). Bu görevi yeniden kaydet.`
             : `${badRec} task recording(s) could not be read or have the wrong length (1 s minimum). Record that task again.`}
@@ -188,7 +189,7 @@ export default function SetEvalCard({
       )}
 
       {(missing > 0 && missing < n) || flagged > 0 ? (
-        <p className="font-mono text-[9px] text-cyber-muted leading-relaxed">
+        <p className="tabular-nums text-[11px] text-cyber-muted leading-relaxed">
           {missing > 0 && missing < n && (tr ? `${missing} görevin kaydı yok. ` : `${missing} task(s) not recorded. `)}
           {flagged > 0 && (tr ? `${flagged} görev "söylediğim değil" diye işaretli, değerlendirilmez.` : `${flagged} task(s) marked "not what I said" are left out.`)}
         </p>
@@ -197,11 +198,11 @@ export default function SetEvalCard({
       {/* Run */}
       {ev.running ? (
         <div className="flex flex-col gap-1.5">
-          <div className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-blue/50 text-cyber-blue bg-cyber-blue/10 font-mono text-xs font-bold uppercase tracking-wider">
+          <div className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-blue/50 text-cyber-blue bg-cyber-blue/10 tabular-nums text-xs font-bold">
             <Loader2 size={14} className="animate-spin" />
             {tr ? `Değerlendiriliyor · ${ev.finished}/${ev.planned}` : `Evaluating · ${ev.finished}/${ev.planned}`}
           </div>
-          <p className="font-mono text-[9px] text-cyber-muted leading-relaxed">
+          <p className="tabular-nums text-[11px] text-cyber-muted leading-relaxed">
             {tr
               ? 'Ekran açık kalsın. Uygulamada başka ekrana geçebilirsin; uygulama kapanırsa biten görevler kayıtlı kalır, tekrar basınca kaldığı yerden devam eder.'
               : 'Keep the screen on. You can move to another screen in the app; if the app closes, finished tasks are kept and a new tap continues where it stopped.'}
@@ -210,7 +211,7 @@ export default function SetEvalCard({
       ) : todo > 0 && (
         !hasCode ? (
           <div className="flex flex-col gap-1.5">
-            <p className="font-mono text-[9px] text-cyber-muted">
+            <p className="tabular-nums text-[11px] text-cyber-muted">
               {tr ? 'Değerlendirme için erişim kodu gerekir.' : 'Evaluation needs an access code.'}
             </p>
             <AccessCodeField lang={lang} onSaved={() => setHasCode(getAccessCode() !== '')} />
@@ -218,7 +219,7 @@ export default function SetEvalCard({
         ) : (
           <button
             onClick={() => ev.start(lang)}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-blue text-cyber-blue bg-cyber-blue/10 font-mono text-xs font-bold uppercase tracking-wider hover:bg-cyber-blue/20 transition-all active:scale-[0.99]"
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-cyber-blue text-cyber-blue bg-cyber-blue/10 tabular-nums text-xs font-bold hover:bg-cyber-blue/20 transition-all active:scale-[0.99]"
           >
             <Gauge size={14} />
             {r && r.scored > 0
@@ -231,7 +232,7 @@ export default function SetEvalCard({
       {ev.error && !ev.running && (
         <div className="flex items-start gap-1.5 text-cyber-orange">
           <AlertCircle size={12} className="shrink-0 mt-0.5" />
-          <p className="font-mono text-[10px]">
+          <p className="tabular-nums text-[10px]">
             {ERROR_TEXT[ev.error.code]?.[lang] ?? (tr ? 'Değerlendirme yarıda kaldı.' : 'The evaluation stopped.')}
             {' '}
             {tr ? 'Biten görevler kayıtlı.' : 'Finished tasks are kept.'}
@@ -242,7 +243,7 @@ export default function SetEvalCard({
       {onOpenResult && r && r.scored > 0 && (
         <button
           onClick={onOpenResult}
-          className="self-end flex items-center gap-1 font-mono text-[10px] font-bold text-cyber-blue"
+          className="self-end flex items-center gap-1 tabular-nums text-[10px] font-bold text-cyber-blue"
         >
           {tr ? 'Ayrıntılı sonuç' : 'Full result'}
           <ChevronRight size={12} />

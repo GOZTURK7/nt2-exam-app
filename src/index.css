@@ -2,31 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Calm theme (2026-12-21): light blue-gray page, white cards with a soft shadow, navy text,
+   one muted color per skill (Spreken violet, Schrijven blue, Lezen green, Luisteren orange)
+   and one yellow accent for the main button of a screen. The class names keep the old
+   "cyber" prefix so every component reads the same variables. */
+
 /* ── Light theme (default) ───────────────────────────────────────────────── */
 :root {
   color-scheme: light;
 
-  --c-dark:    249 250 251;  /* gray-50  */
-  --c-surface: 255 255 255;  /* white    */
-  --c-card:    255 255 255;  /* white    */
-  --c-border:  229 231 235;  /* gray-200 */
-  --c-royal:   29   78 216;  /* blue-700 */
-  --c-yellow:  217 119   6;  /* amber-600 */
-  --c-blue:    37   99 235;  /* blue-600 */
-  --c-green:   5   150 105;  /* emerald-600 */
-  --c-purple:  124  58 237;  /* violet-600 */
-  --c-orange:  234  88  12;  /* orange-600 */
-  --c-muted:   107 114 128;  /* gray-500 */
-  --c-text:    31   41  55;  /* gray-800 */
-  /* Chart series: checked against the card surface (dataviz validator, lightness + contrast) */
-  --c-chart:   37   99 235;  /* blue-600 */
+  --c-dark:    245 247 251;  /* page background #F5F7FB */
+  --c-surface: 255 255 255;
+  --c-card:    255 255 255;
+  --c-border:  228 232 240;  /* #E4E8F0 */
+  --c-royal:   29   78 216;
+  /* Text colors keep at least 4.5:1 on white (the -700 steps of amber, green, orange). */
+  --c-yellow:  180  83   9;  /* amber-700: warm highlight */
+  --c-blue:    37   99 235;  /* blue-600: Schrijven */
+  --c-green:   21  128  61;  /* green-700: Lezen, above the pass line */
+  --c-purple:  124  58 237;  /* violet-600: Spreken */
+  --c-orange:  194  65  12;  /* orange-700: Luisteren, below the pass line */
+  --c-muted:   100 116 139;  /* slate-500 */
+  --c-text:    30   42  74;  /* navy #1E2A4A */
+  /* The main button: yellow fill with navy text */
+  --c-accent:   250 204  21; /* yellow-400 */
+  --c-onaccent: 30   42  74;
+  /* Chart series: violet, checked against the card surface (dataviz validator) */
+  --c-chart:   124  58 237;  /* violet-600 */
 
-  --shadow-yellow: rgba(217,119,6,0.12);
-  --shadow-blue:   rgba(37,99,235,0.12);
-  --shadow-purple: rgba(124,58,237,0.12);
-  --shadow-orange: rgba(234,88,12,0.12);
-  --shadow-royal:  rgba(29,78,216,0.12);
-  --shadow-green:  rgba(5,150,105,0.12);
+  --card-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 4px 14px rgba(16,24,40,0.05);
+
+  --shadow-yellow: var(--card-shadow);
+  --shadow-blue:   var(--card-shadow);
+  --shadow-purple: var(--card-shadow);
+  --shadow-orange: var(--card-shadow);
+  --shadow-royal:  var(--card-shadow);
+  --shadow-green:  var(--card-shadow);
 
   --glow-yellow: none;
   --glow-blue:   none;
@@ -38,32 +49,36 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --c-dark:    17   24  39;  /* gray-900 */
-  --c-surface: 31   41  55;  /* gray-800 */
-  --c-card:    31   41  55;  /* gray-800 */
-  --c-border:  55   65  81;  /* gray-700 */
+  --c-dark:    17   24  39;  /* #111827 */
+  --c-surface: 31   41  55;
+  --c-card:    31   41  55;  /* #1F2937 */
+  --c-border:  55   65  81;
   --c-royal:   99  155 255;
   --c-yellow:  245 196  50;
   --c-blue:    96  165 250;
-  --c-green:   52  211 153;
+  --c-green:   74  222 128;
   --c-purple:  167 139 250;
   --c-orange:  251 146  60;
-  --c-muted:   156 163 175;  /* gray-400 */
-  --c-text:    249 250 251;  /* gray-50  */
-  /* The theme blue is too light for a chart line on gray-800; one step down */
-  --c-chart:   59  130 246;  /* blue-500 */
+  --c-muted:   156 163 175;
+  --c-text:    243 244 246;
+  --c-accent:   250 204  21;
+  --c-onaccent: 17   24  39;
+  /* violet-400 is too light for a chart line on #1F2937; one step down */
+  --c-chart:   139  92 246;  /* violet-500 */
 
-  --shadow-yellow: rgba(245,196,50,0.25);
-  --shadow-blue:   rgba(96,165,250,0.25);
-  --shadow-purple: rgba(167,139,250,0.25);
-  --shadow-orange: rgba(251,146,60,0.25);
-  --shadow-royal:  rgba(99,155,255,0.30);
-  --shadow-green:  rgba(52,211,153,0.25);
+  --card-shadow: 0 1px 2px rgba(0,0,0,0.25);
 
-  --glow-yellow: 0 0 18px rgba(245,196,50,0.40);
-  --glow-blue:   0 0 18px rgba(96,165,250,0.35);
-  --glow-green:  0 0 12px rgba(52,211,153,0.30);
-  --drop-yellow: drop-shadow(0 0 5px rgba(245,196,50,0.35));
+  --shadow-yellow: var(--card-shadow);
+  --shadow-blue:   var(--card-shadow);
+  --shadow-purple: var(--card-shadow);
+  --shadow-orange: var(--card-shadow);
+  --shadow-royal:  var(--card-shadow);
+  --shadow-green:  var(--card-shadow);
+
+  --glow-yellow: none;
+  --glow-blue:   none;
+  --glow-green:  none;
+  --drop-yellow: none;
 }
 
 @layer base {

@@ -117,7 +117,7 @@ export default function StudyPlan({ days, completedDays, schedule, level, skill,
     <button
       onClick={() => onDaySelect(pd)}
       className={`
-        font-mono text-[9px] px-2 py-0.5 rounded-md border transition-colors
+        tabular-nums text-[11px] px-2 py-0.5 rounded-md border transition-colors
         ${highlight
           ? 'border-cyber-yellow/60 text-cyber-yellow bg-cyber-yellow/10 hover:bg-cyber-yellow/20'
           : 'border-cyber-border text-cyber-muted hover:border-cyber-blue hover:text-cyber-blue'
@@ -135,10 +135,10 @@ export default function StudyPlan({ days, completedDays, schedule, level, skill,
       {todaySlot && (
         <div className="bg-cyber-card border border-cyber-yellow/40 rounded-xl overflow-hidden">
           <div className="flex items-center gap-2 px-4 py-2.5 border-b border-cyber-border/40">
-            <span className="font-mono text-[9px] font-bold text-cyber-yellow uppercase tracking-[0.2em]">
+            <span className="tabular-nums text-[11px] font-bold text-cyber-yellow">
               {lang === 'tr' ? 'BUGÜN' : 'TODAY'}
             </span>
-            <span className="font-mono text-[9px] text-cyber-muted">
+            <span className="tabular-nums text-[11px] text-cyber-muted">
               · {fmt(todaySlot.date, { weekday: 'long', day: 'numeric', month: 'long' })}
             </span>
           </div>
@@ -150,7 +150,7 @@ export default function StudyPlan({ days, completedDays, schedule, level, skill,
                 className="w-full flex items-center justify-between px-4 py-3 hover:bg-cyber-surface transition-colors text-left gap-3"
               >
                 <div className="flex flex-col gap-0.5 min-w-0">
-                  <span className="font-mono text-[8px] text-cyber-muted/70 uppercase tracking-wider">
+                  <span className="tabular-nums text-[10px] text-cyber-muted/70">
                     {lang === 'tr' ? `Gün ${pd.dayNumber}` : `Day ${pd.dayNumber}`}
                   </span>
                   <span className="text-xs font-semibold text-cyber-text truncate">
@@ -159,7 +159,7 @@ export default function StudyPlan({ days, completedDays, schedule, level, skill,
                 </div>
                 <div className="flex items-center gap-2 text-cyber-muted shrink-0">
                   <BookOpen size={11} />
-                  <span className="font-mono text-[10px]">{pd.vocabulary.length}</span>
+                  <span className="tabular-nums text-[10px]">{pd.vocabulary.length}</span>
                   <ChevronRight size={11} />
                 </div>
               </button>
@@ -171,10 +171,10 @@ export default function StudyPlan({ days, completedDays, schedule, level, skill,
       {/* ── Bu Hafta / This Week ── */}
       <div className="bg-cyber-card border border-cyber-border rounded-xl overflow-hidden">
         <div className="flex items-center gap-2 px-4 py-2.5 border-b border-cyber-border/40">
-          <span className="font-mono text-[9px] font-bold text-cyber-blue uppercase tracking-[0.2em]">
+          <span className="tabular-nums text-[11px] font-bold text-cyber-blue">
             {lang === 'tr' ? 'SONRAKİ 7 GÜN' : 'NEXT 7 DAYS'}
           </span>
-          <span className="font-mono text-[9px] text-cyber-muted">
+          <span className="tabular-nums text-[11px] text-cyber-muted">
             · {fmt(today, { day: 'numeric', month: 'short' })}
             {' – '}
             {fmt(weekEnd, { day: 'numeric', month: 'short' })}
@@ -189,10 +189,10 @@ export default function StudyPlan({ days, completedDays, schedule, level, skill,
                 key={date.toISOString()}
                 className={`flex items-center gap-3 px-4 py-2.5 ${isPast ? 'opacity-40' : ''}`}
               >
-                <span className={`font-mono text-[9px] uppercase tracking-wider w-8 shrink-0 ${isToday ? 'text-cyber-yellow font-bold' : 'text-cyber-muted'}`}>
+                <span className={`tabular-nums text-[11px] w-8 shrink-0 ${isToday ? 'text-cyber-yellow font-bold' : 'text-cyber-muted'}`}>
                   {fmt(date, { weekday: 'short' })}
                 </span>
-                <span className="font-mono text-[9px] text-cyber-muted/50 w-14 shrink-0">
+                <span className="tabular-nums text-[11px] text-cyber-muted/50 w-14 shrink-0">
                   {fmt(date, { day: 'numeric', month: 'short' })}
                 </span>
                 {slot ? (
@@ -202,7 +202,7 @@ export default function StudyPlan({ days, completedDays, schedule, level, skill,
                     ))}
                   </div>
                 ) : (
-                  <span className="font-mono text-[9px] text-cyber-border italic">
+                  <span className="tabular-nums text-[11px] text-cyber-border italic">
                     {lang === 'tr' ? 'dinlenme' : 'rest'}
                   </span>
                 )}
@@ -215,12 +215,10 @@ export default function StudyPlan({ days, completedDays, schedule, level, skill,
       {/* ── Tüm Plan / Full Plan (collapsible) ── */}
       <button
         onClick={() => setShowFull((v) => !v)}
-        className="
-          flex items-center justify-between w-full px-3 py-2.5 rounded-xl
+        className="flex items-center justify-between w-full px-3 py-2.5 rounded-xl
           border border-cyber-border text-cyber-muted
           hover:text-cyber-text hover:border-cyber-muted
-          transition-all font-mono text-[9px] uppercase tracking-widest
-        "
+          transition-all tabular-nums text-[11px]"
       >
         <span>
           {lang === 'tr' ? 'Tüm Plan' : 'Full Plan'}
@@ -245,12 +243,12 @@ export default function StudyPlan({ days, completedDays, schedule, level, skill,
                 className={`bg-cyber-card border border-cyber-border rounded-xl overflow-hidden ${isPastWeek ? 'opacity-50' : ''}`}
               >
                 <div className="flex items-center justify-between px-4 py-2 border-b border-cyber-border/40">
-                  <span className="font-mono text-[9px] text-cyber-muted uppercase tracking-wider">
+                  <span className="tabular-nums text-[11px] text-cyber-muted">
                     {fmt(ws, { day: 'numeric', month: 'short' })}
                     {' – '}
                     {fmt(we, { day: 'numeric', month: 'short' })}
                   </span>
-                  <span className="font-mono text-[9px] text-cyber-border">
+                  <span className="tabular-nums text-[11px] text-cyber-border">
                     {wSlots.reduce((a, s) => a + s.programDays.length, 0)}
                     {' '}
                     {lang === 'tr' ? 'gün' : 'days'}
@@ -259,7 +257,7 @@ export default function StudyPlan({ days, completedDays, schedule, level, skill,
                 <div className="divide-y divide-cyber-border/20">
                   {wSlots.map((slot) => (
                     <div key={slot.dateStr} className="flex items-center gap-3 px-4 py-2">
-                      <span className="font-mono text-[9px] text-cyber-muted/60 w-24 shrink-0">
+                      <span className="tabular-nums text-[11px] text-cyber-muted/60 w-24 shrink-0">
                         {fmt(slot.date, { weekday: 'short', day: 'numeric', month: 'short' })}
                       </span>
                       <div className="flex flex-wrap gap-1.5">
