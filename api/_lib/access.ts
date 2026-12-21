@@ -35,6 +35,15 @@ export function codeHolder(request: Request): string | null | undefined {
   return holder;
 }
 
+/**
+ * Admins (EVAL_PREMIUM_HOLDERS = "gokhan,ayse"): the code holders who may use the costlier
+ * models and the admin tools (calibration, the scoring test set). Unset = nobody.
+ */
+export function isAdmin(holder: string): boolean {
+  const names = (process.env.EVAL_PREMIUM_HOLDERS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+  return names.includes(holder);
+}
+
 /** Reads a text body, giving up as soon as it passes `limit` bytes. */
 export async function readText(request: Request, limit: number): Promise<string | null> {
   if (!request.body) return '';

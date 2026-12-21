@@ -9,7 +9,7 @@
 // Azure's pronunciation score and the word timestamps, through provisional thresholds that
 // the calibration will set.
 import Anthropic from '@anthropic-ai/sdk';
-import { codeHolder, fail, readText, reply } from './_lib/access.js';
+import { codeHolder, fail, isAdmin, readText, reply } from './_lib/access.js';
 import { TASKS, type ServerTask } from './_lib/tasks.js';
 import {
   CLAUDE_CRITERIA,
@@ -37,9 +37,7 @@ type ModelKey = keyof typeof MODELS;
 const DEFAULT_MODEL: ModelKey = 'haiku';
 
 function mayUse(model: ModelKey, holder: string): boolean {
-  if (model === DEFAULT_MODEL) return true;
-  const allowed = (process.env.EVAL_PREMIUM_HOLDERS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-  return allowed.includes(holder);
+  return model === DEFAULT_MODEL || isAdmin(holder);
 }
 
 const MAX_TOKENS = 8000; // thinking + answer; worst case on Opus ≈ $0.16 per call
@@ -81,6 +79,8 @@ interface ScoreRequest {
   words: { start: number; end: number; w?: string }[];
   unsureWords: string[];
   pronunciation: number | null;
+  /** A case from the admin test set (fixed text, no recording): only marked in the log. */
+  test: boolean;
 }
 
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -93,7 +93,7 @@ function parseRequest(raw: string): ScoreRequest | string {
     return 'not JSON';
   }
   if (!body || typeof body !== 'object') return 'not an object';
-  const { taskId, model, lang, text, words, pronunciation } = body;
+  const { taskId, model, lang, text, words, pronunciation, test } = body;
   // hasOwn, not `in`: "toString" is `in` every object.
   if (typeof taskId !== 'string' || !Object.hasOwn(TASKS, taskId)) return 'unknown task';
   if (typeof model !== 'string' || !Object.hasOwn(MODELS, model)) return 'unknown model';
@@ -112,7 +112,7 @@ function parseRequest(raw: string): ScoreRequest | string {
     }
   }
   if (pronunciation !== null && !isNum(pronunciation)) return 'bad pronunciation score';
-  return { taskId, model: model as ModelKey, lang, text, words: cleanWords, unsureWords, pronunciation };
+  return { taskId, model: model as ModelKey, lang, text, words: cleanWords, unsureWords, pronunciation, test: test === true };
 }
 
 // ── Measures from the audio ──────────────────────────────────────────────────
@@ -297,7 +297,7 @@ export async function POST(request: Request): Promise<Response> {
     console.log(
       JSON.stringify({
         fn: 'score', holder, taskId: req.taskId, model: req.model, rubric: RUBRIC_VERSION,
-        ms: Date.now() - started, outcome, ...extra,
+        ms: Date.now() - started, outcome, ...(req.test ? { test: true } : {}), ...extra,
       }),
     );
 

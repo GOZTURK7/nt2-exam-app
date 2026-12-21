@@ -473,7 +473,7 @@ Deel 1 3/3, Deel 2 `woordenschat` 2/3 (sade kelimeler), toplam 500'ün belirgin 
 3. **Deel 2 ve Deel 3:** neredeyse hiç denenmedi (yalnızca #13 bir kez). Her şablon için (P, A, M, T, L) bir iyi, bir eksik cevap; Deel 3'te iki öğe + erken susma.
 4. **`uitspraak` ve `tempo` eşikleri** hâlâ geçici (`api/score.ts`: telaffuz 80/70/60 → 3/2/1, dakikada 60 kelime). Puanı bilinen kayıtlarla ayarlanmalı.
 5. **Kelime listesi:** görevdeki model cevabının kelimelerini eklemek "strekken" gibi kelimeleri kurtarır ama adayın gerçek kelime hatasını gizleyebilir. Önce hatalı cümle testiyle denenmeli.
-6. **Sabit test seti:** §10.2'deki metinlerin transkriptleri ve beklenen puanları bir dosyada tutulup her talimat değişikliğinde yeniden puanlatılabilir. Bilgisayarda API anahtarı tutulmadığı için bu ya preview'da bir test sayfasıyla ya da başka güvenli bir yolla yapılır.
+6. **Sabit test seti (2026-12-21, dal `admin-eval`):** `src/data/eval-test-set.ts`, 27 vaka: §10.2'deki metinler, okuma seti, test 7'nin Deel 1 bulguları ve Deel 2/3 süre/şablon kuralları için bilerek eksik ya da hatalı cevaplar. Diğer → Yönetici → "Puanlama test seti" ile preview'da ya da canlıda çalışır (yalnızca yönetici kodu; anahtar bilgisayarda değil). Her talimat değişikliğinde önce eski talimatla taban alınır, sonra yeni talimatla karşılaştırılır; "Kopyala" raporu sohbete yapıştırılır. Yeni bulunan her puanlama hatası sete vaka olarak eklenir.
 
 ---
 

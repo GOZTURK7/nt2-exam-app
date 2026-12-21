@@ -18,7 +18,7 @@ src/
     home/          ← Ana sayfa (HomeScreen: Konuşma kartı, Bugün listesi, beceri kutuları)
     dashboard/     ← "Çalış" sekmesi (Dashboard.tsx: kelimeler, günlük program, Deel alıştırması, konu sıklığı), gün listesi, sınav tarihi kartı
     study/         ← FlashcardTab, ExamTab (timer + kayıt), ExamSimulation ("Sınavlar" sekmesi + deneme setleri), StudyScreen
-    more/          ← "Diğer" sekmesi (MoreScreen: ayarlar, sınav tarihi, erişim kodu, puan/veri açıklaması)
+    more/          ← "Diğer" sekmesi (MoreScreen: ayarlar, sınav tarihi, erişim kodu, puan/veri açıklaması; yöneticiye EvalTestPanel: puanlama test seti)
     layout/        ← AppBar (yalnızca uygulama adı), BottomNav (4 sekme)
     ui/            ← Paylaşılan UI bileşenleri
   data/
@@ -30,8 +30,9 @@ src/
     simMedia.ts             ← Üretilmiş resim/sesleri dosya adından görevlere bağlar (withMedia)
     b2-spreken-interlocutor.ts ← Karşı taraf replikleri (taskId → {text, voice, status: draft|approved})
     b2-spreken-scoring.ts   ← Görev başına puanlama bilgisi (taskId → şablon kort/P/A/M/T/L/lang + dil eylemi + öğeler, status: draft|approved) + puan → yetkinlik puanı tablosu; bkz. docs/spreken-rubric.md
+    eval-test-set.ts        ← Puanlama test seti: beklenen puanı bilinen sabit cevaplar (yönetici aracı; bkz. docs/spreken-rubric.md §10)
     {level}-{skill}.ts      ← Yeni içerik dosyaları bu formatta eklenir
-  hooks/           ← useAudioRecorder
+  hooks/           ← useAudioRecorder, useSetEval, useEvalAccess (kod geçerli mi, yönetici mi)
   i18n/locales/    ← en.json, tr.json
   lib/             ← tokens.ts (renk sabitleri), skills.ts (beceri başına ikon + renk sınıfları), wav.ts (kaydı 16 kHz mono WAV'a çevirir)
   services/        ← audioService.ts (IndexedDB), simRecordingService.ts, evalService.ts (değerlendirme istemcisi)
@@ -39,7 +40,7 @@ src/
   types/           ← index.ts (tüm interface'ler)
   assets/sim/      ← Üretilmiş görev resimleri: {taskId}_{n}.webp
   assets/audio/    ← Üretilmiş sesler: {taskId}_instr.mp3 (görev metni), {taskId}_prompt.mp3 (replik)
-api/               ← Vercel sunucu fonksiyonları (anahtarlar yalnızca burada, ortam değişkeninden): transcribe.ts, score.ts; _lib/ (rota değil): access.ts, rubric.ts (değerlendirici talimatı), phrases.ts (Azure kelime listesi), tasks.ts (ÜRETİLİR: `npm run score:data`). Kendi tsconfig.json'u var (NodeNext, göreli import'larda `.js`)
+api/               ← Vercel sunucu fonksiyonları (anahtarlar yalnızca burada, ortam değişkeninden): transcribe.ts, score.ts, access.ts (kod geçerli mi + yönetici mi; ücretli servis çağırmaz); _lib/ (rota değil): access.ts, rubric.ts (değerlendirici talimatı), phrases.ts (Azure kelime listesi), tasks.ts (ÜRETİLİR: `npm run score:data`). Kendi tsconfig.json'u var (NodeNext, göreli import'larda `.js`)
 docs/              ← Tasarım dokümanları (spreken-rubric.md: değerlendirme rubriği, kaynaklarıyla)
 scripts/           ← Tekrarlanan işler için script'ler (bkz. Medya Pipeline)
 content-pipeline/
@@ -128,6 +129,9 @@ Yeni içerik eklemek için: `/add-content` slash command'ı kullan.
     - Sonuç geçmişi: IndexedDB `nt2-eval` → `setResults` (sürüm 3). Aynı kayıtlarla yapılan tamamlama (tekrar deneme, yarım kalan tur) son satırın üstüne yazılır. Puanlanmış bir görevin yeni kaydı yeni satır açar.
     - Yetkinlik puanı (`estimatedScore`): sınavdaki gibi puanı olmayan görev 0 sayılır; toplam /132 tablodan çevrilir. Ekranda "kalan N görev 0 puan sayıldı" yazar. Telaffuzu ölçülmemiş görev varsa gösterilmez. Saklı eski sonuçlar için de görev listesinden hesaplanır.
   - **Sonuç ekranı** (`SetResultScreen.tsx`): toplam + tahmini yetkinlik puanı + geçme çizgisi (74/132), Deel toplamları, ölçüt başına puan ve en çok puan kaybedilen ölçüt (uitspraak/tempo hariç), görev listesi; görev açılınca yazıya döküm ve tam değerlendirme (ağ isteği yok). Set girişindeki görev satırlarında puan rozeti; açılan görevde değerlendirme paneli (eski kayıtlar da buradan değerlendirilir).
+  - **Yönetici araçları (2026-12-21, dal `admin-eval`):** yönetici = `EVAL_PREMIUM_HOLDERS`'taki kod sahibi. `GET /api/access` kodun geçerli olup olmadığını ve yönetici olup olmadığını söyler (ücretli servis yok, log yok). Arayüz "Diğer modeller (kalibrasyon)" düğmesini ve Diğer → **Yönetici** bölümünü yalnızca yöneticiye gösterir; sunucu her çağrıda ayrıca kontrol eder (gizlemek tek koruma değil). Diğer sekmesi geçersiz kodu da gösterir.
+    - **Puanlama test seti** (`src/data/eval-test-set.ts`, panel `EvalTestPanel.tsx`, yalnızca yöneticiye yüklenir): beklenen puanı bilinen sabit cevaplar, kayıt ve Azure olmadan doğrudan `/api/score`'a gider (`test: true`, log'da işaretli; telaffuz yok; kelime zamanları uydurulur: süre dolmuş ya da `endsEarly` ile yarıda). Model seçilir (Haiku ≈ 0,05 $/tur; Sonnet/Opus önce onay sorar), en çok 2 paralel, durdurulabilir; kod/kredi hatası turu durdurur. Son tur `localStorage` `nt2-evaltest-last`. "Kopyala" sohbete yapıştırılacak bir rapor verir (uyumsuz vakalar gerekçe ve hatalarıyla).
+    - **Kural:** talimat ya da model değişikliği önce test setinde (preview'da) çalıştırılır, eski ve yeni sonuç karşılaştırılır; ancak iyileşme varsa canlıya gider. Yeni bulunan her puanlama hatası sete vaka olarak eklenir. Test seti yalnızca puanlayıcıyı ölçer; Azure'un yanlış duyması kayıtlarla ayrıca denenir.
   - **Gelişim** (`ProgressCard.tsx`): Sınavlar sekmesinde (sınav seçim ekranı) "Gelişimim" kartı (değerlendirme yoksa gizli). Çizgi grafiği: her nokta bir set değerlendirmesinin tahmini yetkinlik puanı (250–750 ölçeği); dolu nokta bütün set, boş nokta bazı görevleri 0 sayılmış değerlendirme; kesikli çizgi B2 sınırı 500. Telaffuzu ölçülmemiş değerlendirme grafikte yok, listede var. Altındaki liste grafiğin tablo karşılığı; satır, o günkü sonucu açar. Set girişinde setin kendi geçmişi. Grafik rengi `--c-chart`: Konuşma moru (açık #7c3aed, koyu #8b5cf6; ikisi de dataviz doğrulayıcısından geçti). Ana sayfadaki Konuşma kartı aynı geçmişin son tahminini gösterir (grafiğin son noktası).
 - **Tema (2026-12-21):** renkler `src/index.css` değişkenlerinde, sınıf adları eski `cyber-*` önekini koruyor (her bileşen aynı değişkenleri okur). Açık: sayfa #F5F7FB, beyaz kart + yumuşak gölge (`shadow-card` = `--card-shadow`), lacivert yazı #1E2A4A. Koyu: #111827 / kart #1F2937. Beceri renkleri yalnızca küçük öğelerde: Konuşma mor, Yazma mavi, Okuma yeşil, Dinleme turuncu (`src/lib/skills.ts` → `SKILL_STYLE`). Ekranın ana düğmesi tek sarı vurgu: `bg-cyber-accent text-cyber-onaccent`. Açık temada yazı renkleri beyaz üstünde en az 4,5:1 (amber/yeşil/turuncu -700 tonları). Daktilo yazı tipi, büyük harfli başlıklar ve 7–9 px yazılar kaldırıldı (en küçük yazı 10 px).
   - Görev ya da puanlama verisi değişince: `npm run score:data` (sunucu kopyasını yeniler). `npm run content:check` kopya eskiyse uyarır.
@@ -250,6 +254,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Sonuç ekranında ölçütler **puan** olarak kalır (yüzde değil).
   - Gelişim grafiği deneme başına kalır (tasarımdaki ay ekseni yeni bir ortalama kuralı olurdu).
   - Zil ve profil ikonu yok (karşılığı yok); kanal evleri çizimi şimdilik yok.
+- **2026-12-21 — Canlıda okuma testi + yönetici test seti (kullanıcı kararı, dal `admin-eval`):** kullanıcı Examen 2025'i canlıda Claude'un yazdığı eksiksiz metinleri okuyarak yaptı: 106/132 ≈ 557 (12/13; #6 yanlışlıkla atlandı). İçerik 28/28. Deel 1'de üç görev doğru metne rağmen puan kaybetti: Haiku iki doğru yapıyı hata saydı ("links is een koffiehoek": *er* isteğe bağlı; "dan de rug leun achterover": konu + emir kipi), Azure iki kelimeyi emin görünerek yanlış duydu ("houd" → "gaat", "wat ze" → "wat is de"; kullanıcı kaydı dinleyerek doğruladı). Ayrıntılar `docs/spreken-rubric.md` §10.1 test 7. Kullanıcı: model karşılaştırması kullanıcılara açık olmamalı, "admin ekranında ben yapabilmeliyim"; testler kayıt almakla çok vakit alıyor. Karar: yönetici kontrolü + gizli kalibrasyon düğmesi + sabit test seti (profesyonel "eval" yöntemi), ardından talimat düzeltmesi test setinde eski/yeni karşılaştırılarak.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
@@ -298,6 +303,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Adım 3: Azure kelime listesi, emin olunmayan kelimeler + tanıma hatası kuralı, "Bu metin söylediğim değil" işareti, `RUBRIC_VERSION`, Haiku varsayılan + `EVAL_PREMIUM_HOLDERS`
   - Kalibrasyon turunun düzeltmeleri: resim tarifi kontrol listesi değil, Claude'a noktalamasız metin, bocalama hata değil, tek yanlış kalıp Deel 1 woordkeus 0, "yeniden puanla" (talimat sürümü başına bir kez), emin olunmayan kelimeler ekranda
 - [x] Preview testleri + ilk kalibrasyon turu (2026-12-19/20, talimat 2026-12-19.2 → 2026-12-20.3): bütün testler, test metinleri, bulgular ve devam planı `docs/spreken-rubric.md` §10'da. Birebir yazıya dökme testi geçti: kelime listesi "In mijn mening"i düzeltmedi, "Het ziet er heel goed uit" doğru tanındı
+- [ ] Yönetici araçları + puanlama test seti (dal `admin-eval`, 2026-12-21): kullanıcı Vercel'e `EVAL_PREMIUM_HOLDERS` = `gokhan` ekler → preview'da eski talimatla test seti (taban) → talimat düzeltmesi (*er*, konu + emir kipi) → yeniden test seti → iyileşme varsa main
 - ⏸ **Kalibrasyon park edildi (2026-12-20, kullanıcı kararı)** — devam planı `docs/spreken-rubric.md` §10.4: (1) 2026-12-20.3 hiç denenmedi; (2) Sonnet/Opus karşılaştırması; (3) Deel 2/3 testleri; (4) `uitspraak`/`tempo` eşikleri; (5) kelime listesine model cevabı; (6) sabit test seti
 - [x] `eval-pipeline` → main (kullanıcı onayı, 2026-12-20): canlıda doğrulandı (yeni paket yayında; kodsuz istek `/api/score` ve `/api/transcribe` → 401). Değerlendirme yalnızca erişim koduyla çalışır
 - [x] Sonuç ekranı: görev ve set bazında puan + kriter geri bildirimi; "tahmini puan" uyarısı (dal `results-screen`, sahte isteklerle uçtan uca denendi)

@@ -6,6 +6,7 @@ import {
   EvalError,
   SCORE_MODELS,
   cachedScores,
+  getAccessCode,
   isCurrentRubric,
   scoreRecording,
   type ScoreCriterion,
@@ -13,11 +14,12 @@ import {
   type ScoreResult,
   type TranscriptResult,
 } from '../../services/evalService';
+import { isAdminState, useEvalAccess } from '../../hooks/useEvalAccess';
 
 // Evaluation, step 2: rubric score of a transcribed recording by Claude. One score per
 // recording, model and rubric version (after the instructions change, an old score can be
 // scored again with one tap). Haiku by default; Opus and Sonnet stay behind "other models", for
-// calibration (the server allows them only for some code holders).
+// calibration, shown only to admins (the server allows them only for admins as well).
 
 type Lang = 'tr' | 'en';
 
@@ -173,6 +175,7 @@ export default function ScorePanel({
   const [busy, setBusy] = useState<ScoreModel | null>(null);
   const [error, setError] = useState<EvalError | null>(null);
   const currentId = useRef(recording.id);
+  const admin = isAdminState(useEvalAccess(getAccessCode()));
 
   useEffect(() => {
     currentId.current = recording.id;
@@ -215,7 +218,7 @@ export default function ScorePanel({
       </p>
 
       {/* Model choice (calibration): the same answer can be scored once by each model */}
-      {showAll && (
+      {showAll && admin && (
         <div className="grid grid-cols-3 gap-1.5">
           {SCORE_MODELS.map((m) => (
             <button
@@ -257,7 +260,7 @@ export default function ScorePanel({
           {tr ? 'Genelde 10–60 saniye sürer. Sayfadan çıkma.' : 'Usually takes 10–60 seconds. Stay on this page.'}
         </p>
       )}
-      {!showAll && !busy && (
+      {!showAll && !busy && admin && (
         <button
           onClick={() => setShowAll(true)}
           className="self-start flex items-center gap-1 tabular-nums text-[11px] text-cyber-muted underline underline-offset-2"

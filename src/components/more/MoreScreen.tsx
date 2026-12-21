@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyRound, CheckCircle2, Info, Smartphone } from 'lucide-react';
+import { KeyRound, CheckCircle2, Info, Smartphone, AlertCircle } from 'lucide-react';
 import { useProgressStore } from '../../store/useProgressStore';
 import { useThemeStore } from '../../store/useThemeStore';
 import { useContentStore } from '../../store/useContentStore';
@@ -11,9 +11,13 @@ import { PASS_TOTAL } from '../study/SetEvalCard';
 import ExamSetupCard from '../dashboard/ExamSetupCard';
 import AccessCodeField from '../study/AccessCodeField';
 import { SKILLS } from '../../lib/skills';
+import { isAdminState, useEvalAccess } from '../../hooks/useEvalAccess';
 import type { Level } from '../../types';
 
 const CARD = 'bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card';
+
+// Admin tools load only for admins, so the test set stays out of everyone else's download.
+const EvalTestPanel = lazy(() => import('./EvalTestPanel'));
 
 /** The "More" tab: settings, exam dates, the evaluation access code, and how scores and data work. */
 export default function MoreScreen() {
@@ -28,8 +32,10 @@ export default function MoreScreen() {
   const isDark          = useThemeStore((s) => s.isDark);
   const toggleTheme     = useThemeStore((s) => s.toggle);
 
-  const [hasCode, setHasCode] = useState(() => getAccessCode() !== '');
+  const [code, setCode] = useState(getAccessCode);
   const [changing, setChanging] = useState(false);
+  const hasCode = code !== '';
+  const access = useEvalAccess(code);
 
   // Exam dates only for skills that have a program
   const withProgram = SKILLS.filter((sk) => getDays(currentLevel, sk, getExamSchedule(sk) ?? undefined).length > 0);
@@ -86,13 +92,20 @@ export default function MoreScreen() {
       >
         <div className={`${CARD} px-4 py-3.5 flex flex-col gap-3`}>
           <div className="flex items-center gap-2.5">
-            {hasCode
-              ? <CheckCircle2 size={17} className="text-cyber-green shrink-0" />
-              : <KeyRound size={17} className="text-cyber-muted shrink-0" />}
+            {!hasCode
+              ? <KeyRound size={17} className="text-cyber-muted shrink-0" />
+              : access.status === 'bad'
+                ? <AlertCircle size={17} className="text-cyber-orange shrink-0" />
+                : <CheckCircle2 size={17} className="text-cyber-green shrink-0" />}
             <span className="flex-1 text-sm text-cyber-text">
-              {hasCode
-                ? (tr ? 'Erişim kodu bu cihazda kayıtlı' : 'Access code saved on this device')
-                : (tr ? 'Erişim kodu yok' : 'No access code')}
+              {!hasCode
+                ? (tr ? 'Erişim kodu yok' : 'No access code')
+                : access.status === 'bad'
+                  ? (tr ? 'Bu cihazdaki kod geçersiz' : 'The code on this device is not valid')
+                  : (tr ? 'Erişim kodu bu cihazda kayıtlı' : 'Access code saved on this device')}
+              {isAdminState(access) && (
+                <span className="block text-[11px] font-semibold text-cyber-purple">{tr ? 'Yönetici' : 'Admin'}</span>
+              )}
             </span>
             {hasCode && !changing && (
               <button onClick={() => setChanging(true)} className="text-xs font-semibold text-cyber-blue">
@@ -101,11 +114,11 @@ export default function MoreScreen() {
             )}
           </div>
           {(!hasCode || changing) && (
-            <AccessCodeField lang={lang} onSaved={() => { setHasCode(getAccessCode() !== ''); setChanging(false); }} />
+            <AccessCodeField lang={lang} onSaved={() => { setCode(getAccessCode()); setChanging(false); }} />
           )}
           {hasCode && changing && (
             <button
-              onClick={() => { setAccessCode(''); setHasCode(false); setChanging(false); }}
+              onClick={() => { setAccessCode(''); setCode(''); setChanging(false); }}
               className="self-start text-xs text-cyber-orange"
             >
               {tr ? 'Kodu bu cihazdan sil' : 'Remove the code from this device'}
@@ -113,6 +126,18 @@ export default function MoreScreen() {
           )}
         </div>
       </Section>
+
+      {/* ── Admin (only for codes in EVAL_PREMIUM_HOLDERS; the server checks every call too) ── */}
+      {isAdminState(access) && (
+        <Section
+          title={tr ? 'Yönetici' : 'Admin'}
+          note={tr ? 'Yalnızca yönetici kodunda görünür.' : 'Shown only for an admin code.'}
+        >
+          <Suspense fallback={<p className="text-xs text-cyber-muted px-1">…</p>}>
+            <EvalTestPanel lang={lang} />
+          </Suspense>
+        </Section>
+      )}
 
       {/* ── How scores work ── */}
       <Section title={tr ? 'Puan nasıl hesaplanıyor?' : 'How is the score calculated?'}>

@@ -119,6 +119,47 @@ export function captureAccessCodeFromUrl() {
   history.replaceState(null, '', window.location.pathname + window.location.search);
 }
 
+// ── Who holds the code ───────────────────────────────────────────────────────
+
+export interface AccessInfo {
+  holder: string;
+  /** May use the other models and the admin tools. The server checks this on every call too. */
+  admin: boolean;
+}
+
+const accessChecks = new Map<string, Promise<AccessInfo>>();
+
+/**
+ * Asks the server whether the stored code is valid and whether its holder is an admin. Free (no
+ * paid service behind it); asked once per code and page load. Rejects with EvalError.
+ */
+export function fetchAccess(): Promise<AccessInfo> {
+  const code = getAccessCode();
+  if (!code) return Promise.reject(new EvalError('no-code'));
+  let check = accessChecks.get(code);
+  if (!check) {
+    check = (async () => {
+      let res: Response;
+      try {
+        res = await fetch('/api/access', { headers: { 'x-access-code': code } });
+      } catch (e) {
+        throw new EvalError('network', String(e));
+      }
+      const data = (await res.json().catch(() => null)) as (AccessInfo & { error?: string }) | null;
+      if (!res.ok || !data || typeof data.admin !== 'boolean') {
+        throw new EvalError(data?.error === 'bad-code' ? 'bad-code' : 'server', `HTTP ${res.status}`);
+      }
+      return data;
+    })();
+    // A failed check (network, server) may be asked again; a wrong code stays wrong.
+    check.catch((e: unknown) => {
+      if (!(e instanceof EvalError && e.code === 'bad-code')) accessChecks.delete(code);
+    });
+    accessChecks.set(code, check);
+  }
+  return check;
+}
+
 // ── Results kept on the device ───────────────────────────────────────────────
 
 const DB_NAME = 'nt2-eval';
@@ -314,6 +355,25 @@ async function storeScore(recordingId: string, result: ScoreResult) {
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
+}
+
+/**
+ * Scores a fixed text for the admin test set (no recording, nothing stored). The words carry
+ * made-up timings that say whether the speaking time was used; pronunciation is not measured.
+ */
+export function scoreTestText(
+  taskId: string,
+  words: { w: string; start: number; end: number; acc: number }[],
+  model: ScoreModel,
+  lang: 'tr' | 'en',
+): Promise<ScoreResult> {
+  const body = JSON.stringify({
+    taskId, model, lang, test: true,
+    text: words.map((w) => w.w).join(' '),
+    words,
+    pronunciation: null,
+  });
+  return post<ScoreResult>('/api/score', body, 'application/json');
 }
 
 /** Scores a transcribed recording with one model; once per recording, model and rubric version. */
