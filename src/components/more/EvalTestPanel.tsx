@@ -12,20 +12,23 @@ import {
 import { CRITERION_LABEL, MODEL_LABEL } from '../study/ScorePanel';
 
 // Admin tool (More → Admin): runs the scoring test set (src/data/eval-test-set.ts) through
-// /api/score with one model and shows which scores match the expected ones. Nothing is stored
-// but the last run, in localStorage, so it can be compared after the next change. "Copy"
-// gives a text to paste into the chat with Claude Code.
+// /api/score with one model and shows which scores match the expected ones. A model may score
+// the same answer differently from one call to the next, so each case can run three times; a
+// case passes only when every run matches. Nothing is stored but the last run, in localStorage,
+// so it can be compared after the next change. "Copy" gives a text to paste into the chat.
 
 type Lang = 'tr' | 'en';
 
 interface CaseResult {
   id: string;
+  rep?: number; // which run of the case (0-based); missing in runs saved before repeats existed
   result?: ScoreResult;
   error?: string;
 }
 
 interface Run {
   model: ScoreModel;
+  repeats?: number;
   host: string;
   startedAt: number;
   finishedAt?: number;
@@ -35,8 +38,11 @@ interface Run {
 
 const LAST_RUN_KEY = 'nt2-evaltest-last';
 const PARALLEL = 2;
+const REPEAT_CHOICES = [1, 3] as const;
 /** Rough cost of one case, in USD, for the estimate before a run. */
 const CASE_COST: Record<ScoreModel, number> = { haiku: 0.002, sonnet: 0.025, opus: 0.05 };
+/** These failures hit every case: the run stops instead of sending the rest. */
+const FATAL = ['no-code', 'bad-code', 'model-not-allowed', 'llm-auth', 'llm-error', 'not-configured'];
 
 const TASKS = new Map(b2SprekenSets.flatMap((s) => s.tasks).map((t) => [t.id, t]));
 const shortTask = (taskId: string) => {
@@ -61,112 +67,141 @@ function saveRun(run: Run) {
   }
 }
 
-interface CaseCheck { key: TestCriterion; expected: string; got: number | null; ok: boolean }
-
-function checksOf(c: EvalTestCase, r: ScoreResult | undefined): CaseCheck[] {
-  return (Object.keys(c.expect) as TestCriterion[]).map((key) => {
-    const e = c.expect[key]!;
-    const got = r?.criteria.find((x) => x.key === key)?.score ?? null;
-    return { key, expected: expectationText(e), got, ok: got !== null && meets(got, e) };
-  });
-}
-
 const SHORT: Record<TestCriterion, string> = {
   inhoud: 'inh', woordZinsvorming: 'wz', woordkeus: 'wk', woordenschat: 'ws', coherentie: 'coh',
 };
 
-/** The text for the chat: a summary, every mismatch with its reasons and errors, the matches in one line. */
+/** How one case did over its runs. */
+interface CaseOutcome {
+  c: EvalTestCase;
+  runs: CaseResult[];
+  /** Per expected criterion: the expectation and the score of every scored run. */
+  checks: { key: TestCriterion; expected: string; got: (number | null)[]; ok: boolean[] }[];
+  okRuns: number;
+  errorRuns: number;
+  /** All runs scored and every one matched. */
+  pass: boolean;
+}
+
+function outcomeOf(c: EvalTestCase, runs: CaseResult[]): CaseOutcome {
+  const scored = runs.filter((r) => r.result);
+  const checks = (Object.keys(c.expect) as TestCriterion[]).map((key) => {
+    const e = c.expect[key]!;
+    const got = scored.map((r) => r.result!.criteria.find((x) => x.key === key)?.score ?? null);
+    return { key, expected: expectationText(e), got, ok: got.map((g) => g !== null && meets(g, e)) };
+  });
+  const okRuns = scored.filter((_, i) => checks.every((k) => k.ok[i])).length;
+  const errorRuns = runs.length - scored.length;
+  return { c, runs, checks, okRuns, errorRuns, pass: errorRuns === 0 && okRuns === scored.length && scored.length > 0 };
+}
+
+function outcomesOf(run: Run): CaseOutcome[] {
+  return EVAL_TEST_SET
+    .map((c) => outcomeOf(c, run.results.filter((r) => r.id === c.id)))
+    .filter((o) => o.runs.length > 0);
+}
+
+function summaryOf(run: Run) {
+  const outcomes = outcomesOf(run);
+  const entries = outcomes.flatMap((o) => o.checks.flatMap((k) => k.ok));
+  return {
+    outcomes,
+    casesOk: outcomes.filter((o) => o.pass).length,
+    unstable: outcomes.filter((o) => o.okRuns > 0 && !o.pass).length,
+    critOk: entries.filter(Boolean).length,
+    critAll: entries.length,
+    errors: outcomes.reduce((s, o) => s + o.errorRuns, 0),
+    cost: run.results.reduce((s, r) => s + (r.result?.usage?.costUsd ?? 0), 0),
+    version: run.results.find((r) => r.result)?.result?.rubricVersion,
+  };
+}
+
+const gotText = (got: (number | null)[]) => got.map((g) => g ?? '–').join(',');
+
+/** The text for the chat: a summary, every case that missed with its reasons and errors, the passes in one line. */
 function reportText(run: Run): string {
+  const s = summaryOf(run);
+  const repeats = run.repeats ?? 1;
   const lines: string[] = [];
-  const done = run.results.filter((x) => x.result);
-  const version = done[0]?.result?.rubricVersion ?? '?';
-  const cost = done.reduce((s, x) => s + (x.result?.usage?.costUsd ?? 0), 0);
-  let casesOk = 0;
-  let critOk = 0;
-  let critAll = 0;
-  const body: string[] = [];
-  const matched: string[] = [];
-  for (const c of EVAL_TEST_SET) {
-    const cr = run.results.find((x) => x.id === c.id);
-    if (!cr) continue;
-    if (cr.error) {
-      body.push(`! ${c.id} (${shortTask(c.taskId)}): hata ${cr.error}`);
-      continue;
-    }
-    const checks = checksOf(c, cr.result);
-    critAll += checks.length;
-    critOk += checks.filter((k) => k.ok).length;
-    if (checks.every((k) => k.ok)) {
-      casesOk += 1;
-      matched.push(c.id);
-      continue;
-    }
-    const r = cr.result!;
-    body.push(`✗ ${c.id} (${shortTask(c.taskId)}) — ${checks.map((k) => `${SHORT[k.key]} ${k.expected}→${k.got ?? '–'}${k.ok ? '' : ' ✗'}`).join(', ')}`);
-    for (const k of checks.filter((x) => !x.ok)) {
-      const reason = r.criteria.find((x) => x.key === k.key)?.reason;
-      if (reason) body.push(`   ${CRITERION_LABEL[k.key]}: ${reason}`);
-    }
-    if (r.errors.length) body.push(`   hatalar: ${r.errors.map((e) => `"${e.fragment}" → "${e.correction}" (${e.category})`).join('; ')}`);
+  lines.push(`Test seti · ${MODEL_LABEL[run.model]} · ${repeats}× · talimat ${s.version ?? '?'} · ${run.host} · ${new Date(run.startedAt).toLocaleString('nl-NL')}`);
+  lines.push(`Uyum: ${s.casesOk}/${s.outcomes.length} vaka${repeats > 1 ? ` (her turda)` : ''}, ${s.critOk}/${s.critAll} ölçüt${s.unstable ? ` · kararsız ${s.unstable}` : ''}${s.errors ? ` · hata ${s.errors}` : ''} · ≈ $${s.cost.toFixed(3)}${run.stopped ? ' · yarıda durduruldu' : ''}`);
+  const passed: string[] = [];
+  for (const o of s.outcomes) {
+    if (o.pass) { passed.push(o.c.id); continue; }
+    const n = o.runs.length;
+    lines.push(`✗ ${o.c.id} (${shortTask(o.c.taskId)})${n > 1 ? ` — ${o.okRuns}/${n} uyumlu` : ''} — ${o.checks.map((k) => `${SHORT[k.key]} ${k.expected}→${gotText(k.got)}${k.ok.every(Boolean) ? '' : ' ✗'}`).join(', ')}`);
+    for (const r of o.runs.filter((x) => x.error)) lines.push(`   hata: ${r.error}`);
+    // Reasons and errors of each missed run, once per distinct text.
+    const seen = new Set<string>();
+    o.runs.forEach((r) => {
+      if (!r.result) return;
+      for (const k of o.checks) {
+        const got = r.result.criteria.find((x) => x.key === k.key)?.score;
+        if (got === undefined || got === null || meets(got, o.c.expect[k.key]!)) continue;
+        const reason = r.result.criteria.find((x) => x.key === k.key)?.reason ?? '';
+        const line = `   ${CRITERION_LABEL[k.key]} ${got}: ${reason}`;
+        if (!seen.has(line)) { seen.add(line); lines.push(line); }
+        const errs = r.result.errors.map((e) => `"${e.fragment}" → "${e.correction}" (${e.category})`).join('; ');
+        if (errs && !seen.has(errs)) { seen.add(errs); lines.push(`   hatalar: ${errs}`); }
+      }
+    });
   }
-  lines.push(`Test seti · ${MODEL_LABEL[run.model]} · talimat ${version} · ${run.host} · ${new Date(run.startedAt).toLocaleString('nl-NL')}`);
-  lines.push(`Uyum: ${casesOk}/${run.results.length} vaka, ${critOk}/${critAll} ölçüt · ≈ $${cost.toFixed(3)}${run.stopped ? ' · yarıda durduruldu' : ''}`);
-  lines.push(...body);
-  if (matched.length) lines.push(`✓ ${matched.join(', ')}`);
+  if (passed.length) lines.push(`✓ ${passed.join(', ')}`);
   return lines.join('\n');
 }
 
 export default function EvalTestPanel({ lang }: { lang: Lang }) {
   const tr = lang === 'tr';
   const [model, setModel] = useState<ScoreModel>('haiku');
+  const [repeats, setRepeats] = useState<number>(1);
   const [run, setRun] = useState<Run | null>(loadLastRun);
   const [running, setRunning] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [copied, setCopied] = useState<'ok' | 'failed' | null>(null);
   const stopRef = useRef(false);
 
-  const estimate = (EVAL_TEST_SET.length * CASE_COST[model]).toFixed(2);
+  const total = EVAL_TEST_SET.length * repeats;
+  const estimate = (total * CASE_COST[model]).toFixed(2);
 
   const start = async () => {
     if (running) return;
     if (model !== 'haiku') {
       const ok = window.confirm(tr
-        ? `${MODEL_LABEL[model]} ile ${EVAL_TEST_SET.length} vaka: yaklaşık $${estimate}. Devam edilsin mi?`
-        : `${EVAL_TEST_SET.length} cases with ${MODEL_LABEL[model]}: about $${estimate}. Continue?`);
+        ? `${MODEL_LABEL[model]} ile ${total} puanlama: yaklaşık $${estimate}. Devam edilsin mi?`
+        : `${total} scorings with ${MODEL_LABEL[model]}: about $${estimate}. Continue?`);
       if (!ok) return;
     }
     stopRef.current = false;
     setRunning(true);
     setOpen(null);
     setCopied(null);
-    const current: Run = { model, host: window.location.host, startedAt: Date.now(), results: [] };
+    const current: Run = { model, repeats, host: window.location.host, startedAt: Date.now(), results: [] };
     setRun({ ...current });
 
-    const queue = [...EVAL_TEST_SET];
+    // Run by run: a stopped run still has whole passes over the set.
+    const queue = Array.from({ length: repeats }, (_, rep) => EVAL_TEST_SET.map((c) => ({ c, rep }))).flat();
     const worker = async () => {
       for (;;) {
         if (stopRef.current) return;
-        const c = queue.shift();
-        if (!c) return;
+        const next = queue.shift();
+        if (!next) return;
+        const { c, rep } = next;
         const task = TASKS.get(c.taskId);
         let entry: CaseResult;
         try {
           if (!task) throw new EvalError('bad-request', `unknown task ${c.taskId}`);
           const result = await scoreTestText(c.taskId, testWords(c, task.speakSeconds), model, lang);
-          entry = { id: c.id, result };
+          entry = { id: c.id, rep, result };
         } catch (e) {
-          entry = { id: c.id, error: e instanceof EvalError ? `${e.code}: ${e.message}` : String(e) };
-          // A code or credit problem fails every case: stop instead of sending the rest.
-          if (e instanceof EvalError && ['no-code', 'bad-code', 'model-not-allowed', 'llm-auth', 'llm-error', 'not-configured'].includes(e.code)) {
-            stopRef.current = true;
-          }
+          entry = { id: c.id, rep, error: e instanceof EvalError ? `${e.code}: ${e.message}` : String(e) };
+          if (e instanceof EvalError && FATAL.includes(e.code)) stopRef.current = true;
         }
         current.results.push(entry);
         setRun({ ...current, results: [...current.results] });
       }
     };
     await Promise.all(Array.from({ length: PARALLEL }, worker));
-    const finished: Run = { ...current, finishedAt: Date.now(), stopped: current.results.length < EVAL_TEST_SET.length };
+    const finished: Run = { ...current, finishedAt: Date.now(), stopped: current.results.length < total };
     setRun(finished);
     saveRun(finished);
     setRunning(false);
@@ -182,41 +217,16 @@ export default function EvalTestPanel({ lang }: { lang: Lang }) {
     }
   };
 
-  const summary = useMemo(() => {
-    if (!run) return null;
-    let casesOk = 0;
-    let critOk = 0;
-    let critAll = 0;
-    let errors = 0;
-    let cost = 0;
-    for (const cr of run.results) {
-      const c = EVAL_TEST_SET.find((x) => x.id === cr.id);
-      if (!c) continue;
-      if (cr.error) { errors += 1; continue; }
-      const checks = checksOf(c, cr.result);
-      critAll += checks.length;
-      critOk += checks.filter((k) => k.ok).length;
-      if (checks.every((k) => k.ok)) casesOk += 1;
-      cost += cr.result?.usage?.costUsd ?? 0;
-    }
-    const version = run.results.find((x) => x.result)?.result?.rubricVersion;
-    return { casesOk, critOk, critAll, errors, cost, version };
-  }, [run]);
+  const summary = useMemo(() => (run ? summaryOf(run) : null), [run]);
 
-  // Mismatches first, then errors, then matches; cases not run yet are left out.
+  // Misses first, then errors, then passes.
   const rows = useMemo(() => {
-    if (!run) return [];
-    return EVAL_TEST_SET
-      .map((c) => {
-        const cr = run.results.find((x) => x.id === c.id);
-        if (!cr) return null;
-        const checks = checksOf(c, cr.result);
-        const rank = cr.error ? 1 : checks.every((k) => k.ok) ? 2 : 0;
-        return { c, cr, checks, rank };
-      })
-      .filter((x): x is NonNullable<typeof x> => x !== null)
-      .sort((a, b) => a.rank - b.rank);
-  }, [run]);
+    if (!summary) return [];
+    const rank = (o: CaseOutcome) => (o.pass ? 2 : o.errorRuns === o.runs.length ? 1 : 0);
+    return [...summary.outcomes].sort((a, b) => rank(a) - rank(b));
+  }, [summary]);
+
+  const runRepeats = run?.repeats ?? 1;
 
   return (
     <div className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card px-4 py-3.5 flex flex-col gap-3">
@@ -247,13 +257,32 @@ export default function EvalTestPanel({ lang }: { lang: Lang }) {
         ))}
       </div>
 
+      <div className="flex items-center gap-2">
+        <span className="text-[11px] text-cyber-muted">{tr ? 'Her vaka' : 'Each case'}</span>
+        {REPEAT_CHOICES.map((n) => (
+          <button
+            key={n}
+            onClick={() => setRepeats(n)}
+            disabled={running}
+            className={`px-2.5 py-1 rounded-lg border tabular-nums text-[11px] font-bold disabled:opacity-50 ${
+              repeats === n ? 'border-cyber-purple text-cyber-purple bg-cyber-purple/10' : 'border-cyber-border text-cyber-muted'
+            }`}
+          >
+            {n}×
+          </button>
+        ))}
+        <span className="text-[10px] text-cyber-muted leading-snug">
+          {tr ? '3×: model aynı cevaba hep aynı puanı veriyor mu' : '3×: does the model give the same answer the same score'}
+        </span>
+      </div>
+
       {running ? (
         <button
           onClick={() => { stopRef.current = true; }}
           className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-cyber-orange/60 text-cyber-orange bg-cyber-orange/10 text-xs font-bold"
         >
           <Square size={13} />
-          {tr ? `Durdur · ${run?.results.length ?? 0}/${EVAL_TEST_SET.length}` : `Stop · ${run?.results.length ?? 0}/${EVAL_TEST_SET.length}`}
+          {tr ? `Durdur · ${run?.results.length ?? 0}/${total}` : `Stop · ${run?.results.length ?? 0}/${total}`}
         </button>
       ) : (
         <button
@@ -261,7 +290,9 @@ export default function EvalTestPanel({ lang }: { lang: Lang }) {
           className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-cyber-accent text-cyber-onaccent text-xs font-bold"
         >
           <Play size={13} />
-          {tr ? `Çalıştır · ${MODEL_LABEL[model]} · ≈ $${estimate}` : `Run · ${MODEL_LABEL[model]} · ≈ $${estimate}`}
+          {tr
+            ? `Çalıştır · ${MODEL_LABEL[model]}${repeats > 1 ? ` · ${repeats}×` : ''} · ≈ $${estimate}`
+            : `Run · ${MODEL_LABEL[model]}${repeats > 1 ? ` · ${repeats}×` : ''} · ≈ $${estimate}`}
         </button>
       )}
       {running && (
@@ -277,12 +308,14 @@ export default function EvalTestPanel({ lang }: { lang: Lang }) {
             <div className="text-xs text-cyber-text leading-relaxed">
               <p className="font-semibold">
                 {tr
-                  ? `${summary.casesOk}/${run.results.length} vaka tam uyumlu · ${summary.critOk}/${summary.critAll} ölçüt`
-                  : `${summary.casesOk}/${run.results.length} cases match · ${summary.critOk}/${summary.critAll} criteria`}
+                  ? `${summary.casesOk}/${summary.outcomes.length} vaka tam uyumlu · ${summary.critOk}/${summary.critAll} ölçüt`
+                  : `${summary.casesOk}/${summary.outcomes.length} cases match · ${summary.critOk}/${summary.critAll} criteria`}
+                {summary.unstable > 0 && <span className="text-cyber-orange">{tr ? ` · ${summary.unstable} kararsız` : ` · ${summary.unstable} unstable`}</span>}
                 {summary.errors > 0 && <span className="text-cyber-orange">{tr ? ` · ${summary.errors} hata` : ` · ${summary.errors} errors`}</span>}
               </p>
               <p className="text-[11px] text-cyber-muted tabular-nums">
                 {MODEL_LABEL[run.model]}
+                {runRepeats > 1 && ` · ${runRepeats}×`}
                 {summary.version && ` · ${tr ? 'talimat' : 'instructions'} ${summary.version}`}
                 {` · ≈ $${summary.cost.toFixed(3)}`}
                 {` · ${new Date(run.startedAt).toLocaleString(tr ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}`}
@@ -309,28 +342,34 @@ export default function EvalTestPanel({ lang }: { lang: Lang }) {
           )}
 
           <ul className="flex flex-col divide-y divide-cyber-border/60">
-            {rows.map(({ c, cr, checks }) => {
-              const ok = !cr.error && checks.every((k) => k.ok);
+            {rows.map((o) => {
+              const { c, runs, checks } = o;
               const isOpen = open === c.id;
-              const r = cr.result;
+              // Details of the first missed run, or of the first run when all matched.
+              const scored = runs.filter((x) => x.result);
+              const missIdx = scored.findIndex((_, i) => !checks.every((k) => k.ok[i]));
+              const r = (missIdx >= 0 ? scored[missIdx] : scored[0])?.result;
               return (
                 <li key={c.id} className="py-2">
                   <button onClick={() => setOpen(isOpen ? null : c.id)} className="w-full flex items-start gap-2 text-left">
-                    {ok
+                    {o.pass
                       ? <Check size={14} className="shrink-0 mt-0.5 text-cyber-green" />
                       : <X size={14} className="shrink-0 mt-0.5 text-cyber-orange" />}
                     <div className="flex-1 min-w-0">
                       <p className="text-xs font-semibold text-cyber-text truncate">
                         {c.id} <span className="font-normal text-cyber-muted">· {shortTask(c.taskId)}</span>
+                        {runs.length > 1 && (
+                          <span className={`ml-1.5 tabular-nums ${o.pass ? 'text-cyber-green' : 'text-cyber-orange'}`}>{o.okRuns}/{runs.length}</span>
+                        )}
                       </p>
-                      {cr.error ? (
-                        <p className="text-[11px] text-cyber-orange break-all">{cr.error}</p>
+                      {o.errorRuns === runs.length ? (
+                        <p className="text-[11px] text-cyber-orange break-all">{runs[0].error}</p>
                       ) : (
                         <p className="text-[11px] tabular-nums text-cyber-muted">
                           {checks.map((k, i) => (
-                            <span key={k.key} className={k.ok ? '' : 'text-cyber-orange font-semibold'}>
+                            <span key={k.key} className={k.ok.every(Boolean) ? '' : 'text-cyber-orange font-semibold'}>
                               {i > 0 && ' · '}
-                              {SHORT[k.key]} {k.expected}→{k.got ?? '–'}
+                              {SHORT[k.key]} {k.expected}→{gotText(k.got)}
                             </span>
                           ))}
                         </p>
