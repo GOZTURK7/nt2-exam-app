@@ -824,7 +824,7 @@ export const taskScoring: Record<string, TaskScoring> = {
       'Twee opvallende veranderingen benoemen (bijv. de daling van volledig op kantoor, de stijging van deels thuis)',
       'Een advies aan de directie over thuiswerken, met twee argumenten',
     ],
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d3_15: {
     template: 'lang',
@@ -834,7 +834,7 @@ export const taskScoring: Record<string, TaskScoring> = {
       'Twee mogelijke gevolgen van deze ontwikkeling voor jongeren',
       'Bij elk gevolg een tip voor de ouders',
     ],
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d3_16: {
     template: 'lang',
@@ -844,7 +844,7 @@ export const taskScoring: Record<string, TaskScoring> = {
       'Een voordeel en een nadeel van de vierdaagse werkweek voor het bedrijf',
       'Een advies of het bedrijf doorgaat met de vierdaagse werkweek, met twee argumenten',
     ],
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d3_17: {
     template: 'lang',
@@ -854,7 +854,7 @@ export const taskScoring: Record<string, TaskScoring> = {
       'De plannen vergelijken (verschillen, voor- en nadelen)',
       'Een aanbeveling voor een van de plannen, met twee argumenten',
     ],
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d3_18: {
     template: 'lang',
@@ -864,7 +864,7 @@ export const taskScoring: Record<string, TaskScoring> = {
       'Twee mogelijke oorzaken waardoor mantelzorgers zich zwaar belast voelen',
       'Twee manieren waarop de organisatie mantelzorgers kan helpen',
     ],
-    status: 'draft',
+    status: 'approved',
   },
   sim_b2_d3_19: {
     template: 'lang',
@@ -874,6 +874,6 @@ export const taskScoring: Record<string, TaskScoring> = {
       'Een mening over een hogere vliegbelasting, met twee argumenten',
       'Een nadeel van het plan en een oplossing daarvoor',
     ],
-    status: 'draft',
+    status: 'approved',
   },
 };

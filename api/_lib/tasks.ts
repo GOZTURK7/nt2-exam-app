@@ -1910,7 +1910,7 @@ export const TASKS: Record<string, ServerTask> = {
         "Een advies aan de directie over thuiswerken, met twee argumenten"
       ]
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sim_b2_d3_15": {
     "setKey": "training-deel-3",
@@ -1932,7 +1932,7 @@ export const TASKS: Record<string, ServerTask> = {
         "Bij elk gevolg een tip voor de ouders"
       ]
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sim_b2_d3_16": {
     "setKey": "training-deel-3",
@@ -1954,7 +1954,7 @@ export const TASKS: Record<string, ServerTask> = {
         "Een advies of het bedrijf doorgaat met de vierdaagse werkweek, met twee argumenten"
       ]
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sim_b2_d3_17": {
     "setKey": "training-deel-3",
@@ -1976,7 +1976,7 @@ export const TASKS: Record<string, ServerTask> = {
         "Een aanbeveling voor een van de plannen, met twee argumenten"
       ]
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sim_b2_d3_18": {
     "setKey": "training-deel-3",
@@ -1998,7 +1998,7 @@ export const TASKS: Record<string, ServerTask> = {
         "Twee manieren waarop de organisatie mantelzorgers kan helpen"
       ]
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sim_b2_d3_19": {
     "setKey": "training-deel-3",
@@ -2020,7 +2020,7 @@ export const TASKS: Record<string, ServerTask> = {
         "Een nadeel van het plan en een oplossing daarvoor"
       ]
     },
-    "scoringApproved": false
+    "scoringApproved": true
   }
 };
 

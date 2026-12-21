@@ -279,7 +279,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - **2026-12-21 — Training Deel 3 sınav biçimine (kullanıcı kararı: "A"):** üç seçenek sunuldu: (A) gerçek sınav Deel 3'ü gibi yeniden yazmak, (B) Deel 2 benzeri kısa görüş görevi olarak bırakmak, (C) çıkarmak. Kullanıcı A'yı seçti.
   - 6 görev (`sim_b2_d3_14`–`19`, kimlikler aynı) 2 dk hazırlık / 2 dk konuşma, birer resim (5 grafik, 1 iki plan + tablo), üç öğe. Konular korundu: thuiswerken, sociale media, vierdaagse werkweek, busvervoer, mantelzorg, vliegbelasting. Metinler ve model cevaplar bizim (sınavdan değil).
   - Grafik rakamları resim tarifinde (`imageLabels`, yıl her çubuğun yanında), `tableData: null`. Tablo yalnızca iki plan görevinde (plan ayrıntıları).
-  - Puanlama bilgisi (`lang`, üç öğe) Claude taslağı → kullanıcı onayı. Deel 3 alıştırması 7 → 13 görev.
+  - Puanlama bilgisi (`lang`, üç öğe) Claude yazdı, kullanıcı onayladı (2026-12-21: "onaylıyorum"). Deel 3 alıştırması 7 → 13 görev.
 - **2026-12-21 — FAZ 0'dan sonraki sıra (kullanıcı onayı: "sırayı onaylıyorum"):** 0d → (insan puanı varsa) uitspraak/tempo ayarı → B2 Schrijven → Lezen + Luisteren → yayına hazırlık → hesap/ödeme. Gerekçe: Schrijven spreken altyapısını doğrudan kullanır ve sınav hazırlığına en çok değer katar; eski FAZ 1–2 (Supabase, auth) merkezi saklamanın ertelenmesiyle (2026-12-19) sıranın sonuna gitti; eski plan diğer becerilerin içeriğini ve yayın öncesi zorunlu işleri hiç içermiyordu. Ayrıntı: Ürün Yol Haritası → "FAZ 0'dan sonraki sıra".
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
@@ -344,7 +344,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 
 **0d — Bölüm bazında alıştırma (0c'den sonra)**
 - [x] "Sadece Deel 1/2/3" modu: 7 tam sınavın o Deel'deki görevleri, karışık sırayla; giriş Çalış sekmesinde (dal `deel-practice`, 2026-12-21; yerelde sahte istekle uçtan uca test) → main (kullanıcı onayı, 2026-12-21): canlıda doğrulandı (yeni paket; kodsuz `/api/access`, `/api/score`, `/api/transcribe` → 401)
-- [ ] Training Deel 3 (6 görev) → kullanıcı kararı A (2026-12-21): sınav biçiminde yeniden yazıldı (dal `training-deel-3`): görev metni, model cevap, puanlama taslağı, 6 ses, Deel 3 havuzu; yerelde sahte istekle uçtan uca test. Kalan: 6 resim (kullanıcı, ChatGPT; `content-pipeline/images/training-deel-3.md`) → `images:import` + `images:review` → puanlama bilgisi onayı → preview → main
+- [ ] Training Deel 3 (6 görev) → kullanıcı kararı A (2026-12-21): sınav biçiminde yeniden yazıldı (dal `training-deel-3`): görev metni, model cevap, puanlama taslağı, 6 ses, Deel 3 havuzu; yerelde sahte istekle uçtan uca test. Puanlama bilgisi onaylandı (2026-12-21). Kalan: 6 resim (kullanıcı, ChatGPT; `content-pipeline/images/training-deel-3.md`) → `images:import` + `images:review` → preview → main
 
 **0e — Açık kalanlar (0d'den sonra)**
 - [ ] `uitspraak`/`tempo` eşiklerinin ayarı: tahmini puandaki en büyük yukarı sapma riski. İnsanın (ör. kullanıcının hocası) puanladığı kayıt gerekir; yoksa bekler (`docs/spreken-rubric.md` §10.4 madde 4)
