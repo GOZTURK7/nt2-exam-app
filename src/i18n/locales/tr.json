@@ -72,7 +72,7 @@
     "close": "Kapat",
     "loading": "Yükleniyor...",
     "empty": "Henüz içerik yok",
-    "day": "Gün",
+    "day": "Ders",
     "of": "/",
     "complete": "Tamamla",
     "markDone": "Tamamlandı olarak işaretle"
@@ -109,7 +109,7 @@
     },
     "concrete": "Stres kelimesi",
     "concreteHint": "Sınav stresinde sık unutulan somut kelime",
-    "dayCompleted": "Gün Tamamlandı",
+    "dayCompleted": "Ders Tamamlandı",
     "prevRecording": "Önceki Kayıt"
   },
   "exam": {

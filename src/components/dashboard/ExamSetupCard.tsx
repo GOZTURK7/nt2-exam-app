@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CalendarDays, ChevronDown, ChevronUp, Mic2, PenLine, BookOpen, Headphones } from 'lucide-react';
-import { useProgressStore } from '../../store/useProgressStore';
+import { CalendarDays, ChevronDown, ChevronUp, Mic2, PenLine, BookOpen, Headphones, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { useProgressStore, buildDayId } from '../../store/useProgressStore';
+import { useContentStore } from '../../store/useContentStore';
+import { paceFor, fmtHours, localDateKey } from '../../lib/lessonPlan';
 import type { Skill } from '../../types';
 
 interface ExamSetupCardProps {
@@ -24,11 +26,21 @@ export default function ExamSetupCard({ skill, forceOpen = false }: ExamSetupCar
   const { Icon, color, label } = SKILL_META[skill];
 
   const existing = getExamSchedule(skill);
+  const currentLevel = useProgressStore((s) => s.currentLevel);
+  const completedDays = useProgressStore((s) => s.completedDays);
+  const getDays = useContentStore((s) => s.getDays);
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  const todayStr = localDateKey(new Date());
   const [open, setOpen] = useState(forceOpen);
   const [localDate, setLocalDate] = useState(existing?.examDate ?? '');
   const [localHours, setLocalHours] = useState(existing?.dailyStudyHours ?? 2);
+
+  // Live check while choosing: do the words left fit the date at these hours?
+  const remainingWords = getDays(currentLevel, skill, existing)
+    .filter((d) => !completedDays.includes(buildDayId(currentLevel, skill, d.dayNumber)))
+    .reduce((sum, d) => sum + d.vocabulary.length, 0);
+  const pace = localDate ? paceFor(remainingWords, localDate, localHours) : null;
+  const restarts = !!existing && (existing.examDate !== localDate || existing.dailyStudyHours !== localHours);
 
   function handleSave() {
     if (!localDate) return;
@@ -106,6 +118,27 @@ export default function ExamSetupCard({ skill, forceOpen = false }: ExamSetupCar
               </span>
             </div>
           </div>
+
+          {pace && (pace.fits ? (
+            <p className="flex gap-1.5 text-[11px] text-cyber-muted">
+              <CheckCircle2 size={13} className="text-cyber-green shrink-0 mt-px" />
+              {lang === 'tr'
+                ? `Bu ayarla yetişir: ${pace.daysLeft} günde ${pace.remainingWords} kelime, günde ≈ ${Math.round(pace.wordsPerDay)} kelime.`
+                : `This fits: ${pace.remainingWords} words in ${pace.daysLeft} days, ≈ ${Math.round(pace.wordsPerDay)} words a day.`}
+            </p>
+          ) : (
+            <p className="flex gap-1.5 text-[11px] text-cyber-warn">
+              <AlertCircle size={13} className="shrink-0 mt-px" />
+              {lang === 'tr'
+                ? `Bu tarihe yetişmez: ${pace.daysLeft} günde ${pace.remainingWords} kelime, günde ≈ ${Math.round(pace.wordsPerDay)} kelime. Bunun için günde en az ${fmtHours(pace.hoursNeeded, lang)} saat gerekir.`
+                : `Not enough time: ${pace.remainingWords} words in ${pace.daysLeft} days, ≈ ${Math.round(pace.wordsPerDay)} words a day. That needs at least ${fmtHours(pace.hoursNeeded, lang)} hours a day.`}
+            </p>
+          ))}
+          {restarts && (
+            <p className="text-[11px] text-cyber-muted">
+              {lang === 'tr' ? 'Kaydedince plan bugünden yeniden kurulur.' : 'Saving starts the plan again from today.'}
+            </p>
+          )}
 
           {/* Save button */}
           <button

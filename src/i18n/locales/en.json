@@ -72,7 +72,7 @@
     "close": "Close",
     "loading": "Loading...",
     "empty": "No content yet",
-    "day": "Day",
+    "day": "Lesson",
     "of": "/",
     "complete": "Complete",
     "markDone": "Mark as completed"
@@ -109,7 +109,7 @@
     },
     "concrete": "Stress word",
     "concreteHint": "Concrete word often forgotten under exam stress",
-    "dayCompleted": "Day Completed",
+    "dayCompleted": "Lesson Completed",
     "prevRecording": "Previous Recording"
   },
   "exam": {

@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown, ChevronUp, CalendarDays } from 'lucide-react';
-import { useProgressStore } from '../../store/useProgressStore';
+import { ChevronDown, ChevronUp, CalendarDays, AlertCircle, CheckCircle2, ChevronRight } from 'lucide-react';
+import { useProgressStore, buildDayId } from '../../store/useProgressStore';
 import { useContentStore } from '../../store/useContentStore';
 import type { ProgramDay, Skill } from '../../types';
 import ScreenHeader from '../ui/ScreenHeader';
 import DayList from './DayList';
 import StudyPlan from './StudyPlan';
 import { SKILLS, SKILL_STYLE } from '../../lib/skills';
+import { buildLessonPlan, fmtHours, parseDateKey } from '../../lib/lessonPlan';
+import { WORDS_PER_HOUR } from '../../lib/schedule';
 
 interface Props {
   activeSkill: Skill;
@@ -20,7 +22,7 @@ interface Props {
 
 const CARD = 'bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card';
 
-/** Every day of the program, the study plan by date and the pace needed: opened from Study. */
+/** Every lesson of the program with its day, the plan by date and whether it fits the exam date: opened from Study. */
 export default function AllDaysScreen({ activeSkill, onSkillChange, onDaySelect, onGoToSettings, onBack }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as 'tr' | 'en';
@@ -40,25 +42,52 @@ export default function AllDaysScreen({ activeSkill, onSkillChange, onDaySelect,
   const completedCount = completedDays.filter((id) => id.startsWith(`${currentLevel}_${skill}_`)).length;
   const style = SKILL_STYLE[skill];
 
-  let intensity: ReactNode = null;
-  if (schedule) {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const examDay = new Date(`${schedule.examDate}T00:00:00`);
-    const daysLeft = Math.max(0, Math.ceil((examDay.getTime() - today.getTime()) / 86_400_000));
-    const remaining = days.length - completedCount;
-    if (daysLeft > 0) {
-      const perDay = remaining / daysLeft;
-      const color = perDay > 1.5 ? 'text-cyber-warn' : perDay > 1.0 ? 'text-cyber-yellow' : 'text-cyber-text';
-      intensity = (
-        <div className="flex items-center justify-between text-xs">
-          <span className="text-cyber-muted">{t('dashboard.intensityLabel')}</span>
-          <span className={`font-semibold ${color}`}>
-            {perDay.toFixed(1)} {t('dashboard.perDay')} · {schedule.dailyStudyHours} {t('dashboard.hoursPerDay')}
-          </span>
+  const plan = buildLessonPlan(days, schedule, completedDays, currentLevel, skill);
+  const changeLink = (
+    <button onClick={onGoToSettings} className="flex items-center gap-0.5 text-xs font-semibold text-cyber-brand mt-1">
+      {tr ? 'Süreyi ya da tarihi değiştir' : 'Change the hours or the date'}<ChevronRight size={14} />
+    </button>
+  );
+
+  // Whether the remaining words fit the exam date at the chosen hours (the program's own rate).
+  let pace: ReactNode = null;
+  if (plan.status === 'exam-passed') {
+    const date = new Intl.DateTimeFormat(tr ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+      .format(parseDateKey(plan.examDate));
+    pace = (
+      <div className={`${CARD} px-4 py-3 flex gap-2.5`}>
+        <CalendarDays size={17} className="text-cyber-muted shrink-0 mt-0.5" />
+        <div className="text-xs text-cyber-text">
+          <p className="font-semibold">{plan.examToday ? (tr ? 'Sınav bugün' : 'The exam is today') : (tr ? `Sınav tarihi geçti (${date})` : `The exam date has passed (${date})`)}</p>
+          <p className="text-cyber-muted mt-0.5">{tr ? 'Yeni bir sınav tarihi girersen dersler bugünden itibaren yeniden günlere dağıtılır.' : 'Enter a new exam date and the lessons are spread over the days again from today.'}</p>
+          {changeLink}
         </div>
-      );
-    }
+      </div>
+    );
+  } else if (plan.status === 'ok' && plan.pace) {
+    const p = plan.pace;
+    const perDay = Math.round(p.wordsPerDay);
+    pace = p.fits ? (
+      <p className="flex items-center gap-1.5 px-1 text-xs text-cyber-muted">
+        <CheckCircle2 size={14} className="text-cyber-green shrink-0" />
+        {tr
+          ? `Sınava ${p.daysLeft} gün · günde ≈ ${perDay} kelime · günde ${fmtHours(p.hours, lang)} saat yetiyor`
+          : `${p.daysLeft} days to the exam · ≈ ${perDay} words a day · ${fmtHours(p.hours, lang)} h a day is enough`}
+      </p>
+    ) : (
+      <div className="rounded-2xl border border-cyber-warn/40 bg-cyber-warn/5 px-4 py-3 flex gap-2.5">
+        <AlertCircle size={17} className="text-cyber-warn shrink-0 mt-0.5" />
+        <div className="text-xs text-cyber-text">
+          <p className="font-semibold text-cyber-warn">{tr ? 'Bu tarihe yetişmiyor' : 'Not enough time for this date'}</p>
+          <p className="mt-1">
+            {tr
+              ? `Sınava ${p.daysLeft} gün kaldı ve ${p.remainingWords} kelime var: günde ≈ ${perDay} kelime. Program 1 saate ≈ ${WORDS_PER_HOUR} kelime koyuyor (kalıplar ve konuşma görevleriyle). Bu yüzden günde en az ${fmtHours(p.hoursNeeded, lang)} saat gerekir; sen ${fmtHours(p.hours, lang)} saat seçtin.`
+              : `${p.daysLeft} days to the exam and ${p.remainingWords} words left: ≈ ${perDay} words a day. The program puts ≈ ${WORDS_PER_HOUR} words in an hour (with phrases and speaking tasks), so it needs at least ${fmtHours(p.hoursNeeded, lang)} hours a day; you chose ${fmtHours(p.hours, lang)}.`}
+          </p>
+          {changeLink}
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -67,12 +96,12 @@ export default function AllDaysScreen({ activeSkill, onSkillChange, onDaySelect,
         onBack={onBack}
         right={
           <span className="text-xs text-cyber-muted tabular-nums shrink-0">
-            <span className={`font-semibold ${style.text}`}>{completedCount}</span> / {days.length} {tr ? 'gün' : 'days'}
+            <span className={`font-semibold ${style.text}`}>{completedCount}</span> / {days.length} {tr ? 'ders' : 'lessons'}
           </span>
         }
       >
         <p className="text-[11px] text-cyber-muted">{lang === 'tr' ? style.label.tr : style.label.en}</p>
-        <h2 className="text-sm font-bold text-cyber-text">{tr ? 'Günlük program' : 'Day program'}</h2>
+        <h2 className="text-sm font-bold text-cyber-text">{tr ? 'Ders programı' : 'Lesson program'}</h2>
       </ScreenHeader>
 
       <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-3">
@@ -100,9 +129,9 @@ export default function AllDaysScreen({ activeSkill, onSkillChange, onDaySelect,
           <div className={`h-full rounded-full ${style.bar}`} style={{ width: `${days.length ? (completedCount / days.length) * 100 : 0}%` }} />
         </div>
 
-        {intensity && <div className="px-1">{intensity}</div>}
+        {pace}
 
-        {schedule ? (
+        {plan.status === 'ok' ? (
           <div>
             <button
               onClick={() => setPlanOpen((v) => !v)}
@@ -114,22 +143,19 @@ export default function AllDaysScreen({ activeSkill, onSkillChange, onDaySelect,
             {planOpen && (
               <div className="mt-2">
                 <StudyPlan
-                  days={days}
-                  completedDays={completedDays}
-                  schedule={schedule}
-                  level={currentLevel}
-                  skill={skill}
+                  plan={plan}
+                  isDone={(d) => completedDays.includes(buildDayId(currentLevel, skill, d.dayNumber))}
                   onDaySelect={onDaySelect}
                   lang={lang}
                 />
               </div>
             )}
           </div>
-        ) : (
+        ) : plan.status === 'none' && (
           <button onClick={onGoToSettings} className="text-left text-xs text-cyber-muted px-1 hover:text-cyber-text">
             {tr
-              ? 'Sınav tarihini Diğer sekmesinde ayarlarsan program günlere bölünür ve Ana sayfada bugünün dersi görünür ›'
-              : "Set your exam date in the More tab to spread the program over the days and see today's lesson on Home ›"}
+              ? 'Sınav tarihini Diğer sekmesinde ayarlarsan dersler günlere dağıtılır ve Ana sayfada bugünün dersi görünür ›'
+              : "Set your exam date in the More tab to spread the lessons over the days and see today's lesson on Home ›"}
           </button>
         )}
 

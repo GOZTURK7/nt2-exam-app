@@ -76,7 +76,7 @@ export default function MoreScreen() {
       {withProgram.length > 0 && (
         <Section
           title={tr ? 'Sınav tarihi' : 'Exam date'}
-          note={tr ? 'Günlük program bu tarihe göre günlere bölünür.' : 'The day program is spread over the days up to this date.'}
+          note={tr ? 'Dersler sınav gününe kadar günlere dağıtılır.' : 'The lessons are spread over the days up to the exam.'}
         >
           <div className="flex flex-col">
             {withProgram.map((sk) => <ExamSetupCard key={sk} skill={sk} />)}

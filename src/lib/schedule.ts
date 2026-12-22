@@ -2,7 +2,7 @@ import type { Word, Phrase, ProgramDay, ExamSchedule, Skill, WordTask } from '..
 import { withWordTaskMedia } from '../data/simMedia';
 import { categoryLabel } from './categoryLabel';
 
-const WORDS_PER_HOUR = 8;
+export const WORDS_PER_HOUR = 8;
 const MIN_WORDS = 5;
 const MAX_WORDS = 30;
 
@@ -193,8 +193,8 @@ export function computeDays(
     return {
       dayNumber,
       titleTranslations: {
-        tr: `Gün ${dayNumber}${trLabel}`,
-        en: `Day ${dayNumber}${enLabel}`,
+        tr: `Ders ${dayNumber}${trLabel}`,
+        en: `Lesson ${dayNumber}${enLabel}`,
       },
       examType: template.deelLabel,
       vocabulary: slice,

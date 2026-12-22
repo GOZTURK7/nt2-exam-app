@@ -1,10 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { RotateCcw, BookMarked, ChevronRight, Layers, ArrowRight, CheckCircle2, CalendarDays } from 'lucide-react';
+import { RotateCcw, BookMarked, ChevronRight, Layers, ArrowRight, CheckCircle2, CalendarDays, AlertCircle } from 'lucide-react';
 import { PRACTICE_DEELS, practiceKey, practicePool } from '../../data/deelPractice';
 import { useProgressStore, buildDayId } from '../../store/useProgressStore';
 import { useContentStore } from '../../store/useContentStore';
 import type { ProgramDay, SimDeel, Skill } from '../../types';
 import { SKILLS, SKILL_STYLE } from '../../lib/skills';
+import { buildLessonPlan, lessonDateLabel, LESSON_TONE } from '../../lib/lessonPlan';
 
 interface DashboardProps {
   activeSkill: Skill;
@@ -46,6 +47,9 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onA
   const completedCount = days.filter(isDone).length;
   const next = days.find((d) => !isDone(d));
   const style = SKILL_STYLE[skill];
+  const plan = buildLessonPlan(days, getExamSchedule(skill), completedDays, currentLevel, skill);
+  const nextDate = next ? lessonDateLabel(plan, next, false, lang) : null;
+  const behind = plan.status === 'ok' && plan.pace !== null && !plan.pace.fits;
 
   return (
     <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-5">
@@ -80,7 +84,7 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onA
               <CalendarDays size={17} />
             </span>
             <span className="flex-1 min-w-0">
-              <span className="block text-sm font-semibold text-cyber-text">{tr ? 'Günlük program' : 'Day program'}</span>
+              <span className="block text-sm font-semibold text-cyber-text">{tr ? 'Ders programı' : 'Lesson program'}</span>
               <span className="block text-[11px] text-cyber-muted">{tr ? `${currentLevel} için yakında` : `Coming soon for ${currentLevel}`}</span>
             </span>
           </div>
@@ -102,6 +106,11 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onA
                           ? `${next.wordTasks.length} ${tr ? 'konuşma görevi' : 'speaking tasks'}`
                           : (tr ? 'konuşma görevi' : 'speaking task')}
                       </p>
+                      {nextDate && (
+                        <p className={`text-[11px] font-semibold mt-1 ${LESSON_TONE[nextDate.tone]}`}>
+                          {nextDate.tone === 'future' ? (tr ? `Planda: ${nextDate.text}` : `Planned: ${nextDate.text}`) : nextDate.text}
+                        </p>
+                      )}
                     </div>
                   </div>
                   <button
@@ -119,8 +128,8 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onA
                     <p className="text-base font-bold text-cyber-text">{tr ? 'Program tamam' : 'Program complete'}</p>
                     <p className="text-[11px] text-cyber-muted mt-0.5">
                       {tr
-                        ? 'Bütün günleri bitirdin. Kelime tekrarıyla ve Deel alıştırmasıyla devam edebilirsin.'
-                        : 'You finished every day. Keep going with word review and practice per Deel.'}
+                        ? 'Bütün dersleri bitirdin. Kelime tekrarıyla ve Deel alıştırmasıyla devam edebilirsin.'
+                        : 'You finished every lesson. Keep going with word review and practice per Deel.'}
                     </p>
                   </div>
                 </div>
@@ -129,7 +138,7 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onA
                 <div className="flex-1 h-1.5 bg-cyber-border rounded-full overflow-hidden">
                   <div className={`h-full rounded-full ${style.bar}`} style={{ width: `${(completedCount / days.length) * 100}%` }} />
                 </div>
-                <span className="text-[11px] text-cyber-muted tabular-nums">{completedCount}/{days.length} {tr ? 'gün' : 'days'}</span>
+                <span className="text-[11px] text-cyber-muted tabular-nums">{completedCount}/{days.length} {tr ? 'ders' : 'lessons'}</span>
               </div>
             </div>
             <button
@@ -137,7 +146,12 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onA
               className="w-full flex items-center gap-2 px-4 py-3 border-t border-cyber-border/70 text-left text-sm text-cyber-text hover:bg-cyber-dark/50 transition-colors"
             >
               <CalendarDays size={15} className="text-cyber-muted" />
-              <span className="flex-1">{tr ? 'Bütün günler ve plan' : 'All days and plan'}</span>
+              <span className="flex-1">{tr ? 'Bütün dersler ve plan' : 'All lessons and plan'}</span>
+              {behind && (
+                <span className="flex items-center gap-1 text-[11px] font-semibold text-cyber-warn">
+                  <AlertCircle size={13} />{tr ? 'Yetişmiyor' : 'Not enough time'}
+                </span>
+              )}
               <ChevronRight size={16} className="text-cyber-muted" />
             </button>
           </div>

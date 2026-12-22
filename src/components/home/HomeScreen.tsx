@@ -1,14 +1,15 @@
 import { useState, useEffect, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import { ArrowRight, ChevronRight, RotateCcw, AlertCircle, CalendarDays, CheckCircle2, Mic2 } from 'lucide-react';
-import { useProgressStore, buildDayId } from '../../store/useProgressStore';
+import { useProgressStore } from '../../store/useProgressStore';
 import { useContentStore } from '../../store/useContentStore';
 import { listSetResults } from '../../services/evalService';
 import { estimatedScore, type ScoreEstimate } from '../../services/setEvalService';
 import { b2SprekenSets } from '../../data/b2-spreken-sets';
 import { ScoreBar } from '../study/SetEvalCard';
 import { SKILLS, SKILL_STYLE } from '../../lib/skills';
-import type { Skill, Level, ProgramDay, ExamSchedule, SetEvalResult } from '../../types';
+import { buildLessonPlan, fmtHours, type Pace } from '../../lib/lessonPlan';
+import type { Skill, ProgramDay, SetEvalResult } from '../../types';
 import canalUrl from '../../assets/home-canal.webp';
 
 interface Props {
@@ -25,60 +26,6 @@ const CARD = 'bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-car
 function daysUntil(dateStr: string): number | null {
   const diff = new Date(`${dateStr}T00:00:00`).getTime() - Date.now();
   return diff > 0 ? Math.ceil(diff / 86_400_000) : null;
-}
-
-/** The day plan spreads the program's days evenly between the start date and the exam date. */
-function buildScheduledLessons(
-  allDays: ProgramDay[],
-  completedDays: string[],
-  schedule: ExamSchedule,
-  level: Level,
-  skill: Skill,
-): { overdue: { day: ProgramDay; daysLate: number }[]; today: ProgramDay[] } {
-  const todayDate = new Date();
-  todayDate.setHours(0, 0, 0, 0);
-  const todayStr = todayDate.toISOString().slice(0, 10);
-
-  const startDate = schedule.startDate ? new Date(`${schedule.startDate}T00:00:00`) : todayDate;
-  startDate.setHours(0, 0, 0, 0);
-
-  const examDate = new Date(`${schedule.examDate}T00:00:00`);
-  const totalCalDays = Math.max(1, Math.ceil((examDate.getTime() - startDate.getTime()) / 86400000));
-  const N = allDays.length;
-  if (N === 0) return { overdue: [], today: [] };
-
-  const perDay = N / totalCalDays;
-  const overdue: { day: ProgramDay; daysLate: number }[] = [];
-  const today: ProgramDay[] = [];
-  let idx = 0;
-
-  for (let d = 0; d < totalCalDays && idx < N; d++) {
-    const targetIdx = Math.round((d + 1) * perDay);
-    if (targetIdx <= idx) continue;
-
-    const batchEnd = Math.min(N, targetIdx);
-    const slotDate = new Date(startDate);
-    slotDate.setDate(startDate.getDate() + d);
-    const slotStr = slotDate.toISOString().slice(0, 10);
-
-    if (slotStr <= todayStr) {
-      for (let i = idx; i < batchEnd; i++) {
-        const day = allDays[i];
-        const done = completedDays.includes(buildDayId(level, skill, day.dayNumber));
-        if (!done) {
-          if (slotStr < todayStr) {
-            const diff = Math.round((todayDate.getTime() - slotDate.getTime()) / 86400000);
-            overdue.push({ day, daysLate: diff });
-          } else {
-            today.push(day);
-          }
-        }
-      }
-    }
-    idx = batchEnd;
-  }
-
-  return { overdue, today };
 }
 
 type Latest = { r: SetEvalResult; est: ScoreEstimate };
@@ -117,9 +64,10 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
 
   const dueCount = getDueCards().length;
 
+  const examSchedules   = useProgressStore((s) => s.examSchedules);
   const schedules = useMemo(
-    () => SKILLS.map((sk) => ({ sk, sc: getExamSchedule(sk) })).filter((x) => x.sc),
-    [getExamSchedule],
+    () => SKILLS.map((sk) => ({ sk, sc: examSchedules.find((e) => e.skill === sk) })).filter((x) => x.sc),
+    [examSchedules],
   );
   const nextExam = useMemo(() => {
     const upcoming = schedules
@@ -128,17 +76,22 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
     return upcoming.length ? Math.min(...upcoming) : null;
   }, [schedules]);
 
+  // The same plan as the lesson list and the plan by date (lib/lessonPlan.ts).
   const scheduled = useMemo(() => {
     const overdue: { skill: Skill; day: ProgramDay; daysLate: number }[] = [];
     const today:   { skill: Skill; day: ProgramDay }[] = [];
+    const behind:  { skill: Skill; pace: Pace }[] = [];
+    const passed:  Skill[] = [];
     for (const { sk, sc } of schedules) {
-      const days = getDays(currentLevel, sk, sc!);
-      const r = buildScheduledLessons(days, completedDays, sc!, currentLevel, sk);
-      r.overdue.forEach((o) => overdue.push({ skill: sk, ...o }));
-      r.today.forEach((d) => today.push({ skill: sk, day: d }));
+      const plan = buildLessonPlan(getDays(currentLevel, sk, sc!), sc, completedDays, currentLevel, sk);
+      if (plan.status === 'exam-passed') passed.push(sk);
+      if (plan.status !== 'ok') continue;
+      plan.overdue.forEach((o) => overdue.push({ skill: sk, ...o }));
+      plan.dueToday.forEach((d) => today.push({ skill: sk, day: d }));
+      if (plan.pace && !plan.pace.fits) behind.push({ skill: sk, pace: plan.pace });
     }
     overdue.sort((a, b) => b.daysLate - a.daysLate);
-    return { overdue, today };
+    return { overdue, today, behind, passed };
   }, [schedules, currentLevel, completedDays, getDays]);
 
   const skillProgress = useMemo(() =>
@@ -151,7 +104,7 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
 
   const titles = new Map(b2SprekenSets.map((s) => [s.key, s.title]));
   const when = (ms: number) => new Date(ms).toLocaleDateString(tr ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'short' });
-  const nothingToday = scheduled.overdue.length === 0 && scheduled.today.length === 0;
+  const nothingToday = scheduled.overdue.length === 0 && scheduled.today.length === 0 && scheduled.passed.length === 0;
 
   return (
     <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-4">
@@ -242,7 +195,7 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
               onClick={() => onDaySelect(day, skill)}
               icon={<AlertCircle size={16} className="text-cyber-warn" />}
               title={day.titleTranslations[lang] ?? day.titleTranslations.en}
-              sub={tr ? `Gün ${day.dayNumber} · ${daysLate} gün gecikmiş` : `Day ${day.dayNumber} · ${daysLate}d overdue`}
+              sub={tr ? `${daysLate} gün gecikti` : `${daysLate} ${daysLate === 1 ? 'day' : 'days'} late`}
             />
           ))}
           {scheduled.today.map(({ skill, day }) => {
@@ -253,10 +206,29 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
                 onClick={() => onDaySelect(day, skill)}
                 icon={<Icon size={16} className={text} />}
                 title={day.titleTranslations[lang] ?? day.titleTranslations.en}
-                sub={tr ? `Gün ${day.dayNumber}` : `Day ${day.dayNumber}`}
+                sub={tr ? `Bugün · ${day.vocabulary.length} kelime` : `Today · ${day.vocabulary.length} words`}
               />
             );
           })}
+          {scheduled.behind.map(({ skill, pace }) => (
+            <TodayRow
+              key={`b_${skill}`}
+              onClick={onGoToSettings}
+              icon={<AlertCircle size={16} className="text-cyber-warn" />}
+              title={tr ? 'Plan sınav tarihine yetişmiyor' : 'The plan does not fit the exam date'}
+              sub={tr
+                ? `Günde en az ${fmtHours(pace.hoursNeeded, lang)} saat gerekir; sen ${fmtHours(pace.hours, lang)} saat seçtin`
+                : `It needs at least ${fmtHours(pace.hoursNeeded, lang)} h a day; you chose ${fmtHours(pace.hours, lang)}`}
+            />
+          ))}
+          {scheduled.passed.length > 0 && (
+            <TodayRow
+              onClick={onGoToSettings}
+              icon={<CalendarDays size={16} className="text-cyber-muted" />}
+              title={tr ? 'Sınav tarihi geçti' : 'The exam date has passed'}
+              sub={tr ? 'Yeni tarih girersen dersler yeniden günlere dağıtılır' : 'Enter a new date to spread the lessons over the days again'}
+            />
+          )}
           {schedules.length === 0 ? (
             <TodayRow
               onClick={onGoToSettings}
@@ -306,7 +278,7 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
                   <div className={`h-full rounded-full ${bar}`} style={{ width: `${(done / total) * 100}%` }} />
                 </div>
                 <span className="text-[11px] text-cyber-muted tabular-nums">
-                  {done}/{total} {tr ? 'gün' : 'days'}
+                  {done}/{total} {tr ? 'ders' : 'lessons'}
                 </span>
               </div>
             </button>

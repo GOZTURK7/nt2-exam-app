@@ -77,7 +77,7 @@ export default function StudyScreen({ day, skill, onBack }: StudyScreenProps) {
           </li>
         );
       })}
-      <li className="shrink-0" title={isCompleted ? (tr ? 'Gün tamamlandı' : 'Day done') : undefined}>
+      <li className="shrink-0" title={isCompleted ? (tr ? 'Ders tamamlandı' : 'Lesson done') : undefined}>
         <CheckCircle2 size={18} className={isCompleted ? 'text-cyber-green' : 'text-cyber-border'} />
       </li>
     </ol>
@@ -125,7 +125,7 @@ export default function StudyScreen({ day, skill, onBack }: StudyScreenProps) {
                   className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-2xl border border-cyber-green/50 text-cyber-green text-sm font-bold active:scale-[0.99]"
                 >
                   <CheckCircle2 size={17} />
-                  {tr ? 'Gün tamamlandı · Kapat' : 'Day done · Close'}
+                  {tr ? 'Ders tamamlandı · Kapat' : 'Lesson done · Close'}
                 </button>
               ) : (
                 // Not orange: on this step the screen's main button is "record" (one orange button per screen).
@@ -134,7 +134,7 @@ export default function StudyScreen({ day, skill, onBack }: StudyScreenProps) {
                   className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-2xl border border-cyber-green/60 bg-cyber-green/10 text-cyber-green text-sm font-bold hover:bg-cyber-green/20 transition-all active:scale-[0.99]"
                 >
                   <CheckCircle2 size={17} />
-                  {tr ? 'Günü bitir' : 'Finish the day'}
+                  {tr ? 'Dersi bitir' : 'Finish the lesson'}
                 </button>
               )}
             </>

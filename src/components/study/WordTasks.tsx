@@ -203,7 +203,7 @@ export default function WordTasks({ day }: { day: ProgramDay }) {
           </p>
         </div>
         {tasks.length > 1 && (
-          <div className="flex gap-1.5" role="tablist" aria-label={tr ? 'Günün görevleri' : "The day's tasks"}>
+          <div className="flex gap-1.5" role="tablist" aria-label={tr ? 'Dersin görevleri' : "The lesson's tasks"}>
             {tasks.map((tk, i) => {
               const done = usedAll[tk.id] !== undefined;
               const active = i === idx;
@@ -409,7 +409,7 @@ export default function WordTasks({ day }: { day: ProgramDay }) {
           </div>
           {isLast && tasks.length > 1 && (
             <p className="text-xs text-cyber-muted text-center">
-              {tr ? 'Günün görevleri bu kadar. Günü alttan bitirebilirsin.' : "That's all of the day's tasks. Finish the day below."}
+              {tr ? 'Dersin görevleri bu kadar. Dersi alttan bitirebilirsin.' : "That's all of the lesson's tasks. Finish the lesson below."}
             </p>
           )}
         </>

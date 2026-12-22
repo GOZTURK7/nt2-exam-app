@@ -137,15 +137,25 @@ export const useProgressStore = create<ProgressStore>()(
         get().savedRecordings.find((r) => r.taskId === taskId)?.audioKey,
 
       // ── Exam schedules ───────────────────────────────────────────────────
+      // A new exam date or new daily hours start a new plan from today: the lessons done so far
+      // take no day in it (see lib/lessonPlan.ts). Saving the same values keeps the plan.
       setExamSchedule: (skill, examDate, dailyStudyHours) =>
         set((state) => {
           const existing = state.examSchedules.find((s) => s.skill === skill);
-          const startDate = existing?.startDate ?? new Date().toISOString().split('T')[0];
+          const same = existing && existing.examDate === examDate && existing.dailyStudyHours === dailyStudyHours;
+          const now = new Date();
+          const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+          const next: ExamSchedule = same
+            ? existing
+            : {
+                skill,
+                examDate,
+                dailyStudyHours,
+                startDate: today,
+                planDone: state.completedDays.filter((id) => id.includes(`_${skill}_day`)),
+              };
           return {
-            examSchedules: [
-              ...state.examSchedules.filter((s) => s.skill !== skill),
-              { skill, examDate, dailyStudyHours, startDate },
-            ],
+            examSchedules: [...state.examSchedules.filter((s) => s.skill !== skill), next],
           };
         }),
 

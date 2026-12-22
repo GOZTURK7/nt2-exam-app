@@ -186,7 +186,8 @@ export interface ExamSchedule {
   skill: Skill;
   examDate: string;        // "YYYY-MM-DD"
   dailyStudyHours: number;
-  startDate?: string;      // "YYYY-MM-DD" — set when schedule is first created
+  startDate?: string;      // "YYYY-MM-DD": the day the plan started (exam date or hours last changed)
+  planDone?: string[];     // lesson ids already done when the plan started: they take no day in it
 }
 
 export interface UserProgress {
