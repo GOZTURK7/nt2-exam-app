@@ -19,6 +19,8 @@ import { useProgressStore } from '../../store/useProgressStore';
 import { saveSimRecording, listSimRecordings } from '../../services/simRecordingService';
 import type { LucideIcon } from 'lucide-react';
 import type { ExamSimTask, SetEvalResult, SetEvalTask, SimDeel, SimRecording, SimSet, SimSetKind } from '../../types';
+import ScreenHeader from '../ui/ScreenHeader';
+import { useBackHandler } from '../../hooks/useBackLayers';
 
 interface Props {
   onClose: () => void;
@@ -310,6 +312,30 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
     }
   };
 
+  // Leaving a task (back button or back gesture): the microphone closes, a half recording is not saved.
+  const leaveTask = () => { cancelAnimationFrame(rafRef.current); stopListening(); reset(); setPhase('intro'); };
+
+  // The phone's back gesture goes one screen back, as the back buttons do (see useBackLayers).
+  // In a practice, back on its task list closes the practice (App does that: return false).
+  useBackHandler(() => {
+    if (zoomUrl) { setZoomUrl(null); return true; }
+    switch (phase) {
+      case 'listening': case 'preparing': case 'recording': case 'done':
+        leaveTask(); return true;
+      case 'result':
+        setViewing(null); setPhase(resultFrom); return true;
+      case 'finished':
+        if (practice) setPhase('intro'); else { setPhase('year-select'); setTasks([]); }
+        return true;
+      case 'intro':
+        if (practice) return false;
+        setPhase('year-select'); setTasks([]); setSavedRecs({});
+        return true;
+      default:
+        return false;
+    }
+  });
+
   // ── SET SELECT ───────────────────────────────────────────────────────────
   if (phase === 'year-select') {
     return (
@@ -421,9 +447,9 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
     const back = () => { setViewing(null); setPhase(resultFrom); };
     if (!view) {
       return (
-        <div className="max-w-lg mx-auto px-4 py-6">
-          <button onClick={back} className="p-1.5 rounded-lg border border-cyber-border text-cyber-muted"><ArrowLeft size={16} /></button>
-        </div>
+        <ScreenHeader onBack={back}>
+          <h2 className="text-base font-bold text-cyber-text">{lang === 'tr' ? 'Sonuç' : 'Result'}</h2>
+        </ScreenHeader>
       );
     }
     return <SetResultScreen set={view.set} result={view.result} lang={lang} onBack={back} historical={!!viewing} />;
@@ -494,33 +520,25 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
   const yearLabel = setTitle;
 
   return (
-    <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-4">
-
-      {/* Header */}
-      <div className="flex items-center gap-3">
-        <button
-          onClick={() => { cancelAnimationFrame(rafRef.current); stopListening(); reset(); setPhase('intro'); }}
-          className="p-1.5 rounded-lg border border-cyber-border text-cyber-muted hover:text-cyber-text transition-all"
-        >
-          <ArrowLeft size={16} />
-        </button>
-        <div className="flex-1">
-          <div className="flex items-center justify-between mb-1">
-            <span className="tabular-nums text-[11px] text-cyber-muted">
-              {yearLabel} · {lang === 'tr' ? `Görev ${taskIdx + 1} / ${total}` : `Task ${taskIdx + 1} / ${total}`}
-            </span>
-            <span className={`tabular-nums text-[11px] font-bold px-2 py-0.5 rounded-md border bg-transparent ${DEEL_COLOR[task.deel]}`}>
-              {practice ? taskSource(task.id) : task.deel}
-            </span>
-          </div>
-          <div className="h-1 bg-cyber-border rounded-full overflow-hidden">
-            <div
-              className="h-full bg-cyber-yellow rounded-full transition-all duration-300"
-              style={{ width: `${((taskIdx) / total) * 100}%` }}
-            />
-          </div>
-        </div>
+    <>
+    {/* Header: stays in place while the task scrolls */}
+    <ScreenHeader onBack={leaveTask}>
+      <div className="flex items-center justify-between gap-2 mb-1">
+        <span className="tabular-nums text-[11px] text-cyber-muted truncate">
+          {yearLabel} · {lang === 'tr' ? `Görev ${taskIdx + 1} / ${total}` : `Task ${taskIdx + 1} / ${total}`}
+        </span>
+        <span className={`tabular-nums text-[11px] font-bold px-2 py-0.5 rounded-md border bg-transparent shrink-0 ${DEEL_COLOR[task.deel]}`}>
+          {practice ? taskSource(task.id) : task.deel}
+        </span>
       </div>
+      <div className="h-1 bg-cyber-border rounded-full overflow-hidden">
+        <div
+          className="h-full bg-cyber-yellow rounded-full transition-all duration-300"
+          style={{ width: `${((taskIdx) / total) * 100}%` }}
+        />
+      </div>
+    </ScreenHeader>
+    <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-4">
 
       {/* Topic */}
       <div>
@@ -769,6 +787,7 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
       )}
 
     </div>
+    </>
   );
 }
 
@@ -887,26 +906,18 @@ function IntroScreen({
   const toggle = (id: string) => setExpandedId((prev) => (prev === id ? null : id));
 
   return (
-    <div className="max-w-lg mx-auto px-4 py-6 flex flex-col gap-5">
-      {/* Header */}
-      <div className="flex items-center gap-3">
-        <button
-          onClick={onBack}
-          className="p-1.5 rounded-lg border border-cyber-border text-cyber-muted hover:text-cyber-text transition-all"
-        >
-          <ArrowLeft size={16} />
-        </button>
-        <div>
-          <p className="tabular-nums text-[11px] text-cyber-muted">
-            B2 · Spreken · {yearLabel}
-          </p>
-          <h2 className="text-sm font-bold text-cyber-text">
-            {practice
-              ? (lang === 'tr' ? 'Deel alıştırması' : 'Practice per Deel')
-              : (lang === 'tr' ? 'Sınav Simülasyonu' : 'Exam Simulation')}
-          </h2>
-        </div>
-      </div>
+    <>
+    <ScreenHeader onBack={onBack}>
+      <p className="tabular-nums text-[11px] text-cyber-muted truncate">
+        B2 · Spreken · {yearLabel}
+      </p>
+      <h2 className="text-sm font-bold text-cyber-text">
+        {practice
+          ? (lang === 'tr' ? 'Deel alıştırması' : 'Practice per Deel')
+          : (lang === 'tr' ? 'Sınav Simülasyonu' : 'Exam Simulation')}
+      </h2>
+    </ScreenHeader>
+    <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-5">
 
       {/* Practice: what this list is */}
       {practice && (
@@ -1098,5 +1109,6 @@ function IntroScreen({
         </button>
       )}
     </div>
+    </>
   );
 }

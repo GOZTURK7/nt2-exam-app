@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertCircle, ArrowLeft, ChevronDown, ChevronUp, Flag, Mic } from 'lucide-react';
+import { AlertCircle, ChevronDown, ChevronUp, Flag, Mic } from 'lucide-react';
 import type { SetEvalResult, SetEvalTask, SimDeel, SimSet } from '../../types';
 import {
   DEFAULT_SCORE_MODEL,
@@ -10,6 +10,7 @@ import {
 } from '../../services/evalService';
 import { CRITERION_LABEL, MODEL_LABEL, ResultView } from './ScorePanel';
 import { ScoreHeadline, deelTotals } from './SetEvalCard';
+import ScreenHeader from '../ui/ScreenHeader';
 import { needsNewRecording } from '../../services/setEvalService';
 
 // The result of a set evaluation: total and estimated vaardigheidsscore, the Deel and criterion
@@ -145,22 +146,19 @@ export default function SetResultScreen({
   });
 
   return (
-    <div className="max-w-lg mx-auto px-4 py-6 flex flex-col gap-4">
-      <div className="flex items-center gap-3">
-        <button
-          onClick={onBack}
-          className="p-1.5 rounded-xl border border-cyber-border text-cyber-muted hover:text-cyber-text transition-all"
-        >
-          <ArrowLeft size={16} />
-        </button>
-        <div className="flex-1">
-          <h2 className="text-lg font-bold text-cyber-text leading-tight">{set.title} · {tr ? 'Sonuç' : 'Result'}</h2>
-          <p className="text-xs text-cyber-muted">B2 Spreken</p>
-        </div>
-        <span className="text-[11px] text-cyber-muted bg-cyber-border/50 px-2 py-0.5 rounded-lg">
+    <>
+    <ScreenHeader
+      onBack={onBack}
+      right={
+        <span className="text-[11px] text-cyber-muted bg-cyber-border/50 px-2 py-0.5 rounded-lg shrink-0">
           {tr ? 'tahmini' : 'estimate'}
         </span>
-      </div>
+      }
+    >
+      <p className="text-[11px] text-cyber-muted">B2 Spreken</p>
+      <h2 className="text-base font-bold text-cyber-text leading-tight truncate">{set.title} · {tr ? 'Sonuç' : 'Result'}</h2>
+    </ScreenHeader>
+    <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-4">
 
       {/* Total */}
       <div className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card p-4 flex flex-col gap-3">
@@ -239,5 +237,6 @@ export default function SetResultScreen({
           : `An estimate, not an official score. Scored by ${MODEL_LABEL[DEFAULT_SCORE_MODEL]} · instructions ${r.rubricVersion}. The pass mark is the average of CvTE's 2024 and 2025 tables.`}
       </p>
     </div>
+    </>
   );
 }

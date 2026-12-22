@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, CheckCircle2, Zap } from 'lucide-react';
+import { CheckCircle2, Zap } from 'lucide-react';
+import ScreenHeader from '../ui/ScreenHeader';
 import { useProgressStore } from '../../store/useProgressStore';
 import { useContentStore } from '../../store/useContentStore';
 import { previewIntervals } from '../../lib/srs';
@@ -126,33 +127,25 @@ export default function ReviewSession({ onClose }: Props) {
   const previews   = previewIntervals(card);
 
   return (
-    <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-5">
-
-      {/* Header + progress bar */}
-      <div className="flex items-center gap-3">
-        <button
-          onClick={onClose}
-          className="p-1.5 rounded-lg border border-cyber-border text-cyber-muted hover:text-cyber-text hover:border-cyber-muted transition-all active:scale-90"
-        >
-          <ArrowLeft size={16} />
-        </button>
-        <div className="flex-1">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="tabular-nums text-[11px] text-cyber-muted">
-              {lang === 'tr' ? 'Tekrar' : 'Review'} · {doneCount + 1} / {total}
-            </span>
-            <span className="tabular-nums text-[11px] text-cyber-muted">
-              {queue.length} {lang === 'tr' ? 'kaldı' : 'left'}
-            </span>
-          </div>
-          <div className="h-1 bg-cyber-border rounded-full overflow-hidden">
-            <div
-              className="h-full bg-cyber-green rounded-full transition-all duration-500"
-              style={{ width: `${progressPct}%` }}
-            />
-          </div>
-        </div>
+    <>
+    {/* Header + progress bar: stays in place while the card scrolls */}
+    <ScreenHeader onBack={onClose}>
+      <div className="flex items-center justify-between mb-1.5">
+        <span className="tabular-nums text-[11px] text-cyber-muted">
+          {lang === 'tr' ? 'Tekrar' : 'Review'} · {doneCount + 1} / {total}
+        </span>
+        <span className="tabular-nums text-[11px] text-cyber-muted">
+          {queue.length} {lang === 'tr' ? 'kaldı' : 'left'}
+        </span>
       </div>
+      <div className="h-1 bg-cyber-border rounded-full overflow-hidden">
+        <div
+          className="h-full bg-cyber-green rounded-full transition-all duration-500"
+          style={{ width: `${progressPct}%` }}
+        />
+      </div>
+    </ScreenHeader>
+    <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-5">
 
       {/* Phase + concrete badges */}
       <div className="flex items-center gap-2">
@@ -276,5 +269,6 @@ export default function ReviewSession({ onClose }: Props) {
       )}
 
     </div>
+    </>
   );
 }

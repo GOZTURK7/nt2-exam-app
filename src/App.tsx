@@ -1,17 +1,19 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft } from 'lucide-react';
 import type { ProgramDay, SimDeel, Skill } from './types';
 import AppBar from './components/layout/AppBar';
 import BottomNav from './components/layout/BottomNav';
 import type { MainTab } from './components/layout/BottomNav';
 import HomeScreen from './components/home/HomeScreen';
 import Dashboard from './components/dashboard/Dashboard';
+import AllDaysScreen from './components/dashboard/AllDaysScreen';
 import MoreScreen from './components/more/MoreScreen';
 import StudyScreen from './components/study/StudyScreen';
 import ReviewSession from './components/study/ReviewSession';
 import VocabDictionary from './components/study/VocabDictionary';
 import ExamSimulation from './components/study/ExamSimulation';
+import ScreenHeader from './components/ui/ScreenHeader';
+import { useBackLayers } from './hooks/useBackLayers';
 import { useThemeStore } from './store/useThemeStore';
 
 export default function App() {
@@ -21,6 +23,8 @@ export default function App() {
   const [activeTab,   setActiveTab]   = useState<MainTab>('home');
   const [activeSkill, setActiveSkill] = useState<Skill>('spreken');
   const [selectedDay, setSelectedDay] = useState<ProgramDay | null>(null);
+  // Study → "Bütün günler ve plan": the day list and the study plan (a day opens over it)
+  const [allDaysOpen, setAllDaysOpen] = useState(false);
   const [reviewOpen,  setReviewOpen]  = useState(false);
   const [dictOpen,    setDictOpen]    = useState(false);
   // Practice per Deel (0d), opened from Study; shown over the tabs like the review
@@ -48,37 +52,56 @@ export default function App() {
   };
   const onImmersiveChange = useCallback((v: boolean) => setInExam(v), []);
 
-  const isOverlay = !!selectedDay || reviewOpen || dictOpen || !!practiceDeel;
+  const isOverlay = !!selectedDay || allDaysOpen || reviewOpen || dictOpen || !!practiceDeel;
+  // Screens over the tabs have their own sticky header with a back button: no app bar, no tab bar.
+  const showChrome = !isOverlay && !inExam;
 
+  // The phone's back gesture closes the top screen (useBackLayers). The order of closeTop is
+  // the order in which the screens are drawn below. An open exam set closes itself
+  // (ExamSimulation handles the back gesture), so it has nothing to do here.
+  const depth = [selectedDay, allDaysOpen, reviewOpen, dictOpen, practiceDeel, inExam].filter(Boolean).length;
+  useBackLayers(depth, () => {
+    if (selectedDay) setSelectedDay(null);
+    else if (allDaysOpen) setAllDaysOpen(false);
+    else if (reviewOpen) setReviewOpen(false);
+    else if (dictOpen) setDictOpen(false);
+    else if (practiceDeel) setPracticeDeel(null);
+  });
+
+  const open = (fn: () => void) => { fn(); window.scrollTo(0, 0); };
+
+  const openDay = (day: ProgramDay) => open(() => setSelectedDay(day));
   const handleDaySelect = (day: ProgramDay, skill: Skill) => {
     setActiveSkill(skill);
-    setSelectedDay(day);
+    openDay(day);
   };
 
   return (
     <div className="min-h-dvh flex flex-col">
-      <AppBar />
-      <main className="flex-1 overflow-y-auto pb-20">
+      {showChrome && <AppBar />}
+      {/* overflow-x-clip, not -auto: a scroll container would stop the sticky screen headers */}
+      <main className={`flex-1 overflow-x-clip ${selectedDay ? '' : 'pb-20'}`}>
         {selectedDay ? (
           <StudyScreen
             day={selectedDay}
             skill={activeSkill}
             onBack={() => setSelectedDay(null)}
           />
+        ) : allDaysOpen ? (
+          <AllDaysScreen
+            activeSkill={activeSkill}
+            onSkillChange={setActiveSkill}
+            onDaySelect={openDay}
+            onGoToSettings={() => { setAllDaysOpen(false); goTo('more'); }}
+            onBack={() => setAllDaysOpen(false)}
+          />
         ) : reviewOpen ? (
           <ReviewSession onClose={() => setReviewOpen(false)} />
         ) : dictOpen ? (
-          <div className="max-w-lg mx-auto">
-            <div className="flex items-center gap-3 px-4 pt-5 pb-2">
-              <button
-                onClick={() => setDictOpen(false)}
-                aria-label={lang === 'tr' ? 'Geri' : 'Back'}
-                className="p-1.5 rounded-xl border border-cyber-border text-cyber-muted hover:text-cyber-text"
-              >
-                <ArrowLeft size={16} />
-              </button>
-              <h2 className="text-lg font-bold text-cyber-text">{lang === 'tr' ? 'Sözlük' : 'Dictionary'}</h2>
-            </div>
+          <div>
+            <ScreenHeader onBack={() => setDictOpen(false)}>
+              <h2 className="text-base font-bold text-cyber-text">{lang === 'tr' ? 'Sözlük' : 'Dictionary'}</h2>
+            </ScreenHeader>
             <VocabDictionary />
           </div>
         ) : practiceDeel ? (
@@ -89,7 +112,7 @@ export default function App() {
         ) : activeTab === 'home' ? (
           <HomeScreen
             lang={lang}
-            onReviewOpen={() => setReviewOpen(true)}
+            onReviewOpen={() => open(() => setReviewOpen(true))}
             onDaySelect={handleDaySelect}
             onGoToExams={() => goTo('exams')}
             onGoToStudy={(skill) => { setActiveSkill(skill); goTo('study'); }}
@@ -99,11 +122,11 @@ export default function App() {
           <Dashboard
             activeSkill={activeSkill}
             onSkillChange={setActiveSkill}
-            onDaySelect={setSelectedDay}
-            onReviewOpen={() => setReviewOpen(true)}
-            onDictionaryOpen={() => setDictOpen(true)}
-            onGoToSettings={() => goTo('more')}
-            onPracticeOpen={(deel) => { setPracticeDeel(deel); window.scrollTo(0, 0); }}
+            onDaySelect={openDay}
+            onAllDaysOpen={() => open(() => setAllDaysOpen(true))}
+            onReviewOpen={() => open(() => setReviewOpen(true))}
+            onDictionaryOpen={() => open(() => setDictOpen(true))}
+            onPracticeOpen={(deel) => open(() => setPracticeDeel(deel))}
           />
         ) : activeTab === 'exams' ? (
           <ExamSimulation
@@ -115,7 +138,7 @@ export default function App() {
           <MoreScreen />
         )}
       </main>
-      {!isOverlay && !inExam && (
+      {showChrome && (
         <BottomNav activeTab={activeTab} onTabChange={goTo} lang={lang} />
       )}
     </div>

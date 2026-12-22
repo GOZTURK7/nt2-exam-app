@@ -17,7 +17,7 @@ const DEEL1_CATS = new Set([
   'şi̇kayet di̇li̇ (yeni̇)', 'konut problemleri̇', 'buurt & gemeente',
 ]);
 
-// Deel 2: plaatjes beschrijven (1-3 afbeeldingen)
+// Deel 2: categories that used to get a picture task (now experience/opinion, see DEEL2)
 const DEEL2_CATS = new Set([
   'gi̇ysi̇ parçalari', 'aksesuar', 'vücut parçalari', 'blessure',
   'zi̇ekenhui̇s', 'hareket fi̇i̇lleri̇', 'ulaşim araçlari',
@@ -70,55 +70,44 @@ const DEEL1: TaskTemplate[] = [
   },
 ];
 
+// Interim (2026-12-22): the day task has no pictures (the random stock photos had nothing to do
+// with the topic), so Deel 2 asks for experience/opinion instead of a picture. Timings as in the
+// exam: Deel 2 15/30 s, Deel 3 2/2 min. To be replaced by tasks built on the day's words.
 const DEEL2: TaskTemplate[] = [
   {
-    deel: 2, deelLabel: 'Deel 2 – Plaatjes beschrijven',
-    prepSeconds: 5, speakSeconds: 40,
-    nl: 'Kijk naar de plaatjes. Beschrijf zo nauwkeurig mogelijk wat u ziet. Wat doen de mensen? Wat staat er op de achtergrond?',
-    tr: 'Resimlere bakın. Gördüklerinizi mümkün olduğunca ayrıntılı açıklayın. İnsanlar ne yapıyor? Arka planda ne var?',
-    en: 'Look at the pictures. Describe what you see as accurately as possible. What are the people doing? What is in the background?',
+    deel: 2, deelLabel: 'Deel 2 – Ervaring vertellen',
+    prepSeconds: 15, speakSeconds: 30,
+    nl: 'Vertel over een ervaring die u zelf hebt gehad met dit onderwerp. Wat gebeurde er en wat vond u ervan?',
+    tr: 'Bu konuyla ilgili kendi yaşadığınız bir deneyimi anlatın. Ne oldu ve siz ne düşündünüz?',
+    en: 'Tell about an experience you have had yourself with this topic. What happened and what did you think of it?',
   },
   {
-    deel: 2, deelLabel: 'Deel 2 – Plaatjes vergelijken',
-    prepSeconds: 5, speakSeconds: 40,
-    nl: 'U ziet twee afbeeldingen. Beschrijf beide plaatjes en geef aan wat de overeenkomsten en verschillen zijn.',
-    tr: 'İki resim görüyorsunuz. Her ikisini de açıklayın ve benzerlikler ile farklılıkları belirtin.',
-    en: 'You see two images. Describe both pictures and indicate the similarities and differences.',
+    deel: 2, deelLabel: 'Deel 2 – Mening met reden',
+    prepSeconds: 15, speakSeconds: 30,
+    nl: 'Wat vindt u belangrijk bij dit onderwerp? Geef uw mening en noem een reden.',
+    tr: 'Bu konuda sizce önemli olan nedir? Görüşünüzü söyleyin ve bir gerekçe verin.',
+    en: 'What do you think is important about this topic? Give your opinion and one reason.',
   },
   {
-    deel: 2, deelLabel: 'Deel 2 – Situatie beschrijven',
-    prepSeconds: 5, speakSeconds: 40,
-    nl: 'Bekijk de plaatjes goed. Beschrijf de situatie. Vertel ook wat er net voor of net na dit moment kan zijn gebeurd.',
-    tr: 'Resimlere dikkatlice bakın. Durumu açıklayın. Bu andan hemen önce veya sonra ne olmuş olabileceğini de anlatın.',
-    en: 'Look at the pictures carefully. Describe the situation. Also say what might have happened just before or after this moment.',
+    deel: 2, deelLabel: 'Deel 2 – Advies geven',
+    prepSeconds: 15, speakSeconds: 30,
+    nl: 'Een vriend(in) vraagt u om advies over dit onderwerp. Geef twee tips en leg uit waarom ze helpen.',
+    tr: 'Bir arkadaşınız bu konuda sizden tavsiye istiyor. İki öneri verin ve neden işe yaradıklarını açıklayın.',
+    en: 'A friend asks you for advice on this topic. Give two tips and explain why they help.',
   },
 ];
 
 const DEEL3: TaskTemplate[] = [
   {
     deel: 3, deelLabel: 'Deel 3 – Mening geven',
-    prepSeconds: 10, speakSeconds: 60,
+    prepSeconds: 120, speakSeconds: 120,
     nl: 'Geef uw mening over dit onderwerp. Gebruik minstens twee argumenten. Sluit af met een duidelijke conclusie.',
     tr: 'Bu konu hakkındaki görüşünüzü belirtin. En az iki argüman kullanın. Net bir sonuçla bitirin.',
     en: 'Give your opinion on this topic. Use at least two arguments. End with a clear conclusion.',
   },
   {
-    deel: 3, deelLabel: 'Deel 3 – Vergelijken en kiezen',
-    prepSeconds: 10, speakSeconds: 60,
-    nl: 'Vergelijk de twee opties. Noem de voor- en nadelen van elke optie. Welke optie kiest u en waarom?',
-    tr: 'İki seçeneği karşılaştırın. Her seçeneğin avantaj ve dezavantajlarını belirtin. Hangi seçeneği seçersiniz ve neden?',
-    en: 'Compare the two options. Mention the advantages and disadvantages of each option. Which option do you choose and why?',
-  },
-  {
-    deel: 3, deelLabel: 'Deel 3 – Oplossing beargumenteren',
-    prepSeconds: 10, speakSeconds: 60,
-    nl: 'Er zijn twee manieren om dit probleem op te lossen. Bespreek beide oplossingen en geef uw aanbeveling.',
-    tr: 'Bu sorunu çözmenin iki yolu var. Her iki çözümü de tartışın ve önerinizi belirtin.',
-    en: 'There are two ways to solve this problem. Discuss both solutions and give your recommendation.',
-  },
-  {
     deel: 3, deelLabel: 'Deel 3 – Overtuigen',
-    prepSeconds: 10, speakSeconds: 60,
+    prepSeconds: 120, speakSeconds: 120,
     nl: 'U moet iemand overtuigen van uw standpunt. Presenteer uw argumenten en kom tot een aanbeveling.',
     tr: 'Birini kendi görüşünüze ikna etmeniz gerekiyor. Argümanlarınızı sunun ve bir öneriyle bitirin.',
     en: 'You need to convince someone of your point of view. Present your arguments and end with a recommendation.',
@@ -188,11 +177,6 @@ export function computeDays(
         instructionTranslations: { nl: template.nl, tr: template.tr, en: template.en },
         durationSeconds: template.speakSeconds,
         prepSeconds: template.prepSeconds,
-        imageUrls: [
-          `https://picsum.photos/seed/${skill}${dayNumber}a/600/400`,
-          `https://picsum.photos/seed/${skill}${dayNumber}b/600/400`,
-          ...(deelType === 2 ? [`https://picsum.photos/seed/${skill}${dayNumber}c/600/400`] : []),
-        ],
       },
     };
   });

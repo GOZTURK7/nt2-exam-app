@@ -1,23 +1,27 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Mic, Square, Trash2, AlertCircle, CheckCircle2, ChevronDown, ChevronUp } from 'lucide-react';
+import { Mic, Square, Trash2, AlertCircle, ChevronDown, ChevronUp } from 'lucide-react';
 import type { ProgramDay } from '../../types';
 import { useAudioRecorder } from '../../hooks/useAudioRecorder';
 import { saveAudio, getAudio, deleteAudio } from '../../services/audioService';
 import { TOKENS } from '../../lib/tokens';
 
+// The speaking task of a day (step 2 of the lesson, StudyScreen). Finishing the day is the
+// lesson's bottom bar, not here.
 interface ExamTabProps {
   day: ProgramDay;
-  onComplete?: () => void;
-  isCompleted?: boolean;
 }
 
 type SimState = 'idle' | 'preparing' | 'recording' | 'done';
 
 const RADIUS = 54;
+
+/** 20 → "20 sn", 120 → "2 dk" (tr); "20 s", "2 min" (en). */
+const secs = (s: number, lang: 'tr' | 'en') =>
+  s < 60 ? `${s} ${lang === 'tr' ? 'sn' : 's'}` : `${s / 60} ${lang === 'tr' ? 'dk' : 'min'}`;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) {
+export default function ExamTab({ day }: ExamTabProps) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as 'tr' | 'en';
 
@@ -197,13 +201,11 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
           {day.examType}
         </span>
         <div className="flex-1 h-px bg-cyber-border/40" />
-        {prepDuration > 0 && (
-          <span className="tabular-nums text-[11px] text-cyber-blue/70">
-            prep {prepDuration}s
-          </span>
-        )}
-        <span className="tabular-nums text-[11px] text-cyber-yellow/70 ml-1">
-          speak {speakDuration}s
+        <span className="tabular-nums text-[11px] text-cyber-muted">
+          {[
+            prepDuration > 0 ? `${secs(prepDuration, lang)} ${lang === 'tr' ? 'hazırlık' : 'prep'}` : null,
+            `${secs(speakDuration, lang)} ${lang === 'tr' ? 'konuşma' : 'speaking'}`,
+          ].filter(Boolean).join(' · ')}
         </span>
       </div>
 
@@ -279,7 +281,7 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
           {simState === 'idle' && (
             <>
               <span className="tabular-nums text-3xl font-bold text-cyber-muted">{speakDuration}</span>
-              <span className="tabular-nums text-[11px] text-cyber-muted mt-1">sec</span>
+              <span className="tabular-nums text-[11px] text-cyber-muted mt-1">{lang === 'tr' ? 'sn' : 'sec'}</span>
             </>
           )}
           {simState === 'preparing' && (
@@ -427,26 +429,6 @@ export default function ExamTab({ day, onComplete, isCompleted }: ExamTabProps) 
             </button>
           </div>
 
-          {/* Mark as done */}
-          {onComplete && (
-            <button
-              onClick={() => { if (!isCompleted) onComplete(); }}
-              className={`
-                w-full flex items-center justify-center gap-2 py-3 rounded-xl
-                tabular-nums text-sm font-bold transition-all active:scale-95
-                ${isCompleted
-                  ? 'border border-cyber-green/40 text-cyber-green/50 bg-cyber-green/5 cursor-default'
-                  : 'border border-cyber-green text-cyber-green bg-cyber-green/10 hover:bg-cyber-green/20'
-                }
-              `}
-            >
-              <CheckCircle2 size={16} />
-              {isCompleted
-                ? t('spreken.dayCompleted')
-                : t('common.markDone')
-              }
-            </button>
-          )}
 
         </div>
       )}

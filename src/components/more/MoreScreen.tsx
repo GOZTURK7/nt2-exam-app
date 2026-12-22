@@ -10,6 +10,7 @@ import { RUBRIC_VERSION } from '../../../api/_lib/rubricVersion';
 import { PASS_TOTAL } from '../study/SetEvalCard';
 import ExamSetupCard from '../dashboard/ExamSetupCard';
 import AccessCodeField from '../study/AccessCodeField';
+import TopicFrequency from './TopicFrequency';
 import { SKILLS } from '../../lib/skills';
 import { isAdminState, useEvalAccess } from '../../hooks/useEvalAccess';
 import type { Level } from '../../types';
@@ -138,6 +139,16 @@ export default function MoreScreen() {
           </Suspense>
         </Section>
       )}
+
+      {/* ── Exam topics (moved here from Study, 2026-12-22) ── */}
+      <Section
+        title={tr ? 'Sınav konuları' : 'Exam topics'}
+        note={tr
+          ? 'Tahmin: 2021–2023 açık sınavlarına ve CvTE konu tanımlarına dayanır. Resmî sıklık verisi yayımlanmıyor.'
+          : 'An estimate, based on the 2021–2023 public exams and CvTE topic descriptions. No official frequency figures are published.'}
+      >
+        <TopicFrequency lang={lang} />
+      </Section>
 
       {/* ── How scores work ── */}
       <Section title={tr ? 'Puan nasıl hesaplanıyor?' : 'How is the score calculated?'}>

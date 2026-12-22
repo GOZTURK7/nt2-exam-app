@@ -1,23 +1,18 @@
-import { useState } from 'react';
-import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RotateCcw, BookMarked, ChevronDown, ChevronUp, ChevronRight, Layers, CalendarDays } from 'lucide-react';
+import { RotateCcw, BookMarked, ChevronRight, Layers, ArrowRight, CheckCircle2, CalendarDays } from 'lucide-react';
 import { PRACTICE_DEELS, practiceKey, practicePool } from '../../data/deelPractice';
-import { useProgressStore } from '../../store/useProgressStore';
+import { useProgressStore, buildDayId } from '../../store/useProgressStore';
 import { useContentStore } from '../../store/useContentStore';
 import type { ProgramDay, SimDeel, Skill } from '../../types';
-import DayList from './DayList';
-import StudyPlan from './StudyPlan';
-import TopicFrequency from './TopicFrequency';
 import { SKILLS, SKILL_STYLE } from '../../lib/skills';
 
 interface DashboardProps {
   activeSkill: Skill;
   onSkillChange: (skill: Skill) => void;
   onDaySelect: (day: ProgramDay) => void;
+  onAllDaysOpen: () => void;
   onReviewOpen: () => void;
   onDictionaryOpen: () => void;
-  onGoToSettings: () => void;
   onPracticeOpen: (deel: SimDeel) => void;
 }
 
@@ -26,13 +21,14 @@ const CARD = 'bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-car
 /** "5 sn" / "2 dk" (tr), "5 s" / "2 min" (en). */
 const dur = (s: number, tr: boolean) => (s < 60 ? `${s} ${tr ? 'sn' : 's'}` : `${s / 60} ${tr ? 'dk' : 'min'}`);
 
-/** The "Study" tab: words, the day program, practice per Deel (0d) and topic frequency. */
-export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onReviewOpen, onDictionaryOpen, onGoToSettings, onPracticeOpen }: DashboardProps) {
+/**
+ * The "Study" tab, one thing per block: the next lesson of the day program (all days behind
+ * one row), practice per Deel (0d), then the word tools. Every row opens one screen.
+ */
+export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onAllDaysOpen, onReviewOpen, onDictionaryOpen, onPracticeOpen }: DashboardProps) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as 'tr' | 'en';
   const tr = lang === 'tr';
-
-  const [planOpen, setPlanOpen] = useState(false);
 
   const currentLevel    = useProgressStore((s) => s.currentLevel);
   const completedDays   = useProgressStore((s) => s.completedDays);
@@ -45,138 +41,105 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onR
   // Only skills that have a program are offered; the others come with their content.
   const available = SKILLS.filter((sk) => getDays(currentLevel, sk, getExamSchedule(sk) ?? undefined).length > 0);
   const skill = available.includes(activeSkill) ? activeSkill : (available[0] ?? activeSkill);
-  const schedule = getExamSchedule(skill);
-  const days = getDays(currentLevel, skill, schedule);
-  const completedCount = completedDays.filter((id) => id.startsWith(`${currentLevel}_${skill}_`)).length;
+  const days = getDays(currentLevel, skill, getExamSchedule(skill));
+  const isDone = (d: ProgramDay) => completedDays.includes(buildDayId(currentLevel, skill, d.dayNumber));
+  const completedCount = days.filter(isDone).length;
+  const next = days.find((d) => !isDone(d));
   const style = SKILL_STYLE[skill];
-
-  let intensity: ReactNode = null;
-  if (schedule) {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const examDay = new Date(`${schedule.examDate}T00:00:00`);
-    const daysLeft = Math.max(0, Math.ceil((examDay.getTime() - today.getTime()) / 86_400_000));
-    const remaining = days.length - completedCount;
-    if (daysLeft > 0) {
-      const perDay = remaining / daysLeft;
-      const color = perDay > 1.5 ? 'text-cyber-warn' : perDay > 1.0 ? 'text-cyber-yellow' : 'text-cyber-text';
-      intensity = (
-        <div className="flex items-center justify-between text-xs">
-          <span className="text-cyber-muted">{t('dashboard.intensityLabel')}</span>
-          <span className={`font-semibold ${color}`}>
-            {perDay.toFixed(1)} {t('dashboard.perDay')} · {schedule.dailyStudyHours} {t('dashboard.hoursPerDay')}
-          </span>
-        </div>
-      );
-    }
-  }
 
   return (
     <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-5">
       <h2 className="text-2xl font-bold text-cyber-text px-1">{tr ? 'Çalış' : 'Study'}</h2>
 
-      {/* ── Words ── */}
-      <section className="flex flex-col gap-2">
-        <h3 className="text-sm font-bold text-cyber-text px-1">{tr ? 'Kelimeler' : 'Words'}</h3>
-        <ul className={`${CARD} divide-y divide-cyber-border/70`}>
-          <li>
-            <button onClick={onReviewOpen} className="w-full flex items-center gap-3 px-4 py-3.5 text-left hover:bg-cyber-dark/50 transition-colors">
-              <span className="w-9 h-9 rounded-xl bg-cyber-green/10 text-cyber-green flex items-center justify-center shrink-0">
-                <RotateCcw size={17} />
-              </span>
-              <span className="flex-1 min-w-0">
-                <span className="block text-sm font-semibold text-cyber-text">{tr ? 'Kelime tekrarı' : 'Word review'}</span>
-                <span className="block text-[11px] text-cyber-muted">
-                  {dueCount > 0
-                    ? (tr ? `${dueCount} kart bekliyor` : `${dueCount} ${dueCount === 1 ? 'card' : 'cards'} due`)
-                    : (tr ? 'Şu an bekleyen kart yok; programda çalıştıkça birikir' : 'No cards due; they build up as you study the program')}
-                </span>
-              </span>
-              <ChevronRight size={16} className="text-cyber-muted shrink-0" />
-            </button>
-          </li>
-          <li>
-            <button onClick={onDictionaryOpen} className="w-full flex items-center gap-3 px-4 py-3.5 text-left hover:bg-cyber-dark/50 transition-colors">
-              <span className="w-9 h-9 rounded-xl bg-cyber-blue/10 text-cyber-blue flex items-center justify-center shrink-0">
-                <BookMarked size={17} />
-              </span>
-              <span className="flex-1 min-w-0">
-                <span className="block text-sm font-semibold text-cyber-text">{tr ? 'Sözlük' : 'Dictionary'}</span>
-                <span className="block text-[11px] text-cyber-muted">{tr ? 'Bütün kelimeler ve kalıplar' : 'All words and phrases'}</span>
-              </span>
-              <ChevronRight size={16} className="text-cyber-muted shrink-0" />
-            </button>
-          </li>
-        </ul>
-      </section>
-
-      {/* ── Day program ── */}
-      <section className="flex flex-col gap-2">
-        <div className="flex items-end justify-between px-1">
-          <h3 className="text-sm font-bold text-cyber-text">{tr ? 'Günlük program' : 'Day program'}</h3>
-          <span className="text-xs text-cyber-muted tabular-nums">
-            <span className={`font-semibold ${style.text}`}>{completedCount}</span> / {days.length} {tr ? 'gün' : 'days'}
-          </span>
+      {available.length > 1 && (
+        <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 -mt-2">
+          {available.map((sk) => {
+            const s = SKILL_STYLE[sk];
+            const isActive = sk === skill;
+            return (
+              <button
+                key={sk}
+                onClick={() => onSkillChange(sk)}
+                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-2xl border shrink-0 text-xs font-semibold transition-all ${
+                  isActive ? s.chip : 'border-cyber-border text-cyber-muted hover:text-cyber-text'}`}
+              >
+                <s.Icon size={14} />
+                {t(`skill.${sk}.name`)}
+              </button>
+            );
+          })}
         </div>
+      )}
 
-        {available.length > 1 && (
-          <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
-            {available.map((sk) => {
-              const s = SKILL_STYLE[sk];
-              const isActive = sk === skill;
-              return (
-                <button
-                  key={sk}
-                  onClick={() => onSkillChange(sk)}
-                  className={`flex items-center gap-1.5 px-3.5 py-2 rounded-2xl border shrink-0 text-xs font-semibold transition-all ${
-                    isActive ? s.chip : 'border-cyber-border text-cyber-muted hover:text-cyber-text'}`}
-                >
-                  <s.Icon size={14} />
-                  {t(`skill.${sk}.name`)}
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        <div className="h-1.5 bg-cyber-border rounded-full overflow-hidden mx-1">
-          <div className={`h-full rounded-full ${style.bar}`} style={{ width: `${days.length ? (completedCount / days.length) * 100 : 0}%` }} />
-        </div>
-
-        {intensity && <div className="px-1">{intensity}</div>}
-
-        {schedule ? (
-          <div>
-            <button
-              onClick={() => setPlanOpen((v) => !v)}
-              className={`${CARD} w-full flex items-center justify-between px-4 py-3 text-sm font-medium text-cyber-text`}
-            >
-              <span className="flex items-center gap-2"><CalendarDays size={15} className="text-cyber-muted" />{tr ? 'Çalışma planı' : 'Study plan'}</span>
-              {planOpen ? <ChevronUp size={15} className="text-cyber-muted" /> : <ChevronDown size={15} className="text-cyber-muted" />}
-            </button>
-            {planOpen && (
-              <div className="mt-2">
-                <StudyPlan
-                  days={days}
-                  completedDays={completedDays}
-                  schedule={schedule}
-                  level={currentLevel}
-                  skill={skill}
-                  onDaySelect={onDaySelect}
-                  lang={lang}
-                />
-              </div>
-            )}
+      {/* ── Today's lesson: the first day not done yet ── */}
+      <section className="flex flex-col gap-2">
+        <h3 className="text-sm font-bold text-cyber-text px-1">{tr ? 'Bugünün dersi' : "Today's lesson"}</h3>
+        {days.length === 0 ? (
+          <div className={`${CARD} flex items-center gap-3 px-4 py-3.5 opacity-60`}>
+            <span className="w-9 h-9 rounded-xl bg-cyber-border/50 text-cyber-muted flex items-center justify-center shrink-0">
+              <CalendarDays size={17} />
+            </span>
+            <span className="flex-1 min-w-0">
+              <span className="block text-sm font-semibold text-cyber-text">{tr ? 'Günlük program' : 'Day program'}</span>
+              <span className="block text-[11px] text-cyber-muted">{tr ? `${currentLevel} için yakında` : `Coming soon for ${currentLevel}`}</span>
+            </span>
           </div>
         ) : (
-          <button onClick={onGoToSettings} className="text-left text-xs text-cyber-muted px-1 hover:text-cyber-text">
-            {tr
-              ? 'Sınav tarihini Diğer sekmesinde ayarlarsan program günlere bölünür ve Ana sayfada bugünün dersi görünür ›'
-              : "Set your exam date in the More tab to spread the program over the days and see today's lesson on Home ›"}
-          </button>
+          <div className={`${CARD} overflow-hidden`}>
+            <div className="p-4 flex flex-col gap-3">
+              {next ? (
+                <>
+                  <div className="flex items-start gap-3">
+                    <span className={`w-10 h-10 rounded-xl ${style.soft} ${style.text} flex items-center justify-center shrink-0 text-sm font-bold tabular-nums`}>
+                      {next.dayNumber}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-base font-bold text-cyber-text leading-snug">
+                        {next.titleTranslations[lang] ?? next.titleTranslations.en}
+                      </p>
+                      <p className="text-[11px] text-cyber-muted mt-0.5 tabular-nums">
+                        {next.vocabulary.length} {tr ? 'kelime' : 'words'} · {next.functionalPhrases.length} {tr ? 'kalıp' : 'phrases'} · {tr ? 'konuşma görevi' : 'speaking task'}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => onDaySelect(next)}
+                    className="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-cyber-accent text-cyber-onaccent text-sm font-bold hover:opacity-90 transition-all active:scale-[0.99]"
+                  >
+                    <span>{completedCount === 0 ? (tr ? 'Derse başla' : 'Start the lesson') : (tr ? 'Derse devam et' : 'Continue')}</span>
+                    <ArrowRight size={18} />
+                  </button>
+                </>
+              ) : (
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 size={22} className="text-cyber-green shrink-0 mt-0.5" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-base font-bold text-cyber-text">{tr ? 'Program tamam' : 'Program complete'}</p>
+                    <p className="text-[11px] text-cyber-muted mt-0.5">
+                      {tr
+                        ? 'Bütün günleri bitirdin. Kelime tekrarıyla ve Deel alıştırmasıyla devam edebilirsin.'
+                        : 'You finished every day. Keep going with word review and practice per Deel.'}
+                    </p>
+                  </div>
+                </div>
+              )}
+              <div className="flex items-center gap-2">
+                <div className="flex-1 h-1.5 bg-cyber-border rounded-full overflow-hidden">
+                  <div className={`h-full rounded-full ${style.bar}`} style={{ width: `${(completedCount / days.length) * 100}%` }} />
+                </div>
+                <span className="text-[11px] text-cyber-muted tabular-nums">{completedCount}/{days.length} {tr ? 'gün' : 'days'}</span>
+              </div>
+            </div>
+            <button
+              onClick={onAllDaysOpen}
+              className="w-full flex items-center gap-2 px-4 py-3 border-t border-cyber-border/70 text-left text-sm text-cyber-text hover:bg-cyber-dark/50 transition-colors"
+            >
+              <CalendarDays size={15} className="text-cyber-muted" />
+              <span className="flex-1">{tr ? 'Bütün günler ve plan' : 'All days and plan'}</span>
+              <ChevronRight size={16} className="text-cyber-muted" />
+            </button>
+          </div>
         )}
-
-        <DayList skill={skill} level={currentLevel} onDaySelect={onDaySelect} />
       </section>
 
       {/* ── Practice per Deel (0d) ── */}
@@ -233,8 +196,40 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onR
         )}
       </section>
 
-      {/* ── Topic frequency ── */}
-      <TopicFrequency lang={lang} />
+      {/* ── Words ── */}
+      <section className="flex flex-col gap-2">
+        <h3 className="text-sm font-bold text-cyber-text px-1">{tr ? 'Kelimeler' : 'Words'}</h3>
+        <ul className={`${CARD} divide-y divide-cyber-border/70`}>
+          <li>
+            <button onClick={onReviewOpen} className="w-full flex items-center gap-3 px-4 py-3.5 text-left hover:bg-cyber-dark/50 transition-colors">
+              <span className="w-9 h-9 rounded-xl bg-cyber-green/10 text-cyber-green flex items-center justify-center shrink-0">
+                <RotateCcw size={17} />
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className="block text-sm font-semibold text-cyber-text">{tr ? 'Kelime tekrarı' : 'Word review'}</span>
+                <span className="block text-[11px] text-cyber-muted">
+                  {dueCount > 0
+                    ? (tr ? `${dueCount} kart bekliyor` : `${dueCount} ${dueCount === 1 ? 'card' : 'cards'} due`)
+                    : (tr ? 'Şu an bekleyen kart yok; derslerde çalıştıkça birikir' : 'No cards due; they build up as you do the lessons')}
+                </span>
+              </span>
+              <ChevronRight size={16} className="text-cyber-muted shrink-0" />
+            </button>
+          </li>
+          <li>
+            <button onClick={onDictionaryOpen} className="w-full flex items-center gap-3 px-4 py-3.5 text-left hover:bg-cyber-dark/50 transition-colors">
+              <span className="w-9 h-9 rounded-xl bg-cyber-blue/10 text-cyber-blue flex items-center justify-center shrink-0">
+                <BookMarked size={17} />
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className="block text-sm font-semibold text-cyber-text">{tr ? 'Sözlük' : 'Dictionary'}</span>
+                <span className="block text-[11px] text-cyber-muted">{tr ? 'Bütün kelimeler ve kalıplar' : 'All words and phrases'}</span>
+              </span>
+              <ChevronRight size={16} className="text-cyber-muted shrink-0" />
+            </button>
+          </li>
+        </ul>
+      </section>
     </div>
   );
 }
