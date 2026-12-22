@@ -50,5 +50,77 @@
   "12a": {
     "taskId": "wt_b2_sp_012",
     "file": "wt_b2_sp_012_1.webp"
+  },
+  "13a": {
+    "taskId": "wt_b2_sp_013",
+    "file": "wt_b2_sp_013_1.webp"
+  },
+  "14a": {
+    "taskId": "wt_b2_sp_014",
+    "file": "wt_b2_sp_014_1.webp"
+  },
+  "15a": {
+    "taskId": "wt_b2_sp_015",
+    "file": "wt_b2_sp_015_1.webp"
+  },
+  "16a": {
+    "taskId": "wt_b2_sp_016",
+    "file": "wt_b2_sp_016_1.webp"
+  },
+  "17a": {
+    "taskId": "wt_b2_sp_017",
+    "file": "wt_b2_sp_017_1.webp"
+  },
+  "18a": {
+    "taskId": "wt_b2_sp_018",
+    "file": "wt_b2_sp_018_1.webp"
+  },
+  "19a": {
+    "taskId": "wt_b2_sp_019",
+    "file": "wt_b2_sp_019_1.webp"
+  },
+  "19b": {
+    "taskId": "wt_b2_sp_019",
+    "file": "wt_b2_sp_019_2.webp"
+  },
+  "19c": {
+    "taskId": "wt_b2_sp_019",
+    "file": "wt_b2_sp_019_3.webp"
+  },
+  "20a": {
+    "taskId": "wt_b2_sp_020",
+    "file": "wt_b2_sp_020_1.webp"
+  },
+  "21a": {
+    "taskId": "wt_b2_sp_021",
+    "file": "wt_b2_sp_021_1.webp"
+  },
+  "22a": {
+    "taskId": "wt_b2_sp_022",
+    "file": "wt_b2_sp_022_1.webp"
+  },
+  "22b": {
+    "taskId": "wt_b2_sp_022",
+    "file": "wt_b2_sp_022_2.webp"
+  },
+  "22c": {
+    "taskId": "wt_b2_sp_022",
+    "file": "wt_b2_sp_022_3.webp"
+  },
+  "22d": {
+    "taskId": "wt_b2_sp_022",
+    "file": "wt_b2_sp_022_4.webp"
+  },
+  "23a": {
+    "taskId": "wt_b2_sp_023",
+    "file": "wt_b2_sp_023_1.webp"
+  },
+  "24a": {
+    "taskId": "wt_b2_sp_024",
+    "file": "wt_b2_sp_024_1.webp"
+  },
+  "25a": {
+    "taskId": "wt_b2_sp_025",
+    "file": "wt_b2_sp_025_1.webp"
   }
 }

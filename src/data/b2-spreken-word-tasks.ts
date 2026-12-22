@@ -17,6 +17,7 @@ import type { WordTask } from '../types';
 // Coverage: npm run content:check.
 //
 // Pilot (2026-12-22): the first 45 words (days 1–3 at 15 words a day), 12 tasks.
+// Batch 2 (2026-12-22): words 046–090 (days 4–6), 13 tasks. Further batches of ~45 words follow.
 // Texts and model answers are ours, not from an exam; the numbers in the tables are made up.
 
 const DEEL1 = { deel: 1, prepSeconds: 5, speakSeconds: 20 } as const;
@@ -247,5 +248,258 @@ export const b2SprekenWordTasks: WordTask[] = [
     ],
     modelAnswer:
       'Mijn zus is bijna jarig en ik twijfel tussen deze ketting en deze armband. Ze draagt het liefst eenvoudige sieraden, niet te groot. Ook het materiaal is belangrijk: ze draagt alleen zilver. Daarom kies ik de zilveren ketting met het hartje. Kunt u hem mooi inpakken?',
+  },
+  // ═══ Parti 2 (2026-12-22): kelime 046–090 (gün 4–6, günde 15 kelimede) ═══
+
+  // ── Aksesuar (w 048–051) ──
+  {
+    id: 'wt_b2_sp_013',
+    ...DEEL2,
+    topicNl: 'Gevonden voorwerpen',
+    situationNl:
+      'U bent gisteren uw tas vergeten in de trein. U belt de afdeling Gevonden voorwerpen. Kijk naar het plaatje. Beschrijf uw tas en wat erin zat.',
+    translations: {
+      tr: 'Dün çantanızı trende unuttunuz. Kayıp eşya bürosunu arıyorsunuz. Resme bakın. Çantanızı ve içinde neler olduğunu anlatın.',
+      en: 'Yesterday you left your bag on the train. You call the lost property office. Look at the picture. Describe your bag and what was in it.',
+    },
+    targetWords: ['w_b2_sp_048', 'w_b2_sp_049', 'w_b2_sp_050', 'w_b2_sp_051'],
+    imageLabels: [
+      'Een grote blauwe stoffen tas staat open op een tafel. Ernaast liggen de dingen die erin zaten: een rode wollen sjaal, zwarte leren handschoenen, een opgevouwen groene paraplu en een bruine portemonnee.',
+    ],
+    modelAnswer:
+      'Goedemorgen, ik ben gisteren mijn tas vergeten in de trein naar Utrecht. Het is een grote blauwe tas van stof. Er zat een rode sjaal in en zwarte leren handschoenen. Ook zat er een groene paraplu in. Het belangrijkste is mijn bruine portemonnee, met mijn pasjes. Is mijn tas misschien gevonden?',
+  },
+
+  // ── Aksesuar (w 046, 047) + 010 ──
+  {
+    id: 'wt_b2_sp_014',
+    ...DEEL1,
+    topicNl: 'In het zwembad',
+    situationNl:
+      'U werkt in een zwembad. Een meisje wil gaan zwemmen, maar ze draagt nog sieraden. Kijk naar het plaatje. Zeg wat ze moet doen.',
+    translations: {
+      tr: 'Bir yüzme havuzunda çalışıyorsunuz. Bir kız yüzmeye gitmek istiyor ama takıları hâlâ üzerinde. Resme bakın. Ne yapması gerektiğini söyleyin.',
+      en: 'You work at a swimming pool. A girl wants to go swimming, but she is still wearing jewellery. Look at the picture. Say what she has to do.',
+    },
+    targetWords: ['w_b2_sp_047', 'w_b2_sp_046', 'w_b2_sp_010'],
+    imageLabels: [
+      'Een meisje van ongeveer twaalf jaar in badpak staat aan de rand van een zwembad. Ze draagt grote ronde oorbellen en een ring aan haar vinger. Achter haar zie je een rij kluisjes.',
+    ],
+    modelAnswer:
+      'Hoi, wacht even! Met sieraden mag je niet zwemmen. Doe je oorbellen en je ring maar uit. Je kunt ze in een kluisje leggen, daar achter je. Dan raak je ze niet kwijt.',
+  },
+
+  // ── Hareket fiilleri (w 052–054) + 051 ──
+  {
+    id: 'wt_b2_sp_015',
+    ...DEEL1,
+    topicNl: 'In de supermarkt',
+    situationNl:
+      'U bent in de supermarkt. Een oudere man met twee zware tassen laat iets vallen. Kijk naar het plaatje. Wat zegt u tegen hem?',
+    translations: {
+      tr: 'Süpermarkettesiniz. İki ağır çanta taşıyan yaşlı bir adam bir şey düşürüyor. Resme bakın. Ona ne söylersiniz?',
+      en: 'You are in the supermarket. An older man with two heavy bags drops something. Look at the picture. What do you say to him?',
+    },
+    targetWords: ['w_b2_sp_053', 'w_b2_sp_051', 'w_b2_sp_052', 'w_b2_sp_054'],
+    imageLabels: [
+      'In een supermarkt loopt een oudere man met in elke hand een zware boodschappentas. Achter hem ligt zijn portemonnee op de grond; hij heeft het niet gemerkt.',
+    ],
+    modelAnswer:
+      'Meneer, u hebt uw portemonnee laten vallen! Wacht maar, ik raap hem wel even op. Alstublieft. Zal ik ook een tas voor u dragen? Ze zien er erg zwaar uit.',
+  },
+
+  // ── Hareket fiilleri (w 055) + vücut + hastane ──
+  {
+    id: 'wt_b2_sp_016',
+    ...DEEL1,
+    topicNl: 'Bij de EHBO-post',
+    situationNl:
+      'U helpt als vrijwilliger bij de EHBO-post van een sportdag. Een jongen is gevallen en heeft een wond aan zijn knie. Kijk naar het plaatje. Vraag uw collega om hulp en zeg wat u gaat doen.',
+    translations: {
+      tr: 'Bir spor gününde ilk yardım noktasında gönüllüsünüz. Bir çocuk düştü ve dizinde bir yara var. Resme bakın. İş arkadaşınızdan yardım isteyin ve ne yapacağınızı söyleyin.',
+      en: 'You volunteer at the first-aid post of a sports day. A boy has fallen and has a wound on his knee. Look at the picture. Ask your colleague for help and say what you are going to do.',
+    },
+    targetWords: ['w_b2_sp_055', 'w_b2_sp_056', 'w_b2_sp_068'],
+    imageLabels: [
+      'In een tent met een groene vlag met een wit kruis zit een jongen van ongeveer tien jaar met een schaafwond op zijn knie. Een vrijwilligster zit voor hem op haar hurken. Naast haar staat een tweede vrijwilliger bij een tafeltje met een rol verband, pleisters en een flesje ontsmettingsmiddel.',
+    ],
+    modelAnswer:
+      'Kun jij me het verband even aanreiken? Dank je. Ik maak eerst de wond op zijn knie schoon. Daarna verbind ik zijn knie, zodat er geen vuil in komt.',
+  },
+
+  // ── Vücut parçaları (w 056, 058–060) ──
+  {
+    id: 'wt_b2_sp_017',
+    ...DEEL2,
+    topicNl: 'Gevallen met de fiets',
+    situationNl:
+      'U bent vanochtend met de fiets gevallen. U belt de huisarts. Kijk naar het plaatje. Vertel wat er gebeurd is en waar u pijn hebt.',
+    translations: {
+      tr: 'Bu sabah bisikletten düştünüz. Aile hekiminizi arıyorsunuz. Resme bakın. Ne olduğunu ve nerenizin ağrıdığını anlatın.',
+      en: 'This morning you fell off your bike. You call your GP. Look at the picture. Say what happened and where it hurts.',
+    },
+    targetWords: ['w_b2_sp_058', 'w_b2_sp_056', 'w_b2_sp_059', 'w_b2_sp_060'],
+    imageLabels: [
+      'Een vrouw zit op de stoep naast haar omgevallen fiets. Met haar ene hand houdt ze haar andere pols vast. Haar broek is kapot bij de knie, die een beetje bloedt. Rode pijnstreepjes rond haar pols, knie, schouder en onderrug laten zien waar ze pijn heeft.',
+    ],
+    modelAnswer:
+      'Goedemorgen, ik ben vanochtend met de fiets gevallen, want de weg was glad. Mijn pols doet erg pijn en ik kan hem bijna niet bewegen. Mijn knie bloedt een beetje en mijn schouder doet ook pijn. Ook heb ik last van mijn rug. Kan ik vandaag langskomen?',
+  },
+
+  // ── Vücut + hastane (w 061, 062, 069) ──
+  {
+    id: 'wt_b2_sp_018',
+    ...DEEL1,
+    topicNl: 'Bij de huisarts',
+    situationNl:
+      'U bent bij de huisarts. U bent al een week ziek. Kijk naar het plaatje. Vertel wat uw klachten zijn en vraag om medicijnen.',
+    translations: {
+      tr: 'Aile hekimindesiniz. Bir haftadır hastasınız. Resme bakın. Şikâyetlerinizi anlatın ve ilaç isteyin.',
+      en: "You are at the GP's. You have been ill for a week. Look at the picture. Say what your complaints are and ask for medicine.",
+    },
+    targetWords: ['w_b2_sp_062', 'w_b2_sp_061', 'w_b2_sp_069'],
+    imageLabels: [
+      'In de spreekkamer van de huisarts zit een man op een stoel. Met één hand houdt hij zijn keel vast en met de andere zijn nek; hij kijkt moe. Tegenover hem zit de huisarts achter een bureau met een receptenblok.',
+    ],
+    modelAnswer:
+      'Ik ben al een week ziek. Ik heb veel pijn in mijn keel, vooral als ik slik. Mijn nek is ook stijf. Kunt u me misschien een recept geven voor iets tegen de pijn?',
+  },
+
+  // ── Hastane (w 063, 064, 066, 067, 072) ──
+  {
+    id: 'wt_b2_sp_019',
+    ...DEEL2,
+    topicNl: 'Opa in het ziekenhuis',
+    situationNl:
+      'Uw opa heeft in het ziekenhuis gelegen. Een collega vraagt hoe het met hem gaat. Kijk naar de plaatjes. Vertel wat er gebeurd is.',
+    translations: {
+      tr: 'Dedeniz hastanede yattı. Bir iş arkadaşınız onun nasıl olduğunu soruyor. Resimlere bakın. Ne olduğunu anlatın.',
+      en: 'Your grandfather has been in hospital. A colleague asks how he is. Look at the pictures. Say what happened.',
+    },
+    targetWords: ['w_b2_sp_063', 'w_b2_sp_066', 'w_b2_sp_064', 'w_b2_sp_067', 'w_b2_sp_072'],
+    imageLabels: [
+      'Plaatje 1: Een oude man is thuis in de woonkamer over een kleed gevallen. Hij ligt op de grond en houdt zijn heup vast.',
+      'Plaatje 2: Dezelfde oude man ligt in een ziekenhuisbed. Een verpleegkundige in een wit uniform helpt hem en geeft hem een glas water.',
+      'Plaatje 3: Dezelfde oude man loopt met een rollator de ingang van het ziekenhuis uit. Zijn kleindochter draagt zijn tas en loopt naast hem.',
+    ],
+    modelAnswer:
+      'Vorige week is mijn opa thuis over een kleed gevallen. Hij had veel pijn aan zijn heup, dus hij werd opgenomen in het ziekenhuis. De verpleegkundigen hebben goed voor hem gezorgd. Gisteren is hij ontslagen en ik heb hem opgehaald. Hij loopt nu met een rollator, maar hij herstelt goed.',
+  },
+
+  // ── Hastane (w 065, 069, 070) ──
+  {
+    id: 'wt_b2_sp_020',
+    ...DEEL2,
+    topicNl: 'Last van de medicijnen',
+    situationNl:
+      'U slikt sinds een week nieuwe medicijnen, maar u voelt zich er niet goed door. U belt de huisarts. Kijk naar het plaatje. Vertel wat het probleem is en vraag wat u moet doen.',
+    translations: {
+      tr: 'Bir haftadır yeni ilaçlar kullanıyorsunuz ama ilaçlar sizi kötü hissettiriyor. Aile hekiminizi arıyorsunuz. Resme bakın. Sorunun ne olduğunu anlatın ve ne yapmanız gerektiğini sorun.',
+      en: 'You have been taking new medicine for a week, but it makes you feel unwell. You call your GP. Look at the picture. Say what the problem is and ask what you should do.',
+    },
+    targetWords: ['w_b2_sp_069', 'w_b2_sp_070', 'w_b2_sp_065'],
+    imageLabels: [
+      'Een vrouw zit bleek op de bank en houdt haar hoofd vast; ze is duizelig en misselijk. Op de salontafel liggen een doosje pillen, een opengevouwen bijsluiter en een glas water.',
+    ],
+    modelAnswer:
+      'Goedemiddag, vorige week heeft de dokter me een recept gegeven voor nieuwe pillen. Sinds ik ze slik, ben ik duizelig en misselijk. Ik denk dat het bijwerkingen zijn. Kan ik een ander medicijn krijgen? Of moet u me doorverwijzen naar een specialist?',
+  },
+
+  // ── Sakatlık (w 057, 071–075) ──
+  {
+    id: 'wt_b2_sp_021',
+    ...DEEL2,
+    topicNl: 'Een verzwikte enkel',
+    situationNl:
+      'U hebt een blessure en u kunt een tijdje niet werken. U belt uw leidinggevende. Kijk naar het plaatje. Vertel wat er gebeurd is en wat de dokter heeft gezegd.',
+    translations: {
+      tr: 'Sakatlandınız ve bir süre çalışamayacaksınız. Yöneticinizi arıyorsunuz. Resme bakın. Ne olduğunu ve doktorun ne dediğini anlatın.',
+      en: 'You have an injury and cannot work for a while. You call your manager. Look at the picture. Say what happened and what the doctor said.',
+    },
+    targetWords: ['w_b2_sp_057', 'w_b2_sp_073', 'w_b2_sp_074', 'w_b2_sp_071', 'w_b2_sp_075', 'w_b2_sp_072'],
+    imageLabels: [
+      'Een man zit op een stoel bij de fysiotherapeut. Zijn enkel is dik en zit in het verband, en naast hem staan twee krukken. De fysiotherapeut, in een sportieve polo, wijst naar de enkel. Op de grond ligt een voetbal.',
+    ],
+    modelAnswer:
+      'Ik heb gisteren bij het voetballen mijn enkel verzwikt. Hij is erg dik en ik loop op krukken. De dokter zegt dat ik een week thuis rust moet houden. Daarna ga ik naar de fysiotherapeut. Als ik goed herstel, kan ik over twee weken weer werken.',
+  },
+
+  // ── Ulaşım fiilleri (w 076–080, 083) ──
+  {
+    id: 'wt_b2_sp_022',
+    ...DEEL2,
+    topicNl: 'Te laat door de trein',
+    situationNl:
+      'U kwam vanochtend te laat op uw werk. Uw leidinggevende vraagt wat er gebeurd is. Kijk naar de plaatjes. Vertel het in de goede volgorde.',
+    translations: {
+      tr: 'Bu sabah işe geç kaldınız. Yöneticiniz ne olduğunu soruyor. Resimlere bakın. Doğru sırayla anlatın.',
+      en: 'This morning you were late for work. Your manager asks what happened. Look at the pictures. Tell it in the right order.',
+    },
+    targetWords: ['w_b2_sp_079', 'w_b2_sp_080', 'w_b2_sp_083', 'w_b2_sp_076', 'w_b2_sp_077', 'w_b2_sp_078'],
+    imageLabels: [
+      'Plaatje 1: Een vrouw rent over een perron, maar de trein rijdt net weg.',
+      'Plaatje 2: Dezelfde vrouw zit op een bankje op het perron te wachten. Op het bord boven het perron staat: "Utrecht 8.15".',
+      'Plaatje 3: Dezelfde vrouw houdt haar pasje tegen een incheckpaal, vlak bij de open deur van een trein.',
+      'Plaatje 4: Dezelfde vrouw stapt in een ander station uit de trein en loopt snel naar een andere trein aan de overkant van het perron.',
+    ],
+    modelAnswer:
+      'Sorry dat ik te laat ben. Ik heb vanochtend mijn trein gemist; hij reed net weg. Ik moest twintig minuten wachten op de volgende trein. Ik heb ingecheckt en ben ingestapt. In Utrecht ben ik uitgestapt en moest ik overstappen, maar die trein had ook vertraging.',
+  },
+
+  // ── Ulaşım fiilleri (w 081, 082) + 053 ──
+  {
+    id: 'wt_b2_sp_023',
+    ...DEEL1,
+    topicNl: 'De sleutel kwijt',
+    situationNl:
+      'U bent bij de receptie van uw sportschool. U bent uw sleutel kwijt. Kijk naar het plaatje. Vraag of iemand hem gevonden heeft.',
+    translations: {
+      tr: 'Spor salonunuzun resepsiyonundasınız. Anahtarınızı kaybettiniz. Resme bakın. Birinin onu bulup bulmadığını sorun.',
+      en: 'You are at the reception of your gym. You have lost your key. Look at the picture. Ask whether anyone has found it.',
+    },
+    targetWords: ['w_b2_sp_081', 'w_b2_sp_053', 'w_b2_sp_082'],
+    imageLabels: [
+      'Bij de receptie van een sportschool staat een man in sportkleding. Hij zoekt in de zakken van zijn jas en kijkt bezorgd. Achter de balie staat een medewerkster met een doos met gevonden spullen: een muts, een bidon en een paar sleutelbossen.',
+    ],
+    modelAnswer:
+      'Goedemiddag, ik zoek mijn sleutelbos. Ik denk dat ik hem in de kleedkamer heb laten vallen. Er hangt een rood sleutelhangertje aan. Heeft iemand hem misschien gevonden?',
+  },
+
+  // ── Eğitim (w 084–086) ──
+  {
+    id: 'wt_b2_sp_024',
+    ...DEEL1,
+    topicNl: 'Afmelden voor de les',
+    situationNl:
+      'U volgt een cursus Nederlands, maar vanavond bent u ziek. U belt de taalschool. Kijk naar het plaatje. Zeg waarom u belt.',
+    translations: {
+      tr: 'Bir Hollandaca kursuna gidiyorsunuz ama bu akşam hastasınız. Dil okulunu arıyorsunuz. Resme bakın. Neden aradığınızı söyleyin.',
+      en: 'You are taking a Dutch course, but tonight you are ill. You call the language school. Look at the picture. Say why you are calling.',
+    },
+    targetWords: ['w_b2_sp_084', 'w_b2_sp_085', 'w_b2_sp_086'],
+    imageLabels: [
+      'Een vrouw zit ziek in bed met een warme kruik en een pakje zakdoeken. Ze heeft een telefoon in haar hand. Op het nachtkastje ligt een folder met de tekst "Cursus Nederlands – dinsdag 19.00 uur".',
+    ],
+    modelAnswer:
+      'Goedemiddag, ik heb me ingeschreven voor de cursus op dinsdagavond, maar ik ben ziek. Ik wil me afmelden voor de les van vanavond. Wat moet ik voorbereiden voor volgende week?',
+  },
+
+  // ── Eğitim (w 086–090) ──
+  {
+    id: 'wt_b2_sp_025',
+    ...DEEL2,
+    topicNl: 'De herkansing',
+    situationNl:
+      'Een vriend heeft zijn taalexamen niet gehaald. Over een maand is de herkansing. Kijk naar het plaatje. Geef hem advies: hoe kan hij zich het best voorbereiden?',
+    translations: {
+      tr: 'Bir arkadaşınız dil sınavını geçemedi. Bir ay sonra tekrar sınavı var. Resme bakın. Ona tavsiye verin: en iyi nasıl hazırlanabilir?',
+      en: 'A friend did not pass his language exam. The resit is in a month. Look at the picture. Give him advice: how can he best prepare?',
+    },
+    targetWords: ['w_b2_sp_090', 'w_b2_sp_086', 'w_b2_sp_087', 'w_b2_sp_088', 'w_b2_sp_089'],
+    imageLabels: [
+      'Een bureau met een opengeslagen schrift vol rode correcties, een stapel oefenboeken, een laptop en een koptelefoon. Aan de muur hangt een kalender waarop één dag rood omcirkeld is, met het woord "Herkansing".',
+    ],
+    modelAnswer:
+      'Niet opgeven! Je hebt nog een maand om je voor te bereiden op de herkansing. Herhaal elke dag de woorden van de cursus. Schrijf ook korte teksten en laat je docent ze nakijken. Zo zie je je fouten en kun je ze verbeteren. Ik kan ook met je oefenen, als je wilt.',
   },
 ];

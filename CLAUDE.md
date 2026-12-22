@@ -70,7 +70,7 @@ ExamTask       { id, type, instructionTranslations: {nl,tr,en}, durationSeconds?
 ## İçerik Durumu
 | Level | Skill | Durum |
 |-------|-------|-------|
-| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). Kelime görevleri: pilot 12 görev, ilk 45 kelime, 12 ses, 2 tablo; 13 resim bekleniyor (dal `word-tasks`). 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
+| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). Kelime görevleri (dal `word-tasks`): 25 görev, ilk 90 kelime (pilot 12 + parti 2: 13), 25 ses, 2 tablo; 31 resim bekleniyor. 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
 | B2 | schrijven | Boş |
 | B2 | lezen | Boş |
 | B2 | luisteren | Boş |
@@ -365,7 +365,10 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] 1. aşama → main (kullanıcı onayı, 2026-12-22: "çık yani"): canlıda doğrulandı (yeni paket yayında; kodsuz `/api/access`, `/api/score`, `/api/transcribe` → 401)
 - [x] 2. aşama pilotu (dal `word-tasks`, 2026-12-22): ilk 45 kelime için 10 görev + 10 ses, konuşma adımı (`WordTasks.tsx`), atama, `content:check` kapsamı. Yerelde uçtan uca test geçti
 - [x] Pilot geri bildirimi (kullanıcı, 2026-12-22): (1) görev Deel 1/2/3'e göre, süreler sınavdaki gibi; (2) görevler iyi; (4) "en önemlisi": her görevde kelimeleri kullandıracak resim ya da sınavdaki gibi tablo. → 12 görev (4× Deel 1, 6× Deel 2, 2× Deel 3), 13 resim tarifi + 2 tablo, Deel rozeti, tam ekran resim, gün içinde Deel sırası. Yerelde uçtan uca test geçti
-- [ ] Kullanıcı 13 resmi ChatGPT'de üretir (`content-pipeline/images/kelime-gorevleri.md`) → `images:import` + `images:review`
+- [x] Pilot preview'da kullanıcı testi (2026-12-22: "baktım preview'e güzel") → kalan kelimeler partiler hâlinde: parti ≈ 45 kelime (3 gün) ≈ 13 görev; Claude bir parti önden yazar (görev + ses + prompt listesi), kullanıcı resimleri üretir (sınav setlerindeki paralel düzen). Soyut kelimeler (grafik dili, görüş, araştırma…) Deel 3 tablolarıyla, resimsiz
+- [x] Parti 2 (kelime 046–090, 13 görev, 18 resim tarifi, 13 ses). Kelime listesinde düzeltme: 085 *zich afmelden* tr "absensi bildirmek" (Endonezce) → "gelemeyeceğini bildirmek / kaydını sildirmek"
+- [ ] Kullanıcı resimleri ChatGPT'de üretir (`content-pipeline/images/kelime-gorevleri.md`: pilot 01a–12a, parti 2 13a–25a) → `images:import` + `images:review`
+- [ ] Parti 3+ (kelime 091–330); pilot + bitmiş partiler resimleri tamamlanınca kullanıcı onayıyla main
 - [ ] Pilot preview'da kullanıcı testi (süre, zorluk, kendi kontrolü) → beğenirse kalan ~60 görev (285 kelime) → main
 
 ### FAZ 0'dan sonraki sıra (kullanıcı onayı, 2026-12-21)

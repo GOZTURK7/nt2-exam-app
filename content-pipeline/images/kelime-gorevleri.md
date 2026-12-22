@@ -191,3 +191,248 @@ Picture: Twee helften naast elkaar in een sieradenwinkel. Links ligt op een fluw
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 ```
 
+---
+
+## Görev 13 — Gevonden voorwerpen (Deel 2)
+
+_U bent gisteren uw tas vergeten in de trein. U belt de afdeling Gevonden voorwerpen._
+
+### `13a` — Een grote blauwe stoffen tas staat open op een tafel. Ernaast liggen de dingen die erin zaten: een rode wollen sjaal, zwarte leren handschoenen, een opgevouwen groene paraplu en een bruine portemonnee.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een grote blauwe stoffen tas staat open op een tafel. Ernaast liggen de dingen die erin zaten: een rode wollen sjaal, zwarte leren handschoenen, een opgevouwen groene paraplu en een bruine portemonnee.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 14 — In het zwembad (Deel 1)
+
+_U werkt in een zwembad. Een meisje wil gaan zwemmen, maar ze draagt nog sieraden._
+
+### `14a` — Een meisje van ongeveer twaalf jaar in badpak staat aan de rand van een zwembad. Ze draagt grote ronde oorbellen en een ring aan haar vinger. Achter haar zie je een rij kluisjes.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een meisje van ongeveer twaalf jaar in badpak staat aan de rand van een zwembad. Ze draagt grote ronde oorbellen en een ring aan haar vinger. Achter haar zie je een rij kluisjes.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 15 — In de supermarkt (Deel 1)
+
+_U bent in de supermarkt. Een oudere man met twee zware tassen laat iets vallen._
+
+### `15a` — In een supermarkt loopt een oudere man met in elke hand een zware boodschappentas. Achter hem ligt zijn portemonnee op de grond; hij heeft het niet gemerkt.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: In een supermarkt loopt een oudere man met in elke hand een zware boodschappentas. Achter hem ligt zijn portemonnee op de grond; hij heeft het niet gemerkt.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 16 — Bij de EHBO-post (Deel 1)
+
+_U helpt als vrijwilliger bij de EHBO-post van een sportdag. Een jongen is gevallen en heeft een wond aan zijn knie._
+
+### `16a` — In een tent met een groene vlag met een wit kruis zit een jongen van ongeveer tien jaar met een schaafwond op zijn knie. Een vrijwilligster zit voor hem op haar hurken. Naast haar staat een tweede vrijwilliger bij een tafeltje met een rol verband, pleisters en een flesje ontsmettingsmiddel.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: In een tent met een groene vlag met een wit kruis zit een jongen van ongeveer tien jaar met een schaafwond op zijn knie. Een vrijwilligster zit voor hem op haar hurken. Naast haar staat een tweede vrijwilliger bij een tafeltje met een rol verband, pleisters en een flesje ontsmettingsmiddel.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 17 — Gevallen met de fiets (Deel 2)
+
+_U bent vanochtend met de fiets gevallen. U belt de huisarts._
+
+### `17a` — Een vrouw zit op de stoep naast haar omgevallen fiets. Met haar ene hand houdt ze haar andere pols vast. Haar broek is kapot bij de knie, die een beetje bloedt. Rode pijnstreepjes rond haar pols, knie, schouder en onderrug laten zien waar ze pijn heeft.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een vrouw zit op de stoep naast haar omgevallen fiets. Met haar ene hand houdt ze haar andere pols vast. Haar broek is kapot bij de knie, die een beetje bloedt. Rode pijnstreepjes rond haar pols, knie, schouder en onderrug laten zien waar ze pijn heeft.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 18 — Bij de huisarts (Deel 1)
+
+_U bent bij de huisarts. U bent al een week ziek._
+
+### `18a` — In de spreekkamer van de huisarts zit een man op een stoel. Met één hand houdt hij zijn keel vast en met de andere zijn nek; hij kijkt moe. Tegenover hem zit de huisarts achter een bureau met een receptenblok.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: In de spreekkamer van de huisarts zit een man op een stoel. Met één hand houdt hij zijn keel vast en met de andere zijn nek; hij kijkt moe. Tegenover hem zit de huisarts achter een bureau met een receptenblok.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 19 — Opa in het ziekenhuis (Deel 2)
+
+_Uw opa heeft in het ziekenhuis gelegen. Een collega vraagt hoe het met hem gaat._
+
+### `19a` — Plaatje 1: Een oude man is thuis in de woonkamer over een kleed gevallen. Hij ligt op de grond en houdt zijn heup vast.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 1 of 3 in a short picture story. Show only this moment:
+Picture: Een oude man is thuis in de woonkamer over een kleed gevallen. Hij ligt op de grond en houdt zijn heup vast.
+Do not put any text, letters or numbers in the image.
+```
+
+### `19b` — Plaatje 2: Dezelfde oude man ligt in een ziekenhuisbed. Een verpleegkundige in een wit uniform helpt hem en geeft hem een glas water.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 2 of 3 in a short picture story. Show only this moment:
+Picture: Dezelfde oude man ligt in een ziekenhuisbed. Een verpleegkundige in een wit uniform helpt hem en geeft hem een glas water.
+Do not put any text, letters or numbers in the image.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+### `19c` — Plaatje 3: Dezelfde oude man loopt met een rollator de ingang van het ziekenhuis uit. Zijn kleindochter draagt zijn tas en loopt naast hem.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 3 of 3 in a short picture story. Show only this moment:
+Picture: Dezelfde oude man loopt met een rollator de ingang van het ziekenhuis uit. Zijn kleindochter draagt zijn tas en loopt naast hem.
+Do not put any text, letters or numbers in the image.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+---
+
+## Görev 20 — Last van de medicijnen (Deel 2)
+
+_U slikt sinds een week nieuwe medicijnen, maar u voelt zich er niet goed door. U belt de huisarts._
+
+### `20a` — Een vrouw zit bleek op de bank en houdt haar hoofd vast; ze is duizelig en misselijk. Op de salontafel liggen een doosje pillen, een opengevouwen bijsluiter en een glas water.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een vrouw zit bleek op de bank en houdt haar hoofd vast; ze is duizelig en misselijk. Op de salontafel liggen een doosje pillen, een opengevouwen bijsluiter en een glas water.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 21 — Een verzwikte enkel (Deel 2)
+
+_U hebt een blessure en u kunt een tijdje niet werken. U belt uw leidinggevende._
+
+### `21a` — Een man zit op een stoel bij de fysiotherapeut. Zijn enkel is dik en zit in het verband, en naast hem staan twee krukken. De fysiotherapeut, in een sportieve polo, wijst naar de enkel. Op de grond ligt een voetbal.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een man zit op een stoel bij de fysiotherapeut. Zijn enkel is dik en zit in het verband, en naast hem staan twee krukken. De fysiotherapeut, in een sportieve polo, wijst naar de enkel. Op de grond ligt een voetbal.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 22 — Te laat door de trein (Deel 2)
+
+_U kwam vanochtend te laat op uw werk. Uw leidinggevende vraagt wat er gebeurd is._
+
+### `22a` — Plaatje 1: Een vrouw rent over een perron, maar de trein rijdt net weg.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 1 of 4 in a short picture story. Show only this moment:
+Picture: Een vrouw rent over een perron, maar de trein rijdt net weg.
+Do not put any text, letters or numbers in the image.
+```
+
+### ⚠ `22b` — Plaatje 2: Dezelfde vrouw zit op een bankje op het perron te wachten. Op het bord boven het perron staat: "Utrecht 8.15".
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 2 of 4 in a short picture story. Show only this moment:
+Picture: Dezelfde vrouw zit op een bankje op het perron te wachten. Op het bord boven het perron staat: "Utrecht 8.15".
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+### `22c` — Plaatje 3: Dezelfde vrouw houdt haar pasje tegen een incheckpaal, vlak bij de open deur van een trein.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 3 of 4 in a short picture story. Show only this moment:
+Picture: Dezelfde vrouw houdt haar pasje tegen een incheckpaal, vlak bij de open deur van een trein.
+Do not put any text, letters or numbers in the image.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+### `22d` — Plaatje 4: Dezelfde vrouw stapt in een ander station uit de trein en loopt snel naar een andere trein aan de overkant van het perron.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 4 of 4 in a short picture story. Show only this moment:
+Picture: Dezelfde vrouw stapt in een ander station uit de trein en loopt snel naar een andere trein aan de overkant van het perron.
+Do not put any text, letters or numbers in the image.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+---
+
+## Görev 23 — De sleutel kwijt (Deel 1)
+
+_U bent bij de receptie van uw sportschool. U bent uw sleutel kwijt._
+
+### `23a` — Bij de receptie van een sportschool staat een man in sportkleding. Hij zoekt in de zakken van zijn jas en kijkt bezorgd. Achter de balie staat een medewerkster met een doos met gevonden spullen: een muts, een bidon en een paar sleutelbossen.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Bij de receptie van een sportschool staat een man in sportkleding. Hij zoekt in de zakken van zijn jas en kijkt bezorgd. Achter de balie staat een medewerkster met een doos met gevonden spullen: een muts, een bidon en een paar sleutelbossen.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 24 — Afmelden voor de les (Deel 1)
+
+_U volgt een cursus Nederlands, maar vanavond bent u ziek. U belt de taalschool._
+
+### ⚠ `24a` — Een vrouw zit ziek in bed met een warme kruik en een pakje zakdoeken. Ze heeft een telefoon in haar hand. Op het nachtkastje ligt een folder met de tekst "Cursus Nederlands – dinsdag 19.00 uur".
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een vrouw zit ziek in bed met een warme kruik en een pakje zakdoeken. Ze heeft een telefoon in haar hand. Op het nachtkastje ligt een folder met de tekst "Cursus Nederlands – dinsdag 19.00 uur".
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+
+---
+
+## Görev 25 — De herkansing (Deel 2)
+
+_Een vriend heeft zijn taalexamen niet gehaald. Over een maand is de herkansing._
+
+### ⚠ `25a` — Een bureau met een opengeslagen schrift vol rode correcties, een stapel oefenboeken, een laptop en een koptelefoon. Aan de muur hangt een kalender waarop één dag rood omcirkeld is, met het woord "Herkansing".
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een bureau met een opengeslagen schrift vol rode correcties, een stapel oefenboeken, een laptop en een koptelefoon. Aan de muur hangt een kalender waarop één dag rood omcirkeld is, met het woord "Herkansing".
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+
