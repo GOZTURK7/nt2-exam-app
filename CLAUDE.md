@@ -70,7 +70,7 @@ ExamTask       { id, type, instructionTranslations: {nl,tr,en}, durationSeconds?
 ## İçerik Durumu
 | Level | Skill | Durum |
 |-------|-------|-------|
-| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). Kelime görevleri **tamam** (2026-12-22): 85 görev, **330 kelimenin hepsi** (pilot 12 + parti 2: 13 + parti 3: 10 + parti 4: 12 + parti 5: 13 + parti 6: 12 + parti 7: 13), 88/88 resim (hepsi kontrol edildi), 15 tablo, 85 ses. 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
+| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). Kelime görevleri **tamam** (2026-12-22): 85 görev, **330 kelimenin hepsi** (pilot 12 + parti 2: 13 + parti 3: 10 + parti 4: 12 + parti 5: 13 + parti 6: 12 + parti 7: 13), 88/88 resim (hepsi kontrol edildi), 15 tablo, 85 ses. 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); 84 repliğin hepsi onaylı (2026-12-22). Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
 | B2 | schrijven | Boş |
 | B2 | lezen | Boş |
 | B2 | luisteren | Boş |
@@ -300,6 +300,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Sınav tarihi ya da günlük süre **değişip kaydedilince plan bugünden yeniden kurulur**; o ana kadar yapılmış dersler (`planDone`) yeni planda gün almaz. Aynı değerlerle kaydetmek planı değiştirmez. Önceden `startDate` hiç değişmiyordu: yeni sınav tarihinde eski başlangıç kalıyor, her şey gecikmiş görünüyordu.
   - Sınav tarihi geçmişse tarih yok; "Sınav tarihi geçti, yeni tarih gir" (Ana sayfa + Bütün dersler).
   - **Plan uyarısı:** kalan kelime / sınava kalan gün = günde gereken kelime; programın kendi oranıyla (1 saat ≈ 8 kelime, kalıplar ve konuşma görevleriyle) gereken saat 0,1'e yukarı yuvarlanır; tavsiye ayarın adımına (0,5 saat) yukarı yuvarlanır ("≈ 3,8 saat gerekir … Ayarda en az 4 saat seç"; kullanıcının preview'da gördüğü "en az 3,8" ayarda seçilemiyordu). 12 saat de yetmiyorsa "sınav tarihini ileri al". Seçilen süreden fazlaysa: Bütün dersler'de açık uyarı ("Sınava 10 gün kaldı ve 330 kelime var: günde ≈ 33 kelime … günde en az 4,2 saat gerekir; sen 1 saat seçtin" + "Süreyi ya da tarihi değiştir"), Çalış'ta "Yetişmiyor", Ana sayfada satır. Sınav tarihi kartında süre kaydırılırken canlı "yetişir/yetişmez". Yetiyorsa Bütün dersler'de tek satır ("Sınava 30 gün · günde ≈ 11 kelime · günde 2 saat yetiyor"). Eski "Yoğunluk" satırı kalktı.
+- **2026-12-22 — 72 taslak replik toplu onaylandı (kullanıcı kararı: "hepsini onaylı say, tuhaf olanı sonra söylerim"):** Examen 2021–2025 + Oefenexamen 1 replikleri `approved`. Durum uygulamada hiçbir şeyi değiştirmiyor (yalnızca kontrol listesi), replikler zaten canlıda çalıyordu. Kullanıcı sınav yaparken tuhaf ya da görevle uyuşmayan bir replik duyarsa söyler; o replik düzeltilir ve sesi `npm run audio:generate <set>` ile yeniden üretilir (değişen metin kendiliğinden algılanır).
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
@@ -330,7 +331,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] `oefenexamen-2` canlıda telefonda test (resim + ses) → çalışıyor
 - [x] `oefenexamen-2` replikleri onaylandı (kullanıcı canlıda dinledi, sorun görmedi; pratikte tuhaf gelen olursa düzeltilir)
 - [x] Kalan setlerin replikleri + sesleri (72 görev, 150 mp3) — hepsi taslak; kullanıcı canlıda dinleyerek onaylar. Maarten'in takıldığı cümleler önceden test edilip yeniden yazıldı, yedek sese düşen yok
-- [ ] Kalan setlerin repliklerinin onayı (canlıda dinleyerek)
+- [x] Kalan setlerin repliklerinin onayı: 72 replik toplu onaylandı (kullanıcı kararı, 2026-12-22); tuhaf olan duyulunca tek tek düzeltilir
 - [ ] (İsteğe bağlı) Kayıt başında bip sesi ("Begin na de pieptoon"); simülasyonda mikrofonu ilk dokunuşta açma (`prepare()`) — iPhone'da sorun çıkarsa
 
 **0c — Spreken değerlendirmesi**
