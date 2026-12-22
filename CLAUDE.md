@@ -70,7 +70,7 @@ ExamTask       { id, type, instructionTranslations: {nl,tr,en}, durationSeconds?
 ## İçerik Durumu
 | Level | Skill | Durum |
 |-------|-------|-------|
-| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). Kelime görevleri (canlıda 2026-12-22; yeni partiler dal `word-tasks`'ta): 60 görev, ilk 229 kelime (pilot 12 + parti 2: 13 + parti 3: 10 + parti 4: 12 + parti 5: 13), 60 ses, 11 tablo; resim 37/57 (pilot–parti 3 tamam; parti 4'ün 10, parti 5'in 10 resmi bekleniyor). 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
+| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). Kelime görevleri (canlıda 2026-12-22; yeni partiler dal `word-tasks`'ta): canlıda 60 görev (kelime 1–229); dalda 72 görev, ilk 278 kelime (… + parti 5: 13 + parti 6: 12), 72 ses, 13 tablo; resim 37/69 (pilot–parti 3 tamam; parti 4–6'nın 32 resmi bekleniyor). 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
 | B2 | schrijven | Boş |
 | B2 | lezen | Boş |
 | B2 | luisteren | Boş |
@@ -374,7 +374,9 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Parti 4 (kelime 136–178, 12 görev: 10 resim tarifi + 2 Deel 3 tablosu, 12 ses). Görev, kelimelerinin çoğunun düştüğü güne gider; eşitlikte önceki gün. Günler dengeli kalsın diye hedef kelimeler buna göre seçildi (günde 15 kelimede gün 10–12: 3/5/4 görev)
 - [x] Parti 5 (kelime 179–229, 13 görev: 10 resim tarifi + 3 Deel 3 tablosu, 13 ses; günde 15 kelimede gün 13–15'e 4'er görev, yangın güvenliği görevi gün 16'da)
 - [x] Kelime görevleri → main (kullanıcı onayı, 2026-12-22: "evet canlıya al"): 60 görev, 1–9. günlerin 37 resmi tamam; resmi gelmemiş görevlerde "resim hazırlanıyor" kartı (kullanıcı kabul etti). Canlıda doğrulandı (yeni paket, 60 görev, resim yayında; kodsuz `/api/access`, `/api/score`, `/api/transcribe` → 401)
-- [ ] Parti 6+ (kelime 230–330; 312–330 önceki kelimelerin tekrarı, kapsama yolu ayrıca düşünülecek)
+- [x] Parti 6 (kelime 230–278, 12 görev: 9 resim tarifi (biri 3 resimli seri) + 2 Deel 3 tablosu… toplam 12 resim, 12 ses; gün 16–19). Kelimelerin bir kısmı Examen 2025 konularından (arbo, klantenservice, studiereis, kinderen & vrije tijd, bezorgdienst); durumlar o sınav görevlerinden bilerek farklı yazıldı
+- [ ] Parti 6'nın resimleri: 61a, 62a–62c, 64a–66a, 68a–72a
+- [ ] Parti 7+ (kelime 279–330; 312–330 önceki kelimelerin tekrarı, kapsama yolu ayrıca düşünülecek)
 - [ ] Kelime görevlerinden sonra: plan uyarısı (bkz. karar 2026-12-22 "Plan uyarısı")
 - [x] Pilot preview'da kullanıcı testi (süre, zorluk, kendi kontrolü) → beğendi; kalan kelimeler partiler hâlinde (yukarıda)
 

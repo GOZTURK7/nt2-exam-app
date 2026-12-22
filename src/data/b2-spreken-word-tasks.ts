@@ -21,7 +21,8 @@ import type { WordTask } from '../types';
 // Batch 3 (2026-12-22): words 091–135 (days 7–9), 10 tasks; abstract words (proposals, graph
 // language) go into Deel 3 tasks with a table, so no picture.
 // Batch 4 (2026-12-22): words 136–178 (days 10–12), 12 tasks.
-// Batch 5 (2026-12-22): words 179–229 (days 13–16), 13 tasks. Further batches of ~45 words follow.
+// Batch 5 (2026-12-22): words 179–229 (days 13–16), 13 tasks.
+// Batch 6 (2026-12-22): words 230–278 (days 16–19), 12 tasks. Further batches of ~45 words follow.
 // Texts and model answers are ours, not from an exam; the numbers in the tables are made up.
 
 const DEEL1 = { deel: 1, prepSeconds: 5, speakSeconds: 20 } as const;
@@ -1166,5 +1167,237 @@ export const b2SprekenWordTasks: WordTask[] = [
     ],
     modelAnswer:
       'Ik maak me zorgen over de brandveiligheid. De dozen blokkeren de nooduitgang; die moeten we meteen verwijderen. De brandblusser staat achter de dozen, dus niemand kan erbij. En de rookmelder werkt niet, want de batterij is eruit.',
+  },
+
+  // ═══ Parti 6 (2026-12-22): kelime 230–278 (gün 16–19, günde 15 kelimede) ═══
+  // Several of these words come from Examen 2025 topics; the situations here are deliberately
+  // different from those exam tasks (ours, not CvTE's).
+
+  // ── Arbo (w 230, 231, 233) ──
+  {
+    id: 'wt_b2_sp_061',
+    ...DEEL1,
+    topicNl: 'Een goede werkplek',
+    situationNl:
+      'U werkt als arbodeskundige. U bekijkt de werkplek van een medewerker die last heeft van zijn rug. Kijk naar het plaatje. Wat zegt u tegen hem?',
+    translations: {
+      tr: 'İş sağlığı uzmanı olarak çalışıyorsunuz. Sırtı ağrıyan bir çalışanın çalışma yerine bakıyorsunuz. Resme bakın. Ona ne söylersiniz?',
+      en: 'You work as an occupational health expert. You look at the workplace of an employee who has back problems. Look at the picture. What do you say to him?',
+    },
+    targetWords: ['w_b2_sp_231', 'w_b2_sp_230', 'w_b2_sp_233'],
+    imageLabels: [
+      'Op een kantoor zit een man op een oude houten keukenstoel zonder rugleuning achter een bureau. Zijn laptop staat heel laag, dus hij zit voorovergebogen. Met één hand houdt hij zijn onderrug vast.',
+    ],
+    modelAnswer:
+      'Als arbodeskundige zie ik meteen het probleem: deze stoel voldoet niet aan de eisen. Hij heeft geen rugleuning, en daardoor krijgt u rugklachten. Ik vraag vandaag nog een goede bureaustoel voor u aan.',
+  },
+
+  // ── Arbo (w 232, 234–236) ──
+  {
+    id: 'wt_b2_sp_062',
+    ...DEEL2,
+    topicNl: 'Oefeningen voor je nek',
+    situationNl:
+      'Veel collega\'s op uw werk hebben nekklachten. U laat in de pauze een korte oefening zien. Kijk naar de plaatjes. Leg de oefening stap voor stap uit.',
+    translations: {
+      tr: 'İş yerinizde birçok iş arkadaşınızın boyun ağrısı var. Molada kısa bir egzersiz gösteriyorsunuz. Resimlere bakın. Egzersizi adım adım açıklayın.',
+      en: 'Many colleagues at work have neck problems. During the break you show a short exercise. Look at the pictures. Explain the exercise step by step.',
+    },
+    targetWords: ['w_b2_sp_232', 'w_b2_sp_234', 'w_b2_sp_235', 'w_b2_sp_236'],
+    imageLabels: [
+      'Plaatje 1: Een vrouw in kantoorkleding staat rechtop naast haar bureau en buigt haar hoofd langzaam naar rechts, met haar oor naar haar schouder.',
+      'Plaatje 2: Dezelfde vrouw buigt haar hoofd naar voren, met haar kin naar haar borst.',
+      'Plaatje 3: Dezelfde vrouw strekt haar armen hoog boven haar hoofd, met haar handen in elkaar.',
+    ],
+    modelAnswer:
+      'Tegen nekklachten helpt deze oefening. Buig eerst je hoofd langzaam naar rechts, met je oor naar je schouder, en daarna naar links. Buig dan je hoofd naar voren. Strek tot slot je armen hoog boven je hoofd. Herhaal alles drie keer.',
+  },
+
+  // ── Görüş (w 237–242) ──
+  {
+    id: 'wt_b2_sp_063',
+    ...DEEL3,
+    topicNl: 'Een verplichte fietshelm?',
+    situationNl:
+      'In uw cursus Nederlands is er een debat over de vraag: moet de overheid een fietshelm verplicht stellen? U begint het debat met een korte presentatie. Beschrijf wat de tabel laat zien, zeg of u voor of tegen een verplichte fietshelm bent, en verdedig uw standpunt met twee argumenten.',
+    translations: {
+      tr: 'Hollandaca kursunuzda şu soru üzerine bir tartışma var: Devlet bisiklet kaskını zorunlu kılmalı mı? Tartışmayı kısa bir sunumla açıyorsunuz. Tablonun ne gösterdiğini anlatın, zorunlu kaskı destekleyip desteklemediğinizi söyleyin ve görüşünüzü iki gerekçeyle savunun.',
+      en: 'In your Dutch course there is a debate on the question: should the government make bicycle helmets compulsory? You open the debate with a short presentation. Describe what the table shows, say whether you are for or against a compulsory helmet, and defend your position with two arguments.',
+    },
+    targetWords: ['w_b2_sp_242', 'w_b2_sp_237', 'w_b2_sp_241', 'w_b2_sp_238', 'w_b2_sp_239', 'w_b2_sp_240'],
+    tableData:
+      'Fietsen in Nederland:\nFietsers die een helm dragen: 2% (2015) → 5% (2025)\nErnstig gewonde fietsers per jaar: 8.000 (2015) → 11.000 (2025)\nVan hen 65 jaar of ouder: 40% (2015) → 55% (2025)',
+    modelAnswer:
+      'Goedemiddag. Vandaag gaat het debat over de vraag of de overheid een fietshelm verplicht moet stellen. Eerst de cijfers. Bijna niemand in Nederland draagt een helm: in 2015 was het twee procent, nu vijf procent. Tegelijk is het aantal ernstig gewonde fietsers gestegen, van achtduizend naar elfduizend per jaar. Meer dan de helft van hen is vijfenzestig jaar of ouder; dat komt waarschijnlijk door de elektrische fiets. Wat is mijn standpunt? Ik ben voorstander van een verplichte helm, maar alleen voor kinderen en voor ouderen op een elektrische fiets. Ik wil mijn standpunt met twee argumenten verdedigen. Ten eerste beschermt een helm je hoofd; volgens artsen is een helm bij een val heel effectief. Ten tweede rijden ouderen op een e-bike vaak sneller dan ze gewend zijn, dus voor hen is het risico het grootst. Tegenstanders zeggen dat mensen dan minder gaan fietsen, en dat zou slecht zijn voor de gezondheid. Daarom wil ik geen helmplicht voor iedereen. Maar voor deze twee groepen is een helm volgens mij de beste keuze. Dank u wel.',
+  },
+
+  // ── Müşteri hizmetleri (w 243–245, 248) ──
+  {
+    id: 'wt_b2_sp_064',
+    ...DEEL1,
+    topicNl: 'In de wacht',
+    situationNl:
+      'U hebt online een jas besteld, maar u hebt hem na twee weken nog steeds niet. U belt de klantenservice en u moet heel lang wachten. Eindelijk neemt iemand op. Kijk naar het plaatje. Wat zegt u?',
+    translations: {
+      tr: 'İnternetten bir mont sipariş ettiniz ama iki hafta sonra hâlâ gelmedi. Müşteri hizmetlerini arıyorsunuz ve çok uzun süre beklemeniz gerekiyor. Sonunda biri açıyor. Resme bakın. Ne söylersiniz?',
+      en: "You ordered a coat online, but after two weeks you still haven't received it. You call customer service and have to wait a very long time. Finally someone answers. Look at the picture. What do you say?",
+    },
+    targetWords: ['w_b2_sp_245', 'w_b2_sp_244', 'w_b2_sp_243', 'w_b2_sp_248'],
+    imageLabels: [
+      'Een vrouw zit thuis aan tafel met haar telefoon op de luidspreker; er komen muzieknootjes uit. Op het scherm loopt een gesprekstimer die 42:15 aangeeft. Ze leunt verveeld met haar hoofd op haar hand.',
+    ],
+    modelAnswer:
+      'Goedemiddag, ik heb een vraag over mijn bestelling: ik heb mijn jas na twee weken nog steeds niet. En de wachttijd bij uw klantenservice is veertig minuten! Kunt u niet beter een terugbelafspraak aanbieden?',
+  },
+
+  // ── Müşteri hizmetleri (w 246, 247) + 243, 244 ──
+  {
+    id: 'wt_b2_sp_065',
+    ...DEEL2,
+    topicNl: 'Een chatbot of meer mensen?',
+    situationNl:
+      'U werkt bij de klantenservice van een webwinkel. Klanten klagen over de lange wachttijden. Uw leidinggevende heeft twee ideeën en vraagt wat u ervan vindt. Kijk naar het plaatje. Welk idee kiest u, en waarom?',
+    translations: {
+      tr: 'Bir online mağazanın müşteri hizmetlerinde çalışıyorsunuz. Müşteriler uzun bekleme sürelerinden şikâyet ediyor. Yöneticinizin iki fikri var ve ne düşündüğünüzü soruyor. Resme bakın. Hangi fikri seçersiniz ve neden?',
+      en: 'You work in the customer service department of a web shop. Customers complain about the long waiting times. Your manager has two ideas and asks what you think. Look at the picture. Which idea do you choose, and why?',
+    },
+    targetWords: ['w_b2_sp_243', 'w_b2_sp_244', 'w_b2_sp_247', 'w_b2_sp_246'],
+    imageLabels: [
+      'Twee helften naast elkaar. Links een grote smartphone met een chatvenster, waarin een vriendelijk robotje antwoord geeft op een vraag. Rechts een drukke klantenservice-afdeling met een rij medewerkers met een headset, en twee nieuwe collega\'s die net gaan zitten.',
+    ],
+    modelAnswer:
+      'Bij onze klantenservice zijn de wachttijden echt te lang. Een chatbot gebruiken is goedkoop en werkt dag en nacht, maar hij kan alleen eenvoudige vragen beantwoorden. Daarom kies ik ervoor om extra medewerkers in te zetten. Klanten willen met een echt mens praten.',
+  },
+
+  // ── Öğrenci derneği (w 249–253) ──
+  {
+    id: 'wt_b2_sp_066',
+    ...DEEL2,
+    topicNl: 'Geen reis naar Rome',
+    situationNl:
+      'U zit in het bestuur van de studievereniging van uw opleiding. Dit jaar is er minder geld. Een student vraagt waarom de studiereis naar Rome niet doorgaat. Kijk naar het plaatje. Leg uit wat het bestuur in plaats daarvan organiseert.',
+    translations: {
+      tr: 'Bölümünüzün öğrenci derneğinin yönetimindesiniz. Bu yıl daha az para var. Bir öğrenci Roma\'ya eğitim gezisinin neden yapılmadığını soruyor. Resme bakın. Yönetimin onun yerine ne düzenlediğini açıklayın.',
+      en: 'You are on the board of the student association of your programme. This year there is less money. A student asks why the study trip to Rome is not going ahead. Look at the picture. Explain what the board is organising instead.',
+    },
+    targetWords: ['w_b2_sp_251', 'w_b2_sp_250', 'w_b2_sp_249', 'w_b2_sp_252', 'w_b2_sp_253'],
+    imageLabels: [
+      'Een groep studenten met rugzakken staat in een museumzaal voor een groot schilderij. Een gids vertelt iets en wijst naar het schilderij. Door het raam zie je een oude stad met een kathedraal.',
+    ],
+    modelAnswer:
+      'Als bestuurslid kan ik dat uitleggen. De studievereniging heeft dit jaar minder geld, dus de studiereis naar Rome gaat niet door. In plaats daarvan gaan we twee dagen met de trein naar Antwerpen, met een museumbezoek en een rondleiding. Zo besparen we veel kosten, en iedereen kan mee.',
+  },
+
+  // ── Çocuklar ve boş zaman (w 254, 257, 259, 262–265) ──
+  {
+    id: 'wt_b2_sp_067',
+    ...DEEL3,
+    topicNl: 'Kinderen en hun vrije tijd',
+    situationNl:
+      'U werkt als activiteitenbegeleider bij een naschoolse opvang. Op een ouderavond geeft u een korte presentatie. Beschrijf hoe de vrije tijd van kinderen in tien jaar is veranderd, noem een gevolg voor de kinderen, en stel een oplossing voor.',
+    translations: {
+      tr: 'Bir okul sonrası bakım merkezinde etkinlik koordinatörü olarak çalışıyorsunuz. Bir veli toplantısında kısa bir sunum yapıyorsunuz. Çocukların boş zamanının on yılda nasıl değiştiğini anlatın, çocuklar için bir sonucunu söyleyin ve bir çözüm önerin.',
+      en: "You work as an activity supervisor at an after-school care centre. At a parents' evening you give a short presentation. Describe how children's free time has changed in ten years, name one consequence for the children, and propose a solution.",
+    },
+    targetWords: ['w_b2_sp_262', 'w_b2_sp_254', 'w_b2_sp_263', 'w_b2_sp_257', 'w_b2_sp_264', 'w_b2_sp_259', 'w_b2_sp_265'],
+    tableData:
+      'Kinderen van 6 tot 12 jaar, uren per week:\nBuiten spelen: 10 (2015) → 5 (2025)\nSporten: 4 (2015) → 3 (2025)\nOp een scherm: 8 (2015) → 16 (2025)\nLezen: 3 (2015) → 2 (2025)',
+    modelAnswer:
+      'Goedenavond allemaal. Ik ben activiteitenbegeleider hier op de opvang, en ik wil iets vertellen over de vrijetijdsbesteding van kinderen. De tabel laat zien hoeveel uur per week kinderen van zes tot twaalf jaar ergens aan besteden. Tien jaar geleden speelden kinderen tien uur per week buiten; nu is dat nog maar vijf uur. Ook sporten en lezen zijn iets minder geworden. De grootste verandering is de tijd op een scherm: die is verdubbeld, van acht naar zestien uur per week. Wat is het gevolg? Kinderen bewegen minder, en dat is slecht voor hun gezondheid. Ze zitten veel stil, en ze hebben minder contact met andere kinderen. Ik wil daarom een oplossing voorstellen. Vanaf volgende maand gaan we elke middag een uur met de kinderen naar buiten, ook als het regent. We doen spelletjes in het park, zoals voetbal en verstoppertje. Telefoons en tablets blijven in die tijd in een kast. Thuis kunnen ouders hetzelfde doen, bijvoorbeeld met een vaste tijd zonder scherm. Zo krijgen kinderen weer plezier in buiten spelen. Dank u wel.',
+  },
+
+  // ── Çocuklar ve ekran (w 255, 256, 258, 260, 261) ──
+  {
+    id: 'wt_b2_sp_068',
+    ...DEEL2,
+    topicNl: 'Altijd op zijn kamer',
+    situationNl:
+      'Uw neef van veertien zit na school altijd op zijn kamer achter een scherm. Zijn moeder maakt zich zorgen en vraagt u om advies. Kijk naar het plaatje. Wat raadt u haar aan, en waarom?',
+    translations: {
+      tr: 'On dört yaşındaki yeğeniniz okuldan sonra hep odasında ekran başında oturuyor. Annesi endişeleniyor ve sizden tavsiye istiyor. Resme bakın. Ona ne tavsiye edersiniz ve neden?',
+      en: 'Your fourteen-year-old nephew always sits in his room behind a screen after school. His mother is worried and asks you for advice. Look at the picture. What do you advise her, and why?',
+    },
+    targetWords: ['w_b2_sp_255', 'w_b2_sp_258', 'w_b2_sp_261', 'w_b2_sp_260', 'w_b2_sp_256'],
+    imageLabels: [
+      'Een jongen van ongeveer veertien zit in een donkere slaapkamer met dichte gordijnen. Hij heeft een koptelefoon op, kijkt naar zijn computerscherm en heeft zijn telefoon in zijn hand. Door een kier in de gordijnen zie je buiten de zon en kinderen die voetballen.',
+    ],
+    modelAnswer:
+      'Ik zou me ook zorgen maken. Hij gebruikt de hele dag sociale media, en zijn schermtijd is veel te hoog. Daardoor heeft hij op school minder concentratie, en hij kan in een sociaal isolement raken. Laat hem een sport kiezen, bijvoorbeeld voetbal met vrienden. Bewegen is ook goed voor hem.',
+  },
+
+  // ── Telefon (w 266–268) ──
+  {
+    id: 'wt_b2_sp_069',
+    ...DEEL1,
+    topicNl: 'De mentor spreken',
+    situationNl:
+      'U belt naar de school van uw zoon Daan. U wilt zijn mentor spreken, maar u krijgt de receptie. Kijk naar het plaatje. Wat zegt u?',
+    translations: {
+      tr: 'Oğlunuz Daan\'ın okulunu arıyorsunuz. Onun rehber öğretmeniyle konuşmak istiyorsunuz ama resepsiyona bağlanıyorsunuz. Resme bakın. Ne söylersiniz?',
+      en: "You call your son Daan's school. You want to speak to his mentor, but you get reception. Look at the picture. What do you say?",
+    },
+    targetWords: ['w_b2_sp_266', 'w_b2_sp_267', 'w_b2_sp_268'],
+    imageLabels: [
+      'Achter de balie van een school zit een receptioniste met een telefoon aan haar oor. Achter haar hangt een rek met postvakjes, en door het raam zie je een schoolplein met spelende kinderen.',
+    ],
+    modelAnswer:
+      'Goedemorgen, u spreekt met Sara Yilmaz, de moeder van Daan. Kunt u mij doorverbinden met zijn mentor, meneer Bakker? O, hij geeft nu les. Kan hij mij dan na school terugbellen?',
+  },
+
+  // ── Telefon (w 269–272) ──
+  {
+    id: 'wt_b2_sp_070',
+    ...DEEL1,
+    topicNl: 'Kiespijn',
+    situationNl:
+      'U hebt al twee dagen kiespijn. U belt de tandarts. Kijk naar het plaatje. Wat zegt u tegen de assistente?',
+    translations: {
+      tr: 'İki gündür diş ağrınız var. Dişçiyi arıyorsunuz. Resme bakın. Asistana ne söylersiniz?',
+      en: 'You have had toothache for two days. You call the dentist. Look at the picture. What do you say to the assistant?',
+    },
+    targetWords: ['w_b2_sp_270', 'w_b2_sp_272', 'w_b2_sp_271', 'w_b2_sp_269'],
+    imageLabels: [
+      'Een man zit thuis op de bank en belt met zijn mobiele telefoon. Met zijn andere hand houdt hij zijn dikke wang vast; hij heeft duidelijk pijn. Op tafel ligt een doosje pijnstillers.',
+    ],
+    modelAnswer:
+      'Goedemiddag, ik heb al twee dagen kiespijn en ik wil graag zo snel mogelijk een afspraak maken. Als iemand een afspraak afzegt of verzet, kan ik meteen komen. Ik ben de hele dag bereikbaar op mijn mobiel.',
+  },
+
+  // ── Kargo (w 273, 274, 277, 278) ──
+  {
+    id: 'wt_b2_sp_071',
+    ...DEEL1,
+    topicNl: 'Afgeleverd?',
+    situationNl:
+      'Volgens de app van de bezorgdienst is uw pakket vanochtend afgeleverd, maar u hebt niets gekregen. U belt de bezorgdienst. Kijk naar het plaatje. Wat zegt u?',
+    translations: {
+      tr: 'Kargo şirketinin uygulamasına göre paketiniz bu sabah teslim edilmiş ama size hiçbir şey gelmedi. Kargo şirketini arıyorsunuz. Resme bakın. Ne söylersiniz?',
+      en: 'According to the delivery service app, your parcel was delivered this morning, but you have received nothing. You call the delivery service. Look at the picture. What do you say?',
+    },
+    targetWords: ['w_b2_sp_277', 'w_b2_sp_274', 'w_b2_sp_278', 'w_b2_sp_273'],
+    imageLabels: [
+      'Een vrouw staat in de deuropening van haar huis en kijkt verbaasd naar een lege deurmat. In haar hand houdt ze haar telefoon; op het scherm zie je een pakje met een groen vinkje en het woord "Afgeleverd".',
+    ],
+    modelAnswer:
+      'Goedemiddag, ik heb een vraag over een zending van uw bezorgdienst. Volgens de app is het pakket vanochtend afgeleverd, maar ik heb niets gekregen. Kunt u navragen waar het is?',
+  },
+
+  // ── Kargo (w 275, 276) + 274 ──
+  {
+    id: 'wt_b2_sp_072',
+    ...DEEL2,
+    topicNl: 'Bezorgen of ophalen?',
+    situationNl:
+      'Een collega vraagt hoe u uw boodschappen doet: laat u ze bezorgen, of haalt u ze zelf op bij een afhaalpunt? Kijk naar het plaatje. Wat doet u het liefst, en waarom?',
+    translations: {
+      tr: 'Bir iş arkadaşınız alışverişinizi nasıl yaptığınızı soruyor: eve getirtiyor musunuz, yoksa bir teslim noktasından kendiniz mi alıyorsunuz? Resme bakın. En çok hangisini tercih edersiniz ve neden?',
+      en: 'A colleague asks how you do your shopping: do you have it delivered, or do you collect it yourself at a pick-up point? Look at the picture. What do you prefer, and why?',
+    },
+    targetWords: ['w_b2_sp_276', 'w_b2_sp_274', 'w_b2_sp_275'],
+    imageLabels: [
+      'Twee helften naast elkaar. Links zet een bezorger kratten met boodschappen voor de deur van een flat, naast een wit busje. Rechts laadt een vrouw zelf tassen met boodschappen in haar auto bij een overdekt afhaalpunt.',
+    ],
+    modelAnswer:
+      'Ik laat mijn boodschappen het liefst bezorgen. Dat kost een paar euro, maar de bezorgdienst brengt alles tot aan de deur, ook zware kratten water. Zelf ophalen is goedkoper, maar dan moet ik toch weer met de auto, en dat kost tijd.',
   },
 ];

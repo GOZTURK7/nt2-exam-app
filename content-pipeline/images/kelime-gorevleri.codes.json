@@ -226,5 +226,53 @@
   "60a": {
     "taskId": "wt_b2_sp_060",
     "file": "wt_b2_sp_060_1.webp"
+  },
+  "61a": {
+    "taskId": "wt_b2_sp_061",
+    "file": "wt_b2_sp_061_1.webp"
+  },
+  "62a": {
+    "taskId": "wt_b2_sp_062",
+    "file": "wt_b2_sp_062_1.webp"
+  },
+  "62b": {
+    "taskId": "wt_b2_sp_062",
+    "file": "wt_b2_sp_062_2.webp"
+  },
+  "62c": {
+    "taskId": "wt_b2_sp_062",
+    "file": "wt_b2_sp_062_3.webp"
+  },
+  "64a": {
+    "taskId": "wt_b2_sp_064",
+    "file": "wt_b2_sp_064_1.webp"
+  },
+  "65a": {
+    "taskId": "wt_b2_sp_065",
+    "file": "wt_b2_sp_065_1.webp"
+  },
+  "66a": {
+    "taskId": "wt_b2_sp_066",
+    "file": "wt_b2_sp_066_1.webp"
+  },
+  "68a": {
+    "taskId": "wt_b2_sp_068",
+    "file": "wt_b2_sp_068_1.webp"
+  },
+  "69a": {
+    "taskId": "wt_b2_sp_069",
+    "file": "wt_b2_sp_069_1.webp"
+  },
+  "70a": {
+    "taskId": "wt_b2_sp_070",
+    "file": "wt_b2_sp_070_1.webp"
+  },
+  "71a": {
+    "taskId": "wt_b2_sp_071",
+    "file": "wt_b2_sp_071_1.webp"
+  },
+  "72a": {
+    "taskId": "wt_b2_sp_072",
+    "file": "wt_b2_sp_072_1.webp"
   }
 }

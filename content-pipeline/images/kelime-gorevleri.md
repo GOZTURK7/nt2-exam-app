@@ -826,3 +826,173 @@ Picture: Een smalle gang achter een restaurantkeuken. Voor een groene nooduitgan
 Do not put any text, letters or numbers in the image.
 ```
 
+---
+
+## Görev 61 — Een goede werkplek (Deel 1)
+
+_U werkt als arbodeskundige. U bekijkt de werkplek van een medewerker die last heeft van zijn rug._
+
+### `61a` — Op een kantoor zit een man op een oude houten keukenstoel zonder rugleuning achter een bureau. Zijn laptop staat heel laag, dus hij zit voorovergebogen. Met één hand houdt hij zijn onderrug vast.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Op een kantoor zit een man op een oude houten keukenstoel zonder rugleuning achter een bureau. Zijn laptop staat heel laag, dus hij zit voorovergebogen. Met één hand houdt hij zijn onderrug vast.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 62 — Oefeningen voor je nek (Deel 2)
+
+_Veel collega's op uw werk hebben nekklachten. U laat in de pauze een korte oefening zien._
+
+### `62a` — Plaatje 1: Een vrouw in kantoorkleding staat rechtop naast haar bureau en buigt haar hoofd langzaam naar rechts, met haar oor naar haar schouder.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 1 of 3 in a short picture story. Show only this moment:
+Picture: Een vrouw in kantoorkleding staat rechtop naast haar bureau en buigt haar hoofd langzaam naar rechts, met haar oor naar haar schouder.
+Do not put any text, letters or numbers in the image.
+```
+
+### `62b` — Plaatje 2: Dezelfde vrouw buigt haar hoofd naar voren, met haar kin naar haar borst.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 2 of 3 in a short picture story. Show only this moment:
+Picture: Dezelfde vrouw buigt haar hoofd naar voren, met haar kin naar haar borst.
+Do not put any text, letters or numbers in the image.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+### `62c` — Plaatje 3: Dezelfde vrouw strekt haar armen hoog boven haar hoofd, met haar handen in elkaar.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 3 of 3 in a short picture story. Show only this moment:
+Picture: Dezelfde vrouw strekt haar armen hoog boven haar hoofd, met haar handen in elkaar.
+Do not put any text, letters or numbers in the image.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+---
+
+## Görev 64 — In de wacht (Deel 1)
+
+_U hebt online een jas besteld, maar u hebt hem na twee weken nog steeds niet. U belt de klantenservice en u moet heel lang wachten._
+
+### ⚠ `64a` — Een vrouw zit thuis aan tafel met haar telefoon op de luidspreker; er komen muzieknootjes uit. Op het scherm loopt een gesprekstimer die 42:15 aangeeft. Ze leunt verveeld met haar hoofd op haar hand.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een vrouw zit thuis aan tafel met haar telefoon op de luidspreker; er komen muzieknootjes uit. Op het scherm loopt een gesprekstimer die 42:15 aangeeft. Ze leunt verveeld met haar hoofd op haar hand.
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+
+---
+
+## Görev 65 — Een chatbot of meer mensen? (Deel 2)
+
+_U werkt bij de klantenservice van een webwinkel. Klanten klagen over de lange wachttijden._
+
+### `65a` — Twee helften naast elkaar. Links een grote smartphone met een chatvenster, waarin een vriendelijk robotje antwoord geeft op een vraag. Rechts een drukke klantenservice-afdeling met een rij medewerkers met een headset, en twee nieuwe collega's die net gaan zitten.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Twee helften naast elkaar. Links een grote smartphone met een chatvenster, waarin een vriendelijk robotje antwoord geeft op een vraag. Rechts een drukke klantenservice-afdeling met een rij medewerkers met een headset, en twee nieuwe collega's die net gaan zitten.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 66 — Geen reis naar Rome (Deel 2)
+
+_U zit in het bestuur van de studievereniging van uw opleiding. Dit jaar is er minder geld._
+
+### `66a` — Een groep studenten met rugzakken staat in een museumzaal voor een groot schilderij. Een gids vertelt iets en wijst naar het schilderij. Door het raam zie je een oude stad met een kathedraal.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een groep studenten met rugzakken staat in een museumzaal voor een groot schilderij. Een gids vertelt iets en wijst naar het schilderij. Door het raam zie je een oude stad met een kathedraal.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 68 — Altijd op zijn kamer (Deel 2)
+
+_Uw neef van veertien zit na school altijd op zijn kamer achter een scherm. Zijn moeder maakt zich zorgen en vraagt u om advies._
+
+### `68a` — Een jongen van ongeveer veertien zit in een donkere slaapkamer met dichte gordijnen. Hij heeft een koptelefoon op, kijkt naar zijn computerscherm en heeft zijn telefoon in zijn hand. Door een kier in de gordijnen zie je buiten de zon en kinderen die voetballen.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een jongen van ongeveer veertien zit in een donkere slaapkamer met dichte gordijnen. Hij heeft een koptelefoon op, kijkt naar zijn computerscherm en heeft zijn telefoon in zijn hand. Door een kier in de gordijnen zie je buiten de zon en kinderen die voetballen.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 69 — De mentor spreken (Deel 1)
+
+_U belt naar de school van uw zoon Daan. U wilt zijn mentor spreken, maar u krijgt de receptie._
+
+### `69a` — Achter de balie van een school zit een receptioniste met een telefoon aan haar oor. Achter haar hangt een rek met postvakjes, en door het raam zie je een schoolplein met spelende kinderen.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Achter de balie van een school zit een receptioniste met een telefoon aan haar oor. Achter haar hangt een rek met postvakjes, en door het raam zie je een schoolplein met spelende kinderen.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 70 — Kiespijn (Deel 1)
+
+_U hebt al twee dagen kiespijn. U belt de tandarts._
+
+### `70a` — Een man zit thuis op de bank en belt met zijn mobiele telefoon. Met zijn andere hand houdt hij zijn dikke wang vast; hij heeft duidelijk pijn. Op tafel ligt een doosje pijnstillers.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een man zit thuis op de bank en belt met zijn mobiele telefoon. Met zijn andere hand houdt hij zijn dikke wang vast; hij heeft duidelijk pijn. Op tafel ligt een doosje pijnstillers.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 71 — Afgeleverd? (Deel 1)
+
+_Volgens de app van de bezorgdienst is uw pakket vanochtend afgeleverd, maar u hebt niets gekregen. U belt de bezorgdienst._
+
+### ⚠ `71a` — Een vrouw staat in de deuropening van haar huis en kijkt verbaasd naar een lege deurmat. In haar hand houdt ze haar telefoon; op het scherm zie je een pakje met een groen vinkje en het woord "Afgeleverd".
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een vrouw staat in de deuropening van haar huis en kijkt verbaasd naar een lege deurmat. In haar hand houdt ze haar telefoon; op het scherm zie je een pakje met een groen vinkje en het woord "Afgeleverd".
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+
+---
+
+## Görev 72 — Bezorgen of ophalen? (Deel 2)
+
+_Een collega vraagt hoe u uw boodschappen doet: laat u ze bezorgen, of haalt u ze zelf op bij een afhaalpunt? Kijk naar het plaatje. Wat doet u het liefst, en waarom?_
+
+### `72a` — Twee helften naast elkaar. Links zet een bezorger kratten met boodschappen voor de deur van een flat, naast een wit busje. Rechts laadt een vrouw zelf tassen met boodschappen in haar auto bij een overdekt afhaalpunt.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Twee helften naast elkaar. Links zet een bezorger kratten met boodschappen voor de deur van een flat, naast een wit busje. Rechts laadt een vrouw zelf tassen met boodschappen in haar auto bij een overdekt afhaalpunt.
+Do not put any text, letters or numbers in the image.
+```
+
