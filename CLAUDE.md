@@ -359,7 +359,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 
 **Çalış sekmesi (2026-12-22, Schrijven'den önce; kullanıcı isteği)**
 - [x] 1. aşama: düzen (dal `study-layout`): Bugünün dersi kartı, Bütün günler ekranı, iki adımlı gün dersi, sabit başlıklar, telefonun geri hareketi, geçici görev düzeltmesi, Sınav konuları Diğer'de. Yerelde uçtan uca test geçti (açık/koyu/dar ekran)
-- [ ] 1. aşama preview'da kullanıcı testi → onayla main
+- [x] 1. aşama → main (kullanıcı onayı, 2026-12-22: "çık yani"): canlıda doğrulandı (yeni paket yayında; kodsuz `/api/access`, `/api/score`, `/api/transcribe` → 401)
 - [ ] 2. aşama: günün kelime görevleri (dal `word-tasks`): önce ilk 3 günün kelimeleri için ~10 görevlik pilot → kullanıcı dener → kalan ~60 görev
 
 ### FAZ 0'dan sonraki sıra (kullanıcı onayı, 2026-12-21)
