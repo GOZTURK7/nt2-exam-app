@@ -39,7 +39,7 @@ export interface WordTask {
   topicNl: string;          // short title, e.g. "Mijn ochtend"
   situationNl: string;      // the task, read aloud (npm run audio:generate kelime-gorevleri)
   translations: { tr: string; en: string };
-  targetWords: string[];    // Word ids (3–6) the task is meant to make the learner use
+  targetWords: string[];    // Word ids (3–6; a Deel 3 presentation up to 7) the task makes the learner use
   deel: 1 | 2 | 3;          // exam part it is modelled on; sets the timing (as in the exam)
   prepSeconds: number;
   speakSeconds: number;

@@ -70,7 +70,7 @@ ExamTask       { id, type, instructionTranslations: {nl,tr,en}, durationSeconds?
 ## İçerik Durumu
 | Level | Skill | Durum |
 |-------|-------|-------|
-| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). Kelime görevleri (dal `word-tasks`): 25 görev, ilk 90 kelime (pilot 12 + parti 2: 13), 25 ses, 2 tablo; 31 resim bekleniyor. 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
+| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). Kelime görevleri (dal `word-tasks`): 35 görev, ilk 135 kelime (pilot 12 + parti 2: 13 + parti 3: 10), 35 ses, 6 tablo; 37 resim bekleniyor. 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
 | B2 | schrijven | Boş |
 | B2 | lezen | Boş |
 | B2 | luisteren | Boş |
@@ -292,6 +292,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Geri dönme (kullanıcı kararı Claude'a bıraktı: "sen dersin"): üstteki ekranlarda başlık sabit, kaydırınca geri düğmesi yerinde; telefonun geri hareketi (Android geri tuşu, Safari kenardan kaydırma) uygulamadan çıkmaz, bir ekran geri gider. Kayıt sürerken geri: mikrofon kapanır, yarım kayıt yazılmaz. Ana ekrana eklenmiş iPhone uygulamasında bu hareket olmayabilir; orada düğmeler yeter.
   - Günün konuşma görevi, geçici düzeltme: konuyla ilgisiz stok fotoğraflar kalktı, süreler sınavdaki gibi (bkz. ExamTab Görev Sistemi). 2. aşama (dal `word-tasks`, önce ~10 görevlik pilot): günün kelimeleriyle kurulmuş birden çok kısa görev; hazırlık → kayıt → kendini dinle → kullandığı kelimeleri işaretler. **Yazıya dökme ve puan yok** (kullanıcı: "kendini dinlese yeter"); Azure/Claude çağrısı olmaz. Resim gerekirse kullanıcı ChatGPT'de üretir.
   - Konu frekansı Çalış'tan Diğer → **Sınav konuları**na taşındı (tahmin notuyla); beceri renkleri `SKILL_STYLE`'a uyduruldu.
+- **2026-12-22 — Plan uyarısı (kullanıcı kararı, kelime görevlerinden sonra):** "Gün"ün büyüklüğü yalnızca günlük saatten gelir (saat × 8 kelime, 5–30), sınav tarihi yalnızca bu günleri takvime yayar; ikisi birbirini görmez. Örnek: 10 gün kala "günde 1 saat" → 42 Gün, takvim gününe 4 Gün (≈ 34 kelime + 8 konuşma görevi); bugün bunu yalnızca kırmızı yoğunluk sayısı söylüyor. Karar: açık uyarı ("bu sürede 330 kelime bitmez; günde en az X saat gerekir"). Sık çıkan konuları öne alma (önceliklendirme) seçilmedi.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
@@ -367,8 +368,10 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Pilot geri bildirimi (kullanıcı, 2026-12-22): (1) görev Deel 1/2/3'e göre, süreler sınavdaki gibi; (2) görevler iyi; (4) "en önemlisi": her görevde kelimeleri kullandıracak resim ya da sınavdaki gibi tablo. → 12 görev (4× Deel 1, 6× Deel 2, 2× Deel 3), 13 resim tarifi + 2 tablo, Deel rozeti, tam ekran resim, gün içinde Deel sırası. Yerelde uçtan uca test geçti
 - [x] Pilot preview'da kullanıcı testi (2026-12-22: "baktım preview'e güzel") → kalan kelimeler partiler hâlinde: parti ≈ 45 kelime (3 gün) ≈ 13 görev; Claude bir parti önden yazar (görev + ses + prompt listesi), kullanıcı resimleri üretir (sınav setlerindeki paralel düzen). Soyut kelimeler (grafik dili, görüş, araştırma…) Deel 3 tablolarıyla, resimsiz
 - [x] Parti 2 (kelime 046–090, 13 görev, 18 resim tarifi, 13 ses). Kelime listesinde düzeltme: 085 *zich afmelden* tr "absensi bildirmek" (Endonezce) → "gelemeyeceğini bildirmek / kaydını sildirmek"
-- [ ] Kullanıcı resimleri ChatGPT'de üretir (`content-pipeline/images/kelime-gorevleri.md`: pilot 01a–12a, parti 2 13a–25a) → `images:import` + `images:review`
-- [ ] Parti 3+ (kelime 091–330); pilot + bitmiş partiler resimleri tamamlanınca kullanıcı onayıyla main
+- [ ] Kullanıcı resimleri ChatGPT'de üretir (`content-pipeline/images/kelime-gorevleri.md`: pilot 01a–12a, parti 2 13a–25a, parti 3 26a–33a) → `images:import` + `images:review`
+- [x] Parti 3 (kelime 091–135, 10 görev: 6 resim tarifi + 4 Deel 3 tablosu, 10 ses). Tablo telefonda dar ekrana sığmalı: 3 sütunlu karşılaştırmada Markdown tablo yerine "Seçenek: …" satırları
+- [ ] Parti 4+ (kelime 136–330); pilot + bitmiş partiler resimleri tamamlanınca kullanıcı onayıyla main
+- [ ] Kelime görevlerinden sonra: plan uyarısı (bkz. karar 2026-12-22 "Plan uyarısı")
 - [ ] Pilot preview'da kullanıcı testi (süre, zorluk, kendi kontrolü) → beğenirse kalan ~60 görev (285 kelime) → main
 
 ### FAZ 0'dan sonraki sıra (kullanıcı onayı, 2026-12-21)

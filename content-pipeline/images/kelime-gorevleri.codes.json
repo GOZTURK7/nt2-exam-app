@@ -122,5 +122,29 @@
   "25a": {
     "taskId": "wt_b2_sp_025",
     "file": "wt_b2_sp_025_1.webp"
+  },
+  "26a": {
+    "taskId": "wt_b2_sp_026",
+    "file": "wt_b2_sp_026_1.webp"
+  },
+  "27a": {
+    "taskId": "wt_b2_sp_027",
+    "file": "wt_b2_sp_027_1.webp"
+  },
+  "28a": {
+    "taskId": "wt_b2_sp_028",
+    "file": "wt_b2_sp_028_1.webp"
+  },
+  "30a": {
+    "taskId": "wt_b2_sp_030",
+    "file": "wt_b2_sp_030_1.webp"
+  },
+  "31a": {
+    "taskId": "wt_b2_sp_031",
+    "file": "wt_b2_sp_031_1.webp"
+  },
+  "33a": {
+    "taskId": "wt_b2_sp_033",
+    "file": "wt_b2_sp_033_1.webp"
   }
 }

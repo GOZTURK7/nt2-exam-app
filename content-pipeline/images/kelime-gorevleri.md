@@ -436,3 +436,93 @@ Picture: Een bureau met een opengeslagen schrift vol rode correcties, een stapel
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 ```
 
+---
+
+## Görev 26 — Een afspraak verzetten (Deel 1)
+
+_U hebt een afspraak bij de tandarts, maar u moet dan werken. U belt de tandarts._
+
+### ⚠ `26a` — Op een prikbord in een keuken hangen naast elkaar twee papiertjes. Links een werkrooster waarop bij dinsdag "8.00–16.00" staat. Rechts een afsprakenkaartje van de tandarts met een tandje erop en de tekst "Dinsdag 10.00 uur".
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Op een prikbord in een keuken hangen naast elkaar twee papiertjes. Links een werkrooster waarop bij dinsdag "8.00–16.00" staat. Rechts een afsprakenkaartje van de tandarts met een tandje erop en de tekst "Dinsdag 10.00 uur".
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+
+---
+
+## Görev 27 — Een afspraak afzeggen (Deel 1)
+
+_U hebt met een vriendin afgesproken om vanavond te gaan zwemmen, maar uw zoon is ziek. U belt haar._
+
+### `27a` — Een vrouw staat in de woonkamer met een telefoon aan haar oor. Op de bank ligt een ziek jongetje onder een deken, met een thermometer in zijn mond. Bij de deur staat een sporttas klaar met een handdoek erin.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een vrouw staat in de woonkamer met een telefoon aan haar oor. Op de bank ligt een ziek jongetje onder een deken, met een thermometer in zijn mond. Bij de deur staat een sporttas klaar met een handdoek erin.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 28 — Durven praten (Deel 2)
+
+_Een nieuwe collega wil beter Nederlands leren spreken, maar ze durft niet goed. Kijk naar het plaatje._
+
+### `28a` — In een kantine zitten vier collega's gezellig te praten aan een tafel. Een nieuwe collega zit alleen aan een tafeltje ernaast met haar koffie en kijkt verlegen naar de groep.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: In een kantine zitten vier collega's gezellig te praten aan een tafel. Een nieuwe collega zit alleen aan een tafeltje ernaast met haar koffie en kijkt verlegen naar de groep.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 30 — Een bericht aannemen (Deel 1)
+
+_U werkt bij de receptie van een bedrijf. Iemand belt voor uw collega, maar die is er niet._
+
+### `30a` — Een receptioniste zit aan een bureau en heeft een telefoon aan haar oor. Ze heeft een pen in haar hand en een leeg notitieblok voor zich. Het bureau naast haar is leeg; de stoel is aangeschoven.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een receptioniste zit aan een bureau en heeft een telefoon aan haar oor. Ze heeft een pen in haar hand en een leeg notitieblok voor zich. Het bureau naast haar is leeg; de stoel is aangeschoven.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 31 — Op het station (Deel 2)
+
+_Een toerist op het station vraagt u hoe hij in Zwolle komt. Kijk naar het plaatje._
+
+### ⚠ `31a` — Op een station hangt een groot vertrekbord met één regel: "10.15 Zwolle – perron 5 – +10 min – overstappen in Amersfoort". Ervoor staat een toerist met een rolkoffer en een plattegrond in zijn hand. Rechts staat een paaltje om in te checken met een reiskaart.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Op een station hangt een groot vertrekbord met één regel: "10.15 Zwolle – perron 5 – +10 min – overstappen in Amersfoort". Ervoor staat een toerist met een rolkoffer en een plattegrond in zijn hand. Rechts staat een paaltje om in te checken met een reiskaart.
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+
+---
+
+## Görev 33 — Bus of trein? (Deel 2)
+
+_U gaat morgen naar Amsterdam. Een collega vraagt of u met de bus of met de trein gaat._
+
+### ⚠ `33a` — Twee helften naast elkaar. Links een volle bus met staande reizigers, met een prijskaartje "€ 6" en een klokje met "60 min". Rechts een rustige trein met zachte stoelen, waar een man op zijn laptop werkt, met een prijskaartje "€ 9" en een klokje met "40 min".
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Twee helften naast elkaar. Links een volle bus met staande reizigers, met een prijskaartje "€ 6" en een klokje met "60 min". Rechts een rustige trein met zachte stoelen, waar een man op zijn laptop werkt, met een prijskaartje "€ 9" en een klokje met "40 min".
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+

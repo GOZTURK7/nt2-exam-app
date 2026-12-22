@@ -2,7 +2,7 @@ import type { WordTask } from '../types';
 
 // Speaking tasks built on the program's words: the speaking step of a day's lesson
 // (decision 2026-12-22, CLAUDE.md). Each task makes the learner use 3–6 words of the list in
-// a natural situation; the model answer uses all of them. No transcription, no score: the
+// a natural situation (a Deel 3 presentation up to 7); the model answer uses all of them. No transcription, no score: the
 // learner listens back and marks the words used.
 //
 // Each task is modelled on one exam part and has that part's timing (user feedback on the
@@ -17,7 +17,9 @@ import type { WordTask } from '../types';
 // Coverage: npm run content:check.
 //
 // Pilot (2026-12-22): the first 45 words (days 1–3 at 15 words a day), 12 tasks.
-// Batch 2 (2026-12-22): words 046–090 (days 4–6), 13 tasks. Further batches of ~45 words follow.
+// Batch 2 (2026-12-22): words 046–090 (days 4–6), 13 tasks.
+// Batch 3 (2026-12-22): words 091–135 (days 7–9), 10 tasks; abstract words (proposals, graph
+// language) go into Deel 3 tasks with a table, so no picture. Further batches of ~45 words follow.
 // Texts and model answers are ours, not from an exam; the numbers in the tables are made up.
 
 const DEEL1 = { deel: 1, prepSeconds: 5, speakSeconds: 20 } as const;
@@ -501,5 +503,192 @@ export const b2SprekenWordTasks: WordTask[] = [
     ],
     modelAnswer:
       'Niet opgeven! Je hebt nog een maand om je voor te bereiden op de herkansing. Herhaal elke dag de woorden van de cursus. Schrijf ook korte teksten en laat je docent ze nakijken. Zo zie je je fouten en kun je ze verbeteren. Ik kan ook met je oefenen, als je wilt.',
+  },
+  // ═══ Parti 3 (2026-12-22): kelime 091–135 (gün 7–9, günde 15 kelimede) ═══
+
+  // ── Afspraak (w 091, 102, 105) ──
+  {
+    id: 'wt_b2_sp_026',
+    ...DEEL1,
+    topicNl: 'Een afspraak verzetten',
+    situationNl:
+      'U hebt een afspraak bij de tandarts, maar u moet dan werken. U belt de tandarts. Kijk naar het plaatje. Zeg waarom u belt.',
+    translations: {
+      tr: 'Diş hekiminde randevunuz var ama o saatte çalışmanız gerekiyor. Diş hekimini arıyorsunuz. Resme bakın. Neden aradığınızı söyleyin.',
+      en: "You have a dentist's appointment, but you have to work then. You call the dentist. Look at the picture. Say why you are calling.",
+    },
+    targetWords: ['w_b2_sp_102', 'w_b2_sp_091', 'w_b2_sp_105'],
+    imageLabels: [
+      'Op een prikbord in een keuken hangen naast elkaar twee papiertjes. Links een werkrooster waarop bij dinsdag "8.00–16.00" staat. Rechts een afsprakenkaartje van de tandarts met een tandje erop en de tekst "Dinsdag 10.00 uur".',
+    ],
+    modelAnswer:
+      'Goedemorgen, ik bel over mijn afspraak van dinsdag om tien uur. Op mijn nieuwe rooster zie ik dat ik dan moet werken. Kunnen we de afspraak verzetten naar woensdag?',
+  },
+
+  // ── Afspraak (w 103, 104) + 097 ──
+  {
+    id: 'wt_b2_sp_027',
+    ...DEEL1,
+    topicNl: 'Een afspraak afzeggen',
+    situationNl:
+      'U hebt met een vriendin afgesproken om vanavond te gaan zwemmen, maar uw zoon is ziek. U belt haar. Kijk naar het plaatje. Wat zegt u?',
+    translations: {
+      tr: 'Bu akşam yüzmeye gitmek için bir arkadaşınızla sözleştiniz ama oğlunuz hasta. Onu arıyorsunuz. Resme bakın. Ne söylersiniz?',
+      en: 'You arranged with a friend to go swimming tonight, but your son is ill. You call her. Look at the picture. What do you say?',
+    },
+    targetWords: ['w_b2_sp_103', 'w_b2_sp_104', 'w_b2_sp_097'],
+    imageLabels: [
+      'Een vrouw staat in de woonkamer met een telefoon aan haar oor. Op de bank ligt een ziek jongetje onder een deken, met een thermometer in zijn mond. Bij de deur staat een sporttas klaar met een handdoek erin.',
+    ],
+    modelAnswer:
+      'Hoi Sanne, met mij. We hadden vanavond afgesproken om te gaan zwemmen, maar mijn zoon is ziek. Ik moet het helaas afzeggen. Ik heb een voorstel: zullen we zaterdag gaan?',
+  },
+
+  // ── Advies (w 093, 095, 096, 101) ──
+  {
+    id: 'wt_b2_sp_028',
+    ...DEEL2,
+    topicNl: 'Durven praten',
+    situationNl:
+      'Een nieuwe collega wil beter Nederlands leren spreken, maar ze durft niet goed. Kijk naar het plaatje. Geef haar advies.',
+    translations: {
+      tr: 'Yeni bir iş arkadaşınız Hollandacasını geliştirmek istiyor ama konuşmaya pek cesaret edemiyor. Resme bakın. Ona tavsiye verin.',
+      en: "A new colleague wants to speak Dutch better, but she doesn't really dare. Look at the picture. Give her advice.",
+    },
+    targetWords: ['w_b2_sp_096', 'w_b2_sp_101', 'w_b2_sp_093', 'w_b2_sp_095'],
+    imageLabels: [
+      "In een kantine zitten vier collega's gezellig te praten aan een tafel. Een nieuwe collega zit alleen aan een tafeltje ernaast met haar koffie en kijkt verlegen naar de groep.",
+    ],
+    modelAnswer:
+      'Ik raad je aan om gewoon Nederlands te praten, ook als je fouten maakt. Een goede oplossing is om bij de koffie bij ons te komen zitten. Wij moedigen je echt aan! En ik adviseer je om elke avond een Nederlands programma te kijken.',
+  },
+
+  // ── Voorstel structuur + ikna (w 092, 094, 097–100) ──
+  {
+    id: 'wt_b2_sp_029',
+    ...DEEL3,
+    topicNl: 'Meer bewegen op het werk',
+    situationNl:
+      'Op uw werk bewegen de medewerkers te weinig. De directie wil beweging stimuleren en er zijn twee voorstellen. U presenteert beide voorstellen aan de directie, noemt van elk voorstel een voordeel en een nadeel, en probeert de directie met argumenten te overtuigen van het voorstel dat u kiest.',
+    translations: {
+      tr: 'İş yerinizde çalışanlar çok az hareket ediyor. Yönetim hareketi teşvik etmek istiyor ve iki öneri var. İki öneriyi yönetime sunuyorsunuz, her önerinin bir avantajını ve bir dezavantajını söylüyorsunuz ve seçtiğiniz öneri için yönetimi gerekçelerle ikna etmeye çalışıyorsunuz.',
+      en: 'At your work the employees move too little. The management wants to encourage exercise and there are two proposals. You present both proposals to the management, name an advantage and a disadvantage of each, and try to convince the management of the proposal you choose, with arguments.',
+    },
+    targetWords: ['w_b2_sp_094', 'w_b2_sp_097', 'w_b2_sp_100', 'w_b2_sp_099', 'w_b2_sp_092', 'w_b2_sp_098'],
+    tableData:
+      'Voorstel A – Sportschool: gratis abonnement voor alle medewerkers; sporten na het werk; kosten € 30 per medewerker per maand\nVoorstel B – Wandelpauze: elke dag 20 minuten wandelen onder werktijd; geen kosten; 20 minuten minder werktijd per dag',
+    modelAnswer:
+      'Geachte directie. Veel medewerkers zitten de hele dag achter de computer en bewegen te weinig. U wilt beweging stimuleren, en daarvoor zijn er twee voorstellen. Het eerste voorstel is een gratis abonnement op de sportschool. Het voordeel is dat medewerkers zelf kunnen kiezen wanneer en hoe ze sporten. Het nadeel is de prijs: het kost dertig euro per medewerker per maand, en veel mensen gaan na een lange werkdag toch niet. Het tweede voorstel is een wandelpauze van twintig minuten per dag, onder werktijd. Het grote voordeel is dat het niets kost en dat iedereen meedoet. Een nadeel is dat we elke dag twintig minuten minder werken. Ik wil u graag overtuigen van het tweede voorstel. Mijn eerste argument is dat dan iedereen elke dag beweegt, niet alleen de sportieve collega\'s. Mijn tweede argument is dat je na een korte wandeling weer fris bent, zodat je daarna beter werkt. Die twintig minuten krijgen we dus terug. Ik stel daarom voor dat we volgende maand met de wandelpauze beginnen. Dank u wel.',
+  },
+
+  // ── Telefon (w 106, 107) + 102 ──
+  {
+    id: 'wt_b2_sp_030',
+    ...DEEL1,
+    topicNl: 'Een bericht aannemen',
+    situationNl:
+      'U werkt bij de receptie van een bedrijf. Iemand belt voor uw collega, maar die is er niet. Kijk naar het plaatje. Wat zegt u?',
+    translations: {
+      tr: 'Bir şirketin resepsiyonunda çalışıyorsunuz. Biri iş arkadaşınızı arıyor ama o burada değil. Resme bakın. Ne söylersiniz?',
+      en: "You work at the reception of a company. Someone calls for your colleague, but she isn't there. Look at the picture. What do you say?",
+    },
+    targetWords: ['w_b2_sp_107', 'w_b2_sp_106', 'w_b2_sp_102'],
+    imageLabels: [
+      'Een receptioniste zit aan een bureau en heeft een telefoon aan haar oor. Ze heeft een pen in haar hand en een leeg notitieblok voor zich. Het bureau naast haar is leeg; de stoel is aangeschoven.',
+    ],
+    modelAnswer:
+      'Het spijt me, mevrouw Bakker is er vandaag niet. Zal ik uw naam en nummer even opschrijven? Dan geef ik het bericht aan haar door, en dan belt ze u morgen.',
+  },
+
+  // ── Trende detaylar (w 109, 112–116) ──
+  {
+    id: 'wt_b2_sp_031',
+    ...DEEL2,
+    topicNl: 'Op het station',
+    situationNl:
+      'Een toerist op het station vraagt u hoe hij in Zwolle komt. Kijk naar het plaatje. Leg hem uit wat hij moet doen.',
+    translations: {
+      tr: "İstasyonda bir turist size Zwolle'ye nasıl gideceğini soruyor. Resme bakın. Ona ne yapması gerektiğini açıklayın.",
+      en: 'A tourist at the station asks you how to get to Zwolle. Look at the picture. Explain what he has to do.',
+    },
+    targetWords: ['w_b2_sp_109', 'w_b2_sp_113', 'w_b2_sp_112', 'w_b2_sp_114', 'w_b2_sp_115', 'w_b2_sp_116'],
+    imageLabels: [
+      'Op een station hangt een groot vertrekbord met één regel: "10.15 Zwolle – perron 5 – +10 min – overstappen in Amersfoort". Ervoor staat een toerist met een rolkoffer en een plattegrond in zijn hand. Rechts staat een paaltje om in te checken met een reiskaart.',
+    ],
+    modelAnswer:
+      'Kijk, uw trein naar Zwolle vertrekt om kwart over tien van perron vijf. Maar er is tien minuten vertraging. U moet in Amersfoort overstappen. Hebt u een OV-chipkaart? Dan moet u eerst inchecken bij dit paaltje, en in Zwolle vergeet u niet uit te checken.',
+  },
+
+  // ── Ulaşım araçları + karşılaştırma (w 108, 110, 111, 117–120) ──
+  {
+    id: 'wt_b2_sp_032',
+    ...DEEL3,
+    topicNl: 'Naar het nieuwe kantoor',
+    situationNl:
+      "Uw bedrijf verhuist naar een nieuw kantoor aan de rand van de stad. U presenteert aan uw collega's drie manieren om er te komen. Vergelijk de drie mogelijkheden met behulp van de tabel, noem van elke mogelijkheid een nadeel, en zeg welke manier u de collega's aanraadt en waarom.",
+    translations: {
+      tr: 'Şirketiniz şehrin kenarındaki yeni bir ofise taşınıyor. İş arkadaşlarınıza oraya gitmenin üç yolunu sunuyorsunuz. Tablodan yararlanarak üç seçeneği karşılaştırın, her birinin bir dezavantajını söyleyin ve iş arkadaşlarınıza hangi yolu önerdiğinizi ve nedenini söyleyin.',
+      en: 'Your company is moving to a new office on the edge of town. You present three ways to get there to your colleagues. Compare the three options using the table, name a disadvantage of each, and say which one you recommend to your colleagues and why.',
+    },
+    targetWords: ['w_b2_sp_108', 'w_b2_sp_110', 'w_b2_sp_111', 'w_b2_sp_117', 'w_b2_sp_118', 'w_b2_sp_119', 'w_b2_sp_120'],
+    tableData:
+      'Drie manieren naar het nieuwe kantoor:\nOpenbaar vervoer: reistijd 55 minuten; reiskosten € 110 per maand; milieuvriendelijk\nFiets: reistijd 40 minuten; reiskosten € 10 per maand; heel milieuvriendelijk\nCarpoolen: reistijd 30 minuten, met file 50 minuten; reiskosten € 80 per maand; minder milieuvriendelijk',
+    modelAnswer:
+      "Beste collega's. Zoals jullie weten, verhuizen we binnenkort naar het nieuwe kantoor aan de rand van de stad. Ik wil drie manieren vergelijken om daar te komen. Met het openbaar vervoer is de reistijd vijfenvijftig minuten, en de reiskosten zijn honderdtien euro per maand. Het nadeel is dat je lang onderweg bent, omdat je moet overstappen. Met de fiets ben je er in veertig minuten, en het kost bijna niets: ongeveer tien euro per maand. Het is ook het meest milieuvriendelijk. Een nadeel is wel dat je nat wordt als het regent. Carpoolen is het snelst: dertig minuten. Maar als er file staat, duurt het vijftig minuten. Het kost tachtig euro per maand en het is minder goed voor het milieu. Ik raad de meeste collega's de fiets aan. Ten eerste is het goedkoop en gezond, en je staat nooit in de file. Ten tweede is het goed voor het milieu. Voor collega's die ver weg wonen, is carpoolen een goede oplossing: dan rijden er minder auto's en delen jullie de kosten. Dank jullie wel.",
+  },
+
+  // ── Karşılaştırma (w 121, 122) + 117 ──
+  {
+    id: 'wt_b2_sp_033',
+    ...DEEL2,
+    topicNl: 'Bus of trein?',
+    situationNl:
+      'U gaat morgen naar Amsterdam. Een collega vraagt of u met de bus of met de trein gaat. Kijk naar het plaatje. Vertel wat u kiest en waarom.',
+    translations: {
+      tr: "Yarın Amsterdam'a gidiyorsunuz. Bir iş arkadaşınız otobüsle mi trenle mi gideceğinizi soruyor. Resme bakın. Neyi seçtiğinizi ve nedenini anlatın.",
+      en: 'Tomorrow you are going to Amsterdam. A colleague asks whether you are going by bus or by train. Look at the picture. Say what you choose and why.',
+    },
+    targetWords: ['w_b2_sp_121', 'w_b2_sp_122', 'w_b2_sp_117'],
+    imageLabels: [
+      'Twee helften naast elkaar. Links een volle bus met staande reizigers, met een prijskaartje "€ 6" en een klokje met "60 min". Rechts een rustige trein met zachte stoelen, waar een man op zijn laptop werkt, met een prijskaartje "€ 9" en een klokje met "40 min".',
+    ],
+    modelAnswer:
+      'Ik ga met de trein. De bus is wel goedkoper, maar de trein is veel comfortabeler: je hebt een zachte stoel en je kunt onderweg werken. Bovendien is de reistijd korter. Met de trein ben ik er in veertig minuten, met de bus pas na een uur.',
+  },
+
+  // ── Araştırma + grafik dili (w 123, 124, 126–130) ──
+  {
+    id: 'wt_b2_sp_034',
+    ...DEEL3,
+    topicNl: 'Naar school',
+    situationNl:
+      'U werkt bij de gemeente. Op een ouderavond presenteert u de resultaten van een onderzoek: hoe gaan scholieren naar school? Beschrijf wat de tabel laat zien, noem twee mogelijke oorzaken van de veranderingen en stel een maatregel voor om fietsen naar school te stimuleren.',
+    translations: {
+      tr: 'Belediyede çalışıyorsunuz. Bir veli toplantısında bir araştırmanın sonuçlarını sunuyorsunuz: öğrenciler okula nasıl gidiyor? Tablonun ne gösterdiğini anlatın, değişikliklerin iki olası nedenini söyleyin ve okula bisikletle gitmeyi teşvik etmek için bir önlem önerin.',
+      en: "You work for the municipality. At a parents' evening you present the results of a study: how do pupils get to school? Describe what the table shows, give two possible causes of the changes and propose a measure to encourage cycling to school.",
+    },
+    targetWords: ['w_b2_sp_123', 'w_b2_sp_124', 'w_b2_sp_126', 'w_b2_sp_129', 'w_b2_sp_128', 'w_b2_sp_127', 'w_b2_sp_130'],
+    tableData:
+      'Scholieren (12–16 jaar) die zo naar school gaan:\nFiets: 60% (2015) → 45% (2025)\nBus of tram: 15% (2015) → 25% (2025)\nAuto (gebracht door ouders): 10% (2015) → 20% (2025)\nLopend: 15% (2015) → 10% (2025)',
+    modelAnswer:
+      'Goedenavond allemaal. De gemeente heeft onderzoek gedaan naar hoe scholieren van twaalf tot zestien jaar naar school gaan. Ik wil u graag de resultaten laten zien. Het meest opvallende is dat het percentage scholieren dat fietst, is gedaald: van zestig procent in 2015 naar vijfenveertig procent in 2025. Lopen is ook gedaald, van vijftien naar tien procent. Tegelijk zijn de bus en de tram gestegen, van vijftien naar vijfentwintig procent. En het aantal kinderen dat met de auto wordt gebracht, is zelfs verdubbeld: van tien naar twintig procent. Wat zijn de oorzaken? Ten eerste zijn veel ouders bang voor het drukke verkeer bij de school. Ten tweede liggen sommige nieuwe scholen verder weg, buiten het centrum. Wat kunnen we doen? Ik stel voor dat we veilige fietsroutes naar de scholen maken, met aparte fietspaden. Dan durven ouders hun kinderen weer met de fiets te laten gaan. Dank u wel.',
+  },
+
+  // ── Araştırma + grafik dili (w 125, 131–135) ──
+  {
+    id: 'wt_b2_sp_035',
+    ...DEEL3,
+    topicNl: 'Het nieuws volgen',
+    situationNl:
+      'In uw cursus Nederlands geeft u een korte presentatie over een onderzoek: hoe volgen volwassenen het nieuws? Beschrijf wat de tabel laat zien, geef een mogelijke verklaring voor de veranderingen en vertel hoe u zelf het nieuws volgt en waarom.',
+    translations: {
+      tr: 'Hollandaca kursunuzda bir araştırma hakkında kısa bir sunum yapıyorsunuz: yetişkinler haberleri nasıl takip ediyor? Tablonun ne gösterdiğini anlatın, değişiklikler için olası bir açıklama yapın ve haberleri kendiniz nasıl takip ettiğinizi ve nedenini anlatın.',
+      en: 'In your Dutch course you give a short presentation about a study: how do adults follow the news? Describe what the table shows, give a possible explanation for the changes and say how you follow the news yourself and why.',
+    },
+    targetWords: ['w_b2_sp_125', 'w_b2_sp_132', 'w_b2_sp_131', 'w_b2_sp_133', 'w_b2_sp_135', 'w_b2_sp_134'],
+    tableData:
+      'Volwassenen die het nieuws elke dag volgen via:\nTelevisie: 70% (2015) → 62% (2025)\nKrant: 50% (2015) → 25% (2025)\nSociale media: 20% (2015) → 46% (2025)\nRadio: 15% (2015) → 9% (2025)',
+    modelAnswer:
+      'Goedemiddag. Ik wil iets vertellen over een onderzoek naar hoe volwassenen het nieuws volgen. Het onderzoek toont aan dat er in tien jaar veel is veranderd. De televisie is nog steeds het populairst: het merendeel, tweeënzestig procent, kijkt elke dag naar het nieuws op tv. Maar in 2015 was dat nog zeventig procent. Bij de krant is het aantal lezers gehalveerd, van vijftig naar vijfentwintig procent. De radio is het kleinst: slechts negen procent luistert elke dag naar het nieuws. Sociale media zijn sterk toegenomen, van twintig naar zesenveertig procent. Dat is bijna de helft van alle volwassenen. Hoe komt dat? Ik denk dat iedereen tegenwoordig een smartphone heeft. Je kunt het nieuws dus altijd en overal lezen, en het is gratis. Zelf volg ik het nieuws vooral via een app op mijn telefoon, in de trein naar mijn werk. Maar ik kijk ook graag naar het journaal op tv, omdat het daar rustig wordt uitgelegd en ik zo mijn Nederlands oefen. Dank u wel.',
   },
 ];
