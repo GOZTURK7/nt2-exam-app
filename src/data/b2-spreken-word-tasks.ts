@@ -19,7 +19,8 @@ import type { WordTask } from '../types';
 // Pilot (2026-12-22): the first 45 words (days 1–3 at 15 words a day), 12 tasks.
 // Batch 2 (2026-12-22): words 046–090 (days 4–6), 13 tasks.
 // Batch 3 (2026-12-22): words 091–135 (days 7–9), 10 tasks; abstract words (proposals, graph
-// language) go into Deel 3 tasks with a table, so no picture. Further batches of ~45 words follow.
+// language) go into Deel 3 tasks with a table, so no picture.
+// Batch 4 (2026-12-22): words 136–178 (days 10–12), 12 tasks. Further batches of ~45 words follow.
 // Texts and model answers are ours, not from an exam; the numbers in the tables are made up.
 
 const DEEL1 = { deel: 1, prepSeconds: 5, speakSeconds: 20 } as const;
@@ -690,5 +691,233 @@ export const b2SprekenWordTasks: WordTask[] = [
       'Volwassenen die het nieuws elke dag volgen via:\nTelevisie: 70% (2015) → 62% (2025)\nKrant: 50% (2015) → 25% (2025)\nSociale media: 20% (2015) → 46% (2025)\nRadio: 15% (2015) → 9% (2025)',
     modelAnswer:
       'Goedemiddag. Ik wil iets vertellen over een onderzoek naar hoe volwassenen het nieuws volgen. Het onderzoek toont aan dat er in tien jaar veel is veranderd. De televisie is nog steeds het populairst: het merendeel, tweeënzestig procent, kijkt elke dag naar het nieuws op tv. Maar in 2015 was dat nog zeventig procent. Bij de krant is het aantal lezers gehalveerd, van vijftig naar vijfentwintig procent. De radio is het kleinst: slechts negen procent luistert elke dag naar het nieuws. Sociale media zijn sterk toegenomen, van twintig naar zesenveertig procent. Dat is bijna de helft van alle volwassenen. Hoe komt dat? Ik denk dat iedereen tegenwoordig een smartphone heeft. Je kunt het nieuws dus altijd en overal lezen, en het is gratis. Zelf volg ik het nieuws vooral via een app op mijn telefoon, in de trein naar mijn werk. Maar ik kijk ook graag naar het journaal op tv, omdat het daar rustig wordt uitgelegd en ik zo mijn Nederlands oefen. Dank u wel.',
+  },
+
+  // ═══ Parti 4 (2026-12-22): kelime 136–178 (gün 10–12, günde 15 kelimede) ═══
+
+  // ── Neden / önlem (w 136–140, 142) ──
+  {
+    id: 'wt_b2_sp_036',
+    ...DEEL3,
+    topicNl: 'De bibliotheek',
+    situationNl:
+      'U werkt bij de openbare bibliotheek van uw stad. Op een vergadering presenteert u de bezoekersaantallen. Beschrijf wat de tabel laat zien, geef twee mogelijke oorzaken van de veranderingen en stel twee maatregelen voor om meer jongeren naar de bibliotheek te krijgen.',
+    translations: {
+      tr: 'Şehrinizdeki halk kütüphanesinde çalışıyorsunuz. Bir toplantıda ziyaretçi sayılarını sunuyorsunuz. Tablonun ne gösterdiğini anlatın, değişikliklerin iki olası nedenini söyleyin ve kütüphaneye daha çok genç çekmek için iki önlem önerin.',
+      en: "You work at your town's public library. At a meeting you present the visitor numbers. Describe what the table shows, give two possible causes of the changes and propose two measures to get more young people to the library.",
+    },
+    targetWords: ['w_b2_sp_136', 'w_b2_sp_139', 'w_b2_sp_137', 'w_b2_sp_138', 'w_b2_sp_142', 'w_b2_sp_140'],
+    tableData:
+      'Bezoekers van de bibliotheek per jaar:\nKinderen (0–12 jaar): 40.000 (2015) → 42.000 (2025)\nJongeren (13–18 jaar): 15.000 (2015) → 6.000 (2025)\nVolwassenen: 30.000 (2015) → 21.000 (2025)',
+    modelAnswer:
+      'Goedemiddag allemaal. Ik wil u de bezoekersaantallen van de bibliotheek laten zien. Bij kinderen tot twaalf jaar is er weinig veranderd: van veertigduizend naar tweeënveertigduizend bezoekers per jaar. Maar bij volwassenen is het aantal bezoekers afgenomen, van dertigduizend naar eenentwintigduizend. En bij jongeren is het nog sterker afgenomen: van vijftienduizend naar zesduizend. Hoe kunnen we dat verklaren? Een eerste oorzaak is de smartphone: jongeren lezen en zoeken informatie vooral online. Een tweede oorzaak is dat veel jongeren de bibliotheek saai vinden; ze denken dat het alleen een plek voor boeken is. Welke maatregelen kunnen we nemen? Ten eerste kunnen we een campagne voeren op sociale media, zodat jongeren zien wat de bibliotheek allemaal te bieden heeft. Ten tweede kunnen we een rustige studieruimte met wifi maken, waar scholieren na school hun huiswerk kunnen doen. Die ruimte kunnen we dan ook op de scholen promoten. Zo wordt de bibliotheek weer een plek voor jongeren. Dank u wel.',
+  },
+
+  // ── Ulaşım / çevre önlemleri (w 141, 143, 144) + 138 ──
+  {
+    id: 'wt_b2_sp_037',
+    ...DEEL2,
+    topicNl: 'Meer mensen in de bus',
+    situationNl:
+      'De gemeente wil dat meer mensen de bus nemen. Er zijn twee ideeën. Een buurvrouw vraagt wat u het beste idee vindt. Kijk naar het plaatje. Vertel wat u kiest en waarom.',
+    translations: {
+      tr: 'Belediye daha çok kişinin otobüse binmesini istiyor. İki fikir var. Bir komşunuz hangi fikri en iyi bulduğunuzu soruyor. Resme bakın. Neyi seçtiğinizi ve nedenini anlatın.',
+      en: 'The municipality wants more people to take the bus. There are two ideas. A neighbour asks which idea you think is best. Look at the picture. Say what you choose and why.',
+    },
+    targetWords: ['w_b2_sp_141', 'w_b2_sp_144', 'w_b2_sp_138', 'w_b2_sp_143'],
+    imageLabels: [
+      'Twee helften naast elkaar. Links een buskaartje met een grote sticker "−50%". Rechts een nieuwe, moderne bushalte met een overkapping, een fietsenstalling ernaast en een bus die net aankomt.',
+    ],
+    modelAnswer:
+      'Als de gemeente het busgebruik wil stimuleren, is korting aanbieden een goede maatregel, want dan is de bus goedkoper dan de auto. Toch kies ik voor het tweede idee: de infrastructuur verbeteren, met nieuwe haltes en een fietsenstalling. Dan wordt de bus ook sneller en makkelijker.',
+  },
+
+  // ── Şikâyet dili (w 145–150) ──
+  {
+    id: 'wt_b2_sp_038',
+    ...DEEL2,
+    topicNl: 'Een beschadigd pakket',
+    situationNl:
+      'U hebt online een stofzuiger besteld. Vandaag komt het pakket, maar er is iets mis. U belt de webwinkel. Kijk naar het plaatje. Leg uit wat er aan de hand is en zeg wat u wilt.',
+    translations: {
+      tr: 'İnternetten bir elektrik süpürgesi sipariş ettiniz. Paket bugün geldi ama bir sorun var. Online mağazayı arıyorsunuz. Resme bakın. Ne olduğunu açıklayın ve ne istediğinizi söyleyin.',
+      en: 'You ordered a vacuum cleaner online. The parcel arrives today, but something is wrong. You call the web shop. Look at the picture. Explain what is going on and say what you want.',
+    },
+    targetWords: ['w_b2_sp_145', 'w_b2_sp_147', 'w_b2_sp_148', 'w_b2_sp_150', 'w_b2_sp_149', 'w_b2_sp_146'],
+    imageLabels: [
+      'Een kapotte, ingedeukte kartonnen doos staat open op de vloer van een gang. Ernaast ligt een nieuwe stofzuiger met een gebroken handvat en een grote barst in de kap. Een vrouw kijkt er geschrokken naar.',
+    ],
+    modelAnswer:
+      'Goedemiddag, ik bel omdat ik wil klagen over mijn bestelling. Het pakket kwam vandaag beschadigd aan, en de stofzuiger is kapot. Dit valt toch onder de garantie? Ik wil de stofzuiger graag terugsturen en omruilen voor een nieuwe. Anders dien ik een klacht in.',
+  },
+
+  // ── Şikâyet (w 151, 152) + 146 ──
+  {
+    id: 'wt_b2_sp_039',
+    ...DEEL1,
+    topicNl: 'Nog steeds betalen',
+    situationNl:
+      'U bent vorige maand gestopt met de sportschool, maar u betaalt nog steeds. U belt de sportschool. Kijk naar het plaatje. Wat zegt u?',
+    translations: {
+      tr: 'Geçen ay spor salonunu bıraktınız ama hâlâ ödeme yapıyorsunuz. Spor salonunu arıyorsunuz. Resme bakın. Ne söylersiniz?',
+      en: 'You stopped going to the gym last month, but you are still paying. You call the gym. Look at the picture. What do you say?',
+    },
+    targetWords: ['w_b2_sp_151', 'w_b2_sp_152', 'w_b2_sp_146'],
+    imageLabels: [
+      'Een man zit aan de keukentafel en kijkt boos naar zijn telefoon. Op het scherm zie je een bankoverzicht met bovenaan de regel "Sportschool – € 35,00".',
+    ],
+    modelAnswer:
+      'Goedemiddag, ik heb mijn abonnement vorige maand geannuleerd, maar u hebt deze maand toch vijfendertig euro afgeschreven. Daar ben ik het niet mee eens. Ik wil het geld graag terug, anders dien ik een klacht in.',
+  },
+
+  // ── Ofis / iş (w 153, 154, 156–158) ──
+  {
+    id: 'wt_b2_sp_040',
+    ...DEEL2,
+    topicNl: 'Een dienst overnemen',
+    situationNl:
+      'Uw collega is ziek. Uw leidinggevende vraagt of u morgen haar dienst kunt overnemen, maar u hebt het al heel druk. Kijk naar het plaatje. Wat zegt u?',
+    translations: {
+      tr: 'İş arkadaşınız hasta. Yöneticiniz yarın onun vardiyasını devralıp alamayacağınızı soruyor ama zaten çok yoğunsunuz. Resme bakın. Ne söylersiniz?',
+      en: 'Your colleague is ill. Your manager asks whether you can take over her shift tomorrow, but you are already very busy. Look at the picture. What do you say?',
+    },
+    targetWords: ['w_b2_sp_154', 'w_b2_sp_156', 'w_b2_sp_153', 'w_b2_sp_157', 'w_b2_sp_158'],
+    imageLabels: [
+      'Een vrouw zit \'s avonds laat nog achter haar bureau op kantoor, tussen stapels papier. Aan de muur hangen een klok die half zeven aangeeft en een volle weekplanning. Het kantoor om haar heen is leeg.',
+    ],
+    modelAnswer:
+      'Ik begrijp dat mijn collega ziek is, maar de werkdruk is op dit moment erg hoog. Deze week heb ik al drie keer moeten overwerken, en morgen heb ik de hele ochtend een vergadering. Ik kan haar dienst daarom niet overnemen. Misschien kan iemand anders haar vervangen?',
+  },
+
+  // ── Telefon kalıpları (w 155, 159, 160) ──
+  {
+    id: 'wt_b2_sp_041',
+    ...DEEL1,
+    topicNl: 'Even navragen',
+    situationNl:
+      'U hebt twee weken geleden gesolliciteerd, maar u hebt nog niets gehoord. U belt het bedrijf. Kijk naar het plaatje. Wat zegt u tegen de receptionist?',
+    translations: {
+      tr: 'İki hafta önce bir işe başvurdunuz ama hâlâ bir haber alamadınız. Şirketi arıyorsunuz. Resme bakın. Resepsiyondaki kişiye ne söylersiniz?',
+      en: "You applied for a job two weeks ago, but you haven't heard anything yet. You call the company. Look at the picture. What do you say to the receptionist?",
+    },
+    targetWords: ['w_b2_sp_160', 'w_b2_sp_155', 'w_b2_sp_159'],
+    imageLabels: [
+      'Een vrouw zit thuis aan tafel met een telefoon aan haar oor. Op het scherm van haar laptop zie je een verzonden e-mail met als onderwerp "Sollicitatie".',
+    ],
+    modelAnswer:
+      'Goedemorgen, ik wil graag navragen of mijn sollicitatie is aangekomen. Kunt u me doorverbinden met de afdeling personeelszaken? Of kan iemand mij later terugbellen?',
+  },
+
+  // ── Konut problemleri (w 162, 163, 165) ──
+  {
+    id: 'wt_b2_sp_042',
+    ...DEEL1,
+    topicNl: 'Harde muziek',
+    situationNl:
+      'Het is twee uur \'s nachts. Uw buren hebben een feest met harde muziek, en uw kinderen kunnen niet slapen. U gaat naar de buren. Kijk naar het plaatje. Wat zegt u?',
+    translations: {
+      tr: 'Gece saat iki. Komşularınız yüksek müzikli bir parti veriyor ve çocuklarınız uyuyamıyor. Komşulara gidiyorsunuz. Resme bakın. Ne söylersiniz?',
+      en: "It is two o'clock at night. Your neighbours are having a party with loud music, and your children can't sleep. You go to the neighbours. Look at the picture. What do you say?",
+    },
+    targetWords: ['w_b2_sp_163', 'w_b2_sp_162', 'w_b2_sp_165'],
+    imageLabels: [
+      'Het is nacht. Een vrouw in een ochtendjas staat bij de voordeur van de buren. De deur staat open; binnen is een feest met harde muziek, gekleurde lampen en dansende mensen. Een buurman met een glas in zijn hand staat in de deuropening.',
+    ],
+    modelAnswer:
+      'Goedenavond, sorry dat ik stoor. Ik wil niet klagen over een feestje, maar we hebben veel overlast van uw muziek. Mijn kinderen kunnen niet slapen. Wilt u de muziek zachter zetten? Anders moet ik de verhuurder bellen.',
+  },
+
+  // ── Konut problemleri (w 164, 166, 167) ──
+  {
+    id: 'wt_b2_sp_043',
+    ...DEEL2,
+    topicNl: 'Eerst de lekkage',
+    situationNl:
+      'U krijgt een brief van uw verhuurder: de huur gaat omhoog. Maar al twee maanden lekt het plafond, en er is nog niets aan gedaan. U belt uw verhuurder. Kijk naar het plaatje. Zeg wat u ervan vindt en wat u wilt.',
+    translations: {
+      tr: 'Ev sahibinizden bir mektup alıyorsunuz: kira artıyor. Ama iki aydır tavan su sızdırıyor ve hâlâ bir şey yapılmadı. Ev sahibinizi arıyorsunuz. Resme bakın. Ne düşündüğünüzü ve ne istediğinizi söyleyin.',
+      en: 'You get a letter from your landlord: the rent is going up. But the ceiling has been leaking for two months, and nothing has been done yet. You call your landlord. Look at the picture. Say what you think and what you want.',
+    },
+    targetWords: ['w_b2_sp_164', 'w_b2_sp_166', 'w_b2_sp_167'],
+    imageLabels: [
+      'Een woonkamer met een grote natte vlek op het plafond. Er drupt water in een emmer op de vloer. Op de tafel ligt een brief met de kop "Huurverhoging: + 10%".',
+    ],
+    modelAnswer:
+      'Goedemiddag, ik heb uw brief over de huurverhoging gekregen, maar daar ben ik het niet mee eens. Al twee maanden is er een lekkage in mijn plafond, en die is nog steeds niet gerepareerd. Eerst moet u de lekkage laten repareren. Daarna wil ik pas over de huur praten.',
+  },
+
+  // ── Telefon / hizmet (w 161) + 158, 160 ──
+  {
+    id: 'wt_b2_sp_044',
+    ...DEEL1,
+    topicNl: 'Het verkeerde gerecht',
+    situationNl:
+      'U werkt in een restaurant. Een gast heeft pasta besteld, maar hij krijgt vis. Hij is boos. Kijk naar het plaatje. Wat zegt u?',
+    translations: {
+      tr: 'Bir restoranda çalışıyorsunuz. Bir müşteri makarna sipariş etti ama ona balık geldi. Kızgın. Resme bakın. Ne söylersiniz?',
+      en: 'You work in a restaurant. A guest ordered pasta, but he gets fish. He is angry. Look at the picture. What do you say?',
+    },
+    targetWords: ['w_b2_sp_161', 'w_b2_sp_158', 'w_b2_sp_160'],
+    imageLabels: [
+      'In een restaurant zit een man aan tafel en wijst boos naar de gebakken vis met aardappels die voor hem staat. Naast de tafel staat een jonge ober met een notitieboekje in zijn hand.',
+    ],
+    modelAnswer:
+      'Het spijt me heel erg, ik bied u mijn excuses aan. Ik vervang het meteen door uw pasta. Ik vraag even in de keuken na hoe lang het duurt. Uw drankje is van ons.',
+  },
+
+  // ── Buurt & gemeente (w 168–170) + 162 ──
+  {
+    id: 'wt_b2_sp_045',
+    ...DEEL2,
+    topicNl: 'De glascontainer',
+    situationNl:
+      'De gemeente heeft een glascontainer vlak voor uw huis gezet. U bent daar niet blij mee. U belt de gemeente. Kijk naar het plaatje. Leg uit wat het probleem is en zeg wat u wilt.',
+    translations: {
+      tr: 'Belediye evinizin hemen önüne bir cam kumbarası koydu. Bundan memnun değilsiniz. Belediyeyi arıyorsunuz. Resme bakın. Sorunun ne olduğunu açıklayın ve ne istediğinizi söyleyin.',
+      en: 'The municipality has put a bottle bank right in front of your house. You are not happy about it. You call the municipality. Look at the picture. Explain the problem and say what you want.',
+    },
+    targetWords: ['w_b2_sp_170', 'w_b2_sp_162', 'w_b2_sp_168', 'w_b2_sp_169'],
+    imageLabels: [
+      'Een rustige straat met rijtjeshuizen in de avond. Recht voor een voordeur staat een nieuwe glascontainer. Een man gooit er lawaaierig flessen in. In het huis erachter brandt licht in de slaapkamer en een vrouw kijkt boos uit het raam.',
+    ],
+    modelAnswer:
+      'Goedemorgen, ik bel over de nieuwe glascontainer in mijn straat. Hij staat recht voor mijn huis, en mensen gooien er ook \'s avonds laat flessen in. Dat geeft veel overlast. Ik wil daarom bij de gemeente bezwaar maken. Kan de container niet bij het parkeerterrein staan?',
+  },
+
+  // ── Trafik / kurallar (w 171–174) ──
+  {
+    id: 'wt_b2_sp_046',
+    ...DEEL3,
+    topicNl: 'Veilig naar school',
+    situationNl:
+      'In uw straat staat een basisschool, en veel auto\'s rijden er te hard. Op een bewonersavond van de gemeente geeft u een korte presentatie. Beschrijf het probleem met de cijfers uit de tabel, bespreek de twee voorstellen en zeg welk voorstel u kiest, met twee argumenten.',
+    translations: {
+      tr: 'Sokağınızda bir ilkokul var ve birçok araba orada çok hızlı gidiyor. Belediyenin bir mahalle toplantısında kısa bir sunum yapıyorsunuz. Sorunu tablodaki rakamlarla anlatın, iki öneriyi tartışın ve hangi öneriyi seçtiğinizi iki gerekçeyle söyleyin.',
+      en: "There is a primary school in your street, and many cars drive too fast there. At a residents' evening of the municipality you give a short presentation. Describe the problem with the figures from the table, discuss the two proposals and say which proposal you choose, with two arguments.",
+    },
+    targetWords: ['w_b2_sp_171', 'w_b2_sp_172', 'w_b2_sp_173', 'w_b2_sp_174'],
+    tableData:
+      'Dorpsstraat, bij de basisschool:\nMaximumsnelheid: 30 km per uur\nGemiddelde snelheid: 45 km per uur\nAuto\'s die te hard rijden: 7 van de 10\nOngelukken per jaar: 2 in 2020, 6 in 2025\nVoorstel A – Verkeersdrempels: kosten € 20.000; auto\'s moeten bij elke drempel langzaam rijden\nVoorstel B – Flitspaal: kosten € 60.000; wie te hard rijdt, krijgt een boete',
+    modelAnswer:
+      'Goedenavond allemaal. Ik wil iets zeggen over de verkeersveiligheid in de Dorpsstraat, waar onze kinderen elke dag naar school gaan. De maximumsnelheid is daar dertig kilometer per uur. Maar de gemiddelde snelheid is vijfenveertig kilometer per uur, en zeven van de tien auto\'s rijden te hard. Veel automobilisten houden zich dus niet aan de regels. Het gevolg is duidelijk: in 2020 waren er twee ongelukken, in 2025 al zes. Er zijn twee voorstellen. Voorstel A zijn verkeersdrempels. Die kosten twintigduizend euro, en auto\'s moeten bij elke drempel langzaam rijden. Voorstel B is een flitspaal. Die kost zestigduizend euro, en wie de regels overtreedt, krijgt een boete. Ik kies voor de verkeersdrempels. Mijn eerste argument is dat een drempel altijd werkt: je kunt er niet hard overheen rijden, ook niet als je haast hebt. Bij een flitspaal rijden mensen alleen vlak bij de paal langzaam. Mijn tweede argument is de prijs: drempels zijn drie keer goedkoper. Van het geld dat overblijft, kunnen we bijvoorbeeld een zebrapad bij de school maken. Dank u wel.',
+  },
+
+  // ── Kurallar (w 175–178) ──
+  {
+    id: 'wt_b2_sp_047',
+    ...DEEL2,
+    topicNl: 'Regels in het park',
+    situationNl:
+      'U werkt als vrijwilliger in een natuurpark. Een nieuwe vrijwilliger vraagt wat de regels in het park zijn. Kijk naar het plaatje. Leg de regels uit.',
+    translations: {
+      tr: 'Bir doğa parkında gönüllü olarak çalışıyorsunuz. Yeni bir gönüllü parkın kurallarının neler olduğunu soruyor. Resme bakın. Kuralları açıklayın.',
+      en: 'You volunteer in a nature park. A new volunteer asks what the rules in the park are. Look at the picture. Explain the rules.',
+    },
+    targetWords: ['w_b2_sp_175', 'w_b2_sp_176', 'w_b2_sp_177', 'w_b2_sp_178'],
+    imageLabels: [
+      'Bij de ingang van een natuurpark staat een groot houten bord met vier regels, elk met een eenvoudig pictogram: "Honden aan de lijn: verplicht", "Vuur maken: verboden", "Fietsen op de paden: toegestaan", "Barbecue: alleen met toestemming van de boswachter".',
+    ],
+    modelAnswer:
+      'In het park zijn een paar regels. Je moet je hond aan de lijn houden; dat is verplicht. Vuur maken is verboden, want het bos kan gaan branden. Fietsen op de paden is wel toegestaan. En wie wil barbecueën, moet het eerst vragen, want de boswachter moet toestemming geven.',
   },
 ];

@@ -526,3 +526,153 @@ Picture: Twee helften naast elkaar. Links een volle bus met staande reizigers, m
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 ```
 
+---
+
+## Görev 37 — Meer mensen in de bus (Deel 2)
+
+_De gemeente wil dat meer mensen de bus nemen. Er zijn twee ideeën._
+
+### ⚠ `37a` — Twee helften naast elkaar. Links een buskaartje met een grote sticker "−50%". Rechts een nieuwe, moderne bushalte met een overkapping, een fietsenstalling ernaast en een bus die net aankomt.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Twee helften naast elkaar. Links een buskaartje met een grote sticker "−50%". Rechts een nieuwe, moderne bushalte met een overkapping, een fietsenstalling ernaast en een bus die net aankomt.
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+
+---
+
+## Görev 38 — Een beschadigd pakket (Deel 2)
+
+_U hebt online een stofzuiger besteld. Vandaag komt het pakket, maar er is iets mis._
+
+### `38a` — Een kapotte, ingedeukte kartonnen doos staat open op de vloer van een gang. Ernaast ligt een nieuwe stofzuiger met een gebroken handvat en een grote barst in de kap. Een vrouw kijkt er geschrokken naar.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een kapotte, ingedeukte kartonnen doos staat open op de vloer van een gang. Ernaast ligt een nieuwe stofzuiger met een gebroken handvat en een grote barst in de kap. Een vrouw kijkt er geschrokken naar.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 39 — Nog steeds betalen (Deel 1)
+
+_U bent vorige maand gestopt met de sportschool, maar u betaalt nog steeds. U belt de sportschool._
+
+### ⚠ `39a` — Een man zit aan de keukentafel en kijkt boos naar zijn telefoon. Op het scherm zie je een bankoverzicht met bovenaan de regel "Sportschool – € 35,00".
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een man zit aan de keukentafel en kijkt boos naar zijn telefoon. Op het scherm zie je een bankoverzicht met bovenaan de regel "Sportschool – € 35,00".
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+
+---
+
+## Görev 40 — Een dienst overnemen (Deel 2)
+
+_Uw collega is ziek. Uw leidinggevende vraagt of u morgen haar dienst kunt overnemen, maar u hebt het al heel druk._
+
+### `40a` — Een vrouw zit 's avonds laat nog achter haar bureau op kantoor, tussen stapels papier. Aan de muur hangen een klok die half zeven aangeeft en een volle weekplanning. Het kantoor om haar heen is leeg.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een vrouw zit 's avonds laat nog achter haar bureau op kantoor, tussen stapels papier. Aan de muur hangen een klok die half zeven aangeeft en een volle weekplanning. Het kantoor om haar heen is leeg.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 41 — Even navragen (Deel 1)
+
+_U hebt twee weken geleden gesolliciteerd, maar u hebt nog niets gehoord. U belt het bedrijf._
+
+### ⚠ `41a` — Een vrouw zit thuis aan tafel met een telefoon aan haar oor. Op het scherm van haar laptop zie je een verzonden e-mail met als onderwerp "Sollicitatie".
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een vrouw zit thuis aan tafel met een telefoon aan haar oor. Op het scherm van haar laptop zie je een verzonden e-mail met als onderwerp "Sollicitatie".
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+
+---
+
+## Görev 42 — Harde muziek (Deel 1)
+
+_Het is twee uur 's nachts. Uw buren hebben een feest met harde muziek, en uw kinderen kunnen niet slapen._
+
+### `42a` — Het is nacht. Een vrouw in een ochtendjas staat bij de voordeur van de buren. De deur staat open; binnen is een feest met harde muziek, gekleurde lampen en dansende mensen. Een buurman met een glas in zijn hand staat in de deuropening.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Het is nacht. Een vrouw in een ochtendjas staat bij de voordeur van de buren. De deur staat open; binnen is een feest met harde muziek, gekleurde lampen en dansende mensen. Een buurman met een glas in zijn hand staat in de deuropening.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 43 — Eerst de lekkage (Deel 2)
+
+_U krijgt een brief van uw verhuurder: de huur gaat omhoog. Maar al twee maanden lekt het plafond, en er is nog niets aan gedaan._
+
+### ⚠ `43a` — Een woonkamer met een grote natte vlek op het plafond. Er drupt water in een emmer op de vloer. Op de tafel ligt een brief met de kop "Huurverhoging: + 10%".
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een woonkamer met een grote natte vlek op het plafond. Er drupt water in een emmer op de vloer. Op de tafel ligt een brief met de kop "Huurverhoging: + 10%".
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+
+---
+
+## Görev 44 — Het verkeerde gerecht (Deel 1)
+
+_U werkt in een restaurant. Een gast heeft pasta besteld, maar hij krijgt vis._
+
+### `44a` — In een restaurant zit een man aan tafel en wijst boos naar de gebakken vis met aardappels die voor hem staat. Naast de tafel staat een jonge ober met een notitieboekje in zijn hand.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: In een restaurant zit een man aan tafel en wijst boos naar de gebakken vis met aardappels die voor hem staat. Naast de tafel staat een jonge ober met een notitieboekje in zijn hand.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 45 — De glascontainer (Deel 2)
+
+_De gemeente heeft een glascontainer vlak voor uw huis gezet. U bent daar niet blij mee._
+
+### `45a` — Een rustige straat met rijtjeshuizen in de avond. Recht voor een voordeur staat een nieuwe glascontainer. Een man gooit er lawaaierig flessen in. In het huis erachter brandt licht in de slaapkamer en een vrouw kijkt boos uit het raam.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een rustige straat met rijtjeshuizen in de avond. Recht voor een voordeur staat een nieuwe glascontainer. Een man gooit er lawaaierig flessen in. In het huis erachter brandt licht in de slaapkamer en een vrouw kijkt boos uit het raam.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 47 — Regels in het park (Deel 2)
+
+_U werkt als vrijwilliger in een natuurpark. Een nieuwe vrijwilliger vraagt wat de regels in het park zijn._
+
+### ⚠ `47a` — Bij de ingang van een natuurpark staat een groot houten bord met vier regels, elk met een eenvoudig pictogram: "Honden aan de lijn: verplicht", "Vuur maken: verboden", "Fietsen op de paden: toegestaan", "Barbecue: alleen met toestemming van de boswachter".
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Bij de ingang van een natuurpark staat een groot houten bord met vier regels, elk met een eenvoudig pictogram: "Honden aan de lijn: verplicht", "Vuur maken: verboden", "Fietsen op de paden: toegestaan", "Barbecue: alleen met toestemming van de boswachter".
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+
