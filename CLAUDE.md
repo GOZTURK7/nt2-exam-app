@@ -386,7 +386,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Parti 7'nin 19 resmi (73a–84a) içe aktarıldı ve tek tek kontrol edildi (2026-12-22): "Formulier" ve "Vertraagd" birebir, 73/75/81 serileri tutarlı, logo yok (82a'daki tren sarı-mavi boyalı ama amblemsiz); düzeltme gerekmedi. Resim 88/88
 - [x] Parti 6–7 + bütün resimler → main (tamamlanan içerik seti kuralı, 2026-12-22; kullanıcıya önceden söylendi): build, `content:check` 330/330 · 88/88, tarayıcı testi geçti. Canlıda doğrulandı (yeni paket, 85 görev, resim yayında; kodsuz `/api/access`, `/api/score`, `/api/transcribe` → 401)
 - [x] Plan uyarısı + "Gün" → "Ders" + ders tarihleri + tek plan hesabı (dal `lesson-plan`, 2026-12-22; bkz. karar "Gün" → "Ders"). Yerelde tarayıcı testi geçti (gecikmiş plan, yetişmeyen plan, kaydedince yeniden kurulan plan, yapılmış dersler, geçmiş sınav tarihi; açık/koyu)
-- [ ] `lesson-plan` preview'da kullanıcı testi → onayla main
+- [x] `lesson-plan` preview'da kullanıcı testi → main (kullanıcı onayı, 2026-12-22: "hata yok gibi canlıya alabilirsin"): canlıda doğrulandı (yeni paket yayında; kodsuz `/api/access`, `/api/score`, `/api/transcribe` → 401). **Çalış sekmesi işi tamam**; sırada B2 Schrijven
 - [x] Pilot preview'da kullanıcı testi (süre, zorluk, kendi kontrolü) → beğendi; kalan kelimeler partiler hâlinde (yukarıda)
 
 ### FAZ 0'dan sonraki sıra (kullanıcı onayı, 2026-12-21)
