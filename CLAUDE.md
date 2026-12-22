@@ -70,7 +70,7 @@ ExamTask       { id, type, instructionTranslations: {nl,tr,en}, durationSeconds?
 ## İçerik Durumu
 | Level | Skill | Durum |
 |-------|-------|-------|
-| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). Kelime görevleri (dal `word-tasks`): 47 görev, ilk 178 kelime (pilot 12 + parti 2: 13 + parti 3: 10 + parti 4: 12), 47 ses, 8 tablo; resim 37/47 (pilot–parti 3 tamam, parti 4'ün 10 resmi bekleniyor). 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
+| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). Kelime görevleri (dal `word-tasks`): 60 görev, ilk 229 kelime (pilot 12 + parti 2: 13 + parti 3: 10 + parti 4: 12 + parti 5: 13), 60 ses, 11 tablo; resim 37/57 (pilot–parti 3 tamam; parti 4'ün 10, parti 5'in 10 resmi bekleniyor). 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
 | B2 | schrijven | Boş |
 | B2 | lezen | Boş |
 | B2 | luisteren | Boş |
@@ -369,10 +369,11 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Pilot preview'da kullanıcı testi (2026-12-22: "baktım preview'e güzel") → kalan kelimeler partiler hâlinde: parti ≈ 45 kelime (3 gün) ≈ 13 görev; Claude bir parti önden yazar (görev + ses + prompt listesi), kullanıcı resimleri üretir (sınav setlerindeki paralel düzen). Soyut kelimeler (grafik dili, görüş, araştırma…) Deel 3 tablolarıyla, resimsiz
 - [x] Parti 2 (kelime 046–090, 13 görev, 18 resim tarifi, 13 ses). Kelime listesinde düzeltme: 085 *zich afmelden* tr "absensi bildirmek" (Endonezce) → "gelemeyeceğini bildirmek / kaydını sildirmek"
 - [x] Pilot–parti 3'ün 37 resmi (kullanıcı, ChatGPT) içe aktarıldı ve tek tek kontrol edildi (2026-12-22): yazılar birebir, seriler tutarlı, logo yok. 16a'daki yelek işareti kırmızı üstünde beyaz haç (Kızılhaç amblemi değil), 10a'da eksik düğme boş halka olarak görünüyor; düzeltme gerekmedi
-- [ ] Parti 4'ün 10 resmi (37a–45a, 47a) → `images:import` + `images:review`. Kullanıcı ChatGPT'de her sohbeti resim koduyla adlandırır (⋯ → Yeniden adlandır); kod prompt'a yazılmaz, resme çizilebilir
+- [ ] Parti 4'ün 10 resmi (37a–45a, 47a) ve parti 5'in 10 resmi (48a–50a, 53a–55a, 57a–60a) → `images:import` + `images:review`. Kullanıcı ChatGPT'de her sohbeti resim koduyla adlandırır (⋯ → Yeniden adlandır); kod prompt'a yazılmaz, resme çizilebilir
 - [x] Parti 3 (kelime 091–135, 10 görev: 6 resim tarifi + 4 Deel 3 tablosu, 10 ses). Tablo telefonda dar ekrana sığmalı: 3 sütunlu karşılaştırmada Markdown tablo yerine "Seçenek: …" satırları
 - [x] Parti 4 (kelime 136–178, 12 görev: 10 resim tarifi + 2 Deel 3 tablosu, 12 ses). Görev, kelimelerinin çoğunun düştüğü güne gider; eşitlikte önceki gün. Günler dengeli kalsın diye hedef kelimeler buna göre seçildi (günde 15 kelimede gün 10–12: 3/5/4 görev)
-- [ ] Parti 5+ (kelime 179–330; 312–330 önceki kelimelerin tekrarı, kapsama yolu ayrıca düşünülecek); pilot + bitmiş partiler resimleri tamamlanınca kullanıcı onayıyla main
+- [x] Parti 5 (kelime 179–229, 13 görev: 10 resim tarifi + 3 Deel 3 tablosu, 13 ses; günde 15 kelimede gün 13–15'e 4'er görev, yangın güvenliği görevi gün 16'da)
+- [ ] Parti 6+ (kelime 230–330; 312–330 önceki kelimelerin tekrarı, kapsama yolu ayrıca düşünülecek); pilot + bitmiş partiler resimleri tamamlanınca kullanıcı onayıyla main
 - [ ] Kelime görevlerinden sonra: plan uyarısı (bkz. karar 2026-12-22 "Plan uyarısı")
 - [ ] Pilot preview'da kullanıcı testi (süre, zorluk, kendi kontrolü) → beğenirse kalan ~60 görev (285 kelime) → main
 

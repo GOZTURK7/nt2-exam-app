@@ -676,3 +676,153 @@ Picture: Bij de ingang van een natuurpark staat een groot houten bord met vier r
 The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
 ```
 
+---
+
+## Görev 48 — Telefoons in de klas (Deel 2)
+
+_Op de middelbare school van uw dochter zijn telefoons in de klas voortaan verboden. Een andere ouder vraagt wat u daarvan vindt._
+
+### `48a` — Een klaslokaal. Een docent legt iets uit voor de klas, maar de leerlingen luisteren niet: ze kijken allemaal onder hun tafel naar hun telefoon. Op de schermen zie je filmpjes, hartjes en duimpjes.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een klaslokaal. Een docent legt iets uit voor de klas, maar de leerlingen luisteren niet: ze kijken allemaal onder hun tafel naar hun telefoon. Op de schermen zie je filmpjes, hartjes en duimpjes.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 49 — Even stil zijn (Deel 1)
+
+_U werkt vandaag thuis. Over vijf minuten hebt u een belangrijke vergadering via de computer._
+
+### `49a` — Een vrouw zit thuis aan de keukentafel achter haar laptop. Op het scherm zie je vier kleine vakjes met de gezichten van collega's. Naast haar staat een jongen van ongeveer acht jaar met een voetbal onder zijn arm; hij trekt aan haar mouw.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een vrouw zit thuis aan de keukentafel achter haar laptop. Op het scherm zie je vier kleine vakjes met de gezichten van collega's. Naast haar staat een jongen van ongeveer acht jaar met een voetbal onder zijn arm; hij trekt aan haar mouw.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 50 — Foto's van je kind online (Deel 2)
+
+_Een vriend zet elke dag foto's van zijn dochtertje online. Hij vraagt wat u daarvan vindt._
+
+### `50a` — Een vader zit op een bankje in een speeltuin en kijkt naar zijn telefoon. Op het scherm zie je een foto van zijn dochtertje van ongeveer drie jaar op de glijbaan, met eronder veel hartjes en reacties van onbekende mensen. Het meisje speelt op de achtergrond.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een vader zit op een bankje in een speeltuin en kijkt naar zijn telefoon. Op het scherm zie je een foto van zijn dochtertje van ongeveer drie jaar op de glijbaan, met eronder veel hartjes en reacties van onbekende mensen. Het meisje speelt op de achtergrond.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 53 — Afval scheiden (Deel 2)
+
+_U woont in een studentenhuis. Een nieuwe huisgenoot uit het buitenland gooit al zijn afval in één vuilnisbak._
+
+### `53a` — Een keuken in een studentenhuis. Een jonge man gooit een lege fles, een krant en een bananenschil samen in één vuilnisbak. Naast hem staan drie andere bakken met een plaatje erop: een blad papier, een fles en een appel.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een keuken in een studentenhuis. Een jonge man gooit een lege fles, een krant en een bananenschil samen in één vuilnisbak. Naast hem staan drie andere bakken met een plaatje erop: een blad papier, een fles en een appel.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 54 — Eten weggooien (Deel 2)
+
+_Een vriendin vertelt dat ze elke week veel eten weggooit. Ze vraagt u om tips._
+
+### `54a` — Een vrouw staat bij een open vuilnisbak in de keuken en gooit een half brood, slappe groente en een vol pak melk weg. Achter haar staat de koelkast open; hij is overvol met eten.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een vrouw staat bij een open vuilnisbak in de keuken en gooit een half brood, slappe groente en een vol pak melk weg. Achter haar staat de koelkast open; hij is overvol met eten.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 55 — Welke fiets? (Deel 2)
+
+_Uw buurvrouw heeft twee kleine kinderen. Ze wil een nieuwe fiets kopen en twijfelt tussen twee fietsen._
+
+### `55a` — Twee helften naast elkaar in een fietsenwinkel. Links een grote bakfiets met een houten bak voorin, waarin twee kleine kinderen met een helmpje zitten. Rechts een lichte elektrische fiets met één kinderzitje achterop.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Twee helften naast elkaar in een fietsenwinkel. Links een grote bakfiets met een houten bak voorin, waarin twee kleine kinderen met een helmpje zitten. Rechts een lichte elektrische fiets met één kinderzitje achterop.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 57 — Op de afdeling (Deel 1)
+
+_U werkt in een ziekenhuis. Een nieuwe collega vraagt wat hij bij de patiënt in kamer 3 moet doen._
+
+### `57a` — Een ziekenhuiskamer. Een oudere man ligt in bed. Op het nachtkastje staat een metalen blad met een thermometer en een spuit. Aan de muur hangt een klok die bijna tien uur aangeeft.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een ziekenhuiskamer. Een oudere man ligt in bed. Op het nachtkastje staat een metalen blad met een thermometer en een spuit. Aan de muur hangt een klok die bijna tien uur aangeeft.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 58 — De eerste dag (Deel 1)
+
+_U werkt in een supermarkt. Vandaag begint een stagiair._
+
+### ⚠ `58a` — Een kleine personeelsruimte achter de winkel: een rij kluisjes, een kapstok met jassen, een tafel met stoelen en een koffieapparaat. Op de deur hangt een bordje "Alleen personeel".
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een kleine personeelsruimte achter de winkel: een rij kluisjes, een kapstok met jassen, een tafel met stoelen en een koffieapparaat. Op de deur hangt een bordje "Alleen personeel".
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+
+---
+
+## Görev 59 — Ziek naar het werk (Deel 2)
+
+_Uw collega is duidelijk ziek, maar hij is toch naar het werk gekomen. Kijk naar het plaatje._
+
+### `59a` — Een man zit op kantoor achter zijn computer. Hij heeft een rode neus, een sjaal om en snuit zijn neus; naast hem ligt een stapel gebruikte zakdoeken. Een collega aan het bureau ernaast kijkt bezorgd naar hem.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een man zit op kantoor achter zijn computer. Hij heeft een rode neus, een sjaal om en snuit zijn neus; naast hem ligt een stapel gebruikte zakdoeken. Een collega aan het bureau ernaast kijkt bezorgd naar hem.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 60 — Niet veilig (Deel 2)
+
+_U werkt in een restaurant. In de gang achter de keuken ziet u dat een paar dingen niet veilig zijn._
+
+### `60a` — Een smalle gang achter een restaurantkeuken. Voor een groene nooduitgangsdeur staan hoge stapels kartonnen dozen. Een brandblusser staat op de grond, half achter de dozen. Aan het plafond hangt een rookmelder met een open klepje, en de batterij ligt eronder op de grond.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een smalle gang achter een restaurantkeuken. Voor een groene nooduitgangsdeur staan hoge stapels kartonnen dozen. Een brandblusser staat op de grond, half achter de dozen. Aan het plafond hangt een rookmelder met een open klepje, en de batterij ligt eronder op de grond.
+Do not put any text, letters or numbers in the image.
+```
+

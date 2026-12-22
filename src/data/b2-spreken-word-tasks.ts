@@ -20,7 +20,8 @@ import type { WordTask } from '../types';
 // Batch 2 (2026-12-22): words 046–090 (days 4–6), 13 tasks.
 // Batch 3 (2026-12-22): words 091–135 (days 7–9), 10 tasks; abstract words (proposals, graph
 // language) go into Deel 3 tasks with a table, so no picture.
-// Batch 4 (2026-12-22): words 136–178 (days 10–12), 12 tasks. Further batches of ~45 words follow.
+// Batch 4 (2026-12-22): words 136–178 (days 10–12), 12 tasks.
+// Batch 5 (2026-12-22): words 179–229 (days 13–16), 13 tasks. Further batches of ~45 words follow.
 // Texts and model answers are ours, not from an exam; the numbers in the tables are made up.
 
 const DEEL1 = { deel: 1, prepSeconds: 5, speakSeconds: 20 } as const;
@@ -919,5 +920,251 @@ export const b2SprekenWordTasks: WordTask[] = [
     ],
     modelAnswer:
       'In het park zijn een paar regels. Je moet je hond aan de lijn houden; dat is verplicht. Vuur maken is verboden, want het bos kan gaan branden. Fietsen op de paden is wel toegestaan. En wie wil barbecueën, moet het eerst vragen, want de boswachter moet toestemming geven.',
+  },
+
+  // ═══ Parti 5 (2026-12-22): kelime 179–229 (gün 13–16, günde 15 kelimede) ═══
+
+  // ── Dijital (w 179, 180, 182–184) ──
+  {
+    id: 'wt_b2_sp_048',
+    ...DEEL2,
+    topicNl: 'Telefoons in de klas',
+    situationNl:
+      'Op de middelbare school van uw dochter zijn telefoons in de klas voortaan verboden. Een andere ouder vraagt wat u daarvan vindt. Kijk naar het plaatje. Geef uw mening en zeg waarom.',
+    translations: {
+      tr: 'Kızınızın ortaokulunda artık sınıfta telefon yasak. Başka bir veli bu konuda ne düşündüğünüzü soruyor. Resme bakın. Fikrinizi söyleyin ve nedenini açıklayın.',
+      en: "At your daughter's secondary school, phones are now banned in class. Another parent asks what you think about it. Look at the picture. Give your opinion and say why.",
+    },
+    targetWords: ['w_b2_sp_183', 'w_b2_sp_179', 'w_b2_sp_184', 'w_b2_sp_182', 'w_b2_sp_180'],
+    imageLabels: [
+      'Een klaslokaal. Een docent legt iets uit voor de klas, maar de leerlingen luisteren niet: ze kijken allemaal onder hun tafel naar hun telefoon. Op de schermen zie je filmpjes, hartjes en duimpjes.',
+    ],
+    modelAnswer:
+      'Ik vind het een goede regel. In de klas is de telefoon een grote afleiding: leerlingen kijken steeds naar sociale media en verliezen hun concentratie. Bovendien hebben veel jongeren al een verslaving aan hun telefoon. Thuis is hun schermtijd al hoog genoeg.',
+  },
+
+  // ── Dijital (w 185, 186) + 153 ──
+  {
+    id: 'wt_b2_sp_049',
+    ...DEEL1,
+    topicNl: 'Even stil zijn',
+    situationNl:
+      'U werkt vandaag thuis. Over vijf minuten hebt u een belangrijke vergadering via de computer. Uw zoon van acht wil met u spelen. Kijk naar het plaatje. Wat zegt u tegen hem?',
+    translations: {
+      tr: 'Bugün evden çalışıyorsunuz. Beş dakika sonra bilgisayardan önemli bir toplantınız var. Sekiz yaşındaki oğlunuz sizinle oynamak istiyor. Resme bakın. Ona ne söylersiniz?',
+      en: 'You are working from home today. In five minutes you have an important meeting on the computer. Your eight-year-old son wants to play with you. Look at the picture. What do you say to him?',
+    },
+    targetWords: ['w_b2_sp_186', 'w_b2_sp_153', 'w_b2_sp_185'],
+    imageLabels: [
+      'Een vrouw zit thuis aan de keukentafel achter haar laptop. Op het scherm zie je vier kleine vakjes met de gezichten van collega\'s. Naast haar staat een jongen van ongeveer acht jaar met een voetbal onder zijn arm; hij trekt aan haar mouw.',
+    ],
+    modelAnswer:
+      'Lieverd, ik werk vandaag thuis, en ik heb zo een belangrijke vergadering. We gaan videobellen, dus je moet even stil zijn. Speel maar een uurtje op je kamer. Daarna gaan we samen voetballen, goed?',
+  },
+
+  // ── Dijital / toplum (w 181, 189, 192) + 179 ──
+  {
+    id: 'wt_b2_sp_050',
+    ...DEEL2,
+    topicNl: 'Foto\'s van je kind online',
+    situationNl:
+      'Een vriend zet elke dag foto\'s van zijn dochtertje online. Hij vraagt wat u daarvan vindt. Kijk naar het plaatje. Geef uw mening en zeg waarom.',
+    translations: {
+      tr: 'Bir arkadaşınız her gün küçük kızının fotoğraflarını internete koyuyor. Bu konuda ne düşündüğünüzü soruyor. Resme bakın. Fikrinizi söyleyin ve nedenini açıklayın.',
+      en: 'A friend posts photos of his little daughter online every day. He asks what you think about it. Look at the picture. Give your opinion and say why.',
+    },
+    targetWords: ['w_b2_sp_179', 'w_b2_sp_192', 'w_b2_sp_181', 'w_b2_sp_189'],
+    imageLabels: [
+      'Een vader zit op een bankje in een speeltuin en kijkt naar zijn telefoon. Op het scherm zie je een foto van zijn dochtertje van ongeveer drie jaar op de glijbaan, met eronder veel hartjes en reacties van onbekende mensen. Het meisje speelt op de achtergrond.',
+    ],
+    modelAnswer:
+      'Ik zou dat niet doen. Op sociale media kan iedereen de foto\'s zien, ook vreemden, en een foto blijft altijd online. Dat is een groot risico. Je dochter heeft ook recht op privacy. Als vader heb je de verantwoordelijkheid om haar te beschermen.',
+  },
+
+  // ── Toplum (w 187–192) ──
+  {
+    id: 'wt_b2_sp_051',
+    ...DEEL3,
+    topicNl: 'Een vuurwerkverbod?',
+    situationNl:
+      'In uw cursus Nederlands houdt u een korte presentatie over de vraag: moet de overheid vuurwerk met oud en nieuw verbieden? Beschrijf wat de tabel laat zien, geef twee argumenten voor een verbod en één argument ertegen, en zeg wat u zelf vindt.',
+    translations: {
+      tr: 'Hollandaca kursunuzda şu soru üzerine kısa bir sunum yapıyorsunuz: Devlet yılbaşında havai fişeği yasaklamalı mı? Tablonun ne gösterdiğini anlatın, yasak lehine iki, aleyhine bir gerekçe söyleyin ve kendi fikrinizi açıklayın.',
+      en: "In your Dutch course you give a short presentation on the question: should the government ban fireworks on New Year's Eve? Describe what the table shows, give two arguments for a ban and one against, and say what you think yourself.",
+    },
+    targetWords: ['w_b2_sp_188', 'w_b2_sp_192', 'w_b2_sp_187', 'w_b2_sp_191', 'w_b2_sp_190', 'w_b2_sp_189'],
+    tableData:
+      'Oud en nieuw in Nederland:\nGewonden door vuurwerk: 700 (2015) → 1.200 (2025)\nSchade door vuurwerk: € 10 miljoen (2015) → € 20 miljoen (2025)\nMensen die een vuurwerkverbod willen: 40% (2015) → 60% (2025)',
+    modelAnswer:
+      'Goedemiddag. Mijn presentatie gaat over de vraag of de overheid vuurwerk moet verbieden. Eerst de cijfers. Het aantal gewonden door vuurwerk is in tien jaar gestegen, van zevenhonderd naar twaalfhonderd. Ook de schade is verdubbeld: van tien naar twintig miljoen euro. En steeds meer mensen willen een verbod: in 2015 was dat veertig procent, nu zestig procent. Wat zijn de argumenten voor een verbod? Ten eerste is vuurwerk een groot risico, niet alleen voor de mensen die het afsteken, maar ook voor kinderen en dieren. Ten tweede betaalt de hele samenleving voor de schade en voor het extra werk van de politie en de ziekenhuizen. Er is ook een argument tegen: veel mensen vinden vuurwerk een mooie traditie, en een verbod beperkt hun vrijheid. Bovendien is een verbod alleen effectief als de politie het ook kan controleren. Wat vind ik zelf? Ik ben voor een verbod, maar met een grote vuurwerkshow in elke stad. Zo kan iedereen toch genieten. De overheid heeft de verantwoordelijkheid om burgers te beschermen. Dank u wel.',
+  },
+
+  // ── Çevre / enerji (w 193, 195, 197, 198, 202, 204, 209) ──
+  {
+    id: 'wt_b2_sp_052',
+    ...DEEL3,
+    topicNl: 'Energie besparen',
+    situationNl:
+      'U zit in een werkgroep van uw gemeente. De gemeente wil een campagne beginnen om energie te besparen. Beschrijf wat de tabel laat zien, zeg voor welke groep inwoners de campagne vooral bedoeld moet zijn en waarom, en stel twee maatregelen voor.',
+    translations: {
+      tr: 'Belediyenizin bir çalışma grubundasınız. Belediye enerji tasarrufu için bir kampanya başlatmak istiyor. Tablonun ne gösterdiğini anlatın, kampanyanın özellikle hangi sakin grubuna yönelik olması gerektiğini ve nedenini söyleyin ve iki önlem önerin.',
+      en: 'You are in a working group of your municipality. The municipality wants to start a campaign to save energy. Describe what the table shows, say which group of residents the campaign should mainly be aimed at and why, and propose two measures.',
+    },
+    targetWords: ['w_b2_sp_197', 'w_b2_sp_198', 'w_b2_sp_209', 'w_b2_sp_204', 'w_b2_sp_202', 'w_b2_sp_195', 'w_b2_sp_193'],
+    tableData:
+      'Huishoudens in onze gemeente:\nGemiddeld energieverbruik per jaar: 3.400 kWh (2015) → 2.900 kWh (2025)\nKoophuizen met zonnepanelen: 10% (2015) → 35% (2025)\nHuurhuizen met zonnepanelen: 2% (2015) → 6% (2025)',
+    modelAnswer:
+      'Goedemiddag allemaal. Ik wil u de cijfers over energie in onze gemeente laten zien. Het gemiddelde energieverbruik van een huishouden is gedaald, van drieduizend vierhonderd naar tweeduizend negenhonderd kilowattuur per jaar. Dat is goed nieuws. Ook gebruiken steeds meer mensen hernieuwbare energie: bij koophuizen is het aantal huizen met zonnepanelen gestegen van tien naar vijfendertig procent. Maar bij huurhuizen is dat maar zes procent. Daarom vind ik dat de doelgroep van de campagne huurders moeten zijn. Huurders kunnen zelf geen zonnepanelen op het dak leggen; dat moet de verhuurder doen. En vaak hebben huurders minder geld, dus een lagere energierekening helpt hen het meest. Ik stel twee maatregelen voor. Ten eerste kan de gemeente verhuurders een subsidie geven voor zonnepanelen. Ten tweede kunnen we gratis energiecoaches naar huurders sturen. Die geven tips om energie te besparen, bijvoorbeeld de verwarming een graad lager zetten. Zo daalt ook de uitstoot van CO2, en dat is goed voor het milieu. Dank u wel.',
+  },
+
+  // ── Atık (w 196, 199, 200) ──
+  {
+    id: 'wt_b2_sp_053',
+    ...DEEL2,
+    topicNl: 'Afval scheiden',
+    situationNl:
+      'U woont in een studentenhuis. Een nieuwe huisgenoot uit het buitenland gooit al zijn afval in één vuilnisbak. Kijk naar het plaatje. Leg hem uit hoe het werkt en waarom het belangrijk is.',
+    translations: {
+      tr: 'Bir öğrenci evinde yaşıyorsunuz. Yurt dışından gelen yeni bir ev arkadaşınız bütün çöpünü tek bir çöp kutusuna atıyor. Resme bakın. Ona sistemin nasıl işlediğini ve neden önemli olduğunu anlatın.',
+      en: 'You live in a student house. A new housemate from abroad throws all his rubbish into one bin. Look at the picture. Explain how it works and why it is important.',
+    },
+    targetWords: ['w_b2_sp_199', 'w_b2_sp_200', 'w_b2_sp_196'],
+    imageLabels: [
+      'Een keuken in een studentenhuis. Een jonge man gooit een lege fles, een krant en een bananenschil samen in één vuilnisbak. Naast hem staan drie andere bakken met een plaatje erop: een blad papier, een fles en een appel.',
+    ],
+    modelAnswer:
+      'Hier in Nederland moet je het afval scheiden. Papier gaat in deze bak, glas in de glasbak en groente en fruit in de groene bak. Dat is belangrijk, want papier en glas kunnen ze recyclen. Zo is er minder vervuiling.',
+  },
+
+  // ── Atık (w 201, 203) + 194, 202 ──
+  {
+    id: 'wt_b2_sp_054',
+    ...DEEL2,
+    topicNl: 'Eten weggooien',
+    situationNl:
+      'Een vriendin vertelt dat ze elke week veel eten weggooit. Ze vraagt u om tips. Kijk naar het plaatje. Wat raadt u haar aan?',
+    translations: {
+      tr: 'Bir arkadaşınız her hafta çok yemek attığını anlatıyor. Sizden öneri istiyor. Resme bakın. Ona ne tavsiye edersiniz?',
+      en: 'A friend tells you she throws away a lot of food every week. She asks you for tips. Look at the picture. What do you advise her?',
+    },
+    targetWords: ['w_b2_sp_201', 'w_b2_sp_202', 'w_b2_sp_194', 'w_b2_sp_203'],
+    imageLabels: [
+      'Een vrouw staat bij een open vuilnisbak in de keuken en gooit een half brood, slappe groente en een vol pak melk weg. Achter haar staat de koelkast open; hij is overvol met eten.',
+    ],
+    modelAnswer:
+      'Voedselverspilling is echt zonde. Maak eerst een boodschappenlijstje en koop niet te veel. Kijk wat er nog in je koelkast ligt. Zo kun je veel geld besparen. En het is ook duurzaam: je ecologische voetafdruk wordt kleiner.',
+  },
+
+  // ── Karşılaştırma (w 205–208, 210) ──
+  {
+    id: 'wt_b2_sp_055',
+    ...DEEL2,
+    topicNl: 'Welke fiets?',
+    situationNl:
+      'Uw buurvrouw heeft twee kleine kinderen. Ze wil een nieuwe fiets kopen en twijfelt tussen twee fietsen. Kijk naar het plaatje. Welke fiets raadt u haar aan, en waarom?',
+    translations: {
+      tr: 'Komşunuzun iki küçük çocuğu var. Yeni bir bisiklet almak istiyor ve iki bisiklet arasında kararsız. Resme bakın. Ona hangi bisikleti tavsiye edersiniz ve neden?',
+      en: 'Your neighbour has two small children. She wants to buy a new bike and is choosing between two bikes. Look at the picture. Which bike do you recommend, and why?',
+    },
+    targetWords: ['w_b2_sp_207', 'w_b2_sp_205', 'w_b2_sp_206', 'w_b2_sp_208', 'w_b2_sp_210'],
+    imageLabels: [
+      'Twee helften naast elkaar in een fietsenwinkel. Links een grote bakfiets met een houten bak voorin, waarin twee kleine kinderen met een helmpje zitten. Rechts een lichte elektrische fiets met één kinderzitje achterop.',
+    ],
+    modelAnswer:
+      'Er zijn twee opties. Het voordeel van de bakfiets is dat beide kinderen erin passen. Het nadeel is dat hij groot en zwaar is. De elektrische fiets is vooral geschikt voor één kind. Daarom beveel ik de bakfiets aan.',
+  },
+
+  // ── Eğitim karşılaştırması + yapı kelimeleri (w 211, 212, 214–218) ──
+  {
+    id: 'wt_b2_sp_056',
+    ...DEEL3,
+    topicNl: 'Hogeschool of universiteit?',
+    situationNl:
+      'Uw nichtje heeft haar eindexamen gehaald en twijfelt tussen twee opleidingen. Ze vraagt u om advies. Beschrijf de twee opleidingen met de informatie uit de tabel, noem van elke opleiding een voordeel en een nadeel, en zeg welke opleiding u haar aanraadt en waarom.',
+    translations: {
+      tr: 'Yeğeniniz lise bitirme sınavını geçti ve iki eğitim arasında kararsız. Sizden tavsiye istiyor. Tablodaki bilgilerle iki eğitimi anlatın, her birinin bir avantajını ve bir dezavantajını söyleyin ve ona hangisini tavsiye ettiğinizi ve nedenini açıklayın.',
+      en: 'Your niece has passed her final exams and is choosing between two programmes. She asks you for advice. Describe the two programmes with the information in the table, name an advantage and a disadvantage of each, and say which one you recommend and why.',
+    },
+    targetWords: ['w_b2_sp_215', 'w_b2_sp_211', 'w_b2_sp_212', 'w_b2_sp_214', 'w_b2_sp_216', 'w_b2_sp_218', 'w_b2_sp_217'],
+    tableData:
+      'Twee opleidingen Bedrijfskunde:\nHogeschool: studieduur 4 jaar; praktisch gericht; twee stages bij een bedrijf; les in kleine groepen\nUniversiteit: studieduur 3 jaar, daarna 1 jaar master; theoretisch; veel zelfstudie; colleges met 300 studenten',
+    modelAnswer:
+      'Je hebt twee goede opties, dus ik zal eerst beide opleidingen beschrijven. Op de hogeschool is de studieduur vier jaar. De opleiding is praktisch gericht: je loopt twee keer stage bij een bedrijf, en je hebt les in kleine groepen. Het voordeel is dat je na je studie al veel werkervaring hebt. Het nadeel is dat het een jaar langer duurt dan de bachelor aan de universiteit. Aan de universiteit duurt de bachelor drie jaar, en daarna doe je meestal nog een master van een jaar. De opleiding is meer theoretisch, en er is veel zelfstudie: je moet zelf plannen en veel lezen. Het voordeel is dat je een hoger diploma haalt. Het nadeel is dat de colleges groot zijn, met wel driehonderd studenten, en dat je weinig persoonlijke hulp krijgt. Ik wil benadrukken dat beide opleidingen goed zijn; het hangt van jou af. Jij leert graag door te doen, en je werkt graag samen met anderen. Op basis van wat je mij vertelt, raad ik je de hogeschool aan. Kortom: kies de opleiding die bij jou past, en dat is volgens mij de hogeschool.',
+  },
+
+  // ── Hastane (w 220–222) ──
+  {
+    id: 'wt_b2_sp_057',
+    ...DEEL1,
+    topicNl: 'Op de afdeling',
+    situationNl:
+      'U werkt in een ziekenhuis. Een nieuwe collega vraagt wat hij bij de patiënt in kamer 3 moet doen. Kijk naar het plaatje. Wat zegt u?',
+    translations: {
+      tr: 'Bir hastanede çalışıyorsunuz. Yeni bir iş arkadaşınız 3 numaralı odadaki hastaya ne yapması gerektiğini soruyor. Resme bakın. Ne söylersiniz?',
+      en: 'You work in a hospital. A new colleague asks what he has to do for the patient in room 3. Look at the picture. What do you say?',
+    },
+    targetWords: ['w_b2_sp_222', 'w_b2_sp_221', 'w_b2_sp_220'],
+    imageLabels: [
+      'Een ziekenhuiskamer. Een oudere man ligt in bed. Op het nachtkastje staat een metalen blad met een thermometer en een spuit. Aan de muur hangt een klok die bijna tien uur aangeeft.',
+    ],
+    modelAnswer:
+      'Eerst neem je de temperatuur van meneer De Vries op. Om tien uur moet je hem een injectie geven; de spuit ligt klaar. Twijfel je? Vraag het dan aan een andere verpleegkundige.',
+  },
+
+  // ── İş yeri (w 219) + 157, 213 ──
+  {
+    id: 'wt_b2_sp_058',
+    ...DEEL1,
+    topicNl: 'De eerste dag',
+    situationNl:
+      'U werkt in een supermarkt. Vandaag begint een stagiair. Hij vraagt waar hij zijn jas en tas kan laten en waar hij pauze kan houden. Kijk naar het plaatje. Wat zegt u?',
+    translations: {
+      tr: 'Bir süpermarkette çalışıyorsunuz. Bugün bir stajyer başlıyor. Ceketini ve çantasını nereye bırakabileceğini ve nerede mola verebileceğini soruyor. Resme bakın. Ne söylersiniz?',
+      en: 'You work in a supermarket. An intern starts today. He asks where he can leave his coat and bag and where he can take a break. Look at the picture. What do you say?',
+    },
+    targetWords: ['w_b2_sp_219', 'w_b2_sp_157', 'w_b2_sp_213'],
+    imageLabels: [
+      'Een kleine personeelsruimte achter de winkel: een rij kluisjes, een kapstok met jassen, een tafel met stoelen en een koffieapparaat. Op de deur hangt een bordje "Alleen personeel".',
+    ],
+    modelAnswer:
+      'Welkom! Je jas en tas kun je in de personeelsruimte laten; daar staan kluisjes. Daar kun je ook pauze houden tijdens je dienst; de koffie is gratis. Veel succes met je stage!',
+  },
+
+  // ── Hastalık (w 222, 223) + 192 ──
+  {
+    id: 'wt_b2_sp_059',
+    ...DEEL2,
+    topicNl: 'Ziek naar het werk',
+    situationNl:
+      'Uw collega is duidelijk ziek, maar hij is toch naar het werk gekomen. Kijk naar het plaatje. Wat zegt u tegen hem, en wat raadt u hem aan?',
+    translations: {
+      tr: 'İş arkadaşınız belli ki hasta ama yine de işe geldi. Resme bakın. Ona ne söylersiniz ve ne tavsiye edersiniz?',
+      en: 'Your colleague is clearly ill, but he has come to work anyway. Look at the picture. What do you say to him, and what do you advise him?',
+    },
+    targetWords: ['w_b2_sp_222', 'w_b2_sp_223', 'w_b2_sp_192'],
+    imageLabels: [
+      'Een man zit op kantoor achter zijn computer. Hij heeft een rode neus, een sjaal om en snuit zijn neus; naast hem ligt een stapel gebruikte zakdoeken. Een collega aan het bureau ernaast kijkt bezorgd naar hem.',
+    ],
+    modelAnswer:
+      'Je ziet er echt ziek uit. Heb je je temperatuur al opgenomen? Volgens mij heb je koorts. Ga naar huis en houd een paar dagen rust. Anders is er een groot risico dat wij allemaal ziek worden.',
+  },
+
+  // ── Yangın güvenliği (w 224–229) ──
+  {
+    id: 'wt_b2_sp_060',
+    ...DEEL2,
+    topicNl: 'Niet veilig',
+    situationNl:
+      'U werkt in een restaurant. In de gang achter de keuken ziet u dat een paar dingen niet veilig zijn. Kijk naar het plaatje. Wat zegt u tegen uw leidinggevende?',
+    translations: {
+      tr: 'Bir restoranda çalışıyorsunuz. Mutfağın arkasındaki koridorda birkaç şeyin güvenli olmadığını görüyorsunuz. Resme bakın. Yöneticinize ne söylersiniz?',
+      en: 'You work in a restaurant. In the corridor behind the kitchen you see that a few things are not safe. Look at the picture. What do you say to your manager?',
+    },
+    targetWords: ['w_b2_sp_224', 'w_b2_sp_228', 'w_b2_sp_225', 'w_b2_sp_229', 'w_b2_sp_226', 'w_b2_sp_227'],
+    imageLabels: [
+      'Een smalle gang achter een restaurantkeuken. Voor een groene nooduitgangsdeur staan hoge stapels kartonnen dozen. Een brandblusser staat op de grond, half achter de dozen. Aan het plafond hangt een rookmelder met een open klepje, en de batterij ligt eronder op de grond.',
+    ],
+    modelAnswer:
+      'Ik maak me zorgen over de brandveiligheid. De dozen blokkeren de nooduitgang; die moeten we meteen verwijderen. De brandblusser staat achter de dozen, dus niemand kan erbij. En de rookmelder werkt niet, want de batterij is eruit.',
   },
 ];
