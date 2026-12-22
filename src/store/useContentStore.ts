@@ -15,7 +15,7 @@ export const useContentStore = create<ContentStore>()((_, get) => ({
 
   getDays: (level, skill, schedule) => {
     const sc = get().content[level][skill];
-    return computeDays(sc.words, sc.phrases, skill, schedule);
+    return computeDays(sc.words, sc.phrases, skill, schedule, sc.wordTasks);
   },
 
   getDay: (level, skill, dayNumber, schedule) =>

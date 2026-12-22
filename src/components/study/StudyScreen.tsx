@@ -8,6 +8,7 @@ import ScreenHeader from '../ui/ScreenHeader';
 import { SKILL_STYLE } from '../../lib/skills';
 import FlashcardTab from './FlashcardTab';
 import ExamTab from './ExamTab';
+import WordTasks from './WordTasks';
 
 interface StudyScreenProps {
   day: ProgramDay;
@@ -93,7 +94,9 @@ export default function StudyScreen({ day, skill, onBack }: StudyScreenProps) {
       </ScreenHeader>
 
       <div className="pb-28">
-        {step === 0 ? <FlashcardTab day={day} /> : <ExamTab day={day} />}
+        {step === 0
+          ? <FlashcardTab day={day} />
+          : day.wordTasks.length > 0 ? <WordTasks day={day} /> : <ExamTab day={day} />}
       </div>
 
       {/* Bottom bar: the next move, within thumb reach */}

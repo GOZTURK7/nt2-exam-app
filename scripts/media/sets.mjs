@@ -18,11 +18,29 @@ export async function loadSets() {
   return [...b2SprekenSets, ...b2SprekenTrainingSets].map((s) => ({ key: s.key, label: s.title, tasks: s.tasks }));
 }
 
+/** Word tasks (the speaking step of a day's lesson) as a set for the media scripts:
+ *  npm run audio:generate kelime-gorevleri. Not in loadSets: they have no scoring and no
+ *  server copy. */
+export const WORD_TASK_SET = 'kelime-gorevleri';
+export async function loadWordTaskSet() {
+  const { b2SprekenWordTasks } = await import(dataUrl('b2-spreken-word-tasks.ts'));
+  return {
+    key: WORD_TASK_SET,
+    label: 'Kelime görevleri',
+    wordTasks: true,
+    tasks: b2SprekenWordTasks.map((t) => ({
+      id: t.id, topic: t.topicNl, instructionNl: t.situationNl, targetWords: t.targetWords,
+      deel: 'Kelime', imageLabels: [], imageUrls: [], tableData: null,
+    })),
+  };
+}
+
 export async function getSet(key) {
+  if (key === WORD_TASK_SET) return loadWordTaskSet();
   const sets = await loadSets();
   const set = sets.find((s) => s.key === key);
   if (!set) {
-    console.error(`Bilinmeyen set: "${key ?? ''}". Geçerli setler:\n  ${sets.map((s) => s.key).join('\n  ')}`);
+    console.error(`Bilinmeyen set: "${key ?? ''}". Geçerli setler:\n  ${[...sets.map((s) => s.key), WORD_TASK_SET].join('\n  ')}`);
     process.exit(1);
   }
   return set;

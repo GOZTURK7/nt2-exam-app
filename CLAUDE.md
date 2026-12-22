@@ -17,7 +17,7 @@ src/
   components/
     home/          ← Ana sayfa (HomeScreen: Konuşma kartı, Bugün listesi, beceri kutuları)
     dashboard/     ← "Çalış" sekmesi (Dashboard.tsx: Bugünün dersi kartı, Deel alıştırması, kelimeler), AllDaysScreen (bütün günler + plan), gün listesi, sınav tarihi kartı
-    study/         ← StudyScreen (günün dersi: ① FlashcardTab ② ExamTab, alt çubukta sonraki adım), ExamTab (timer + kayıt), ExamSimulation ("Sınavlar" sekmesi + deneme setleri)
+    study/         ← StudyScreen (günün dersi: ① FlashcardTab ② WordTasks, günün kelime görevi yoksa ExamTab; alt çubukta sonraki adım), ExamTab (timer + kayıt), ExamSimulation ("Sınavlar" sekmesi + deneme setleri)
     more/          ← "Diğer" sekmesi (MoreScreen: ayarlar, sınav tarihi, erişim kodu, sınav konuları (TopicFrequency), puan/veri açıklaması; yöneticiye EvalTestPanel: puanlama test seti)
     layout/        ← AppBar (yalnızca uygulama adı), BottomNav (4 sekme)
     ui/            ← Paylaşılan UI bileşenleri (ScreenHeader: üstte açılan ekranların sabit başlığı + geri düğmesi)
@@ -31,6 +31,7 @@ src/
     deelPractice.ts         ← Deel alıştırması (0d): her Deel'in görev havuzu (bütün tam sınavlardan), görevin kaynağı ("Examen 2025 · 3"), karışık sıra
     b2-spreken-interlocutor.ts ← Karşı taraf replikleri (taskId → {text, voice, status: draft|approved})
     b2-spreken-scoring.ts   ← Görev başına puanlama bilgisi (taskId → şablon kort/P/A/M/T/L/lang + dil eylemi + öğeler, status: draft|approved) + puan → yetkinlik puanı tablosu; bkz. docs/spreken-rubric.md
+    b2-spreken-word-tasks.ts← Kelime görevleri (günün dersinin konuşma adımı): durum + 3–6 hedef kelime + örnek cevap; hangi güne düştüğü kelimelerinden (`computeDays`)
     eval-test-set.ts        ← Puanlama test seti: beklenen puanı bilinen sabit cevaplar (yönetici aracı; bkz. docs/spreken-rubric.md §10)
     {level}-{skill}.ts      ← Yeni içerik dosyaları bu formatta eklenir
   hooks/           ← useAudioRecorder, useSetEval, useEvalAccess (kod geçerli mi, yönetici mi), useBackLayers (telefonun geri hareketi)
@@ -69,7 +70,7 @@ ExamTask       { id, type, instructionTranslations: {nl,tr,en}, durationSeconds?
 ## İçerik Durumu
 | Level | Skill | Durum |
 |-------|-------|-------|
-| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
+| B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). Kelime görevleri: pilot 10 görev, ilk 45 kelime, 10 ses (dal `word-tasks`). 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); replikler Oefenexamen 2 hariç taslak. Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
 | B2 | schrijven | Boş |
 | B2 | lezen | Boş |
 | B2 | luisteren | Boş |
@@ -88,6 +89,7 @@ Yeni içerik eklemek için: `/add-content` slash command'ı kullan.
 
 ## ID Naming Kuralları
 - Word: `w_{level}_{skill}_{NNN}` → `w_b2_sp_001`, `w_b1_lz_042`
+- WordTask (kelime görevi): `wt_{level}_{skill}_{NNN}` → `wt_b2_sp_001`
 - Phrase: `p_{level}_{skill}_{NNN}` → `p_b2_sw_005`
 - ReadingText: `txt_{level}_{skill}_{year}_{NN}` → `txt_b1_lz_2017_01`
 - Skill kısaltmaları: sp=spreken, lz=lezen, sw=schrijven, ls=luisteren
@@ -145,6 +147,7 @@ Yeni içerik eklemek için: `/add-content` slash command'ı kullan.
 - **Tema (2026-12-21):** renkler `src/index.css` değişkenlerinde, sınıf adları eski `cyber-*` önekini koruyor (her bileşen aynı değişkenleri okur). Açık: sayfa #F5F7FB, beyaz kart + yumuşak gölge (`shadow-card` = `--card-shadow`), lacivert yazı #1E2A4A. Koyu: lacivert #0E1A2E / kart #16263F (2026-12-21 paleti; önce gri #111827 / #1F2937). Beceri renkleri yalnızca küçük öğelerde: Konuşma mor, Yazma mavi, Okuma yeşil, Dinleme turuncu (`src/lib/skills.ts` → `SKILL_STYLE`). Ekranın ana düğmesi tek turuncu vurgu (ana sayfa resmindeki evin turuncusu #FCA434, lacivert yazı): `bg-cyber-accent text-cyber-onaccent`. Logonun mavisi `cyber-brand` (#124B91, zemini `cyber-brandsoft` #E8F1FF; koyu temada #8DB3EC) seviye rozetinde ve seçili alt sekmede. Uyarı rengi `cyber-warn` (açık #B91C1C, koyu #F87171): hata, en zayıf ölçüt, 500'ün altındaki puan, Durdur ve "tekrar" düğmeleri. Turuncu yalnızca ana düğme ve Dinleme becerisi (`cyber-orange`); "zayıf" anlamında turuncu kullanılmaz. Açık temada yazı renkleri beyaz üstünde en az 4,5:1 (amber/yeşil/turuncu -700 tonları). Daktilo yazı tipi, büyük harfli başlıklar ve 7–9 px yazılar kaldırıldı (en küçük yazı 10 px).
   - Görev ya da puanlama verisi değişince: `npm run score:data` (sunucu kopyasını yeniler). `npm run content:check` kopya eskiyse uyarır.
 - **Zustand persist:** `useProgressStore` localStorage'a yazar
+- **Kelime görevleri (2026-12-22, dal `word-tasks`):** bir görev, hedef kelimelerinin çoğunun bulunduğu güne düşer (eşitlikte önceki gün); günde 5/15/30 kelimede her görev tam bir güne düşer (tarayıcıda denendi). Görevi olmayan günde eski şablon görev (`examTask`) kalır. Akış: Başla (görev metni sesli, "Atla") → hazırlık 20 sn ("Hazırım") → kayıt 45 sn ("Durdur") → kendini dinle + "Hangi kelimeleri kullandın?" + örnek cevap. Kayıt `nt2-audio` → `kelime/<taskId>` (görev başına en son kayıt); işaretler `useProgressStore.wordTaskUsed` (anahtar varsa görev yapılmış). Sunucuya istek yok
 - **Geri hareketi + sabit başlıklar (2026-12-22):** üstte açılan ekranlar (gün dersi, bütün günler, tekrar, sözlük, Deel alıştırması, açık sınav seti) `App.tsx`'te sayılır; `useBackLayers(depth, closeTop)` açık ekran başına bir tarayıcı geçmişi kaydı tutar, geri hareketi en üsttekini kapatır. Ekran içi adımları olanlar (`StudyScreen` adım 2, `ExamSimulation` görev/sonuç/giriş, tam ekran resim) `useBackHandler` ile önce kendi geri adımını yapar (true döndürür). Bu ekranlarda uygulama çubuğu ve sekme çubuğu gizli; `ScreenHeader` `sticky top-0`. **`main` kaydırma kabı olmamalı** (`overflow-x-clip`, `overflow-y-auto` değil): yoksa sabit başlıklar yapışmaz
 
 ## Medya Pipeline (resim + ses)
@@ -156,7 +159,7 @@ Kural: veri dosyaları elle düzenlenmez; medya dosya adıyla görevlere bağlan
 - `npm run images:review <set>` → `content-pipeline/review/<set>-<n>.png` ızgaraları (her satır bir görev, resimler sırayla, kodlu) + etiket listesi + kontrol listesi. **Bir set canlıya gitmeden önce her resim bu ızgaralarla kontrol edilir** (sadece yazılı ⚠ resimler değil): (1) resim kendi etiketindeki anı mı gösteriyor, seride sıra doğru mu, sonuç erken görünüyor mu; (2) yazı/rakamlar birebir mi; (3) gerçek logo/marka/amblem var mı; (4) seride karakter ve ortam tutarlı mı. Küçük kusur → `sharp` ile üstüne çizerek düzeltilir; büyük kusur → yeni ChatGPT sohbetinde yeniden üretim.
 - **Prompt ilkesi:** görüntü modeli prompt'ta adı geçen her şeyi çizer, "çizme" demek işe yaramaz. Prompt'a yalnızca o resimde görünmesi gereken şey yazılır. Resim serilerinde görev durumu ve görev adı prompt'a girmez (bkz. karar: Resim serilerinde prompt'ta görev durumu yok).
 - `src/data/simMedia.ts` bu dosyaları `import.meta.glob` ile bulur, picsum/SVG'nin yerine koyar
-- Set anahtarları (`SimSet.key`): `examen-2025` … `examen-2021`, `oefenexamen-1`, `oefenexamen-2` (alıştırma seti, sınav ekranında yok: `training-deel-3`; bütün script'ler bunu da tanır)
+- Set anahtarları (`SimSet.key`): `examen-2025` … `examen-2021`, `oefenexamen-1`, `oefenexamen-2` (alıştırma seti, sınav ekranında yok: `training-deel-3`; bütün script'ler bunu da tanır). Kelime görevleri medya script'lerinde `kelime-gorevleri` (`getSet`; `loadSets`'te yok, çünkü puanlama ve sunucu kopyası yok): `npm run audio:generate kelime-gorevleri`. `content:check` kapsamayı yazar (kaç kelimenin görevi var, görevi olmayan ilk kelime)
 - `npm run audio:generate <set> [--force]` → edge-tts ile `src/assets/audio/` altına mp3 üretir. Sadece metni değişenleri yeniden üretir (`content-pipeline/audio/manifest.json`). Gerekli: `py -3 -m pip install --user edge-tts`
 - Sesler: görev metni `nl-NL-ColetteNeural`, replik `f`=Fenna / `m`=Maarten. Bir ses bir metinde takılırsa script yedek sese geçer (Maarten → `nl-BE-ArnaudNeural`) ve bunu raporlar. Rapor "Yedek sesle üretilenler" derse cümleyi hafifçe değiştirip yeniden üret (Maarten bazı kısa soru cümlelerinde takılıyor; virgülle birleştirmek genelde çözüyor). Sağlayıcı değişimi = `generate-audio.mjs` içinde `synthesize()` + `VOICES`
 - Simülasyon akışı (`ExamSimulation.tsx`): Başlat dokunuşu → `listening` (görev metni → replik, "Atla" butonu) → `preparing` → `recording` → `done` (replik yazılı gösterilir). Ses `beginTask()` ile dokunuş anında başlar (iOS şartı)
@@ -360,7 +363,8 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 **Çalış sekmesi (2026-12-22, Schrijven'den önce; kullanıcı isteği)**
 - [x] 1. aşama: düzen (dal `study-layout`): Bugünün dersi kartı, Bütün günler ekranı, iki adımlı gün dersi, sabit başlıklar, telefonun geri hareketi, geçici görev düzeltmesi, Sınav konuları Diğer'de. Yerelde uçtan uca test geçti (açık/koyu/dar ekran)
 - [x] 1. aşama → main (kullanıcı onayı, 2026-12-22: "çık yani"): canlıda doğrulandı (yeni paket yayında; kodsuz `/api/access`, `/api/score`, `/api/transcribe` → 401)
-- [ ] 2. aşama: günün kelime görevleri (dal `word-tasks`): önce ilk 3 günün kelimeleri için ~10 görevlik pilot → kullanıcı dener → kalan ~60 görev
+- [x] 2. aşama pilotu (dal `word-tasks`, 2026-12-22): ilk 45 kelime için 10 görev + 10 ses, konuşma adımı (`WordTasks.tsx`), atama, `content:check` kapsamı. Yerelde uçtan uca test geçti
+- [ ] Pilot preview'da kullanıcı testi (süre, zorluk, kendi kontrolü) → beğenirse kalan ~60 görev (285 kelime) → main
 
 ### FAZ 0'dan sonraki sıra (kullanıcı onayı, 2026-12-21)
 1. **B2 Schrijven:** görevler + rubrik (CvTE modelleri) + değerlendirme. Spreken'in rubrik + Claude altyapısı doğrudan kullanılır (eski "FAZ 3"ün schrijven kısmı).

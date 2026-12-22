@@ -1,4 +1,5 @@
-import type { Word, Phrase, ProgramDay, ExamSchedule, Skill } from '../types';
+import type { Word, Phrase, ProgramDay, ExamSchedule, Skill, WordTask } from '../types';
+import { withWordTaskMedia } from '../data/simMedia';
 import { categoryLabel } from './categoryLabel';
 
 const WORDS_PER_HOUR = 8;
@@ -132,11 +133,36 @@ function dominantCategory(words: Word[]): string {
   return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? '';
 }
 
+/**
+ * Word tasks go to the day that holds most of their target words; a tie goes to the earlier
+ * day. So every task lands on exactly one day, whatever the number of words per day.
+ */
+function assignWordTasks(chunks: Word[][], tasks: WordTask[]): WordTask[][] {
+  const dayOf = new Map<string, number>();
+  chunks.forEach((c, i) => c.forEach((w) => dayOf.set(w.id, i)));
+  const out = chunks.map(() => [] as WordTask[]);
+  for (const t of tasks) {
+    const counts = new Map<number, number>();
+    for (const id of t.targetWords) {
+      const d = dayOf.get(id);
+      if (d !== undefined) counts.set(d, (counts.get(d) ?? 0) + 1);
+    }
+    let best = -1;
+    let bestN = 0;
+    for (const [d, n] of counts) {
+      if (n > bestN || (n === bestN && d < best)) { best = d; bestN = n; }
+    }
+    if (best >= 0) out[best].push(withWordTaskMedia(t));
+  }
+  return out;
+}
+
 export function computeDays(
   words: Word[],
   phrases: Phrase[],
   skill: Skill,
   schedule?: ExamSchedule,
+  wordTasks: WordTask[] = [],
 ): ProgramDay[] {
   if (words.length === 0) return [];
 
@@ -145,6 +171,7 @@ export function computeDays(
     : 15;
 
   const wordChunks = chunk(words, wordsPerDay);
+  const tasksByDay = assignWordTasks(wordChunks, wordTasks);
   const phrasesPerDay = Math.max(3, Math.ceil(phrases.length / wordChunks.length));
 
   // Track cycling index per deel type so templates rotate across days
@@ -171,6 +198,7 @@ export function computeDays(
       examType: template.deelLabel,
       vocabulary: slice,
       functionalPhrases: phrases.slice(i * phrasesPerDay, (i + 1) * phrasesPerDay),
+      wordTasks: tasksByDay[i],
       examTask: {
         id: `task_${skill}_day${dayNumber}`,
         type: 'audio' as const,

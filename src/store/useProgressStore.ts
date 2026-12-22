@@ -44,6 +44,11 @@ interface ProgressStore extends UserProgress {
   practiceOrder: Record<string, string[]>;
   setPracticeOrder: (key: string, taskIds: string[]) => void;
 
+  // Word tasks (speaking step of a day's lesson): taskId → the target words the learner marked
+  // as used in their newest recording. A key means the task has been recorded.
+  wordTaskUsed: Record<string, string[]>;
+  setWordTaskUsed: (taskId: string, used: string[]) => void;
+
   // Reset
   resetProgress: () => void;
 }
@@ -165,9 +170,13 @@ export const useProgressStore = create<ProgressStore>()(
           };
         }),
 
+      wordTaskUsed: {},
+      setWordTaskUsed: (taskId, used) =>
+        set((state) => ({ wordTaskUsed: { ...state.wordTaskUsed, [taskId]: used } })),
+
       // ── Reset ────────────────────────────────────────────────────────────
       resetProgress: () =>
-        set({ ...DEFAULT_STATE, currentLevel: get().currentLevel, simProgress: {}, lastSimKey: null, practiceOrder: {} }),
+        set({ ...DEFAULT_STATE, currentLevel: get().currentLevel, simProgress: {}, lastSimKey: null, practiceOrder: {}, wordTaskUsed: {} }),
     }),
     {
       name: 'nt2-progress',
@@ -229,6 +238,7 @@ export const useProgressStore = create<ProgressStore>()(
         simProgress: state.simProgress,
         lastSimKey: state.lastSimKey,
         practiceOrder: state.practiceOrder,
+        wordTaskUsed: state.wordTaskUsed,
       }),
     }
   )

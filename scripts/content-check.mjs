@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { loadSets, existingAssets, assetName, ROOT } from './media/sets.mjs';
+import { loadSets, loadWordTaskSet, existingAssets, assetName, ROOT } from './media/sets.mjs';
 
 const images = existingAssets();
 const audioDir = path.join(ROOT, 'src/assets/audio');
@@ -51,6 +51,23 @@ console.log(
     '\nPuanlama = görev bilgisi (src/data/b2-spreken-scoring.ts) · Taslak = henüz onaylanmamış' +
     '\n(Ses sütunu, repliği henüz yazılmamış görevlerde sadece görev metnini sayar.)',
 );
+
+// Word tasks (speaking step of a day's lesson): how many of the program's words they cover.
+{
+  const wt = await loadWordTaskSet();
+  const { b2SprekenWords } = await import(pathToFileURL(path.join(ROOT, 'src/data/extracted-b2-spreken.ts')).href);
+  const known = new Set(b2SprekenWords.map((w) => w.id));
+  const covered = new Set(wt.tasks.flatMap((t) => t.targetWords));
+  const unknown = [...covered].filter((id) => !known.has(id));
+  const withAudio = wt.tasks.filter((t) => audio.has(`${t.id}_instr.mp3`)).length;
+  const firstGap = b2SprekenWords.findIndex((w) => !covered.has(w.id));
+  console.log(
+    `\nKelime görevleri: ${wt.tasks.length} görev · kelimelerin ${[...covered].filter((id) => known.has(id)).length}/${known.size}'i kapsanıyor` +
+      ` · ses ${withAudio}/${wt.tasks.length}` +
+      (firstGap >= 0 ? ` · görevi olmayan ilk kelime: ${b2SprekenWords[firstGap].id} (${b2SprekenWords[firstGap].nl})` : ''),
+  );
+  if (unknown.length) console.log(`⚠ Kelime listesinde olmayan kimlikler: ${unknown.join(', ')}`);
+}
 
 // The scoring function reads its own copy of the task data (api/_lib/tasks.ts).
 const { buildScoreData } = await import('./export-score-data.mjs');

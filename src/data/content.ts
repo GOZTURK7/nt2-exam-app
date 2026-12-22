@@ -1,5 +1,6 @@
 import type { ExamContent } from '../types';
 import { b2SprekenWords, b2SprekenPhrases } from './extracted-b2-spreken';
+import { b2SprekenWordTasks } from './b2-spreken-word-tasks';
 
 const EMPTY = { words: [], phrases: [] };
 
@@ -14,7 +15,7 @@ export const examContent: ExamContent = {
   },
 
   B2: {
-    spreken:   { words: b2SprekenWords, phrases: b2SprekenPhrases },
+    spreken:   { words: b2SprekenWords, phrases: b2SprekenPhrases, wordTasks: b2SprekenWordTasks },
     schrijven: EMPTY,
     lezen:     EMPTY,
     luisteren: EMPTY,

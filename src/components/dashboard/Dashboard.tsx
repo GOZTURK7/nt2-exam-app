@@ -98,7 +98,9 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onA
                         {next.titleTranslations[lang] ?? next.titleTranslations.en}
                       </p>
                       <p className="text-[11px] text-cyber-muted mt-0.5 tabular-nums">
-                        {next.vocabulary.length} {tr ? 'kelime' : 'words'} · {next.functionalPhrases.length} {tr ? 'kalıp' : 'phrases'} · {tr ? 'konuşma görevi' : 'speaking task'}
+                        {next.vocabulary.length} {tr ? 'kelime' : 'words'} · {next.functionalPhrases.length} {tr ? 'kalıp' : 'phrases'} · {next.wordTasks.length > 1
+                          ? `${next.wordTasks.length} ${tr ? 'konuşma görevi' : 'speaking tasks'}`
+                          : (tr ? 'konuşma görevi' : 'speaking task')}
                       </p>
                     </div>
                   </div>

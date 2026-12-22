@@ -1,4 +1,4 @@
-import type { ExamSimTask } from '../types';
+import type { ExamSimTask, WordTask } from '../types';
 import { interlocutorLines } from './b2-spreken-interlocutor';
 
 // Generated media is picked up by file name, so data files never need editing.
@@ -28,6 +28,11 @@ for (const [path, url] of Object.entries(imageFiles)) {
 const audioByName: Record<string, string> = {};
 for (const [path, url] of Object.entries(audioFiles)) {
   audioByName[path.slice(path.lastIndexOf('/') + 1)] = url;
+}
+
+/** A word task with its instruction read aloud (npm run audio:generate kelime-gorevleri). */
+export function withWordTaskMedia(task: WordTask): WordTask {
+  return { ...task, audioInstrUrl: audioByName[`${task.id}_instr.mp3`] };
 }
 
 /** Returns the task with its generated images, audio and the other person's line. */

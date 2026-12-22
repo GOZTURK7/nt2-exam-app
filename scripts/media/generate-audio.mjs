@@ -98,7 +98,8 @@ for (const job of jobs) {
 }
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 
-const missingLines = set.tasks.filter((t) => t.deel !== 'Deel 3' && !interlocutorLines[t.id]);
+// Word tasks have no other person's line.
+const missingLines = set.wordTasks ? [] : set.tasks.filter((t) => t.deel !== 'Deel 3' && !interlocutorLines[t.id]);
 console.log(`\n${made} ses üretildi, ${skipped} değişmediği için atlandı.`);
 if (fallbacks.length) console.log(`Yedek sesle üretilenler: ${fallbacks.join(', ')}`);
 if (missingLines.length) console.log(`Repliği olmayan görevler: ${missingLines.map((t) => t.id).join(', ')}`);

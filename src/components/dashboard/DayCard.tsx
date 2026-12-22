@@ -34,7 +34,7 @@ export default function DayCard({ day, isCompleted, onToggleComplete, onOpen }: 
             {title}
           </span>
           <span className="block text-[11px] text-cyber-muted truncate">
-            {day.examType} · {day.vocabulary.length} {tr ? 'kelime' : 'words'} · {day.functionalPhrases.length} {tr ? 'kalıp' : 'phrases'}
+            {day.wordTasks.length > 0 ? `${day.wordTasks.length} ${tr ? 'konuşma görevi' : (day.wordTasks.length > 1 ? 'speaking tasks' : 'speaking task')}` : day.examType} · {day.vocabulary.length} {tr ? 'kelime' : 'words'} · {day.functionalPhrases.length} {tr ? 'kalıp' : 'phrases'}
           </span>
         </span>
         <ChevronRight size={16} className="text-cyber-muted shrink-0" />

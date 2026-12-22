@@ -29,12 +29,31 @@ export interface ExamTask {
   imageUrls?: string[];
 }
 
+/**
+ * A short speaking task built on a few of the program's words (the speaking step of a day's
+ * lesson). No transcription, no score: the learner listens back and marks the words used.
+ * Data: src/data/b2-spreken-word-tasks.ts; the day it belongs to: computeDays (schedule.ts).
+ */
+export interface WordTask {
+  id: string;               // wt_{level}_{skill}_{NNN}
+  topicNl: string;          // short title, e.g. "Mijn ochtend"
+  situationNl: string;      // the task, read aloud (npm run audio:generate kelime-gorevleri)
+  translations: { tr: string; en: string };
+  targetWords: string[];    // Word ids (3–6) the task is meant to make the learner use
+  prepSeconds: number;
+  speakSeconds: number;
+  modelAnswer: string;      // uses every target word
+  audioInstrUrl?: string;   // filled in by withWordTaskMedia
+}
+
 export interface ProgramDay {
   dayNumber: number;
   titleTranslations: Record<SupportedLanguage, string>;
   examType: string;
   vocabulary: Word[];
   functionalPhrases: Phrase[];
+  /** Speaking tasks on this day's words; when there are none, examTask is used. */
+  wordTasks: WordTask[];
   examTask: ExamTask;
 }
 
@@ -60,6 +79,7 @@ export interface SkillContent {
   words: Word[];
   phrases: Phrase[];
   texts?: ReadingText[];
+  wordTasks?: WordTask[];
 }
 
 export interface ExamContent {
