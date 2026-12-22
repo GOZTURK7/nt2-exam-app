@@ -154,7 +154,8 @@ function assignWordTasks(chunks: Word[][], tasks: WordTask[]): WordTask[][] {
     }
     if (best >= 0) out[best].push(withWordTaskMedia(t));
   }
-  return out;
+  // Within a day the tasks go Deel 1 → 2 → 3, as in the exam (sort is stable: data order stays).
+  return out.map((day) => day.sort((a, b) => a.deel - b.deel));
 }
 
 export function computeDays(

@@ -60,13 +60,19 @@ console.log(
   const covered = new Set(wt.tasks.flatMap((t) => t.targetWords));
   const unknown = [...covered].filter((id) => !known.has(id));
   const withAudio = wt.tasks.filter((t) => audio.has(`${t.id}_instr.mp3`)).length;
+  const pics = wt.tasks.flatMap((t) => t.imageLabels.map((_, i) => assetName(t.id, i)));
+  const picsDone = pics.filter((f) => images.has(f)).length;
+  const tables = wt.tasks.filter((t) => t.tableData).length;
+  const noVisual = wt.tasks.filter((t) => !t.imageLabels.length && !t.tableData).map((t) => t.id);
   const firstGap = b2SprekenWords.findIndex((w) => !covered.has(w.id));
   console.log(
     `\nKelime görevleri: ${wt.tasks.length} görev · kelimelerin ${[...covered].filter((id) => known.has(id)).length}/${known.size}'i kapsanıyor` +
+      ` · resim ${picsDone}/${pics.length} · tablo ${tables}` +
       ` · ses ${withAudio}/${wt.tasks.length}` +
       (firstGap >= 0 ? ` · görevi olmayan ilk kelime: ${b2SprekenWords[firstGap].id} (${b2SprekenWords[firstGap].nl})` : ''),
   );
   if (unknown.length) console.log(`⚠ Kelime listesinde olmayan kimlikler: ${unknown.join(', ')}`);
+  if (noVisual.length) console.log(`⚠ Resmi ya da tablosu olmayan görevler: ${noVisual.join(', ')}`);
 }
 
 // The scoring function reads its own copy of the task data (api/_lib/tasks.ts).

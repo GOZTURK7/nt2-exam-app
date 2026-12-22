@@ -30,7 +30,7 @@ export async function loadWordTaskSet() {
     wordTasks: true,
     tasks: b2SprekenWordTasks.map((t) => ({
       id: t.id, topic: t.topicNl, instructionNl: t.situationNl, targetWords: t.targetWords,
-      deel: 'Kelime', imageLabels: [], imageUrls: [], tableData: null,
+      deel: `Deel ${t.deel}`, imageLabels: t.imageLabels ?? [], imageUrls: [], tableData: t.tableData ?? null,
     })),
   };
 }

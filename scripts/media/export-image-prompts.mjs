@@ -54,12 +54,16 @@ set.tasks.forEach((t, ti) => {
     // ChatGPT drew the situation (two neighbours talking) instead of the story, and the topic
     // ("Lekkage fiets") gave picture 1 a flat tyre. So a picture story gets neither: each picture
     // gets only its own moment.
+    // Word tasks: the picture shows the words to use, and the label says all of it; the situation
+    // ("You are at work…") would only add things to draw.
     const n = t.imageLabels.length;
     const parts = [
       STYLE,
       n > 1
         ? `Picture ${ii + 1} of ${n} in a short picture story. Show only this moment:`
-        : `Situation (Dutch exam task "${t.topic}"): ${situation(t.instructionNl)}`,
+        : set.wordTasks
+          ? 'Show exactly this scene:'
+          : `Situation (Dutch exam task "${t.topic}"): ${situation(t.instructionNl)}`,
       `Picture: ${stripPrefix(label)}`,
       hasText ? WITH_TEXT : NO_TEXT,
     ];

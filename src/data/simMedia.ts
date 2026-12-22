@@ -30,9 +30,12 @@ for (const [path, url] of Object.entries(audioFiles)) {
   audioByName[path.slice(path.lastIndexOf('/') + 1)] = url;
 }
 
-/** A word task with its instruction read aloud (npm run audio:generate kelime-gorevleri). */
+/** A word task with its pictures (npm run images:import kelime-gorevleri) and its instruction
+ *  read aloud (npm run audio:generate kelime-gorevleri). A picture not made yet stays undefined. */
 export function withWordTaskMedia(task: WordTask): WordTask {
-  return { ...task, audioInstrUrl: audioByName[`${task.id}_instr.mp3`] };
+  const n = task.imageLabels?.length ?? 0;
+  const imageUrls = Array.from({ length: n }, (_, i) => imagesByTask[task.id]?.[i]);
+  return { ...task, imageUrls, audioInstrUrl: audioByName[`${task.id}_instr.mp3`] };
 }
 
 /** Returns the task with its generated images, audio and the other person's line. */

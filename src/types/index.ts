@@ -40,8 +40,12 @@ export interface WordTask {
   situationNl: string;      // the task, read aloud (npm run audio:generate kelime-gorevleri)
   translations: { tr: string; en: string };
   targetWords: string[];    // Word ids (3–6) the task is meant to make the learner use
+  deel: 1 | 2 | 3;          // exam part it is modelled on; sets the timing (as in the exam)
   prepSeconds: number;
   speakSeconds: number;
+  imageLabels?: string[];   // what each picture shows (npm run images:prompts kelime-gorevleri)
+  imageUrls?: string[];     // filled in by withWordTaskMedia; a missing picture stays undefined
+  tableData?: string;       // Deel 3: a table drawn by the app (formats: src/lib/parseTable.ts)
   modelAnswer: string;      // uses every target word
   audioInstrUrl?: string;   // filled in by withWordTaskMedia
 }
