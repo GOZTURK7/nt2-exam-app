@@ -49,11 +49,17 @@ export interface Pace {
   wordsPerDay: number;
   /** Hours a day that takes at the program's own rate (WORDS_PER_HOUR), rounded up to 0.1. */
   hoursNeeded: number;
+  /** The smallest value the hours setting offers that is enough (its 0.5 steps); null above its maximum. */
+  hoursToChoose: number | null;
   hours: number;
   /** Words the chosen hours cover a day. */
   wordsPerDayAtHours: number;
   fits: boolean;
 }
+
+/** The daily hours setting (ExamSetupCard): 0.5 to 12 in steps of 0.5. */
+export const HOURS_STEP = 0.5;
+export const HOURS_MAX = 12;
 
 export function paceFor(remainingWords: number, examDate: string, hours: number, now = new Date()): Pace | null {
   const daysLeft = daysBetween(startOfToday(now), parseDateKey(examDate));
@@ -65,6 +71,10 @@ export function paceFor(remainingWords: number, examDate: string, hours: number,
     daysLeft,
     wordsPerDay,
     hoursNeeded: Math.ceil((wordsPerDay / WORDS_PER_HOUR) * 10 - 1e-9) / 10,
+    hoursToChoose: (() => {
+      const h = Math.ceil(wordsPerDay / WORDS_PER_HOUR / HOURS_STEP - 1e-9) * HOURS_STEP;
+      return h <= HOURS_MAX ? h : null;
+    })(),
     hours,
     wordsPerDayAtHours: capacity,
     fits: wordsPerDay <= capacity + 1e-9,

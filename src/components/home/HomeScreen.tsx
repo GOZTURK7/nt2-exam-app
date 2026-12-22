@@ -217,8 +217,8 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
               icon={<AlertCircle size={16} className="text-cyber-warn" />}
               title={tr ? 'Plan sınav tarihine yetişmiyor' : 'The plan does not fit the exam date'}
               sub={tr
-                ? `Günde en az ${fmtHours(pace.hoursNeeded, lang)} saat gerekir; sen ${fmtHours(pace.hours, lang)} saat seçtin`
-                : `It needs at least ${fmtHours(pace.hoursNeeded, lang)} h a day; you chose ${fmtHours(pace.hours, lang)}`}
+                ? (pace.hoursToChoose !== null ? `Günde ≈ ${fmtHours(pace.hoursNeeded, lang)} saat gerekir; ayarda en az ${fmtHours(pace.hoursToChoose, lang)} saat seç` : `Günde ≈ ${fmtHours(pace.hoursNeeded, lang)} saat gerekir; sınav tarihini ileri al`)
+                : (pace.hoursToChoose !== null ? `It needs ≈ ${fmtHours(pace.hoursNeeded, lang)} h a day; choose at least ${fmtHours(pace.hoursToChoose, lang)} h` : `It needs ≈ ${fmtHours(pace.hoursNeeded, lang)} h a day; move the exam date`)}
             />
           ))}
           {scheduled.passed.length > 0 && (

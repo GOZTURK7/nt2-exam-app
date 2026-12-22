@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { CalendarDays, ChevronDown, ChevronUp, Mic2, PenLine, BookOpen, Headphones, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useProgressStore, buildDayId } from '../../store/useProgressStore';
 import { useContentStore } from '../../store/useContentStore';
-import { paceFor, fmtHours, localDateKey } from '../../lib/lessonPlan';
+import { paceFor, fmtHours, localDateKey, HOURS_MAX, HOURS_STEP } from '../../lib/lessonPlan';
 import type { Skill } from '../../types';
 
 interface ExamSetupCardProps {
@@ -106,9 +106,9 @@ export default function ExamSetupCard({ skill, forceOpen = false }: ExamSetupCar
             <div className="flex items-center gap-3">
               <input
                 type="range"
-                min="0.5"
-                max="12"
-                step="0.5"
+                min={HOURS_STEP}
+                max={HOURS_MAX}
+                step={HOURS_STEP}
                 value={localHours}
                 onChange={(e) => setLocalHours(Number(e.target.value))}
                 className="flex-1 accent-cyber-purple"
@@ -130,8 +130,8 @@ export default function ExamSetupCard({ skill, forceOpen = false }: ExamSetupCar
             <p className="flex gap-1.5 text-[11px] text-cyber-warn">
               <AlertCircle size={13} className="shrink-0 mt-px" />
               {lang === 'tr'
-                ? `Bu tarihe yetişmez: ${pace.daysLeft} günde ${pace.remainingWords} kelime, günde ≈ ${Math.round(pace.wordsPerDay)} kelime. Bunun için günde en az ${fmtHours(pace.hoursNeeded, lang)} saat gerekir.`
-                : `Not enough time: ${pace.remainingWords} words in ${pace.daysLeft} days, ≈ ${Math.round(pace.wordsPerDay)} words a day. That needs at least ${fmtHours(pace.hoursNeeded, lang)} hours a day.`}
+                ? `Bu tarihe yetişmez: ${pace.daysLeft} günde ${pace.remainingWords} kelime, günde ≈ ${Math.round(pace.wordsPerDay)} kelime. ${pace.hoursToChoose !== null ? `Ayarı en az ${fmtHours(pace.hoursToChoose, lang)} saat yap.` : `${HOURS_MAX} saat bile yetmez; tarihi ileri al.`}`
+                : `Not enough time: ${pace.remainingWords} words in ${pace.daysLeft} days, ≈ ${Math.round(pace.wordsPerDay)} words a day. ${pace.hoursToChoose !== null ? `Set at least ${fmtHours(pace.hoursToChoose, lang)} hours.` : `Even ${HOURS_MAX} hours is not enough; move the date.`}`}
             </p>
           ))}
           {restarts && (

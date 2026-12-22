@@ -9,7 +9,7 @@ import ScreenHeader from '../ui/ScreenHeader';
 import DayList from './DayList';
 import StudyPlan from './StudyPlan';
 import { SKILLS, SKILL_STYLE } from '../../lib/skills';
-import { buildLessonPlan, fmtHours, parseDateKey } from '../../lib/lessonPlan';
+import { buildLessonPlan, fmtHours, parseDateKey, HOURS_MAX } from '../../lib/lessonPlan';
 import { WORDS_PER_HOUR } from '../../lib/schedule';
 
 interface Props {
@@ -81,8 +81,8 @@ export default function AllDaysScreen({ activeSkill, onSkillChange, onDaySelect,
           <p className="font-semibold text-cyber-warn">{tr ? 'Bu tarihe yetişmiyor' : 'Not enough time for this date'}</p>
           <p className="mt-1">
             {tr
-              ? `Sınava ${p.daysLeft} gün kaldı ve ${p.remainingWords} kelime var: günde ≈ ${perDay} kelime. Program 1 saate ≈ ${WORDS_PER_HOUR} kelime koyuyor (kalıplar ve konuşma görevleriyle). Bu yüzden günde en az ${fmtHours(p.hoursNeeded, lang)} saat gerekir; sen ${fmtHours(p.hours, lang)} saat seçtin.`
-              : `${p.daysLeft} days to the exam and ${p.remainingWords} words left: ≈ ${perDay} words a day. The program puts ≈ ${WORDS_PER_HOUR} words in an hour (with phrases and speaking tasks), so it needs at least ${fmtHours(p.hoursNeeded, lang)} hours a day; you chose ${fmtHours(p.hours, lang)}.`}
+              ? `Sınava ${p.daysLeft} gün kaldı ve ${p.remainingWords} kelime var: günde ≈ ${perDay} kelime. Program 1 saate ≈ ${WORDS_PER_HOUR} kelime koyuyor (kalıplar ve konuşma görevleriyle). Bu yüzden günde ≈ ${fmtHours(p.hoursNeeded, lang)} saat gerekir; sen ${fmtHours(p.hours, lang)} saat seçtin. ${p.hoursToChoose !== null ? `Ayarda en az ${fmtHours(p.hoursToChoose, lang)} saat seç.` : `Ayarın en yükseği olan ${HOURS_MAX} saat bile yetmez; sınav tarihini ileri al.`}`
+              : `${p.daysLeft} days to the exam and ${p.remainingWords} words left: ≈ ${perDay} words a day. The program puts ≈ ${WORDS_PER_HOUR} words in an hour (with phrases and speaking tasks), so it needs ≈ ${fmtHours(p.hoursNeeded, lang)} hours a day; you chose ${fmtHours(p.hours, lang)}. ${p.hoursToChoose !== null ? `Choose at least ${fmtHours(p.hoursToChoose, lang)} hours.` : `Even the maximum of ${HOURS_MAX} hours is not enough; move the exam date.`}`}
           </p>
           {changeLink}
         </div>
