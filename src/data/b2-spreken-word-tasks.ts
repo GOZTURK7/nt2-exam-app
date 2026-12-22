@@ -22,7 +22,9 @@ import type { WordTask } from '../types';
 // language) go into Deel 3 tasks with a table, so no picture.
 // Batch 4 (2026-12-22): words 136–178 (days 10–12), 12 tasks.
 // Batch 5 (2026-12-22): words 179–229 (days 13–16), 13 tasks.
-// Batch 6 (2026-12-22): words 230–278 (days 16–19), 12 tasks. Further batches of ~45 words follow.
+// Batch 6 (2026-12-22): words 230–278 (days 16–19), 12 tasks.
+// Batch 7 (2026-12-22): words 279–330 (days 19–22), 13 tasks; 312–330 repeat earlier words and get
+// review tasks in new situations. Every word of the list now has a task.
 // Texts and model answers are ours, not from an exam; the numbers in the tables are made up.
 
 const DEEL1 = { deel: 1, prepSeconds: 5, speakSeconds: 20 } as const;
@@ -1399,5 +1401,262 @@ export const b2SprekenWordTasks: WordTask[] = [
     ],
     modelAnswer:
       'Ik laat mijn boodschappen het liefst bezorgen. Dat kost een paar euro, maar de bezorgdienst brengt alles tot aan de deur, ook zware kratten water. Zelf ophalen is goedkoper, maar dan moet ik toch weer met de auto, en dat kost tijd.',
+  },
+
+  // ═══ Parti 7 (2026-12-22): kelime 279–330 (gün 19–22, günde 15 kelimede) ═══
+  // Words 312–330 repeat earlier words (review days in the list); they get their own review
+  // tasks in new situations, so the last days are review days with speaking too.
+
+  // ── Sıralı eylemler (w 279–282, 289) ──
+  {
+    id: 'wt_b2_sp_073',
+    ...DEEL2,
+    topicNl: 'Een nieuw paspoort',
+    situationNl:
+      'Een vriendin moet een nieuw paspoort aanvragen en vraagt hoe dat gaat. Kijk naar de plaatjes. Vertel wat ze moet doen, in de goede volgorde.',
+    translations: {
+      tr: 'Bir arkadaşınızın yeni pasaport çıkarması gerekiyor ve bunun nasıl olduğunu soruyor. Resimlere bakın. Ne yapması gerektiğini doğru sırayla anlatın.',
+      en: 'A friend needs to apply for a new passport and asks how it works. Look at the pictures. Tell her what to do, in the right order.',
+    },
+    targetWords: ['w_b2_sp_289', 'w_b2_sp_282', 'w_b2_sp_279', 'w_b2_sp_280', 'w_b2_sp_281'],
+    imageLabels: [
+      'Plaatje 1: Een vrouw zit op een krukje bij een fotograaf, die een pasfoto van haar maakt.',
+      'Plaatje 2: Dezelfde vrouw zit in de wachtruimte van het gemeentehuis met een nummertje in haar hand en kijkt naar een scherm boven de balie.',
+      'Plaatje 3: Dezelfde vrouw zit aan een balie en vult een formulier in; met een pen zet ze haar handtekening onderaan.',
+      'Plaatje 4: Dezelfde vrouw betaalt aan de balie met haar bankpas bij een pinautomaat.',
+    ],
+    modelAnswer:
+      'Eerst laat je een pasfoto maken bij de fotograaf. Dan ga je naar het gemeentehuis en wacht je op je beurt. Aan de balie vul je een formulier in, en je ondertekent het. Tot slot reken je af met je pinpas. Na een week kun je je paspoort ophalen.',
+  },
+
+  // ── Sıralı eylemler (w 283–285) ──
+  {
+    id: 'wt_b2_sp_074',
+    ...DEEL1,
+    topicNl: 'Bij de ingang',
+    situationNl:
+      'U werkt als vrijwilliger bij een festival. Een bezoeker vraagt hoe hij naar binnen kan. Kijk naar het plaatje. Wat zegt u?',
+    translations: {
+      tr: 'Bir festivalde gönüllü olarak çalışıyorsunuz. Bir ziyaretçi içeri nasıl girebileceğini soruyor. Resme bakın. Ne söylersiniz?',
+      en: 'You volunteer at a festival. A visitor asks how he can get in. Look at the picture. What do you say?',
+    },
+    targetWords: ['w_b2_sp_283', 'w_b2_sp_284', 'w_b2_sp_285'],
+    imageLabels: [
+      'De ingang van een festival. Links controleren twee beveiligers de tassen van bezoekers. Daarachter staat een rij draaipoortjes waar mensen hun kaartje scannen. Een vrijwilliger in een geel hesje wijst de weg naar de poortjes.',
+    ],
+    modelAnswer:
+      'Kijk, ik wijs het even aan: eerst controleren de beveiligers daar uw tas. Daarna scant u uw kaartje en gaat u door het poortje. Dan bent u binnen. Veel plezier!',
+  },
+
+  // ── Sıralı eylemler (w 286–288, 290) ──
+  {
+    id: 'wt_b2_sp_075',
+    ...DEEL2,
+    topicNl: 'Verhuizen op kantoor',
+    situationNl:
+      'Uw afdeling verhuist naar een andere verdieping. Een nieuwe collega vraagt wat hij met zijn computer en zijn spullen moet doen. Kijk naar de plaatjes. Leg het uit, in de goede volgorde.',
+    translations: {
+      tr: 'Departmanınız başka bir kata taşınıyor. Yeni bir iş arkadaşınız bilgisayarı ve eşyalarıyla ne yapması gerektiğini soruyor. Resimlere bakın. Doğru sırayla açıklayın.',
+      en: 'Your department is moving to another floor. A new colleague asks what he should do with his computer and his things. Look at the pictures. Explain it, in the right order.',
+    },
+    targetWords: ['w_b2_sp_286', 'w_b2_sp_288', 'w_b2_sp_290', 'w_b2_sp_287'],
+    imageLabels: [
+      'Plaatje 1: Een jonge man zit op zijn knieën onder zijn bureau en trekt de stekker van zijn computer uit het stopcontact.',
+      'Plaatje 2: Dezelfde man pakt zijn spullen in een kartonnen doos. Een paar pennen zijn op de grond gevallen; hij raapt ze op.',
+      'Plaatje 3: Dezelfde man zit op een andere verdieping aan een nieuw bureau en sluit zijn computer aan op het stopcontact.',
+    ],
+    modelAnswer:
+      'Eerst trek je de stekker van je computer eruit. Daarna pak je al je spullen in een doos. Let op dat er niets op de grond blijft liggen; raap alles op. Op de nieuwe verdieping sluit je je computer weer aan. Lukt dat niet, bel dan de helpdesk.',
+  },
+
+  // ── Gönüllülük (w 291–293) ──
+  {
+    id: 'wt_b2_sp_076',
+    ...DEEL2,
+    topicNl: 'Waarom vrijwilligerswerk?',
+    situationNl:
+      'U wilt vrijwilligerswerk doen bij de voedselbank in uw stad. In een kort gesprek vraagt de coördinator waarom u dit wilt doen. Kijk naar het plaatje. Wat antwoordt u?',
+    translations: {
+      tr: 'Şehrinizdeki gıda bankasında gönüllü çalışmak istiyorsunuz. Kısa bir görüşmede koordinatör bunu neden yapmak istediğinizi soruyor. Resme bakın. Ne cevap verirsiniz?',
+      en: 'You want to do volunteer work at the food bank in your town. In a short interview, the coordinator asks why you want to do this. Look at the picture. What do you answer?',
+    },
+    targetWords: ['w_b2_sp_293', 'w_b2_sp_292', 'w_b2_sp_291'],
+    imageLabels: [
+      'In een grote ruimte pakken vrijwilligers van verschillende leeftijden samen dozen in met brood, groente en blikken. Een vrouw geeft lachend een volle doos aan een moeder met een kind.',
+    ],
+    modelAnswer:
+      'Mijn motivatie is eenvoudig: ik wil graag bijdragen aan de samenleving. Toen ik net in Nederland was, hebben andere mensen mij ook geholpen. Vrijwilligerswerk bij de voedselbank past bij mij: ik werk graag samen, en op zaterdag ben ik altijd vrij.',
+  },
+
+  // ── Para toplama (w 294–299) ──
+  {
+    id: 'wt_b2_sp_077',
+    ...DEEL3,
+    topicNl: 'Geld inzamelen',
+    situationNl:
+      'U bent vrijwilliger bij een stichting die geld inzamelt voor een speeltuin bij het kinderziekenhuis. In mei is er een actieweek. Op een vergadering presenteert u drie manieren om geld in te zamelen. Beschrijf de drie manieren, kies er één, en geef twee argumenten voor uw keuze.',
+    translations: {
+      tr: 'Çocuk hastanesinin yanına bir oyun parkı için para toplayan bir vakıfta gönüllüsünüz. Mayısta bir kampanya haftası var. Bir toplantıda para toplamanın üç yolunu sunuyorsunuz. Üç yolu anlatın, birini seçin ve seçiminiz için iki gerekçe söyleyin.',
+      en: "You volunteer at a foundation that raises money for a playground at the children's hospital. In May there is a campaign week. At a meeting you present three ways to raise money. Describe the three ways, choose one, and give two arguments for your choice.",
+    },
+    targetWords: ['w_b2_sp_299', 'w_b2_sp_295', 'w_b2_sp_296', 'w_b2_sp_294', 'w_b2_sp_297', 'w_b2_sp_298'],
+    tableData:
+      'Drie manieren om geld in te zamelen:\nLangs de deuren: 40 vrijwilligers nodig; opbrengst vorig jaar € 6.000\nTelevisiereclame op de regionale tv: kosten € 3.000; verwachte opbrengst € 8.000\nOnline actie: mensen doneren via de website; geen kosten; opbrengst onzeker',
+    modelAnswer:
+      'Goedemiddag allemaal. In mei hebben we onze actieweek, en ik wil drie manieren bespreken om geld in te zamelen voor de speeltuin. De eerste manier kennen we al: met vrijwilligers langs de deuren gaan. Vorig jaar hebben we zo zesduizend euro opgehaald. Maar we hebben daarvoor veertig vrijwilligers nodig, en dat worden er elk jaar minder. De tweede manier is een televisiereclame op de regionale tv. Die kost drieduizend euro, maar we verwachten dat hij achtduizend euro oplevert. De derde manier is een online actie: mensen kunnen via onze website doneren. Dat kost niets, maar we weten niet hoeveel het oplevert. Ik kies voor de televisiereclame. Mijn eerste argument is dat we met één reclame veel meer mensen bereiken dan met vrijwilligers langs de deuren. Mijn tweede argument is dat we minder vrijwilligers nodig hebben; die kunnen we dan inzetten in het ziekenhuis zelf. In de reclame noemen we ook onze website, zodat mensen meteen kunnen doneren. Zo combineren we twee manieren. Dank u wel.',
+  },
+
+  // ── Para ve resmî işler (w 300–304) ──
+  {
+    id: 'wt_b2_sp_078',
+    ...DEEL2,
+    topicNl: 'Nieuw in Nederland',
+    situationNl:
+      'Uw nieuwe buurman woont pas een week in Nederland. Hij vraagt wat hij allemaal moet regelen. Kijk naar het plaatje. Geef hem advies.',
+    translations: {
+      tr: 'Yeni komşunuz yalnızca bir haftadır Hollanda\'da yaşıyor. Neleri halletmesi gerektiğini soruyor. Resme bakın. Ona tavsiye verin.',
+      en: 'Your new neighbour has only been living in the Netherlands for a week. He asks what he needs to arrange. Look at the picture. Give him advice.',
+    },
+    targetWords: ['w_b2_sp_300', 'w_b2_sp_302', 'w_b2_sp_301', 'w_b2_sp_303', 'w_b2_sp_304'],
+    imageLabels: [
+      'Een man zit aan een keukentafel vol open brieven en enveloppen. Hij heeft een laptop voor zich, een bankpas in zijn hand en kijkt verward. Achter hem staan nog verhuisdozen.',
+    ],
+    modelAnswer:
+      'Eerst moet je een bankrekening openen. Daarna sluit je een zorgverzekering af; die is verplicht in Nederland. De huur betaal je het makkelijkst via automatische incasso. En omdat je huur hoog is, kun je misschien huurtoeslag aanvragen. Dat doe je online.',
+  },
+
+  // ── Kelime atlatma (w 305–307) ──
+  {
+    id: 'wt_b2_sp_079',
+    ...DEEL1,
+    topicNl: 'Hoe heet dat ook alweer?',
+    situationNl:
+      'U bent in een bouwmarkt. U zoekt iets, maar u weet het woord niet meer. Kijk naar het plaatje. Leg de verkoper uit wat u zoekt, zonder het woord te gebruiken.',
+    translations: {
+      tr: 'Bir yapı marketindesiniz. Bir şey arıyorsunuz ama kelimeyi hatırlamıyorsunuz. Resme bakın. Kelimeyi kullanmadan satıcıya ne aradığınızı anlatın.',
+      en: "You are in a DIY store. You are looking for something, but you can't remember the word. Look at the picture. Explain to the shop assistant what you are looking for, without using the word.",
+    },
+    targetWords: ['w_b2_sp_307', 'w_b2_sp_305', 'w_b2_sp_306'],
+    imageLabels: [
+      'Een witte stekkerdoos met vier stopcontacten en een lang snoer ligt op een houten tafel.',
+    ],
+    modelAnswer:
+      'Goedemiddag, ik zoek… hoe heet dat ook alweer? Het is een soort blok waarbij je vier stekkers in één stopcontact kunt doen. Ik bedoel het apparaat waarmee je meer stopcontacten krijgt.',
+  },
+
+  // ── Kelime atlatma (w 308–311) ──
+  {
+    id: 'wt_b2_sp_080',
+    ...DEEL2,
+    topicNl: 'Raad het woord',
+    situationNl:
+      'In uw cursus Nederlands doet u een spel: u beschrijft vier dingen zonder het woord te noemen, en de groep moet raden wat het is. Kijk naar het plaatje. Beschrijf de vier dingen.',
+    translations: {
+      tr: 'Hollandaca kursunuzda bir oyun oynuyorsunuz: dört şeyi adını söylemeden anlatıyorsunuz, grup ne olduğunu tahmin ediyor. Resme bakın. Dört şeyi anlatın.',
+      en: 'In your Dutch course you play a game: you describe four things without saying the word, and the group has to guess what it is. Look at the picture. Describe the four things.',
+    },
+    targetWords: ['w_b2_sp_308', 'w_b2_sp_310', 'w_b2_sp_311', 'w_b2_sp_309'],
+    imageLabels: [
+      'Eén plaatje, verdeeld in vier vakjes. Linksboven een kurkentrekker. Rechtsboven een tram in een stadsstraat. Linksonder een badmeester in een geel shirt met een fluitje bij een zwembad. Rechtsonder een man die moe gaapt.',
+    ],
+    modelAnswer:
+      'Het eerste is het ding waarmee je een fles wijn openmaakt. Het tweede is een soort voertuig dat op rails door de stad rijdt. Het derde is de persoon die verantwoordelijk is voor de veiligheid in het zwembad. En het laatste is iets wat je doet als je moe bent.',
+  },
+
+  // ── Tekrar (w 312–315: opstaan, stofzuigen, dweilen, de veter strikken) ──
+  {
+    id: 'wt_b2_sp_081',
+    ...DEEL2,
+    topicNl: 'Zaterdagochtend',
+    situationNl:
+      'Een collega vraagt wat u op zaterdagochtend doet. Kijk naar de plaatjes. Vertel wat u doet, in de goede volgorde.',
+    translations: {
+      tr: 'Bir iş arkadaşınız cumartesi sabahları ne yaptığınızı soruyor. Resimlere bakın. Ne yaptığınızı doğru sırayla anlatın.',
+      en: 'A colleague asks what you do on Saturday morning. Look at the pictures. Say what you do, in the right order.',
+    },
+    targetWords: ['w_b2_sp_312', 'w_b2_sp_313', 'w_b2_sp_314', 'w_b2_sp_315'],
+    imageLabels: [
+      'Plaatje 1: Een vrouw van ongeveer veertig jaar stapt uit bed. Door het raam schijnt de zon.',
+      'Plaatje 2: Dezelfde vrouw stofzuigt de woonkamer.',
+      'Plaatje 3: Dezelfde vrouw dweilt de keukenvloer met een emmer en een dweil.',
+      'Plaatje 4: Dezelfde vrouw zit in sportkleding op de trap bij de voordeur en strikt de veters van haar hardloopschoenen.',
+    ],
+    modelAnswer:
+      'Op zaterdag sta ik meestal om acht uur op. Na het ontbijt stofzuig ik eerst de woonkamer. Daarna dweil ik de keukenvloer, want die is altijd vies. Als alles schoon is, strik ik mijn veters en ga ik een uurtje hardlopen in het park.',
+  },
+
+  // ── Tekrar (w 317–320: instappen / uitstappen, overstappen, afzeggen, de wachttijd) ──
+  {
+    id: 'wt_b2_sp_082',
+    ...DEEL2,
+    topicNl: 'Vertraging',
+    situationNl:
+      'U gaat met de trein naar een vriendin voor een lunch. Uw trein heeft veel vertraging. U belt haar. Kijk naar het plaatje. Wat zegt u?',
+    translations: {
+      tr: 'Bir arkadaşınıza öğle yemeğine trenle gidiyorsunuz. Treniniz çok gecikiyor. Onu arıyorsunuz. Resme bakın. Ne söylersiniz?',
+      en: 'You are taking the train to a friend for lunch. Your train is badly delayed. You call her. Look at the picture. What do you say?',
+    },
+    targetWords: ['w_b2_sp_318', 'w_b2_sp_317', 'w_b2_sp_320', 'w_b2_sp_319'],
+    imageLabels: [
+      'Een vrouw staat op een perron en belt met haar telefoon. Ze kijkt bezorgd omhoog naar een vertrekbord waarop in rode letters "Vertraagd" staat. Andere reizigers wachten met koffers.',
+    ],
+    modelAnswer:
+      'Hoi, met mij. Mijn trein heeft een half uur vertraging, dus ik kan in Utrecht niet meer op tijd overstappen. Ik moet daar uitstappen en op de volgende trein wachten; die wachttijd is een uur. Zullen we de lunch afzeggen en morgen afspreken?',
+  },
+
+  // ── Tekrar (w 321–324: brandveiligheid, nooduitgang, brandblusser, rookmelder) ──
+  {
+    id: 'wt_b2_sp_083',
+    ...DEEL2,
+    topicNl: 'In de gang van de flat',
+    situationNl:
+      'U woont in een flat. Uw buurman zet zijn fiets en dozen altijd in de gang. Kijk naar het plaatje. Wat zegt u tegen hem?',
+    translations: {
+      tr: 'Bir apartman dairesinde oturuyorsunuz. Komşunuz bisikletini ve kutularını hep koridora koyuyor. Resme bakın. Ona ne söylersiniz?',
+      en: 'You live in a block of flats. Your neighbour always puts his bike and boxes in the corridor. Look at the picture. What do you say to him?',
+    },
+    targetWords: ['w_b2_sp_322', 'w_b2_sp_321', 'w_b2_sp_323', 'w_b2_sp_324'],
+    imageLabels: [
+      'Een gang in een flat. Voor een groene nooduitgangsdeur staan een fiets en een paar kartonnen dozen. Aan de muur hangt een brandblusser, half achter de fiets. Aan het plafond knippert een rood lampje op een rookmelder.',
+    ],
+    modelAnswer:
+      'Sorry, mag ik even iets zeggen? Uw fiets en dozen staan voor de nooduitgang. Dat is slecht voor de brandveiligheid: bij brand kan niemand eruit, en de brandblusser is ook moeilijk te pakken. En de rookmelder knippert; misschien is de batterij leeg.',
+  },
+
+  // ── Tekrar (w 316, 325, 328: losmaken, buigen / strekken, nek- / rugklachten) ──
+  {
+    id: 'wt_b2_sp_084',
+    ...DEEL1,
+    topicNl: 'Even bewegen',
+    situationNl:
+      'Uw collega zit al de hele dag achter de computer en wrijft over haar nek. Kijk naar het plaatje. Wat zegt u tegen haar?',
+    translations: {
+      tr: 'İş arkadaşınız bütün gün bilgisayarın başında oturuyor ve boynunu ovuşturuyor. Resme bakın. Ona ne söylersiniz?',
+      en: 'Your colleague has been sitting at the computer all day and is rubbing her neck. Look at the picture. What do you say to her?',
+    },
+    targetWords: ['w_b2_sp_328', 'w_b2_sp_316', 'w_b2_sp_325'],
+    imageLabels: [
+      'Een vrouw zit achter haar computer op kantoor en wrijft met één hand over haar nek. Ze kijkt moe. Buiten is het al donker.',
+    ],
+    modelAnswer:
+      'Heb je weer nekklachten? Sta even op en maak je schouders los. Buig je hoofd langzaam naar voren en strek daarna je armen hoog boven je hoofd. Dat helpt echt.',
+  },
+
+  // ── Tekrar (w 326, 327, 329, 330: vrijetijdsbesteding, schermtijd, bestuurslid, overtuigen) ──
+  {
+    id: 'wt_b2_sp_085',
+    ...DEEL3,
+    topicNl: 'Minder jonge leden',
+    situationNl:
+      'U bent bestuurslid van een voetbalclub. Er komen steeds minder jonge leden. Op de ledenvergadering geeft u een korte presentatie. Beschrijf wat de tabel laat zien, geef een mogelijke verklaring, en probeer de leden te overtuigen van uw plan om meer jongeren naar de club te krijgen.',
+    translations: {
+      tr: 'Bir futbol kulübünün yönetim kurulu üyesisiniz. Kulübe giderek daha az genç üye geliyor. Üyeler toplantısında kısa bir sunum yapıyorsunuz. Tablonun ne gösterdiğini anlatın, olası bir açıklama yapın ve kulübe daha çok genç çekmek için planınıza üyeleri ikna etmeye çalışın.',
+      en: "You are a board member of a football club. Fewer and fewer young people join. At the members' meeting you give a short presentation. Describe what the table shows, give a possible explanation, and try to convince the members of your plan to get more young people to the club.",
+    },
+    targetWords: ['w_b2_sp_329', 'w_b2_sp_326', 'w_b2_sp_327', 'w_b2_sp_330'],
+    tableData:
+      'Leden van onze voetbalclub:\nJeugdleden (6–17 jaar): 220 (2015) → 140 (2025)\nVolwassen leden: 300 (2015) → 310 (2025)\nVrijwillige trainers: 40 (2015) → 25 (2025)',
+    modelAnswer:
+      'Goedenavond allemaal. Als bestuurslid wil ik iets laten zien wat mij zorgen baart. Het aantal jeugdleden is in tien jaar gedaald, van tweehonderdtwintig naar honderdveertig. Het aantal volwassen leden is bijna gelijk gebleven. Ook hebben we minder vrijwillige trainers: vijfentwintig in plaats van veertig. Hoe komt dat? Ik denk dat de vrijetijdsbesteding van jongeren is veranderd. Ze zitten meer binnen, en hun schermtijd is de laatste jaren sterk gestegen. Bovendien zijn er minder trainers, dus de teams zijn groot en de kinderen spelen minder. Ik wil u graag overtuigen van mijn plan. Ten eerste organiseren we in september een gratis voetbalweek voor alle kinderen uit de buurt. Ten tweede vragen we ouders om één keer per maand te helpen als trainer; dat kost hun weinig tijd. En ten derde maken we de contributie voor het eerste jaar de helft goedkoper. Ik weet dat dit geld kost, maar zonder jeugd heeft de club geen toekomst. Kinderen die nu bij ons voetballen, zijn later onze volwassen leden en vrijwilligers. Stemt u voor mijn plan? Dank u wel.',
   },
 ];

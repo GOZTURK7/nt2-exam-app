@@ -996,3 +996,248 @@ Picture: Twee helften naast elkaar. Links zet een bezorger kratten met boodschap
 Do not put any text, letters or numbers in the image.
 ```
 
+---
+
+## Görev 73 — Een nieuw paspoort (Deel 2)
+
+_Een vriendin moet een nieuw paspoort aanvragen en vraagt hoe dat gaat. Kijk naar de plaatjes._
+
+### `73a` — Plaatje 1: Een vrouw zit op een krukje bij een fotograaf, die een pasfoto van haar maakt.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 1 of 4 in a short picture story. Show only this moment:
+Picture: Een vrouw zit op een krukje bij een fotograaf, die een pasfoto van haar maakt.
+Do not put any text, letters or numbers in the image.
+```
+
+### `73b` — Plaatje 2: Dezelfde vrouw zit in de wachtruimte van het gemeentehuis met een nummertje in haar hand en kijkt naar een scherm boven de balie.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 2 of 4 in a short picture story. Show only this moment:
+Picture: Dezelfde vrouw zit in de wachtruimte van het gemeentehuis met een nummertje in haar hand en kijkt naar een scherm boven de balie.
+Do not put any text, letters or numbers in the image.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+### ⚠ `73c` — Plaatje 3: Dezelfde vrouw zit aan een balie en vult een formulier in; met een pen zet ze haar handtekening onderaan.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 3 of 4 in a short picture story. Show only this moment:
+Picture: Dezelfde vrouw zit aan een balie en vult een formulier in; met een pen zet ze haar handtekening onderaan.
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+### `73d` — Plaatje 4: Dezelfde vrouw betaalt aan de balie met haar bankpas bij een pinautomaat.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 4 of 4 in a short picture story. Show only this moment:
+Picture: Dezelfde vrouw betaalt aan de balie met haar bankpas bij een pinautomaat.
+Do not put any text, letters or numbers in the image.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+---
+
+## Görev 74 — Bij de ingang (Deel 1)
+
+_U werkt als vrijwilliger bij een festival. Een bezoeker vraagt hoe hij naar binnen kan._
+
+### `74a` — De ingang van een festival. Links controleren twee beveiligers de tassen van bezoekers. Daarachter staat een rij draaipoortjes waar mensen hun kaartje scannen. Een vrijwilliger in een geel hesje wijst de weg naar de poortjes.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: De ingang van een festival. Links controleren twee beveiligers de tassen van bezoekers. Daarachter staat een rij draaipoortjes waar mensen hun kaartje scannen. Een vrijwilliger in een geel hesje wijst de weg naar de poortjes.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 75 — Verhuizen op kantoor (Deel 2)
+
+_Uw afdeling verhuist naar een andere verdieping. Een nieuwe collega vraagt wat hij met zijn computer en zijn spullen moet doen._
+
+### `75a` — Plaatje 1: Een jonge man zit op zijn knieën onder zijn bureau en trekt de stekker van zijn computer uit het stopcontact.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 1 of 3 in a short picture story. Show only this moment:
+Picture: Een jonge man zit op zijn knieën onder zijn bureau en trekt de stekker van zijn computer uit het stopcontact.
+Do not put any text, letters or numbers in the image.
+```
+
+### `75b` — Plaatje 2: Dezelfde man pakt zijn spullen in een kartonnen doos. Een paar pennen zijn op de grond gevallen; hij raapt ze op.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 2 of 3 in a short picture story. Show only this moment:
+Picture: Dezelfde man pakt zijn spullen in een kartonnen doos. Een paar pennen zijn op de grond gevallen; hij raapt ze op.
+Do not put any text, letters or numbers in the image.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+### `75c` — Plaatje 3: Dezelfde man zit op een andere verdieping aan een nieuw bureau en sluit zijn computer aan op het stopcontact.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 3 of 3 in a short picture story. Show only this moment:
+Picture: Dezelfde man zit op een andere verdieping aan een nieuw bureau en sluit zijn computer aan op het stopcontact.
+Do not put any text, letters or numbers in the image.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+---
+
+## Görev 76 — Waarom vrijwilligerswerk? (Deel 2)
+
+_U wilt vrijwilligerswerk doen bij de voedselbank in uw stad. In een kort gesprek vraagt de coördinator waarom u dit wilt doen._
+
+### `76a` — In een grote ruimte pakken vrijwilligers van verschillende leeftijden samen dozen in met brood, groente en blikken. Een vrouw geeft lachend een volle doos aan een moeder met een kind.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: In een grote ruimte pakken vrijwilligers van verschillende leeftijden samen dozen in met brood, groente en blikken. Een vrouw geeft lachend een volle doos aan een moeder met een kind.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 78 — Nieuw in Nederland (Deel 2)
+
+_Uw nieuwe buurman woont pas een week in Nederland. Hij vraagt wat hij allemaal moet regelen._
+
+### `78a` — Een man zit aan een keukentafel vol open brieven en enveloppen. Hij heeft een laptop voor zich, een bankpas in zijn hand en kijkt verward. Achter hem staan nog verhuisdozen.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een man zit aan een keukentafel vol open brieven en enveloppen. Hij heeft een laptop voor zich, een bankpas in zijn hand en kijkt verward. Achter hem staan nog verhuisdozen.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 79 — Hoe heet dat ook alweer? (Deel 1)
+
+_U bent in een bouwmarkt. U zoekt iets, maar u weet het woord niet meer._
+
+### `79a` — Een witte stekkerdoos met vier stopcontacten en een lang snoer ligt op een houten tafel.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een witte stekkerdoos met vier stopcontacten en een lang snoer ligt op een houten tafel.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 80 — Raad het woord (Deel 2)
+
+_In uw cursus Nederlands doet u een spel: u beschrijft vier dingen zonder het woord te noemen, en de groep moet raden wat het is. Kijk naar het plaatje._
+
+### `80a` — Eén plaatje, verdeeld in vier vakjes. Linksboven een kurkentrekker. Rechtsboven een tram in een stadsstraat. Linksonder een badmeester in een geel shirt met een fluitje bij een zwembad. Rechtsonder een man die moe gaapt.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Eén plaatje, verdeeld in vier vakjes. Linksboven een kurkentrekker. Rechtsboven een tram in een stadsstraat. Linksonder een badmeester in een geel shirt met een fluitje bij een zwembad. Rechtsonder een man die moe gaapt.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 81 — Zaterdagochtend (Deel 2)
+
+_Een collega vraagt wat u op zaterdagochtend doet. Kijk naar de plaatjes._
+
+### `81a` — Plaatje 1: Een vrouw van ongeveer veertig jaar stapt uit bed. Door het raam schijnt de zon.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 1 of 4 in a short picture story. Show only this moment:
+Picture: Een vrouw van ongeveer veertig jaar stapt uit bed. Door het raam schijnt de zon.
+Do not put any text, letters or numbers in the image.
+```
+
+### `81b` — Plaatje 2: Dezelfde vrouw stofzuigt de woonkamer.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 2 of 4 in a short picture story. Show only this moment:
+Picture: Dezelfde vrouw stofzuigt de woonkamer.
+Do not put any text, letters or numbers in the image.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+### `81c` — Plaatje 3: Dezelfde vrouw dweilt de keukenvloer met een emmer en een dweil.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 3 of 4 in a short picture story. Show only this moment:
+Picture: Dezelfde vrouw dweilt de keukenvloer met een emmer en een dweil.
+Do not put any text, letters or numbers in the image.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+### `81d` — Plaatje 4: Dezelfde vrouw zit in sportkleding op de trap bij de voordeur en strikt de veters van haar hardloopschoenen.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Picture 4 of 4 in a short picture story. Show only this moment:
+Picture: Dezelfde vrouw zit in sportkleding op de trap bij de voordeur en strikt de veters van haar hardloopschoenen.
+Do not put any text, letters or numbers in the image.
+Same characters, setting and style as the previous picture in this chat; only the moment changes.
+```
+
+---
+
+## Görev 82 — Vertraging (Deel 2)
+
+_U gaat met de trein naar een vriendin voor een lunch. Uw trein heeft veel vertraging._
+
+### ⚠ `82a` — Een vrouw staat op een perron en belt met haar telefoon. Ze kijkt bezorgd omhoog naar een vertrekbord waarop in rode letters "Vertraagd" staat. Andere reizigers wachten met koffers.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een vrouw staat op een perron en belt met haar telefoon. Ze kijkt bezorgd omhoog naar een vertrekbord waarop in rode letters "Vertraagd" staat. Andere reizigers wachten met koffers.
+The description mentions written information (a sign, board, schedule, note…): show it legibly, in Dutch, spelled exactly as in the description, and add no other text.
+```
+
+---
+
+## Görev 83 — In de gang van de flat (Deel 2)
+
+_U woont in een flat. Uw buurman zet zijn fiets en dozen altijd in de gang._
+
+### `83a` — Een gang in een flat. Voor een groene nooduitgangsdeur staan een fiets en een paar kartonnen dozen. Aan de muur hangt een brandblusser, half achter de fiets. Aan het plafond knippert een rood lampje op een rookmelder.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een gang in een flat. Voor een groene nooduitgangsdeur staan een fiets en een paar kartonnen dozen. Aan de muur hangt een brandblusser, half achter de fiets. Aan het plafond knippert een rood lampje op een rookmelder.
+Do not put any text, letters or numbers in the image.
+```
+
+---
+
+## Görev 84 — Even bewegen (Deel 1)
+
+_Uw collega zit al de hele dag achter de computer en wrijft over haar nek. Kijk naar het plaatje._
+
+### `84a` — Een vrouw zit achter haar computer op kantoor en wrijft met één hand over haar nek. Ze kijkt moe. Buiten is het al donker.
+
+```text
+Simple, clear illustration like the pictures in a Dutch language exam: flat colours, clean dark outlines, plain light background, friendly everyday adults, no clutter. Landscape format (3:2). One single scene, no panels, no frame, no watermark. No real logos, emblems or brand marks: if an organisation appears, use a simple generic icon (such as a heart).
+Show exactly this scene:
+Picture: Een vrouw zit achter haar computer op kantoor en wrijft met één hand over haar nek. Ze kijkt moe. Buiten is het al donker.
+Do not put any text, letters or numbers in the image.
+```
+
