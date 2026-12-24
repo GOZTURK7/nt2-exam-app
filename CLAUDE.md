@@ -51,8 +51,8 @@ content-pipeline/
   images/          ← Set başına resim prompt listesi (.md) + kod eşlemesi (.codes.json)
   inbox/           ← (git'e girmez) İçe aktarılmayı bekleyen ham resim/ses dosyaları
 .claude/
-  commands/
-    add-content.md ← /add-content slash command (içerik girişi için)
+  skills/
+    sinav-bolumu-hazirla/ ← Sınav bölümü hazırlama yöntemi (skill): SKILL.md (genel fazlar + kontrol listeleri), spreken.md (spreken'e özel), seviyeye-bagli-yerler.md (B1/yeni beceri için genelleştirilecek kod yerleri)
 ```
 
 ## Veri Modeli (src/types/index.ts)
@@ -85,7 +85,7 @@ ExamTask       { id, type, instructionTranslations: {nl,tr,en}, durationSeconds?
 - instructionTranslations: `{ nl, tr, en }` — nl sınav dili olarak gösterilir, lang çevirisi altında
 - ExamTab'da "Kullanabileceğiniz kalıplar" collapsible bölümü mevcut
 
-Yeni içerik eklemek için: `/add-content` slash command'ı kullan.
+Yeni bölüm, set, görev, kelime listesi ya da kelime görevi için: `sinav-bolumu-hazirla` skill'i (`.claude/skills/sinav-bolumu-hazirla/`).
 
 ## ID Naming Kuralları
 - Word: `w_{level}_{skill}_{NNN}` → `w_b2_sp_001`, `w_b1_lz_042`
@@ -301,6 +301,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Sınav tarihi geçmişse tarih yok; "Sınav tarihi geçti, yeni tarih gir" (Ana sayfa + Bütün dersler).
   - **Plan uyarısı:** kalan kelime / sınava kalan gün = günde gereken kelime; programın kendi oranıyla (1 saat ≈ 8 kelime, kalıplar ve konuşma görevleriyle) gereken saat 0,1'e yukarı yuvarlanır; tavsiye ayarın adımına (0,5 saat) yukarı yuvarlanır ("≈ 3,8 saat gerekir … Ayarda en az 4 saat seç"; kullanıcının preview'da gördüğü "en az 3,8" ayarda seçilemiyordu). 12 saat de yetmiyorsa "sınav tarihini ileri al". Seçilen süreden fazlaysa: Bütün dersler'de açık uyarı ("Sınava 10 gün kaldı ve 330 kelime var: günde ≈ 33 kelime … günde en az 4,2 saat gerekir; sen 1 saat seçtin" + "Süreyi ya da tarihi değiştir"), Çalış'ta "Yetişmiyor", Ana sayfada satır. Sınav tarihi kartında süre kaydırılırken canlı "yetişir/yetişmez". Yetiyorsa Bütün dersler'de tek satır ("Sınava 30 gün · günde ≈ 11 kelime · günde 2 saat yetiyor"). Eski "Yoğunluk" satırı kalktı.
 - **2026-12-22 — 72 taslak replik toplu onaylandı (kullanıcı kararı: "hepsini onaylı say, tuhaf olanı sonra söylerim"):** Examen 2021–2025 + Oefenexamen 1 replikleri `approved`. Durum uygulamada hiçbir şeyi değiştirmiyor (yalnızca kontrol listesi), replikler zaten canlıda çalıyordu. Kullanıcı sınav yaparken tuhaf ya da görevle uyuşmayan bir replik duyarsa söyler; o replik düzeltilir ve sesi `npm run audio:generate <set>` ile yeniden üretilir (değişen metin kendiliğinden algılanır).
+- **2026-12-24 — Sınav bölümü hazırlama skill'i (kullanıcı kararı: "bu düzenle yaz ve eski komutları değiştir"):** kullanıcı: B1'e geçince bu kadar uğraşmamak için spreken'in hazırlanış yolu skill olsun, schrijven bitince o da eklensin. `.claude/skills/sinav-bolumu-hazirla/`: tek genel skill (fazlar: kaynaklar → ortak rubrik → kendi görevlerimiz → medya → değerlendirme + maliyet koruması + test seti → uygulama → yayın; kullanıcıyla çalışma kuralları) + beceri başına ek dosya (`spreken.md`; schrijven bitince `schrijven.md`) + `seviyeye-bagli-yerler.md` (B2'ye bağlı kod yerleri; B1'de bir kez genelleştirilir). Skill'de seviyeye özel sayı yok: süreler, puanlar ve geçme sınırı her seviyenin resmî belgesinden çıkarılır; CLAUDE.md kararları skill'den önce gelir. Eski `/add-content` ve `/add-sim-tasks` (2026-05, eski klasör yolu, Deel 3 için yanlış 10/60 sn süre, SVG resimler) kaldırıldı; geçerli kısımları (görev şablonları, model cevap kuralları, kelime listesi kuralları) `spreken.md`'ye taşındı. Uygulamaya etkisi yok. Skill, B1'deki kullanıcı kararlarını (geçme sınırı gibi) kaldırmaz; soruları baştan hazır getirir.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
