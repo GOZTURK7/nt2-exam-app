@@ -1,0 +1,154 @@
+# Schrijven: bölüme özel bilgiler
+
+**Taslak (2026-12-24).** Kitapçık taraması sırasında yazıldı; B2 Schrijven bitince son hâli verilir. Genel yöntem [SKILL.md](SKILL.md)'de.
+
+"B2:" ile başlayan sayılar örnektir. B1 Schrijven I'in görev türleri farklı (yönetmelikte form doldurma, kısa mesaj). B1'in yapısı ve sayıları kendi resmî belgesinden yeniden çıkarılır.
+
+- Rubrik: `docs/schrijven-rubric.md`.
+- Kitapçık analizi ve sayımlar: `docs/schrijven-opgaven-analyse.md`.
+- Görev başına yerel katalog (git'e girmez): `content-pipeline/sources/schrijven-opgaven/catalogus.json`, sayım `tel.mjs`.
+
+---
+
+## Sınav yapısı (B2 örneği)
+
+- B2: 10 görev, 100 dk, en çok **58** puan, geçme **32/58** (2023–2025 tablolarının ortalaması, kullanıcı onayı).
+
+  | Görev | Tür | Puan |
+  |---|---|---|
+  | 1–4 | cümle tamamlama (*aanvullen*): boşluk bir bağlaç ya da zarftan sonra başlar | 2'şer |
+  | 5–7 | araya cümle ekleme (*tussenvoegen*): iki cümle arasında boş satır | 2'şer |
+  | 8 | kısa metin, 50–100 kelime, 3–4 madde | 10 |
+  | 9–10 | orta metin, 100–150 kelime, 2–4 bölüm (*delen*) | 17'şer |
+
+- Sıra 2021–2025'te hiç değişmedi.
+- Eski voorbeeldexamens (2012–2017) farklı: 6 görev, 60 dk. Deneme setleri güncel biçimde olur.
+- Yönetmelik:
+  - **yazım denetimi yok**: uygulamada yazma alanında `spellCheck={false}`, `autoCorrect="off"`, `autoCapitalize="off"`, `autoComplete="off"`;
+  - tek sözlük serbest;
+  - görev metninden cümle kopyalamak puan getirmez, cümle parçası kopyalanabilir.
+
+## Görev yazma
+
+Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
+
+- **Korunan:** görev türü, ekran biçimi, iletişim işlevi, istenen yapı, metin türü ve okur, madde ve "minimaal" sayıları, tablo ya da resim türü, genel konu.
+- **Değişen:** durum, adlar, kurumlar, yerler, rakamlar, tablo verisi ve bütün cümleler.
+- Gerçek kurum adı kullanılmaz; kitapçıklar da hayalî adlar kullanıyor ("Hogeschool van …", "woningbouwvereniging …"). Eski kitapçıklarda gerçek ad geçen yerler var (bir film festivali, bir üniversite); onlar da değişir.
+
+### Set kuralları (kitapçıklardan)
+
+- 1–4'te en az bir **yan cümle**, bir **devrik ana cümle**, bir ***om … te* + mastar** (2021–2025'te her yıl böyle).
+- 5–7 araya ekleme; yapı serbest.
+- 8–10'da 1–2 görev tablolu ya da resimli.
+- Bağlam: çoğu görev iş ya da yükseköğretim ortamında. 82 görevin 47'si böyle; konular boş zaman, tüketici, konut ve trafikle karışık.
+- E-posta en sık çerçeve (cümle görevlerinin 34/56'sı). Hitap ile hitap zamiri uyumlu olmalı: *Geachte* + *u*, *Beste/Hoi* + *je/jullie*.
+
+### Cümle tamamlama (1–4) şablonu
+
+- **Durum** (1–2 cümle): kim, kime, hangi kanaldan ("U werkt bij … U stuurt een e-mail naar …").
+- **Çerçeve:** e-posta başlığı (Van/Aan/Onderwerp) + hitap, ya da metin kutusu.
+- **Önceki cümle(ler):** işlevi doğuran durum.
+- **İpucu kelime + boşluk:**
+  - yan cümle için: *zodat, aangezien, hoewel, terwijl, op voorwaarde dat, met als gevolg dat, we vragen ons af of …*;
+  - devrik cümle için: *Daarom, Toch, Daardoor, Daarna, Daarnaast …*;
+  - *om … te* için: *om, besloten om, afspreken om …*
+- **Sonraki cümle:** işlevi daraltır, cevabın göreve uyup uymadığını belli eder.
+- **Kapanış + selam.**
+- İpucu kelime yapıyı **zorlamalı**. *zodat* yan cümle ister. *Daarom* devrik cümle ister. *maar* ve *dus* güncel kitapçıklarda yok, çünkü yapı istemiyorlar.
+
+Örnek (bizim, yayında kullanılabilir):
+
+> *U werkt bij de bibliotheek van Hogeschool Dalfsen. U stuurt een e-mail naar alle studenten.*
+> Onderwerp: Nieuwe openingstijden
+> Beste studenten,
+> Vanaf 1 maart is de bibliotheek ook op zaterdag open. We hebben de openingstijden veranderd, zodat ___
+> Tot ziens in de bibliotheek!
+
+- Model cevap: *zodat jullie ook in het weekend rustig kunnen studeren.*
+- Puanlama bilgisi:
+  - adequaatheid: yeni açılış saatlerinin bir **amacı** söylenmiş;
+  - grammatica: **yan cümle**, çekimli fiil sonda;
+  - e-postayı imzalamak gerekmez.
+- Hatalı örnek: *zodat jullie kunnen ook in het weekend studeren* → adequaatheid 1, grammatica 0 (fiil yeri).
+
+### Araya ekleme (5–7) şablonu
+
+- Durum + çerçeve aynı.
+- **Önceki cümle** bir durum kurar.
+- **Sonraki cümle** eksik cümleye geri gönderme yapar: *dit plan, dat, daardoor, vanaf dat moment, Willen jullie dat aanpassen?* Böylece işlev tek olur (öneri, sorun, neden, zaman, avantaj …).
+- Model notu: dilbilgisi için özel kural yok. Başa bağlaç eklemek serbest.
+
+Örnek (bizim):
+
+> *U studeert Bouwkunde aan de Hogeschool van Zeewolde. U stuurt een e-mail naar uw docent.*
+> Onderwerp: Verslag inleveren
+> Beste meneer Visser,
+> Volgende week moet ik mijn verslag over duurzaam bouwen inleveren. ___
+> Mag ik het verslag daarom een week later inleveren?
+> Met vriendelijke groet,
+
+- Model cevap: *Helaas ben ik twee weken ziek geweest, waardoor ik nog niet klaar ben.*
+- Puanlama bilgisi:
+  - adequaatheid: ertelemek için uygun bir **neden** var (*daarom* buna geri bağlanıyor);
+  - grammatica: özel not yok.
+
+### Kısa metin (8) şablonu
+
+- Durum: rol, okur, neden yazıyor.
+- "Opdracht": "U schrijft een … van ongeveer 50 tot 100 woorden. Het is toegestaan meer woorden te schrijven."
+- 3–4 madde, her biri bir eylem: *U legt uit waarom …, U beschrijft …, U geeft minimaal …*
+- "U mag de informatie zelf verzinnen."
+- Amaç cümlesi: "Het doel van … is …" (bilgilendirmek, ikna etmek, tavsiye vermek, görüş bildirmek).
+- Varsa tablo ve "De tabel komt niet bij uw tekst …".
+- Cevap alanı çerçevesi: e-posta (başlık + hitap + selam hazır), mektup şablonu ya da başlıklı kutu.
+
+### Orta metin (9–10) şablonu
+
+- Durum biraz daha uzun (3–5 cümle). Gerekirse tablo, şema ya da resim.
+- "Opdracht": amaç cümlesi + "U schrijft ongeveer 100 tot 150 woorden."
+- "De … bestaat uit twee/drie/vier delen." Her bölüm 1–3 eylem ve bir "minimaal" içerir.
+- Kitapçıklardaki beş kalıp:
+  1. araştırma raporu + tablo;
+  2. resimle süreç;
+  3. bir kuruma ikna edici mektup;
+  4. görüş/tepki;
+  5. tanıtım/davet.
+  Bir yılın versiyonunu yazarken o yılın kalıbı korunur.
+- "komt niet bij uw tekst" diyorsa model cevap tablo ya da resimdeki her istenen şeyi kelimelerle anlatır. "volledige afbeelding" diyorsa bütün adımları anlatır.
+
+### Tablo ve resim
+
+- Tablolar uygulamada çizilir (spreken kararı: rakamlar birebir).
+- Yüzdeler toplamı tutmalı. Olumlu ve olumsuz değerlendirmeler, "minimaal" sayısından az olmamalı.
+- Süreç şemaları büyük olasılıkla uygulamada kutu + okla çizilebilir (karar bekliyor).
+- Harita, resim dizisi ya da sahne gerekirse spreken'deki düzen geçerli: prompt listesi → kullanıcı ChatGPT'de üretir → her resim kontrol edilir.
+
+### Puanlama bilgisinin yazılışı
+
+- **1–7:** işlev cümlesi ("… bir amaç söylenmiş") + yapı (yan cümle / devrik cümle / *te* + mastar / özel not yok) + "imzalamak gerekmez".
+- **8–10:** amaç, maddeler ve "minimaal" sayıları, ek malzemenin tamamı kullanılmalı mı, kelime aralığı.
+- Okuma kuralları rubrik §9'daki a–d'ye uyar.
+- Taslağı Claude yazar, kullanıcı bir kez onaylar.
+
+## Yaşanan tuzaklar
+
+| Tuzak | Ne yapılır |
+|---|---|
+| Resmî modelde olmayan bir kuralı (ör. sıkı noktalama) resmîymiş gibi yazmak | Resmî metinde yoksa "bizim çıkarımımız" diye yazılır, kullanıcıya sorulur (2026-12-24) |
+| Resmî model kitapçıkla uyuşmuyor (2023 #6 başka görev, #3'te ters anlam) | Model körü körüne izlenmez; bağlamdan okunur, işaretlenir |
+| Aynı görev birden çok kitapçıkta (4 kez) | Sayım farklı görevler üzerinden yapılır (`herhalingVan`) |
+| Taranmış kitapçıkta metin yok | Sayfa resimlerini `pypdf` ile çıkarıp (DCTDecode = JPEG) okumak. Çift sayfalar ters taranmış, okurken çevir |
+| Yazım denetimi açık kalırsa puan yüksek çıkar | Yazma alanında yazım denetimi ve otomatik düzeltme kapalı |
+
+## Bir set için "bitti" kontrol listesi (taslak)
+
+- [ ] 10 görev, sıra ve türler sınavdaki gibi; görevin yılı ve hangi görevin versiyonu olduğu kayıtlı.
+- [ ] 1–4'te yan cümle + devrik cümle + *om … te*; ipucu kelime yapıyı zorluyor.
+- [ ] 5–7'de sonraki cümle işlevi tek yapıyor.
+- [ ] Hayalî adlar; gerçek kurum, marka, kişi yok.
+- [ ] 8–10: kelime aralığı, bölümler, "minimaal" sayıları, "komt niet bij uw tekst" notu.
+- [ ] Tablo rakamları tutarlı; resim gerekiyorsa prompt'u yazıldı ve her resim kontrol edildi.
+- [ ] Her görevin model cevabı kelime sınırında ve B2 düzeyinde.
+- [ ] Puanlama bilgisi yazıldı ve kullanıcı onayladı.
+- [ ] (Değerlendirme kurulunca) test setine en az bir doğru ve bir bilerek hatalı vaka.

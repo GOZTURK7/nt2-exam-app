@@ -1,6 +1,6 @@
 ---
 name: sinav-bolumu-hazirla
-description: NT2 Prep'te bir sınav bölümünü (seviye + beceri, ör. B1 Spreken, B2 Schrijven) baştan sona hazırlama yöntemi. Kapsadığı adımlar - resmî kaynaklar, ortak rubrik, kendi görevlerimiz, resim ve ses, yapay zekâ değerlendirmesi ve maliyet koruması, test seti, yayın. Yeni bir seviyeye ya da beceriye başlarken; yeni bir sınav seti, görev, kelime listesi ya da kelime görevi eklerken; rubrik, puanlama kuralı ya da değerlendirici talimatı değiştirirken kullan. Beceriye özel ayrıntılar ek dosyalarda (spreken.md).
+description: NT2 Prep'te bir sınav bölümünü (seviye + beceri, ör. B1 Spreken, B2 Schrijven) baştan sona hazırlama yöntemi. Kapsadığı adımlar - resmî kaynaklar, ortak rubrik, kendi görevlerimiz, resim ve ses, yapay zekâ değerlendirmesi ve maliyet koruması, test seti, yayın. Yeni bir seviyeye ya da beceriye başlarken; yeni bir sınav seti, görev, kelime listesi ya da kelime görevi eklerken; rubrik, puanlama kuralı ya da değerlendirici talimatı değiştirirken kullan. Beceriye özel ayrıntılar ek dosyalarda (spreken.md, schrijven.md).
 ---
 
 # Sınav bölümü hazırlama (NT2 Prep)
@@ -14,7 +14,7 @@ başlarken aynı kararları yeniden tartışmamak ve aynı hataları tekrarlamam
 - Hafıza (`MEMORY.md` ve ilgili notlar).
 - Beceriye özel ek dosya:
   - Spreken → [spreken.md](spreken.md)
-  - Schrijven → bölüm bitince eklenecek. O zamana kadar `docs/schrijven-rubric.md` ve CLAUDE.md.
+  - Schrijven → [schrijven.md](schrijven.md) (taslak; bölüm bitince son hâli verilir). Ayrıca `docs/schrijven-rubric.md` ve `docs/schrijven-opgaven-analyse.md`.
 - Seviyeye ya da beceriye bağlı kod yerleri → [seviyeye-bagli-yerler.md](seviyeye-bagli-yerler.md)
 
 **Bu dosyada seviyeye özel sayı yok.** Süreler, puanlar, görev sayıları ve geçme sınırı her
