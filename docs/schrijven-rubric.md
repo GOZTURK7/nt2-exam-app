@@ -6,8 +6,9 @@ Bu doküman uygulamanın yazma cevaplarını nasıl puanlayacağını tanımlar 
 (2023, 2024, 2025). Spreken'deki gibi bu üç belgeden **tek bir ortak model** çıkarıldı ve bütün
 görevlere aynı model uygulanır.
 
-**Durum (2026-12-24): taslak.** Bölüm 9'daki kararlar kullanıcı onayını bekliyor. Onaylanmadan kod
-yazılmaz. Aynı gün resmî yönetmelikle (Stcrt. 2022, 408, Bijlage 1) karşılaştırıldı: sınav koşulları
+**Durum (2026-12-24): onaylandı.** Bölüm 9'daki dört kararı kullanıcı onayladı ("hepsini
+onaylıyorum", 2026-12-24). Görev tasarımı ve arayüz geçmiş yılların görev kitapçıkları görüldükten
+sonra konuşulur. Aynı gün resmî yönetmelikle (Stcrt. 2022, 408, Bijlage 1) karşılaştırıldı: sınav koşulları
 (bölüm 1), kopyalanan cümle parçaları (bölüm 6) ve noktalama (bölüm 3, 9 madde 3) eklendi.
 
 Uygulamanın verdiği puan **tahmindir, resmî puan değildir**; arayüzde böyle belirtilir.
@@ -97,7 +98,7 @@ Açıklama bölümü üç tür sayıyor: bir cümleyi tamamlamak (*zin aanvullen
 - Tek ipucu yukarıdaki bağlaç kuralı: "bundan doğan noktalama hataları **bu durumda** sayılmaz."
   Bu cümle başka durumlarda sayılabileceğini düşündürüyor, ama hangi ölçütte ve nasıl sayılacağını
   söylemiyor.
-- Nasıl uygulanacağı kullanıcı kararı bekliyor (bölüm 9, madde 3).
+- Uygulama kuralı: bölüm 9, madde 3 (kullanıcı onayladı, 2026-12-24).
 
 **Bütün dilbilgisi değerlendirmelerinde (1–10):**
 - Hata sayılanlar: kelime ve cümle kurma hataları, *er* yapısı, uyum (*congruentie*), edat
@@ -185,7 +186,7 @@ Ortak modelde var.)
   | 2024 | 58 | 34 | %59 |
   | 2025 | 58 | 31 | %53 |
 
-- **Ortak tablo (onay bekliyor, bkz. 9 madde 1):** Spreken'de aynı en çok puana sahip tabloların
+- **Ortak tablo (kullanıcı onayladı, 2026-12-24; bkz. 9 madde 1):** Spreken'de aynı en çok puana sahip tabloların
   ortalaması alındı (2024 + 2025; 2023 126 üzerinden olduğu için girmedi). Yazmada üç tablo da 58
   üzerinden, o yüzden aynı kural üçünü de alır. Üç tablonun ortalaması (tam sayıya yuvarlanmış):
   geçme sınırı **32/58** (32 → 500; 31 → 497). Bu, üç resmî sınırın ortalamasıyla aynı
@@ -194,7 +195,7 @@ Ortak modelde var.)
   - Seçenekler: yalnızca 2024 + 2025 ortalaması → sınır 33; en sıkı yıl (2024) → sınır 34.
 - Cevaplanmayan görev 0 sayılır (sınavın kuralı; spreken'deki kullanıcı kararıyla aynı, 2026-12-20).
 
-**Puan → yetkinlik puanı (üç yılın ortalaması, öneri).** Satır onlar basamağı, sütun birler basamağı.
+**Puan → yetkinlik puanı (üç yılın ortalaması, onaylandı).** Satır onlar basamağı, sütun birler basamağı.
 Örnek: 32 puan → satır 30, sütun +2 → 500.
 
 | | +0 | +1 | +2 | +3 | +4 | +5 | +6 | +7 | +8 | +9 |
@@ -229,21 +230,23 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
   Parçalar 2–4; "en az iki gerekçe / iki öneri / üç önlem, her birine en az bir argüman" gibi sayılar.
 - Amaçlar: bilgi vermek, tavsiye etmek, ikna etmek, görüş bildirmek.
 
-## 9. Kullanıcı kararı bekleyen noktalar
+## 9. Kullanıcı kararları (hepsi onaylandı, 2026-12-24)
 
-1. **Puan tablosu:** üç yılın ortalaması (geçme 32/58, öneri) mi, 2024 + 2025 ortalaması (33) mı,
-   2024 tablosu (34) mu?
-2. **Görevler:** resmî sınavın yapısıyla (bölüm 8) **kendi görevlerimiz** (öneri: yayından önce gerçek
-   sınav metinleri zaten yeniden yazılacak, böylece iş iki kez yapılmaz) mı, gerçek sınav görevleri
-   mi? Kullanıcıda 2023–2025 Schrijven II görev kitapçıkları (*opgavenboekje*) varsa biçim için
-   (cümle tamamlama nasıl görünüyor, kelime sayısı, süre) çok yardımcı olur; metinleri kopyalanmaz.
+1. **Puan tablosu:** üç yılın ortalaması, geçme **32/58** (seçenekler 33 ve 34 seçilmedi).
+2. **Görevler: kendi versiyonumuz, yıl yıl ve soru soru.** Kullanıcı geçmiş yılların görev
+   kitapçıklarını verecek (*opgavenboekje*; repoya girmez). Her görev o yılın soru tarzına ve konusuna
+   sadık kalır. Aynı kalanlar: biçim (ör. e-posta kutusunda boşluk), görev türü, iletişim işlevi,
+   istenen yapı, metin türü ve okur, parça ve "en az" sayıları, tablo/resim türü, genel konu.
+   Değişenler: somut durum, adlar, kurumlar, yerler, rakamlar, tablo verisi ve bütün cümleler.
+   Kitapçıklardan ayrıca sıklık analizi çıkarılır (yapılar, işlevler, türler, konular, görev
+   kelimeleri; işlev başına bağlaç ve kalıp listesi "bizim önerimiz" diye ayrı).
 3. **Zin görevlerinde noktalama:** ilk taslaktaki katı öneri (cümle sınırını bozan noktalama
    `grammatica`'yı 0 yapar) resmî metinden çıkmıyordu, bizim çıkarımımızdı. Resmî yönetmelik cümle
    görevlerini iki ölçütle sınırlıyor ve noktalamayı yalnızca 8–10'daki `tekstverzorging`'e koyuyor
    (bölüm 3). CEFR'in B2 tanımı da "yazım ve noktalama oldukça doğru, ama ana dilin etkisi
    görülebilir" diyor (Cito 2004). Hiçbir resmî kaynak noktalamanın cümle görevinde puan kırdığını
    söylemiyor.
-   - Yeni öneri: 1–7'de noktalama ve büyük harf puanı etkilemez. Ölçü: noktalama yok sayıldığında
+   - **Karar (onaylandı):** 1–7'de noktalama ve büyük harf puanı etkilemez. Ölçü: noktalama yok sayıldığında
      kelimeler ve sıraları doğruysa hata yalnızca noktalamadır. Cümle yapısı bozuksa (fiilin yeri,
      eksik fiil, bağlaçsız iki yan cümle) bu dilbilgisi hatasıdır, noktalama yüzünden değil yapı
      yüzünden.
@@ -251,7 +254,7 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
      kırdığı için öğrenmek gerekiyor).
    - Bilinmeyen: gerçek değerlendiriciler bazen yine de kırıyor olabilir. Bunu test seti ölçemez,
      yalnızca insan puanıyla karşılaştırma gösterir.
-4. **Öteki okumalarımız (toplu onay):**
+4. **Öteki okumalarımız (toplu onaylandı):**
    - a. Zin görevinde `grammatica` 1 = **hiç** dilbilgisi hatası yok (cinsiyet hataları hariç). Resmî
      model 0/1 ölçeğinde küçük hataya izin veren bir şey yazmıyor.
    - b. Fiil biçimi hataları (*d/t* dahil: "hij vind", "ik werkt", "het is gebeurt") dilbilgisi
