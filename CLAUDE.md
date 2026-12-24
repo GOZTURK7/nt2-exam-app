@@ -45,7 +45,7 @@ src/
   assets/logo.svg  ← Uygulama logosu: kitap + lale (sekme ikonu; üst çubukta `components/ui/Logo.tsx` ile satır içi, koyu temada lacivert kısımlar açık mavi). iPhone ana ekran ikonu `public/apple-touch-icon.png` bundan üretilir: `npm run icon:make`
   assets/home-canal.webp ← Ana sayfadaki kanal evleri + yel değirmeni resmi (kullanıcının ChatGPT çizimi, arka planı saydam; açık ve koyu temada aynı dosya). Kaynak `content-pipeline/inbox/home/home-canal.png` (git'e girmez) → `npm run home:picture`
 api/               ← Vercel sunucu fonksiyonları (anahtarlar yalnızca burada, ortam değişkeninden): transcribe.ts, score.ts, access.ts (kod geçerli mi + yönetici mi; ücretli servis çağırmaz); _lib/ (rota değil): access.ts, rubric.ts (değerlendirici talimatı), phrases.ts (Azure kelime listesi), tasks.ts (ÜRETİLİR: `npm run score:data`). Kendi tsconfig.json'u var (NodeNext, göreli import'larda `.js`)
-docs/              ← Tasarım dokümanları (spreken-rubric.md: değerlendirme rubriği, kaynaklarıyla)
+docs/              ← Tasarım dokümanları (spreken-rubric.md ve schrijven-rubric.md: değerlendirme rubrikleri, kaynaklarıyla)
 scripts/           ← Tekrarlanan işler için script'ler (bkz. Medya Pipeline)
 content-pipeline/
   images/          ← Set başına resim prompt listesi (.md) + kod eşlemesi (.codes.json)
@@ -71,7 +71,7 @@ ExamTask       { id, type, instructionTranslations: {nl,tr,en}, durationSeconds?
 | Level | Skill | Durum |
 |-------|-------|-------|
 | B2 | spreken | Kelime/kalıp tamam (330 kelime, 123 kalıp). Kelime görevleri **tamam** (2026-12-22): 85 görev, **330 kelimenin hepsi** (pilot 12 + parti 2: 13 + parti 3: 10 + parti 4: 12 + parti 5: 13 + parti 6: 12 + parti 7: 13), 88/88 resim (hepsi kontrol edildi), 15 tablo, 85 ses. 7 sınav seti / 91 görev: 140 resim, 84 replik, 175 ses **tamam** (`npm run content:check`); 84 repliğin hepsi onaylı (2026-12-22). Training Deel 3 (6 görev) sınav biçiminde yeniden yazıldı, Deel 3 alıştırmasında; 6 resim + 6 ses tamam |
-| B2 | schrijven | Boş |
+| B2 | schrijven | Rubrik taslağı (`docs/schrijven-rubric.md`, 2026-12-24; kararlar bekliyor). Görev yok |
 | B2 | lezen | Boş |
 | B2 | luisteren | Boş |
 | B1 | tümü | Boş |
@@ -301,6 +301,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Sınav tarihi geçmişse tarih yok; "Sınav tarihi geçti, yeni tarih gir" (Ana sayfa + Bütün dersler).
   - **Plan uyarısı:** kalan kelime / sınava kalan gün = günde gereken kelime; programın kendi oranıyla (1 saat ≈ 8 kelime, kalıplar ve konuşma görevleriyle) gereken saat 0,1'e yukarı yuvarlanır; tavsiye ayarın adımına (0,5 saat) yukarı yuvarlanır ("≈ 3,8 saat gerekir … Ayarda en az 4 saat seç"; kullanıcının preview'da gördüğü "en az 3,8" ayarda seçilemiyordu). 12 saat de yetmiyorsa "sınav tarihini ileri al". Seçilen süreden fazlaysa: Bütün dersler'de açık uyarı ("Sınava 10 gün kaldı ve 330 kelime var: günde ≈ 33 kelime … günde en az 4,2 saat gerekir; sen 1 saat seçtin" + "Süreyi ya da tarihi değiştir"), Çalış'ta "Yetişmiyor", Ana sayfada satır. Sınav tarihi kartında süre kaydırılırken canlı "yetişir/yetişmez". Yetiyorsa Bütün dersler'de tek satır ("Sınava 30 gün · günde ≈ 11 kelime · günde 2 saat yetiyor"). Eski "Yoğunluk" satırı kalktı.
 - **2026-12-22 — 72 taslak replik toplu onaylandı (kullanıcı kararı: "hepsini onaylı say, tuhaf olanı sonra söylerim"):** Examen 2021–2025 + Oefenexamen 1 replikleri `approved`. Durum uygulamada hiçbir şeyi değiştirmiyor (yalnızca kontrol listesi), replikler zaten canlıda çalıyordu. Kullanıcı sınav yaparken tuhaf ya da görevle uyuşmayan bir replik duyarsa söyler; o replik düzeltilir ve sesi `npm run audio:generate <set>` ile yeniden üretilir (değişen metin kendiliğinden algılanır).
+- **2026-12-24 — Schrijven rubriği taslağı (kullanıcı: "son üç yılınkileri veriyorum, dikkatli ve titiz devam edelim, kriterlerimizi bozmadan"):** kullanıcı 2023–2025 *Schrijven II beoordelingsmodel* PDF'lerini getirdi (yerel kopya `content-pipeline/sources/`, git'e girmez). Dal `schrijven`. `docs/schrijven-rubric.md`: üç yılda yapı aynı (7 zin görevi × 2 + kısa metin 10 + 2 orta metin × 17 = 58), ölçüt toplamları aynı. Belgelerdeki iki tutarsızlık bulundu ve yazıldı (2024/2025 açıklaması `tekstverzorging`'i saymıyor ama puanlıyor; 2025 açıklaması kısa/orta görev için 9/15 diyor, model 10/17). Geçme sınırları 31 / 34 / 31; üç tablonun ortalamasında sınır 32 (resmî sınırların ortalaması; spreken'deki 74 gibi). Kullanıcı kararı bekleyenler (rubrik §9): puan tablosu, kendi görevlerimiz mi gerçek görevler mi (+ görev kitapçıkları var mı), zin görevlerinde noktalama, toplu okuma kuralları. Onaydan önce kod yok.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
@@ -391,7 +392,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
 - [x] Pilot preview'da kullanıcı testi (süre, zorluk, kendi kontrolü) → beğendi; kalan kelimeler partiler hâlinde (yukarıda)
 
 ### FAZ 0'dan sonraki sıra (kullanıcı onayı, 2026-12-21)
-1. **B2 Schrijven:** görevler + rubrik (CvTE modelleri) + değerlendirme. Spreken'in rubrik + Claude altyapısı doğrudan kullanılır (eski "FAZ 3"ün schrijven kısmı).
+1. **B2 Schrijven:** görevler + rubrik (CvTE modelleri) + değerlendirme. Rubrik taslağı hazır (2026-12-24, dal `schrijven`), kullanıcı kararları bekliyor. Spreken'in rubrik + Claude altyapısı doğrudan kullanılır (eski "FAZ 3"ün schrijven kısmı).
 2. **B2 Lezen ve Luisteren:** çoktan seçmeli, otomatik doğru/yanlış puanlama (yapay zekâ gerekmez); sonuç geçmişi ve gelişim ekranı tekrar kullanılır. Metin ve sesler bizim yazdığımız özgün içerik (gerçek sınav metinleri CvTE telifi). B1 ondan sonra.
 3. **Yayına hazırlık (herkese açmadan önce zorunlu):** 2021–2025 görev metinleri kendi metinlerimizle yeniden yazılır (gerekirse resimler de); gerçek kurum adları çıkar; "DUO/CvTE ile bağlantılı değildir" notu; marka adı kontrolü (BOIP/EUIPO, mağaza, alan adı); ücretli kullanımda Vercel Pro + kullanıcı başına değerlendirme sınırı (bkz. 2026-12-17 maliyet notu).
 4. **Hesap, ödeme, merkezi saklama** (eski FAZ 1–2: Supabase şeması, auth, içerik taşıma): ancak gerçek kullanıcı gelince; merkezi saklama 2026-12-19 kararıyla 1–2 yıl ertelendi.

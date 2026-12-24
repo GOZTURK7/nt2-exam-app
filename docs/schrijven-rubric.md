@@ -1,0 +1,254 @@
+# Schrijven II (B2) — Değerlendirme Rubriği
+
+Bu doküman uygulamanın yazma cevaplarını nasıl puanlayacağını tanımlar (FAZ 0'dan sonraki sıra, madde 1).
+
+**Kaynak:** CvTE'nin üç resmî *Openbaar examen Schrijven Programma II — Beoordelingsmodel* belgesi
+(2023, 2024, 2025). Spreken'deki gibi bu üç belgeden **tek bir ortak model** çıkarıldı ve bütün
+görevlere aynı model uygulanır.
+
+**Durum (2026-12-24): taslak.** Bölüm 9'daki kararlar kullanıcı onayını bekliyor. Onaylanmadan kod
+yazılmaz.
+
+Uygulamanın verdiği puan **tahmindir, resmî puan değildir**; arayüzde böyle belirtilir.
+
+---
+
+## 1. Sınav yapısı ve puanlar
+
+Üç yılda da yapı aynı: 10 görev, en çok **58** puan.
+
+| Görevler | Tür | Ölçütler (en çok) | Görev | Toplam |
+|----------|-----|-------------------|-------|--------|
+| 1–7 | bir ya da birkaç cümle | adequaatheid/begrijpelijkheid 1 + grammaticale correctheid 1 | 2 | 14 |
+| 8 | kısa metin | adequaatheid 3 + grammatica 2 + spelling 1 + samenhang 1 + woordgebruik 1 + opbouw 1 + tekstverzorging 1 | 10 | 10 |
+| 9, 10 | orta uzunlukta metin | adequaatheid 5 + grammatica 2 + spelling 2 + samenhang 2 + woordgebruik 2 + opbouw 2 + tekstverzorging 2 | 17 | 34 |
+| | | | | **58** |
+
+Ölçüt toplamları üç belgede birebir aynı:
+- İçerik: adequaatheid/begrijpelijkheid 20, samenhang 5, woordgebruik 5, opbouw 5 (35)
+- Biçim: grammaticale correctheid 13, spelling 5, tekstverzorging 5 (23)
+
+**Belgelerdeki iki tutarsızlık (titiz okuma, 2026-12-24):**
+1. 2024 ve 2025'in açıklama bölümü, 8–10. görevlere eklenen ölçütleri sayarken `tekstverzorging`'i
+   yazmıyor. Ama üç yılın modeli de bu ölçütü puanlıyor (kısa görevde 0/1, orta görevde 0/1/2) ve
+   toplamlar (tekstverzorging 5, toplam 58) ancak onunla tutuyor. 2023'ün açıklaması onu da sayıyor.
+   → Biz her zaman puanlıyoruz.
+2. 2025'in puan tablosu açıklaması kısa görev için en çok 9, orta görev için en çok 15 yazıyor.
+   Aynı belgenin modeli ve 58'lik toplam 10 ve 17 veriyor; 2023 ve 2024 açıklamaları da 10 ve 17
+   diyor. 9 ve 15, `tekstverzorging`'in sayılmadığı eski bir hesaba benziyor. → Biz 10 ve 17 kullanıyoruz.
+
+Üç belgenin dosya adında "(digitaal)" var: sınav bilgisayarda yazılıyor. Uygulamada da cevap
+klavyeyle yazılır.
+
+Sınav süresi ve görevlerin istediği kelime sayısı bu belgelerde yok. Görev tasarımından önce ayrıca
+bakılacak (bkz. 9, madde 2).
+
+## 2. Görevin puanlanabilmesi (adequaatheid 0)
+
+Her görevde ilk bakılan şey `adequaatheid/begrijpelijkheid`.
+- **0:** Metin görevin cevabı olarak tanınmıyor.
+- 0 ise görevin **öteki ölçütleri puanlanmaz**; görev toplama 0 ile girer. Zin görevinde
+  `grammatica` da 1 alamaz.
+
+Spreken'deki ön koşula benziyor; farkı, yazmada bu puanın toplama katılması.
+
+## 3. Zin görevleri (1–7)
+
+Açıklama bölümü üç tür sayıyor: bir cümleyi tamamlamak (*zin aanvullen*), metne bir cümle eklemek
+(*zin tussenvoegen*) ve bir ya da birkaç cümle yazmak (*een zin/enkele zinnen schrijven*).
+
+**`adequaatheid/begrijpelijkheid` (0/1)**
+- 1 = görevin uygun bir cevabı: görev bilgisinde yazan iletişim işlevi (amaç, sonuç, koşul,
+  karşıtlık, rica…) yerine gelmiş.
+- 0 = görevin cevabı olarak tanınmıyor.
+- Tamamlama ve ekleme görevlerinde aday, görev bilgisindeki işlevden başka bir şey yazıp yine de
+  duruma uygun bir cevap verdiyse 1 alır (resmî kural: yaratıcı ama uygun cevap).
+- E-postanın imzalı olması gerekmez.
+
+**`grammaticale correctheid` (0/1)**
+- 1 = metin dilbilgisi açısından doğru.
+- Görev bilgisi bir yapı istiyorsa (yan cümle / devrik ana cümle / *te* + mastar), o yapı metinde
+  olmalı. Ama yapının olması tek başına 1 getirmez: sözcük sırası ya da uyum hatası gibi başka bir
+  hata yine 0 yaptırır.
+- Sözcük sırası her zaman doğru olmalı, görev bilgisi bunu ayrıca istemese de.
+- Aday kendi yazdığıyla bir zaman kipini gerektiriyorsa (ör. "gisteren" yazdıysa geçmiş zaman), o kip
+  kullanılmalı.
+- Ekleme görevinde aday cümlenin başına bir bağlaç koyabilir, yeter ki yapı bozulmasın. Bundan doğan
+  noktalama hataları sayılmaz. Bağlaç anlamı bozuyorsa bu `adequaatheid`'e yansır.
+
+**Bütün dilbilgisi değerlendirmelerinde (1–10):**
+- Hata sayılanlar: kelime ve cümle kurma hataları, *er* yapısı, uyum (*congruentie*), edat
+  (*voorzetsel*) hataları ve benzerleri.
+- **Hata sayılmayanlar:** kelimenin cinsiyetiyle (*de/het*) ilgili hatalar ve onlardan doğanlar
+  ("een mooie huis", "het boek die").
+- Unutulmuş bir artikel (*lidwoord*) hatadır.
+
+## 4. Kısa metin (8)
+
+**`adequaatheid/begrijpelijkheid` (0–3), bütüncül**
+- Görev bilgisinde sayılan bütün öğeler metindeyse metin "kabul edilebilir"dir ve başlangıç puanı
+  **2**'dir. Metnin genel kalitesine göre 3'e çıkabilir ya da 1'e inebilir.
+- 0 = görevin cevabı olarak tanınmıyor; 1 = ancak çok zorlukla tanınıyor; 2 = kabul edilebilir;
+  3 = tamamen uygun, çok iyi bir cevap.
+- Görevin yalnızca bir kısmı yapıldıysa en çok 2.
+- Aday görevi (ya da tabloyu, resmi) amaçlanandan farklı yorumladıysa en çok 2 (3 hiç verilmez).
+
+**Öteki ölçütler**
+- `grammaticale correctheid` 0/1/2: çok hata / birkaç hata / neredeyse hiç ya da hiç hata yok.
+- `spelling` 0/1: çok yazım hatası / neredeyse hiç ya da hiç yok.
+- `samenhang` 0/1: cümleler arasında bağ yok ya da bağlaç ve sinyal kelimeleri neredeyse hiç yok /
+  bağ açık ya da bu kelimeler uygun kullanılmış.
+- `woordgebruik` 0/1: kelime seçimi uygun değil, konuya uymuyor / uygun, konuya iyi uyuyor.
+- `opbouw` 0/1: mantıklı bir düzen yok ya da ciddi kusurlu / mantıklı bir düzen var.
+- `tekstverzorging` 0/1: 1 için ikisi birden gerekir: düzen (*opmaak*) açık ve uygun, noktalama
+  (*interpunctie*) uygun.
+
+## 5. Orta uzunlukta metin (9, 10)
+
+**`adequaatheid/begrijpelijkheid` (0–5), bütüncül**
+- Görev bilgisinde sayılan bütün öğeler metindeyse metin "kabul edilebilir"dir ve başlangıç puanı
+  **3**'tür. Genel kaliteye göre 4–5'e çıkabilir ya da 1–2'ye inebilir.
+- 0 = tanınmıyor; 1 = ancak çok zorlukla tanınıyor; 3 = kabul edilebilir; 5 = tamamen uygun, çok
+  iyi; 2 ve 4 aradaki metinler için.
+- Görevin yalnızca bir kısmı yapıldıysa en çok 3.
+- Görev amaçlanandan farklı yorumlandıysa en çok 4 (5 hiç verilmez).
+
+**Öteki ölçütler (her biri 0/1/2)**
+- `grammaticale correctheid`: çok hata / birkaç hata / neredeyse hiç ya da hiç.
+- `spelling`: çok hata / birkaç hata / neredeyse hiç ya da hiç.
+- `samenhang`: bağ yok ya da bağlaçlar neredeyse hiç yok ya da yanlış kullanılmış / bağ makul,
+  bağlaçlar var ama her yerde uygun değil / bağ açık, bağlaçlar uygun.
+- `woordgebruik`: uygun değil / kısmen uygun / uygun, konuya iyi uyuyor.
+- `opbouw`: mantıklı düzen yok ya da ciddi kusurlu / kısmen mantıklı ya da yer yer kusurlu / mantıklı.
+- `tekstverzorging`: düzen de noktalama da uygun değil / ikisinden biri uygun / ikisi de uygun.
+
+(2023'ün orta görev `samenhang` 0 tanımında "yanlış kullanılmış" kısmı yok; 2024 ve 2025'te var.
+Ortak modelde var.)
+
+## 6. Genel kurallar (bütün görevler)
+
+- **Ölçütler birbirinden bağımsız puanlanır.** Bir ölçütte emin olunamayan puan, başka bir ölçütte
+  telafi edilmez.
+- **Fazladan yazılanlar:** Metnin tam ve uygun bir kısmı en yüksek puana zaten yetiyorsa ama aday
+  üstüne hatalı şeyler eklediyse, eklenen kısım da değerlendirmeye girer. Fazladan kısım hatasızsa
+  puanı etkilemez.
+- **Görev metninden birebir kopyalanan cümleler** puanlanmaz, yok sayılır.
+- **`adequaatheid` hoşgörülü puanlanır:** içeriğin doğru ya da gerçekçi olup olmadığına bakılmaz.
+  Bakılan iki şey: metnin görevle açık bir ilişkisi var mı, yazarın ne demek istediği hemen
+  anlaşılıyor mu.
+- Kelime seçimi ya da yazım hataları metni ciddi biçimde anlaşılmaz yapıyorsa bu `adequaatheid`'e
+  yansır. Ayrı `woordgebruik` ve `spelling` ölçütleri yalnızca 8–10. görevlerde var.
+- **`samenhang`** cümleler arasındaki içerik bağıdır (bağlaç ve sinyal kelimeleriyle gösterilir).
+  **`opbouw`** bütün metnin düzenidir (ör. giriş, gövde, sonuç).
+- **`tekstverzorging`** iki parçadır: düzen (boş satırlar, ara başlıklar, kalın/italik/altı çizili)
+  ve noktalama (büyük harf, nokta, virgül, soru işareti).
+- Aday bilgileri uydurabilir (görev bilgisi bunu her uzun görevde ayrıca söylüyor).
+- Tablo ya da resim kullanan görevlerde tablo/resim metne eklenmez: metin onlarsız anlaşılmalı.
+  "Tabloya bakın" yetmez; kullanılan bilgi metinde yazılmalı. "Resmin tamamını kullan" diyen
+  görevde resmin her aşaması metinde olmalı.
+- Görev "en az iki/üç…" diyorsa tam puan için o sayı aranır (eksikse görev kısmen yapılmış sayılır).
+
+## 7. Toplam puan ve tahmini yetkinlik puanı
+
+- Bütün ölçütlerin toplamı alınır (en çok 58).
+- Toplam bir tabloyla yetkinlik puanına (*vaardigheidsscore*) çevrilir; 500 ve üstü B2 için yeterli.
+- Gerçekte geçme sınırı her sınavda biraz farklı:
+
+  | Sınav | En çok | Geçme sınırı | Oran |
+  |-------|--------|--------------|------|
+  | 2023 | 58 | 31 | %53 |
+  | 2024 | 58 | 34 | %59 |
+  | 2025 | 58 | 31 | %53 |
+
+- **Ortak tablo (onay bekliyor, bkz. 9 madde 1):** Spreken'de aynı en çok puana sahip tabloların
+  ortalaması alındı (2024 + 2025; 2023 126 üzerinden olduğu için girmedi). Yazmada üç tablo da 58
+  üzerinden, o yüzden aynı kural üçünü de alır. Üç tablonun ortalaması (tam sayıya yuvarlanmış):
+  geçme sınırı **32/58** (32 → 500; 31 → 497). Bu, üç resmî sınırın ortalamasıyla aynı
+  ((31 + 34 + 31) / 3 = 32), tıpkı spreken'de 74'ün 73 ile 75'in ortalaması olması gibi.
+  - Dikkat: 32'nin yuvarlanmamış ortalaması 499,7. Yani 32'de geçmek yuvarlamaya bağlı.
+  - Seçenekler: yalnızca 2024 + 2025 ortalaması → sınır 33; en sıkı yıl (2024) → sınır 34.
+- Cevaplanmayan görev 0 sayılır (sınavın kuralı; spreken'deki kullanıcı kararıyla aynı, 2026-12-20).
+
+**Puan → yetkinlik puanı (üç yılın ortalaması, öneri).** Satır onlar basamağı, sütun birler basamağı.
+Örnek: 32 puan → satır 30, sütun +2 → 500.
+
+| | +0 | +1 | +2 | +3 | +4 | +5 | +6 | +7 | +8 | +9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 306 | 343 | 362 | 374 | 384 | 393 | 399 | 405 | 411 | 416 |
+| 10 | 421 | 425 | 430 | 434 | 438 | 442 | 446 | 449 | 453 | 456 |
+| 20 | 460 | 463 | 466 | 470 | 473 | 476 | 480 | 483 | 486 | 490 |
+| 30 | 493 | 497 | **500** | 503 | 506 | 510 | 513 | 517 | 521 | 524 |
+| 40 | 528 | 532 | 535 | 539 | 543 | 548 | 552 | 557 | 561 | 566 |
+| 50 | 572 | 578 | 584 | 591 | 600 | 610 | 623 | 641 | 679 | |
+
+## 8. Görev başına bilgi ve görev tasarımı
+
+Model herkes için aynı; her görev için ayrıca şunlar yazılır (spreken'deki görev bilgisi gibi):
+- **Zin görevi:** tür (tamamlama / ekleme / birkaç cümle), istenen iletişim işlevi, zorunlu yapı
+  (yan cümle / devrik ana cümle / *te* + mastar / yok).
+- **Kısa ve orta metin:** metin türü ve okur, metnin amacı, parçalar ve her parçanın öğeleri, "en az"
+  sayıları, varsa tablo ya da resim ve tamamının kullanılıp kullanılmayacağı.
+
+Talimat ne istiyorsa tam puan için o aranır (spreken'deki kullanıcı kararıyla aynı). Görev bilgisinin
+taslağını Claude yazar, kullanıcı bir kez onaylar.
+
+**Üç yılın görevlerinden çıkan desen** (kendi görevlerimizi yazarken yapı için; metinleri kopyalanmaz):
+- **1–4. görevler** her zaman bir yapı istiyor: yan cümle 5 kez, devrik ana cümle 4 kez, *te* +
+  mastar 3 kez. **5–7. görevler** yapı istemiyor; üç yılda dokuzu da kısa bir e-posta.
+- Zin görevlerinde istenen işlevler: amaç (3), sonuç (2), duyuru (3), sorun (3), karşıtlık (2),
+  rica/soru (2), koşul, gerekçe, avantaj, öneri, "ne zamandan itibaren", konuşulacak konu.
+- **Kısa metin (8):** e-posta (araştırma sonucu + tavsiye, tabloyla), duyuru (bir kulübün deneme
+  derslerine çağrı), rapor (bir belgesel hakkında görüş). Parçalar 3–4, "en az bir/iki" sayıları var.
+- **Orta metinler (9, 10):** her sınavda en az biri tablo ya da resim kullanıyor (2024'te ikisi de; 2025'te ayrıca 8. görev tablo kullanıyor). Türler: tartışma sitesine
+  cevap, makale, bülten yazısı, rapor (anket sonucu + öneriler), şikâyet ve ikna e-postası.
+  Parçalar 2–4; "en az iki gerekçe / iki öneri / üç önlem, her birine en az bir argüman" gibi sayılar.
+- Amaçlar: bilgi vermek, tavsiye etmek, ikna etmek, görüş bildirmek.
+
+## 9. Kullanıcı kararı bekleyen noktalar
+
+1. **Puan tablosu:** üç yılın ortalaması (geçme 32/58, öneri) mi, 2024 + 2025 ortalaması (33) mı,
+   2024 tablosu (34) mu?
+2. **Görevler:** resmî sınavın yapısıyla (bölüm 8) **kendi görevlerimiz** (öneri: yayından önce gerçek
+   sınav metinleri zaten yeniden yazılacak, böylece iş iki kez yapılmaz) mı, gerçek sınav görevleri
+   mi? Kullanıcıda 2023–2025 Schrijven II görev kitapçıkları (*opgavenboekje*) varsa biçim için
+   (cümle tamamlama nasıl görünüyor, kelime sayısı, süre) çok yardımcı olur; metinleri kopyalanmaz.
+3. **Zin görevlerinde noktalama:** resmî metin, ekleme görevinde "bağlaçtan doğan noktalama hataları
+   bu durumda sayılmaz" diyor; demek ki başka durumlarda sayılabiliyor. Ama zin görevlerinde ayrı bir
+   noktalama ölçütü yok. Öneri (katı, yukarı sapmayı önler): cümle sınırını bozan noktalama hatası
+   (iki ana cümle arasında nokta ya da bağlaç yok, cümle büyük harfle başlamıyor/noktayla bitmiyor)
+   `grammatica`'yı 0 yapar; virgül eksikliği yapmaz.
+4. **Öteki okumalarımız (toplu onay):**
+   - a. Zin görevinde `grammatica` 1 = **hiç** dilbilgisi hatası yok (cinsiyet hataları hariç). Resmî
+     model 0/1 ölçeğinde küçük hataya izin veren bir şey yazmıyor.
+   - b. Fiil biçimi hataları (*d/t* dahil: "hij vind", "ik werkt", "het is gebeurt") dilbilgisi
+     (uyum ya da zaman) hatasıdır, yazım hatası değil. Büyük harf ve noktalama da yazım değil,
+     `tekstverzorging` (yalnızca 8–10'da).
+   - c. Uygulamada metin düz yazılır: `tekstverzorging`'deki düzen, paragraflara (boş satır) ve
+     gerekiyorsa ara başlıklara göre değerlendirilir; kalın/italik beklenmez.
+   - d. "Çok / birkaç / neredeyse hiç" hata sınırları sayıyla tanımlanmaz (resmî modelde sayı yok);
+     Claude metnin uzunluğuna göre karar verir, test setiyle kontrol edilir. Yeni bir sayı kuralı
+     gerekirse kullanıcıya sorulur.
+
+## 10. Değerlendirme hattı için notlar (tasarım aşamasında ayrıntılanacak)
+
+- **Azure yok, yalnızca Claude.** Cevap zaten yazı: yanlış duyma sorunu yok, maliyet düşük.
+- **Metin birebir gider:** noktalama, büyük harf, paragraflar korunur. Spreken'in tersine
+  (orada noktalama siliniyordu), burada `spelling` ve `tekstverzorging` tam bunlara bakıyor.
+- Görev başına ayrı çağrı (spreken'deki gerekçeyle: tek istekte birden çok cevap puanlatmak doğruluğu
+  düşürüyor). Varsayılan model Haiku; Opus/Sonnet yalnızca yöneticide.
+- Maliyet koruması aynı: erişim kodu sunucuda önce kontrol edilir, boyut sınırı, aynı cevap aynı
+  talimat sürümüyle bir kez puanlanır, otomatik tekrar yok. Ayrı bir talimat sürümü
+  (`RUBRIC_VERSION` benzeri) ve ayrı bir test seti (spreken'deki kabul eşiği kuralıyla).
+- Değerlendirici talimatı bu dokümanın kendi cümlelerimizle İngilizcesi olur; resmî modelin
+  cümleleri kopyalanmaz.
+
+---
+
+## Kaynaklar
+
+- CvTE, *Openbaar examen Schrijven Programma II — Beoordelingsmodel*, 2023, 2024 ve 2025 (dijital
+  sınav). Bu rubriğin asıl kaynağı.
+  - Repoda değil. Telif notu yalnızca kişisel çalışma için çoğaltmaya izin veriyor.
+  - Yerel kopya: `content-pipeline/sources/` (git'e girmez).
+  - Ürün aşamasında değerlendirici talimatları kendi cümlelerimizle yazılır.
+- Spreken rubriği: `docs/spreken-rubric.md` (ortak modelin kuruluş yöntemi, kabul eşiği, test seti).
