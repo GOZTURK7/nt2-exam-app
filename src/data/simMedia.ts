@@ -1,4 +1,4 @@
-import type { ExamSimTask, WordTask } from '../types';
+import type { ExamSimTask, SchrijfTask, WordTask } from '../types';
 import { interlocutorLines } from './b2-spreken-interlocutor';
 
 // Generated media is picked up by file name, so data files never need editing.
@@ -51,4 +51,11 @@ export function withMedia(task: ExamSimTask): ExamSimTask {
     audioInstrUrl: audioByName[`${task.id}_instr.mp3`],
     audioPromptUrl: audioByName[`${task.id}_prompt.mp3`],
   };
+}
+
+/** A writing task with its picture (npm run images:import schrijven-examen-2025). A picture not
+ *  made yet stays undefined: the screen then shows what it will show. */
+export function withSchrijfMedia(task: SchrijfTask): SchrijfTask {
+  if (task.material?.kind !== 'image') return task;
+  return { ...task, material: { ...task.material, imageUrl: imagesByTask[task.id]?.[0] } };
 }

@@ -35,12 +35,36 @@ export async function loadWordTaskSet() {
   };
 }
 
+/** Schrijven sets (src/data/b2-schrijven-sets.ts) for the picture scripts: only text tasks with a
+ *  picture have one. Their picture prompt is written in the data (`imagePrompt`), because a
+ *  process diagram does not fit the one-scene style of the spreken pictures. */
+export async function loadSchrijvenSets() {
+  const { b2SchrijvenSets } = await import(dataUrl('b2-schrijven-sets.ts'));
+  return b2SchrijvenSets.map((s) => ({
+    key: s.key,
+    label: `Schrijven ${s.title}`,
+    tasks: s.tasks.map((t) => {
+      const img = t.material?.kind === 'image' ? t.material : null;
+      return {
+        id: t.id, topic: t.title, instructionNl: t.situationNl, deel: `Opdracht ${t.nr}`,
+        imageLabels: img ? [img.label] : [], imagePrompt: img?.imagePrompt, imageUrls: [],
+        tableData: t.material?.kind === 'table' ? t.material.data : null,
+      };
+    }),
+  }));
+}
+
 export async function getSet(key) {
   if (key === WORD_TASK_SET) return loadWordTaskSet();
+  if (key?.startsWith('schrijven-')) {
+    const sw = (await loadSchrijvenSets()).find((s) => s.key === key);
+    if (sw) return sw;
+  }
   const sets = await loadSets();
   const set = sets.find((s) => s.key === key);
   if (!set) {
-    console.error(`Bilinmeyen set: "${key ?? ''}". Geçerli setler:\n  ${[...sets.map((s) => s.key), WORD_TASK_SET].join('\n  ')}`);
+    const sw = (await loadSchrijvenSets()).map((s) => s.key);
+    console.error(`Bilinmeyen set: "${key ?? ''}". Geçerli setler:\n  ${[...sets.map((s) => s.key), WORD_TASK_SET, ...sw].join('\n  ')}`);
     process.exit(1);
   }
   return set;

@@ -57,6 +57,13 @@ set.tasks.forEach((t, ti) => {
     // Word tasks: the picture shows the words to use, and the label says all of it; the situation
     // ("You are at work…") would only add things to draw.
     const n = t.imageLabels.length;
+    // A schrijven picture brings its own full prompt (a process diagram, not one scene).
+    if (t.imagePrompt) {
+      md += `### ${hasText ? '⚠ ' : ''}\`${code}\` — ${label}\n\n`;
+      md += '```text\n' + t.imagePrompt + '\n```\n\n';
+      count++;
+      return;
+    }
     const parts = [
       STYLE,
       n > 1

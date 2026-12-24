@@ -143,6 +143,56 @@ export interface SimSet {
   tasks: ExamSimTask[];
 }
 
+// ── Schrijven (writing exam) ────────────────────────────────────────────────
+// A set is our own version of one exam year (CLAUDE.md, 2026-12-24): the task type, function,
+// construction, reader and "minimaal" counts follow that year; the situation and every sentence
+// are ours. Data: src/data/b2-schrijven-sets.ts. Analysis: docs/schrijven-opgaven-analyse.md.
+
+/** 1–4 aanvullen (finish the sentence after the cue), 5–7 tussenvoegen (a sentence between two),
+ *  8 a short text, 9–10 medium texts. */
+export type SchrijfTaskType = 'aanvullen' | 'tussenvoegen' | 'korte-tekst' | 'middellange-tekst';
+
+/** The e-mail header above the text, as in the booklet. */
+export interface SchrijfMail { from: string; to: string; subject: string }
+
+/** Exam material of a text task: a table (drawn by the app), a message to react to, or a picture. */
+export type SchrijfMaterial =
+  | { kind: 'table'; data: string }   // formats: src/lib/parseTable.ts
+  | { kind: 'post'; title: string; text: string }
+  | { kind: 'image'; label: string; imagePrompt: string; imageUrl?: string };  // imageUrl: withSchrijfMedia
+
+export interface SchrijfTask {
+  id: string;                 // sw_{level}_{year}_{NN}
+  nr: number;                 // place in the exam, 1–10
+  type: SchrijfTaskType;
+  title: string;
+  situationNl: string;        // who writes to whom, and why
+  /** The window the answer goes in: an e-mail (header, greeting, closing) or a text box with a heading. */
+  mail?: SchrijfMail;
+  heading?: string;
+  greeting?: string;
+  closing?: string;
+  /** Sentence tasks: the text around the gap ("\n" = new paragraph). In 1–4 `before` ends with
+   *  the cue and the answer finishes that sentence; in 5–7 the answer is a sentence of its own. */
+  before?: string;
+  after?: string;
+  /** Text tasks: the material and the assignment ("- " = a bullet). */
+  material?: SchrijfMaterial;
+  assignment?: string[];
+  words?: { min: number; max: number };
+  modelAnswer: string;
+  /** The booklet task this is our version of ("2025-1"); never the booklet's own text. */
+  basedOn: string;
+}
+
+export interface SchrijfSet {
+  key: string;        // stable; 'schrijven-examen-2025' (spreken uses 'examen-2025')
+  kind: SimSetKind;
+  title: string;      // same naming standard as spreken: 'Examen 2025'
+  minutes: number;    // one timer for the whole exam, as in the real exam
+  tasks: SchrijfTask[];
+}
+
 // ── Set evaluation (FAZ 0c) ─────────────────────────────────────────────────
 // The score of a set: each task's newest recording, scored by the default model. Kept on the
 // device with copied numbers, so a result outlives the recordings it came from (only the

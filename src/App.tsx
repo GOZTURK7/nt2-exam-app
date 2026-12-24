@@ -12,6 +12,8 @@ import StudyScreen from './components/study/StudyScreen';
 import ReviewSession from './components/study/ReviewSession';
 import VocabDictionary from './components/study/VocabDictionary';
 import ExamSimulation from './components/study/ExamSimulation';
+import SchrijvenExams from './components/schrijven/SchrijvenExams';
+import ExamSkillSwitch from './components/ui/ExamSkillSwitch';
 import ScreenHeader from './components/ui/ScreenHeader';
 import { useBackLayers } from './hooks/useBackLayers';
 import { useThemeStore } from './store/useThemeStore';
@@ -31,6 +33,8 @@ export default function App() {
   const [practiceDeel, setPracticeDeel] = useState<SimDeel | null>(null);
   // True while an exam set is open in the Exams tab: the tab bar is hidden, as in an overlay.
   const [inExam,      setInExam]      = useState(false);
+  // Exams tab: which skill's exams are listed (Speaking or Writing).
+  const [examSkill,   setExamSkill]   = useState<Skill>('spreken');
   const isDark = useThemeStore((s) => s.isDark);
 
   useEffect(() => {
@@ -114,7 +118,7 @@ export default function App() {
             lang={lang}
             onReviewOpen={() => open(() => setReviewOpen(true))}
             onDaySelect={handleDaySelect}
-            onGoToExams={() => goTo('exams')}
+            onGoToExams={(skill = 'spreken') => { setExamSkill(skill); goTo('exams'); }}
             onGoToStudy={(skill) => { setActiveSkill(skill); goTo('study'); }}
             onGoToSettings={() => goTo('more')}
           />
@@ -129,11 +133,20 @@ export default function App() {
             onPracticeOpen={(deel) => open(() => setPracticeDeel(deel))}
           />
         ) : activeTab === 'exams' ? (
-          <ExamSimulation
-            embedded
-            onClose={() => { setInExam(false); goTo('home'); }}
-            onImmersiveChange={onImmersiveChange}
-          />
+          examSkill === 'schrijven' ? (
+            <SchrijvenExams
+              lang={lang}
+              switcher={<ExamSkillSwitch value={examSkill} onChange={setExamSkill} lang={lang} />}
+              onImmersiveChange={onImmersiveChange}
+            />
+          ) : (
+            <ExamSimulation
+              embedded
+              switcher={<ExamSkillSwitch value={examSkill} onChange={setExamSkill} lang={lang} />}
+              onClose={() => { setInExam(false); goTo('home'); }}
+              onImmersiveChange={onImmersiveChange}
+            />
+          )
         ) : (
           <MoreScreen />
         )}

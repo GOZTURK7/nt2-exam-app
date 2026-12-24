@@ -131,6 +131,31 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 - Okuma kuralları rubrik §9'daki a–d'ye uyar.
 - Taslağı Claude yazar, kullanıcı bir kez onaylar.
 
+## Veri modeli, dosyalar ve ekran (2026-12-24)
+
+- Tipler `src/types/index.ts`: `SchrijfTask`, `SchrijfSet`, `SchrijfMaterial`.
+- Setler `src/data/b2-schrijven-sets.ts`. Anahtar `schrijven-examen-{yıl}`, çünkü spreken `examen-{yıl}` kullanıyor.
+- Görevler `src/data/b2-schrijven-examen-{yıl}.ts`. `basedOn` kitapçıktaki görevi gösterir, metnini içermez.
+- Puanlama bilgisi `src/data/b2-schrijven-scoring.ts`, Felemenkçe, `status: 'draft' | 'approved'`.
+- Cümle görevi alanları:
+  - `before`: 1–4'te ipucu kelimeyle biter;
+  - `after`;
+  - `mail` (Van / Aan / Onderwerp) + `greeting` + `closing`, ya da `heading` (metin kutusu).
+- Metin görevi alanları:
+  - `material`: `table` (`parseTable` biçimleri), `post` (tepki verilecek ileti) ya da `image`;
+  - `assignment` ("- " ile başlayan satır madde olur);
+  - `words`.
+- Resim prompt'u veride (`material.imagePrompt`): bir süreç şeması, spreken'in tek sahne stiline uymuyor. Komutlar spreken'dekilerle aynı, set anahtarıyla (`images:prompts schrijven-examen-2025` …).
+- Ekran `src/components/schrijven/`. Kullanıcı kararları (2026-12-24):
+  - kitapçıktaki gibi e-posta penceresi;
+  - boşluk cümlenin içinde;
+  - kelime sayacı;
+  - tek sayaç (gerçek sınavdaki gibi);
+  - görevler istenen sırayla, cevaplar teslime kadar değiştirilebilir;
+  - yazım yardımları kapalı + klavye uyarısı.
+- Uygulamanın kendi kuralı (gerçek sınavda yok): sınav ekranından çıkınca süre durur. Girişte bu yazar.
+- Cümle içi boşluk satır içi bir `contentEditable` alan. Tarayıcı, sona yazılan boşluğu bölünmez boşluk (U+00A0) olarak yazar. Karşılaştırmadan önce normalleştir, yoksa her boşlukta imleç başa atlar.
+
 ## Yaşanan tuzaklar
 
 | Tuzak | Ne yapılır |
@@ -139,7 +164,9 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 | Resmî model kitapçıkla uyuşmuyor (2023 #6 başka görev, #3'te ters anlam) | Model körü körüne izlenmez; bağlamdan okunur, işaretlenir |
 | Aynı görev birden çok kitapçıkta (4 kez) | Sayım farklı görevler üzerinden yapılır (`herhalingVan`) |
 | Taranmış kitapçıkta metin yok | Sayfa resimlerini `pypdf` ile çıkarıp (DCTDecode = JPEG) okumak. Çift sayfalar ters taranmış, okurken çevir |
-| Yazım denetimi açık kalırsa puan yüksek çıkar | Yazma alanında yazım denetimi ve otomatik düzeltme kapalı |
+| Yazım denetimi açık kalırsa puan yüksek çıkar | Yazma alanında yazım denetimi ve otomatik düzeltme kapalı. Telefon klavyesi bunu dinlemeyebilir: girişte uyarı |
+| Cümle içi boşlukta her boşluk tuşunda imleç başa atlıyordu | Bölünmez boşluk (U+00A0) karşılaştırmadan önce normal boşluğa çevrilir (testte bulundu, 2026-12-24) |
+| Set anahtarı spreken'le aynıydı (`examen-2025`) | Schrijven anahtarları `schrijven-` ile başlar |
 
 ## Bir set için "bitti" kontrol listesi (taslak)
 
@@ -149,6 +176,7 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 - [ ] Hayalî adlar; gerçek kurum, marka, kişi yok.
 - [ ] 8–10: kelime aralığı, bölümler, "minimaal" sayıları, "komt niet bij uw tekst" notu.
 - [ ] Tablo rakamları tutarlı; resim gerekiyorsa prompt'u yazıldı ve her resim kontrol edildi.
+- [ ] Tarayıcıda uçtan uca deneme: her görev türüne yazmak, kelime sayacı, görev seçici, ekrandan çıkınca süre duruyor, süre bitince kendiliğinden teslim, sonuç ekranı, açık/koyu ve 320 px, `/api` isteği yok.
 - [ ] Her görevin model cevabı kelime sınırında ve B2 düzeyinde.
 - [ ] Puanlama bilgisi yazıldı ve kullanıcı onayladı.
 - [ ] (Değerlendirme kurulunca) test setine en az bir doğru ve bir bilerek hatalı vaka.

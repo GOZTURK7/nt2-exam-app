@@ -6,6 +6,7 @@ import { useContentStore } from '../../store/useContentStore';
 import { listSetResults } from '../../services/evalService';
 import { estimatedScore, type ScoreEstimate } from '../../services/setEvalService';
 import { b2SprekenSets } from '../../data/b2-spreken-sets';
+import { b2SchrijvenSets } from '../../data/b2-schrijven-sets';
 import { ScoreBar } from '../study/SetEvalCard';
 import { SKILLS, SKILL_STYLE } from '../../lib/skills';
 import { buildLessonPlan, fmtHours, type Pace } from '../../lib/lessonPlan';
@@ -16,7 +17,8 @@ interface Props {
   lang: 'tr' | 'en';
   onReviewOpen: () => void;
   onDaySelect: (day: ProgramDay, skill: Skill) => void;
-  onGoToExams: () => void;
+  /** Opens the Exams tab on this skill's exams. */
+  onGoToExams: (skill: Skill) => void;
   onGoToStudy: (skill: Skill) => void;
   onGoToSettings: () => void;
 }
@@ -159,7 +161,7 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
         )}
 
         <button
-          onClick={onGoToExams}
+          onClick={() => onGoToExams('spreken')}
           className="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-cyber-accent text-cyber-onaccent text-sm font-bold hover:opacity-90 transition-all active:scale-[0.99]"
         >
           <span>{tr ? 'Sınav seç' : 'Choose an exam'}</span>
@@ -258,6 +260,22 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
               <span className="text-sm font-semibold text-cyber-text">{name}</span>
             </div>
           );
+          // Writing has no lessons yet, only exams: the box opens them.
+          if (total === 0 && skill === 'schrijven' && b2SchrijvenSets.length > 0) {
+            const n = b2SchrijvenSets.length;
+            return (
+              <button
+                key={skill}
+                onClick={() => onGoToExams('schrijven')}
+                className={`${CARD} p-3.5 flex flex-col gap-2.5 text-left active:scale-[0.98] transition-transform`}
+              >
+                {head}
+                <p className="text-[11px] text-cyber-muted">
+                  {tr ? `${n} deneme sınavı · 100 dk` : `${n} practice ${n === 1 ? 'exam' : 'exams'} · 100 min`}
+                </p>
+              </button>
+            );
+          }
           if (total === 0) {
             return (
               <div key={skill} className={`${CARD} p-3.5 flex flex-col gap-2.5 opacity-60`}>

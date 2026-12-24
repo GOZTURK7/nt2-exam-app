@@ -120,3 +120,9 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
+
+/* Schrijven: the empty gap inside a sentence keeps a visible, tappable width (WritingFields.tsx). */
+.sw-gap[data-empty="true"]::before {
+  content: '\2026\2002\2002\2002\2002\2002\2002\2002\2002';
+  color: #64748b;
+}

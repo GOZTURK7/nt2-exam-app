@@ -1,0 +1,10 @@
+import type { SchrijfSet } from '../types';
+// Explicit .ts extensions so the media scripts (plain Node) can import this file too.
+import { schrijvenExamen2025 } from './b2-schrijven-examen-2025.ts';
+
+// Schrijven II (B2) practice exams, in display order (newest first). Each is our own version of
+// one exam year, in the current format: 10 tasks, one 100-minute timer (CLAUDE.md, 2026-12-24).
+// Keys start with "schrijven-": the spreken sets already use "examen-2025".
+export const b2SchrijvenSets: SchrijfSet[] = [
+  { key: 'schrijven-examen-2025', kind: 'examen', title: 'Examen 2025', minutes: 100, tasks: schrijvenExamen2025 },
+];

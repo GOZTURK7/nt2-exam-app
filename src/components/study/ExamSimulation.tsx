@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft, Mic, Square, ChevronRight, CheckCircle2,
@@ -30,6 +31,8 @@ interface Props {
   onImmersiveChange?: (immersive: boolean) => void;
   /** Practice per Deel (0d): opens straight into this Deel's shuffled task list; no set evaluation. */
   practice?: SimDeel;
+  /** Exams tab: the Speaking / Writing switch, under the title of the set list. */
+  switcher?: ReactNode;
 }
 
 type Phase = 'year-select' | 'intro' | 'listening' | 'preparing' | 'recording' | 'done' | 'finished' | 'result';
@@ -52,7 +55,7 @@ const KIND_ICON: Record<SimSetKind, LucideIcon> = {
   training: Target,
 };
 
-export default function ExamSimulation({ onClose, embedded = false, onImmersiveChange, practice }: Props) {
+export default function ExamSimulation({ onClose, embedded = false, onImmersiveChange, practice, switcher }: Props) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as 'tr' | 'en';
 
@@ -358,6 +361,7 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
             </div>
           </div>
         )}
+        {switcher}
 
         <ProgressCard lang={lang} sets={SETS} onOpen={(set, r) => openResult('year-select', { set, result: r })} />
 
