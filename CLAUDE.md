@@ -51,8 +51,8 @@ content-pipeline/
   images/          ← Set başına resim prompt listesi (.md) + kod eşlemesi (.codes.json)
   inbox/           ← (git'e girmez) İçe aktarılmayı bekleyen ham resim/ses dosyaları
 .claude/
-  commands/
-    add-content.md ← /add-content slash command (içerik girişi için)
+  skills/
+    sinav-bolumu-hazirla/ ← Sınav bölümü hazırlama yöntemi (skill): SKILL.md (genel fazlar + kontrol listeleri), spreken.md (spreken'e özel), seviyeye-bagli-yerler.md (B1/yeni beceri için genelleştirilecek kod yerleri)
 ```
 
 ## Veri Modeli (src/types/index.ts)
@@ -85,7 +85,7 @@ ExamTask       { id, type, instructionTranslations: {nl,tr,en}, durationSeconds?
 - instructionTranslations: `{ nl, tr, en }` — nl sınav dili olarak gösterilir, lang çevirisi altında
 - ExamTab'da "Kullanabileceğiniz kalıplar" collapsible bölümü mevcut
 
-Yeni içerik eklemek için: `/add-content` slash command'ı kullan.
+Yeni bölüm, set, görev, kelime listesi ya da kelime görevi için: `sinav-bolumu-hazirla` skill'i (`.claude/skills/sinav-bolumu-hazirla/`).
 
 ## ID Naming Kuralları
 - Word: `w_{level}_{skill}_{NNN}` → `w_b2_sp_001`, `w_b1_lz_042`
@@ -310,6 +310,7 @@ Her karar noktasında bu bölüm güncellenir (tarih + karar + neden).
   - Görev bilgisi (puanlama için) spreken'deki gibi: taslağı Claude yazar, kullanıcı bir kez onaylar.
   - Anlaşılan her nokta CLAUDE.md'ye ve hafızaya yazılır (kullanıcı: "anlaşılan noktalardan ve iş yapma tarzımızdaki checklistimizden şaşmayalım").
 - **2026-12-24 — Noktalama: katı öneri geri çekildi (kullanıcı sorusu: "rubriklerin bir yerinden anlaşılıyor mu, internetten doğrula"):** ilk taslaktaki "cümle sınırını bozan noktalama cümle görevinde dilbilgisini 0 yapar" önerisi resmî metinden çıkmıyordu, Claude'un çıkarımıydı. Resmî yönetmelik (Regeling beoordelingsnormen, Stcrt. 2022, 408, Bijlage 1; herkese açık) cümle görevlerini iki ölçütle sınırlıyor ve noktalamayı yalnızca 8–10'daki `tekstverzorging`'e koyuyor; tek ipucu bağlaç kuralındaki "bu durumda". Ticari rehberler yalnızca "noktalamayı kontrol et" diyor. Yeni kural (kullanıcı onayladı, 2026-12-24): 1–7'de noktalama puanı etkilemez, geri bildirimde "puanı etkilemez" notuyla gösterilir. Aynı yönetmelikten yeni bilgiler: süre 100 dk; **yazım denetimi yok** (uygulamada tarayıcının yazım denetimi ve telefonun otomatik düzeltmesi kapalı olmalı, yoksa puan yüksek çıkar); tek sözlük serbest; cümle parçası (*zinsdeel*) kopyalanabilir ve puanlanır. Ders: bir okuma resmî metinden çıkmıyorsa bunu açıkça "bizim çıkarımımız" diye yazmak.
+- **2026-12-24 — Sınav bölümü hazırlama skill'i (kullanıcı kararı: "bu düzenle yaz ve eski komutları değiştir"):** kullanıcı: B1'e geçince bu kadar uğraşmamak için spreken'in hazırlanış yolu skill olsun, schrijven bitince o da eklensin. `.claude/skills/sinav-bolumu-hazirla/`: tek genel skill (fazlar: kaynaklar → ortak rubrik → kendi görevlerimiz → medya → değerlendirme + maliyet koruması + test seti → uygulama → yayın; kullanıcıyla çalışma kuralları) + beceri başına ek dosya (`spreken.md`; schrijven bitince `schrijven.md`) + `seviyeye-bagli-yerler.md` (B2'ye bağlı kod yerleri; B1'de bir kez genelleştirilir). Skill'de seviyeye özel sayı yok: süreler, puanlar ve geçme sınırı her seviyenin resmî belgesinden çıkarılır; CLAUDE.md kararları skill'den önce gelir. Eski `/add-content` ve `/add-sim-tasks` (2026-05, eski klasör yolu, Deel 3 için yanlış 10/60 sn süre, SVG resimler) kaldırıldı; geçerli kısımları (görev şablonları, model cevap kuralları, kelime listesi kuralları) `spreken.md`'ye taşındı. Uygulamaya etkisi yok. Skill, B1'deki kullanıcı kararlarını (geçme sınırı gibi) kaldırmaz; soruları baştan hazır getirir.
 - **Ürün öncesi uyarı:** 2021–2025 görev metinleri gerçek sınavlardan (telif CvTE). Herkese açılmadan önce yeniden yazılmalı; üretilen resim/sesler sorun değil. Görev metinlerindeki gerçek kurum adları (ör. Examen 2022 #6 "Unicef", resimdeki sertifika yazısı dahil) metinle birlikte değiştirilir. Aynı şekilde değerlendiricinin talimatları da 2025 beoordelingsmodel'in cümlelerini değil, kendi cümlelerimizi kullanmalı.
 
 ## Ürün Yol Haritası
