@@ -7,7 +7,8 @@ Bu doküman uygulamanın yazma cevaplarını nasıl puanlayacağını tanımlar 
 görevlere aynı model uygulanır.
 
 **Durum (2026-12-24): taslak.** Bölüm 9'daki kararlar kullanıcı onayını bekliyor. Onaylanmadan kod
-yazılmaz.
+yazılmaz. Aynı gün resmî yönetmelikle (Stcrt. 2022, 408, Bijlage 1) karşılaştırıldı: sınav koşulları
+(bölüm 1), kopyalanan cümle parçaları (bölüm 6) ve noktalama (bölüm 3, 9 madde 3) eklendi.
 
 Uygulamanın verdiği puan **tahmindir, resmî puan değildir**; arayüzde böyle belirtilir.
 
@@ -32,16 +33,27 @@ Uygulamanın verdiği puan **tahmindir, resmî puan değildir**; arayüzde böyl
 1. 2024 ve 2025'in açıklama bölümü, 8–10. görevlere eklenen ölçütleri sayarken `tekstverzorging`'i
    yazmıyor. Ama üç yılın modeli de bu ölçütü puanlıyor (kısa görevde 0/1, orta görevde 0/1/2) ve
    toplamlar (tekstverzorging 5, toplam 58) ancak onunla tutuyor. 2023'ün açıklaması onu da sayıyor.
+   Resmî yönetmelik de sayıyor: kısa görevde en çok 1, orta görevde en çok 2 (Stcrt. 2022, 408).
    → Biz her zaman puanlıyoruz.
 2. 2025'in puan tablosu açıklaması kısa görev için en çok 9, orta görev için en çok 15 yazıyor.
    Aynı belgenin modeli ve 58'lik toplam 10 ve 17 veriyor; 2023 ve 2024 açıklamaları da 10 ve 17
    diyor. 9 ve 15, `tekstverzorging`'in sayılmadığı eski bir hesaba benziyor. → Biz 10 ve 17 kullanıyoruz.
 
-Üç belgenin dosya adında "(digitaal)" var: sınav bilgisayarda yazılıyor. Uygulamada da cevap
-klavyeyle yazılır.
+**Sınav koşulları** (resmî yönetmelik, Stcrt. 2022, 408, Bijlage 1):
+- Süre **100 dakika** (sınavda başka bir süre yazmıyorsa).
+- Bilgisayarda yazılır: QWERTY klavye, "VS Internationaal" klavye ayarı, dil ayarı Felemenkçe.
+- **Yazım denetimi kullanılamaz.** Tek bir sözlük serbest: *Van Dale Pocketwoordenboek Nederlands
+  als tweede taal*.
+- Görevlerde genellikle bir durum ve bir yazma görevi var; bazen durumun bir resmi, bazen
+  tamamlanacak bir metin.
+- Programma II: 7–8 cümle görevi, 1–2 kısa metin, 1–2 orta metin. 2023–2025'te hep 7 + 1 + 2.
 
-Sınav süresi ve görevlerin istediği kelime sayısı bu belgelerde yok. Görev tasarımından önce ayrıca
-bakılacak (bkz. 9, madde 2).
+Uygulama için sonuç (arayüz görüşmesinde karara bağlanacak): yazma alanında tarayıcının yazım
+denetimi ve telefon klavyesinin otomatik düzeltmesi kapalı olmalı. Açık kalırsa yazım hataları
+kendiliğinden düzelir ve puan gerçekte olduğundan yüksek çıkar.
+
+Görevlerin istediği kelime sayısı bu belgelerde de yönetmelikte de yok; geçmiş yılların görev
+kitapçıklarından bakılacak.
 
 ## 2. Görevin puanlanabilmesi (adequaatheid 0)
 
@@ -75,6 +87,17 @@ Açıklama bölümü üç tür sayıyor: bir cümleyi tamamlamak (*zin aanvullen
   kullanılmalı.
 - Ekleme görevinde aday cümlenin başına bir bağlaç koyabilir, yeter ki yapı bozulmasın. Bundan doğan
   noktalama hataları sayılmaz. Bağlaç anlamı bozuyorsa bu `adequaatheid`'e yansır.
+
+**Noktalama (1–7), resmî metinde ne var (2026-12-24):**
+- Yönetmelik cümle görevlerini açıkça **iki ölçütle** sınırlıyor: `adequaatheid/begrijpelijkheid` ve
+  `grammaticale correctheid`.
+- Noktalama (büyük harf, nokta, virgül, soru işareti) `tekstverzorging`'in parçası. Bu ölçüt
+  yalnızca kısa ve orta metinde var. Dilbilgisi tanımında (kelime ve cümle kurma, *er*, uyum, edat)
+  noktalama geçmiyor.
+- Tek ipucu yukarıdaki bağlaç kuralı: "bundan doğan noktalama hataları **bu durumda** sayılmaz."
+  Bu cümle başka durumlarda sayılabileceğini düşündürüyor, ama hangi ölçütte ve nasıl sayılacağını
+  söylemiyor.
+- Nasıl uygulanacağı kullanıcı kararı bekliyor (bölüm 9, madde 3).
 
 **Bütün dilbilgisi değerlendirmelerinde (1–10):**
 - Hata sayılanlar: kelime ve cümle kurma hataları, *er* yapısı, uyum (*congruentie*), edat
@@ -132,7 +155,9 @@ Ortak modelde var.)
 - **Fazladan yazılanlar:** Metnin tam ve uygun bir kısmı en yüksek puana zaten yetiyorsa ama aday
   üstüne hatalı şeyler eklediyse, eklenen kısım da değerlendirmeye girer. Fazladan kısım hatasızsa
   puanı etkilemez.
-- **Görev metninden birebir kopyalanan cümleler** puanlanmaz, yok sayılır.
+- **Görev metninden birebir kopyalanan cümleler** puanlanmaz, yok sayılır. **Cümle parçaları**
+  (*zinsdelen*) ise kopyalanabilir ve değerlendirmeye girer (yönetmelikte var, 2023–2025
+  modellerinde bu cümle yok).
 - **`adequaatheid` hoşgörülü puanlanır:** içeriğin doğru ya da gerçekçi olup olmadığına bakılmaz.
   Bakılan iki şey: metnin görevle açık bir ilişkisi var mı, yazarın ne demek istediği hemen
   anlaşılıyor mu.
@@ -212,11 +237,20 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
    sınav metinleri zaten yeniden yazılacak, böylece iş iki kez yapılmaz) mı, gerçek sınav görevleri
    mi? Kullanıcıda 2023–2025 Schrijven II görev kitapçıkları (*opgavenboekje*) varsa biçim için
    (cümle tamamlama nasıl görünüyor, kelime sayısı, süre) çok yardımcı olur; metinleri kopyalanmaz.
-3. **Zin görevlerinde noktalama:** resmî metin, ekleme görevinde "bağlaçtan doğan noktalama hataları
-   bu durumda sayılmaz" diyor; demek ki başka durumlarda sayılabiliyor. Ama zin görevlerinde ayrı bir
-   noktalama ölçütü yok. Öneri (katı, yukarı sapmayı önler): cümle sınırını bozan noktalama hatası
-   (iki ana cümle arasında nokta ya da bağlaç yok, cümle büyük harfle başlamıyor/noktayla bitmiyor)
-   `grammatica`'yı 0 yapar; virgül eksikliği yapmaz.
+3. **Zin görevlerinde noktalama:** ilk taslaktaki katı öneri (cümle sınırını bozan noktalama
+   `grammatica`'yı 0 yapar) resmî metinden çıkmıyordu, bizim çıkarımımızdı. Resmî yönetmelik cümle
+   görevlerini iki ölçütle sınırlıyor ve noktalamayı yalnızca 8–10'daki `tekstverzorging`'e koyuyor
+   (bölüm 3). CEFR'in B2 tanımı da "yazım ve noktalama oldukça doğru, ama ana dilin etkisi
+   görülebilir" diyor (Cito 2004). Hiçbir resmî kaynak noktalamanın cümle görevinde puan kırdığını
+   söylemiyor.
+   - Yeni öneri: 1–7'de noktalama ve büyük harf puanı etkilemez. Ölçü: noktalama yok sayıldığında
+     kelimeler ve sıraları doğruysa hata yalnızca noktalamadır. Cümle yapısı bozuksa (fiilin yeri,
+     eksik fiil, bağlaçsız iki yan cümle) bu dilbilgisi hatasıdır, noktalama yüzünden değil yapı
+     yüzünden.
+   - Geri bildirimde noktalama hataları yine gösterilir, "puanı etkilemez" notuyla (8–10'da puan
+     kırdığı için öğrenmek gerekiyor).
+   - Bilinmeyen: gerçek değerlendiriciler bazen yine de kırıyor olabilir. Bunu test seti ölçemez,
+     yalnızca insan puanıyla karşılaştırma gösterir.
 4. **Öteki okumalarımız (toplu onay):**
    - a. Zin görevinde `grammatica` 1 = **hiç** dilbilgisi hatası yok (cinsiyet hataları hariç). Resmî
      model 0/1 ölçeğinde küçük hataya izin veren bir şey yazmıyor.
@@ -251,4 +285,11 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
   - Repoda değil. Telif notu yalnızca kişisel çalışma için çoğaltmaya izin veriyor.
   - Yerel kopya: `content-pipeline/sources/` (git'e girmez).
   - Ürün aşamasında değerlendirici talimatları kendi cümlelerimizle yazılır.
+- CvTE, *Regeling beoordelingsnormen Staatsexamen Nt2*, Staatscourant 2022, nr. 408, Bijlage 1
+  (Schrijven): sınav süresi ve koşulları, ölçütler, genel kurallar. Herkese açık resmî yayın:
+  https://zoek.officielebekendmakingen.nl/stcrt-2022-408.pdf . 2011 sürümündeki (Stcrt. 2011, 23298)
+  bağlaç ve noktalama cümlesi aynı.
+- Cito, *Staatsexamen NT2. Het gewenste niveau. Deel 2B Cesuurindicatie Spreken en Schrijven
+  Programma II* (2004), B2 yazma tanımı ("Spelling en interpunctie zijn redelijk accuraat maar
+  kunnen invloeden van de moedertaal bevatten").
 - Spreken rubriği: `docs/spreken-rubric.md` (ortak modelin kuruluş yöntemi, kabul eşiği, test seti).
