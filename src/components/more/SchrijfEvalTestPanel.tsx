@@ -4,7 +4,7 @@ import { SCHRIJF_TEST_SET, type SchrijfTestCase } from '../../data/schrijf-eval-
 import { expectationText, meets } from '../../data/eval-test-set';
 import { CRITERION_LABEL, type SchrijfCriterionKey } from '../../lib/schrijfCriteria';
 import { EvalError, SCORE_MODELS, type ScoreModel } from '../../services/evalService';
-import { scoreWriting } from '../../services/schrijfEvalService';
+import { keepScreenOn, scoreWriting } from '../../services/schrijfEvalService';
 import type { SchrijfScore } from '../../store/useSchrijfEvalStore';
 import { MODEL_LABEL } from '../study/ScorePanel';
 
@@ -31,7 +31,7 @@ const LAST_RUN_KEY = 'nt2-schrijf-evaltest-last';
 const PARALLEL = 2;
 const REPEAT_CHOICES = [1, 3] as const;
 /** Rough cost of one case, in USD, for the estimate before a run. */
-const CASE_COST: Record<ScoreModel, number> = { haiku: 0.003, sonnet: 0.03, opus: 0.06 };
+const CASE_COST: Record<ScoreModel, number> = { haiku: 0.0013, sonnet: 0.03, opus: 0.06 };
 const FATAL = ['no-code', 'bad-code', 'model-not-allowed', 'llm-auth', 'llm-error', 'not-configured'];
 
 const SHORT: Record<SchrijfCriterionKey, string> = {
@@ -158,6 +158,8 @@ export default function SchrijfEvalTestPanel({ lang }: { lang: Lang }) {
     setCopied(null);
     const current: Run = { model, repeats, host: window.location.host, startedAt: Date.now(), results: [] };
     setRun({ ...current });
+    // A locked phone screen breaks the requests in flight ("Load failed"), as in the run of 2026-12-28.
+    const lock = await keepScreenOn();
     const queue = Array.from({ length: repeats }, (_, rep) => SCHRIJF_TEST_SET.map((c) => ({ c, rep }))).flat();
     const worker = async () => {
       for (;;) {
@@ -177,6 +179,7 @@ export default function SchrijfEvalTestPanel({ lang }: { lang: Lang }) {
       }
     };
     await Promise.all(Array.from({ length: PARALLEL }, worker));
+    lock?.release().catch(() => {});
     const finished: Run = { ...current, finishedAt: Date.now(), stopped: current.results.length < total };
     setRun(finished);
     saveRun(finished);

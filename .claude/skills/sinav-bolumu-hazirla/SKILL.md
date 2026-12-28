@@ -163,6 +163,9 @@ maliyet çıkmamalı. Yeni bir ücretli uç nokta açılırken bu maddelerin hep
   - bilerek konan hataların hepsi yakalanmış;
   - fazla sıkı puanlama kabul edilebilir, fazla hoşgörülü puanlama kabul edilmez.
 - Yeni bulunan her puanlama hatası sete bir vaka olarak eklenir.
+- Talimata örnek eklerken test setindeki cümle kullanılmaz, aynı kuralı gösteren başka bir cümle
+  yazılır. Yoksa test o cümlenin ezberini ölçer (ders, 2026-12-28).
+- Test turunda telefon ekranı açık tutulur (Wake Lock); kilitlenen ekran süren istekleri düşürür.
 - Turu varsayılan olarak 1× çalıştır. 3× yalnızca bir vaka kararsız görünüyorsa, çünkü masrafı üçe
   katlar. Daha pahalı modelle karşılaştırma yalnızca Haiku eşiğin altına düşerse yapılır.
 

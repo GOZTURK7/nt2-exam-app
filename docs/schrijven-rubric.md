@@ -87,8 +87,9 @@ Açıklama bölümü üç tür sayıyor: bir cümleyi tamamlamak (*zin aanvullen
   hata yine 0 yaptırır.
 - Sözcük sırası her zaman doğru olmalı, görev bilgisi bunu ayrıca istemese de.
 - Yan cümlede çekimli fiil sondaki fiil grubundadır. Birden çok fiil varsa çekimli fiil öbürlerinin
-  önünde ya da arkasında durabilir: "dat je niet hoeft af te dalen", "dat je niet af te dalen hoeft"
-  ve "omdat ik heb kunnen werken" üçü de doğru (2026-12-28: test setinde Haiku ilkini hata saydı).
+  önünde ya da arkasında durabilir: "dat je niet hoeft op te bellen", "dat je niet op te bellen hoeft"
+  ve "omdat ik heb kunnen werken" üçü de doğru (2026-12-28: test setinde Haiku bu yapıyı hata saydı).
+- Bu bölümde bir dilbilgisi hatası bulunduysa `grammatica` 0'dır (bulgu ile puan çelişmez).
 - Aday kendi yazdığıyla bir zaman kipini gerektiriyorsa (ör. "gisteren" yazdıysa geçmiş zaman), o kip
   kullanılmalı.
 - Ekleme görevinde aday cümlenin başına bir bağlaç koyabilir, yeter ki yapı bozulmasın. Bundan doğan
@@ -111,12 +112,17 @@ Açıklama bölümü üç tür sayıyor: bir cümleyi tamamlamak (*zin aanvullen
 - **Hata sayılmayanlar:** kelimenin cinsiyetiyle (*de/het*) ilgili hatalar ve onlardan doğanlar
   ("een mooie huis", "het boek die").
 - Unutulmuş bir artikel (*lidwoord*) hatadır.
-- Her çekimli fiilin sonu kendi öznesine göre kontrol edilir, devrik cümlede de: "ik word / word ik",
-  "jij wordt / word jij" (*jij/je* fiilden sonra gelince *t* düşer), "hij wordt / wordt hij".
-  "wordt ik" ve "word hij" hatadır (2026-12-28: test setinde "wordt ik" kaçtı).
+- Her çekimli fiilin sonu kendi öznesine göre kontrol edilir, devrik cümlede de: "ik houd / houd ik",
+  "jij houdt / houd jij" (*jij/je* fiilden sonra gelince *t* düşer), "hij houdt / houdt hij".
+  "houdt ik" ve "houd hij" hatadır (2026-12-28: test setinde "wordt ik" kaçtı).
+- Cümlenin kendi söylediği zamana uymayan fiil kipi dilbilgisi hatasıdır, kelime seçimi değil:
+  "vorig jaar woon ik in Utrecht" → *woonde*. Kelime seçimi (`woordgebruik`) yalnızca doğru biçimde
+  yazılmış ama anlama uymayan kelime için (2026-12-28: test setinde zaman hatası kelime seçimi
+  sayıldı).
 - Bir parça hata diye yazılmadan önce standart Felemenkçede gerçekten yanlış mı diye bakılır. Doğru
   ve anlama uyan bir okuması varsa hata değildir: "ik leer meer als ik in de zaal zit" (*als* =
-  -dığında) doğru; karşılaştırmadaki "meer als jij" ise yanlış (*dan* olmalı).
+  -dığında) doğru; karşılaştırmadaki "meer als jij" ise yanlış (*dan* olmalı). Bu kural yanlış bir
+  fiil biçimini ya da kipini mazur göstermez.
 
 ## 4. Kısa metin (8)
 
@@ -355,7 +361,7 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
 - **Uzunluk:** resmî modelde kelime sayısı kuralı yok, biz de ceza eklemedik. Kelime sayısı Claude'a
   yalnızca bilgi olarak gider.
 - **Talimat sürümü** `SCHRIJF_RUBRIC_VERSION` (`api/_lib/schrijfRubricVersion.ts`, ilk sürüm
-  2026-12-28.1, şimdiki 2026-12-28.2). Talimat, şema ya da kural puanı değiştirebilecek biçimde değişince yükseltilir. Eski
+  2026-12-28.1, şimdiki 2026-12-28.3). Talimat, şema ya da kural puanı değiştirebilecek biçimde değişince yükseltilir. Eski
   sürümle puanlanmış görevi yalnızca yönetici yeniden puanlatır (spreken'deki kural, 2026-12-21).
 - **Uygulama** (kullanıcı kararı, 2026-12-28):
   - Teslimden sonra "Sınavı değerlendir" düğmesi var. Tek dokunuşla yazılmış her görev ayrı çağrıyla
@@ -378,7 +384,11 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
     listesinde olmamalı.
   - Kabul eşiği spreken'deki gibi: vakaların en az %90'ı uyumlu ve bilerek konan hataların hepsi
     yakalanmış. Fazla sıkı puanlama kabul edilebilir, fazla hoşgörülü puanlama kabul edilmez.
-  - Haiku 1× ≈ 0,08 $.
+  - Haiku 1× ≈ 0,04 $ (gerçek kullanımdan, 2026-12-28).
+  - **Talimattaki örnekler test setindeki cümlelerden farklıdır.** Aynı cümle talimatta da olursa
+    test, kuralın öğrenilip öğrenilmediğini değil o cümlenin ezberini ölçer.
+  - Test sırasında telefon ekranı açık kalır (Wake Lock); ekran kilitlenince süren istekler
+    "Load failed" ile düşüyordu.
 - **Test günlüğü:**
   - 2026-12-28.1 (taban, Haiku 1×): 26/28 uyumlu, bilerek konan hatalar 16/17 → **eşik geçilmedi**.
     Kaçan iki vaka: `w1-interpunctie` (doğru "hoeft af te dalen" kelime sırası hatası sayıldı; aşağı
@@ -390,7 +400,16 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
   - 2026-12-28.2: yukarıdaki kurallar talimata eklendi (yan cümlede fiil grubu, devrik cümlede d/t,
     "gerçekten yanlış mı", büyük *U*, bölüm = içerik, puan gerekçenin söylediği bantta); sunucu
     kanıttaki `<answer>` etiketlerini siler; 3 yeni vaka (`w9-als`, `w10-U`, `w10-taalfout-deel`).
-    Preview'da test bekliyor.
+    Sonuç (Haiku 1×): 28/31 uyumlu, bilerek konan hatalar 16/17 → **eşik geçilmedi**. İki eski kaçak
+    düzeldi, üç yeni vaka geçti. Yeni kaçak `w5-tijd`: "Vorige maand ben ik drie weken ziek" (taban
+    turunda yakalanmıştı) bu kez kelime seçimi sayıldı, `grammatica` 1 kaldı (yukarı yönde). İki vaka
+    ağ hatası ("Load failed", ekran büyük olasılıkla kilitlendi). Ayrıca 2026-12-28.2'deki iki örnek
+    test setindeki cümlelerin aynısıydı ("hoeft af te dalen", "wordt ik"); o iki vakanın geçmesi bu
+    yüzden az şey söylüyor.
+  - 2026-12-28.3: zaman kipi hatası dilbilgisidir (kelime seçimi değil); 1–7'de listelenen
+    dilbilgisi hatası `grammatica`'yı 0 yapar; "gerçekten yanlış mı" kuralı yanlış fiil biçimini mazur
+    göstermez; test setiyle aynı olan iki örnek başka cümlelerle değişti ("hoeft op te bellen",
+    "houdt ik"). Test paneli ekranı açık tutar. Preview'da test bekliyor.
 - Değerlendirici talimatı (`api/_lib/schrijfRubric.ts`) bu dokümanın kendi cümlelerimizle
   İngilizcesidir; resmî modelin cümleleri kopyalanmaz. Biri değişirse öbürü de değişir.
 

@@ -5,4 +5,4 @@
  * apart. Raise it whenever SCHRIJF_SYSTEM_PROMPT, the schema, the request or the server's
  * score rules (api/score-writing.ts) change in a way that can change a score.
  */
-export const SCHRIJF_RUBRIC_VERSION = '2026-12-28.2';
+export const SCHRIJF_RUBRIC_VERSION = '2026-12-28.3';

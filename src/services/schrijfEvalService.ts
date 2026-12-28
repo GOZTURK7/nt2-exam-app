@@ -50,10 +50,10 @@ export function scoreWriting(taskId: string, text: string, model: ScoreModel, la
   return job;
 }
 
-interface WakeLockLike { release(): Promise<void> }
+export interface WakeLockLike { release(): Promise<void> }
 
 /** Keeps the phone screen on during a run, where the browser allows it. */
-async function keepScreenOn(): Promise<WakeLockLike | null> {
+export async function keepScreenOn(): Promise<WakeLockLike | null> {
   const wl = (navigator as unknown as { wakeLock?: { request(type: 'screen'): Promise<WakeLockLike> } }).wakeLock;
   return wl ? wl.request('screen').catch(() => null) : null;
 }
