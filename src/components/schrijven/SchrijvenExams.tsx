@@ -160,7 +160,7 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
   );
 }
 
-// ── Intro: the rules, the keyboard warning, start ─────────────────────────────
+// ── Intro: the keyboard warning, the rules, start ─────────────────────────────
 
 function IntroScreen({ set, attempt, lang, onBack, onStart, onContinue, onReview }: {
   set: SchrijfSet;
@@ -202,6 +202,26 @@ function IntroScreen({ set, attempt, lang, onBack, onStart, onContinue, onReview
       </ScreenHeader>
       <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-4">
 
+        <section className={`${CARD} px-4 py-3 border-l-4 border-l-cyber-warn`}>
+          <div className="flex items-center gap-2 mb-1.5">
+            <Keyboard size={16} className="text-cyber-warn shrink-0" />
+            <p className="text-sm font-bold text-cyber-text">
+              {tr ? 'Başlamadan önce klavyende otomatik düzeltmeyi kapat' : 'Before you start, turn off autocorrect on your keyboard'}
+            </p>
+          </div>
+          <p className="text-xs text-cyber-text leading-relaxed">
+            {tr
+              ? 'Sınavda yazım denetimi yok. Uygulama yazma alanlarında bunları kapatıyor, ama bazı telefon klavyeleri yine de kelimeleri kendiliğinden düzeltir ya da öneri gösterir. Uygulama bunu göremez. Nasıl kapatılır:'
+              : 'The exam has no spell check. The app turns it off in the writing fields, but some phone keyboards still correct words on their own or show suggestions, and the app cannot see that. How to turn it off:'}
+          </p>
+          <ul className="mt-1.5 flex flex-col gap-1 text-xs text-cyber-text leading-relaxed">
+            <li><span className="font-semibold">iPhone:</span> {tr ? 'Ayarlar → Genel → Klavye: otomatik düzeltme ve tahmin (öneri) kapalı.' : 'Settings → General → Keyboard: Auto-Correction and Predictive off.'}</li>
+            <li><span className="font-semibold">Android (Gboard):</span> {tr ? 'Gboard ayarları → Yazım düzeltme: otomatik düzeltme ve öneri şeridi kapalı.' : 'Gboard settings → Text correction: auto-correction and suggestion strip off.'}</li>
+            <li><span className="font-semibold">{tr ? 'Bilgisayar:' : 'Computer:'}</span> {tr ? 'yazım düzelten tarayıcı eklentilerini (ör. Grammarly) bu sayfada kapat.' : 'turn off writing extensions (such as Grammarly) on this page.'}</li>
+          </ul>
+          <p className="text-[11px] text-cyber-muted mt-1.5">{tr ? 'Sınavdan sonra yeniden açabilirsin.' : 'You can turn them on again after the exam.'}</p>
+        </section>
+
         <section className={`${CARD} px-4 py-3`}>
           <p className="text-sm font-bold text-cyber-text mb-1.5">
             {tr ? `${set.tasks.length} görev · ${set.minutes} dakika` : `${set.tasks.length} tasks · ${set.minutes} minutes`}
@@ -213,26 +233,6 @@ function IntroScreen({ set, attempt, lang, onBack, onStart, onContinue, onReview
               </li>
             ))}
           </ul>
-        </section>
-
-        <section className={`${CARD} px-4 py-3 border-l-4 border-l-cyber-warn`}>
-          <div className="flex items-center gap-2 mb-1.5">
-            <Keyboard size={16} className="text-cyber-warn shrink-0" />
-            <p className="text-sm font-bold text-cyber-text">
-              {tr ? 'Yazım denetimi ve otomatik düzeltme kapalı' : 'Spell check and autocorrect are off'}
-            </p>
-          </div>
-          <p className="text-xs text-cyber-text leading-relaxed">
-            {tr
-              ? 'Sınavda yazım denetimi yok. Uygulama yazma alanlarında bunları kapatıyor, ama bazı telefon klavyeleri yine de kelimeleri kendiliğinden düzeltir ya da öneri gösterir. Uygulama bunu göremez. Bu yüzden başlamadan önce klavyende kapat:'
-              : 'The exam has no spell check. The app turns it off in the writing fields, but some phone keyboards still correct words on their own or show suggestions, and the app cannot see that. So turn it off in your keyboard before you start:'}
-          </p>
-          <ul className="mt-1.5 flex flex-col gap-1 text-xs text-cyber-text leading-relaxed">
-            <li><span className="font-semibold">iPhone:</span> {tr ? 'Ayarlar → Genel → Klavye: otomatik düzeltme ve tahmin (öneri) kapalı.' : 'Settings → General → Keyboard: Auto-Correction and Predictive off.'}</li>
-            <li><span className="font-semibold">Android (Gboard):</span> {tr ? 'Gboard ayarları → Yazım düzeltme: otomatik düzeltme ve öneri şeridi kapalı.' : 'Gboard settings → Text correction: auto-correction and suggestion strip off.'}</li>
-            <li><span className="font-semibold">{tr ? 'Bilgisayar:' : 'Computer:'}</span> {tr ? 'yazım düzelten tarayıcı eklentilerini (ör. Grammarly) bu sayfada kapat.' : 'turn off writing extensions (such as Grammarly) on this page.'}</li>
-          </ul>
-          <p className="text-[11px] text-cyber-muted mt-1.5">{tr ? 'Sınavdan sonra yeniden açabilirsin.' : 'You can turn them on again after the exam.'}</p>
         </section>
 
         <ul className={`${CARD} divide-y divide-cyber-border/70 overflow-hidden`}>
