@@ -1,6 +1,6 @@
 # Schrijven: bölüme özel bilgiler
 
-**Taslak (2026-12-24).** Kitapçık taraması sırasında yazıldı; B2 Schrijven bitince son hâli verilir. Genel yöntem [SKILL.md](SKILL.md)'de.
+**Taslak (2026-12-24; Examen 2025 yazıldıktan sonra güncellendi, 2026-12-28).** Değerlendirme hattı kurulunca son hâli verilir. Genel yöntem [SKILL.md](SKILL.md)'de.
 
 "B2:" ile başlayan sayılar örnektir. B1 Schrijven I'in görev türleri farklı (yönetmelikte form doldurma, kısa mesaj). B1'in yapısı ve sayıları kendi resmî belgesinden yeniden çıkarılır.
 
@@ -34,6 +34,7 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 
 - **Korunan:** görev türü, ekran biçimi, iletişim işlevi, istenen yapı, metin türü ve okur, madde ve "minimaal" sayıları, tablo ya da resim türü, genel konu.
 - **Değişen:** durum, adlar, kurumlar, yerler, rakamlar, tablo verisi ve bütün cümleler.
+- **Ölçü:** isimler değiştirildiğinde durum hâlâ kitapçıktakiyse görev bizim değildir. Başka bir olay yazılır: aynı işlev, aynı yapı. Opdracht da bizim cümlelerimizle yazılır; aşağıdaki şablonlar bizim kalıplarımızdır, kitapçığınkiler değil. Yazdıktan sonra her görev kitapçıkla cümle cümle karşılaştırılır (ders, 2026-12-28).
 - Gerçek kurum adı kullanılmaz; kitapçıklar da hayalî adlar kullanıyor ("Hogeschool van …", "woningbouwvereniging …"). Eski kitapçıklarda gerçek ad geçen yerler var (bir film festivali, bir üniversite); onlar da değişir.
 
 ### Set kuralları (kitapçıklardan)
@@ -96,18 +97,18 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 ### Kısa metin (8) şablonu
 
 - Durum: rol, okur, neden yazıyor.
-- "Opdracht": "U schrijft een … van ongeveer 50 tot 100 woorden. Het is toegestaan meer woorden te schrijven."
-- 3–4 madde, her biri bir eylem: *U legt uit waarom …, U beschrijft …, U geeft minimaal …*
-- "U mag de informatie zelf verzinnen."
-- Amaç cümlesi: "Het doel van … is …" (bilgilendirmek, ikna etmek, tavsiye vermek, görüş bildirmek).
-- Varsa tablo ve "De tabel komt niet bij uw tekst …".
+- "Opdracht" (bizim kalıbımız): "Schrijf een e-mail aan … van ongeveer 50 tot 100 woorden. Langer mag ook." + "Zet in uw e-mail:"
+- 3–4 madde, her biri bir eylem: *wat u hebt onderzocht en hoe …; wat de uitkomsten zijn. Noem daarbij minimaal …; welk advies u … geeft …*
+- Uydurmaya izin: "Dit mag u bedenken."
+- Amaç cümlesi: "Met de e-mail laat u … weten … en geeft u … een advies." (bilgilendirmek, ikna etmek, tavsiye vermek, görüş bildirmek).
+- Varsa tablo ve "De … krijgt de tabel niet te zien. Uw e-mail moet dus ook zonder de tabel duidelijk zijn."
 - Cevap alanı çerçevesi: e-posta (başlık + hitap + selam hazır), mektup şablonu ya da başlıklı kutu.
 
 ### Orta metin (9–10) şablonu
 
 - Durum biraz daha uzun (3–5 cümle). Gerekirse tablo, şema ya da resim.
-- "Opdracht": amaç cümlesi + "U schrijft ongeveer 100 tot 150 woorden."
-- "De … bestaat uit twee/drie/vier delen." Her bölüm 1–3 eylem ve bir "minimaal" içerir.
+- "Opdracht" (bizim kalıbımız): "Schrijf … van ongeveer 100 tot 150 woorden. Langer mag ook." + amaç cümlesi.
+- "Het artikel / Uw reactie heeft drie delen:" + "Deel 1: …", "Deel 2: …". Her bölüm 1–3 eylem ve bir "minimaal" içerir.
 - Kitapçıklardaki beş kalıp:
   1. araştırma raporu + tablo;
   2. resimle süreç;
@@ -121,14 +122,14 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 
 - Tablolar uygulamada çizilir (spreken kararı: rakamlar birebir).
 - Yüzdeler toplamı tutmalı. Olumlu ve olumsuz değerlendirmeler, "minimaal" sayısından az olmamalı.
-- Süreç şemaları büyük olasılıkla uygulamada kutu + okla çizilebilir (karar bekliyor).
+- Süreç şeması ChatGPT'de tek resim olarak üretilebiliyor (Examen 2025 #10: 9 numaralı sahne, daire şeklinde oklar; resimde yalnızca rakamlar ve gereken tek kelime). Prompt veride (`material.imagePrompt`). Kontrolde sıra ve oklar da bakılır.
 - Harita, resim dizisi ya da sahne gerekirse spreken'deki düzen geçerli: prompt listesi → kullanıcı ChatGPT'de üretir → her resim kontrol edilir.
 
 ### Puanlama bilgisinin yazılışı
 
 - **1–7:** işlev cümlesi ("… bir amaç söylenmiş") + yapı (yan cümle / devrik cümle / *te* + mastar / özel not yok) + "imzalamak gerekmez".
 - **8–10:** amaç, maddeler ve "minimaal" sayıları, ek malzemenin tamamı kullanılmalı mı, kelime aralığı.
-- Okuma kuralları rubrik §9'daki a–d'ye uyar.
+- Okuma kuralları rubrik §9'daki a–e'ye uyar. e: tablonun sonuçlarını anlatan görevde sonucun kendisi (kaçı lehte, kaçı karşı) sözle ya da sayıyla metinde olmalı; tam yüzde zorunlu değil (kullanıcı kararı B, 2026-12-28).
 - Taslağı Claude yazar, kullanıcı bir kez onaylar.
 
 ## Veri modeli, dosyalar ve ekran (2026-12-24)

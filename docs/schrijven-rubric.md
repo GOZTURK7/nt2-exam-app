@@ -230,7 +230,7 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
   Parçalar 2–4; "en az iki gerekçe / iki öneri / üç önlem, her birine en az bir argüman" gibi sayılar.
 - Amaçlar: bilgi vermek, tavsiye etmek, ikna etmek, görüş bildirmek.
 
-## 9. Kullanıcı kararları (hepsi onaylandı, 2026-12-24)
+## 9. Kullanıcı kararları (hepsi onaylandı, 2026-12-24; e: 2026-12-28)
 
 1. **Puan tablosu:** üç yılın ortalaması, geçme **32/58** (seçenekler 33 ve 34 seçilmedi).
 2. **Görevler: kendi versiyonumuz, yıl yıl ve soru soru.** Kullanıcı geçmiş yılların görev
@@ -265,6 +265,13 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
    - d. "Çok / birkaç / neredeyse hiç" hata sınırları sayıyla tanımlanmaz (resmî modelde sayı yok);
      Claude metnin uzunluğuna göre karar verir, test setiyle kontrol edilir. Yeni bir sayı kuralı
      gerekirse kullanıcıya sorulur.
+   - e. (kullanıcı kararı, 2026-12-28) Bir tablonun sonuçlarını anlatan görevde (ör. anket tablosu +
+     "uitkomsten beschrijven") sonucun kendisi metinde olmalı: kaçının lehte, kaçının karşı olduğu,
+     sözle ("de meerderheid", "een kwart") ya da sayıyla. Tam yüzde zorunlu değil. Yalnızca
+     "bazıları evet, bazıları hayır" demek o bölümü yarım bırakır; yarım bölümde resmî kural
+     geçerli: en çok 2. Bu **bizim çıkarımımız**: üç resmî modelde (2023–2025) sayılarla ilgili kural
+     yok. Gerekçe: metin tablo olmadan anlaşılmalı ve tavsiye sonuca dayanmalı. Seçenekler: A sayı
+     zorunlu değil, B bu kural, C yüzdeler zorunlu; kullanıcı B'yi seçti.
 
 ## 10. Değerlendirme hattı için notlar (tasarım aşamasında ayrıntılanacak)
 

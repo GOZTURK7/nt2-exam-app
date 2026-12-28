@@ -78,9 +78,9 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
       'De uitkomsten, met minimaal twee voordelen en minimaal twee nadelen van thuiswerken uit de tabel.',
       'Een advies over het invoeren van de thuiswerkdagen dat volgt uit de uitkomsten in de tabel.',
     ],
-    // OPEN (2026-12-28): must the result itself (how many are for or against) be in the text?
-    // The official models have no rule on numbers; the user chooses A / B / C (see CLAUDE.md).
-    materiaal: 'Tabel. Die komt niet bij de tekst: de uitkomsten die de schrijver gebruikt, staan in woorden in de tekst. Percentages zijn niet verplicht.',
+    // The result rule (user decision B, 2026-12-28): our reading, not in the official models;
+    // docs/schrijven-rubric.md §9 e.
+    materiaal: 'Tabel. Die komt niet bij de tekst: de uitkomsten die de schrijver gebruikt, staan in woorden in de tekst. Het resultaat zelf moet erin staan: hoeveel werknemers voor en hoeveel tegen zijn, in woorden (bijvoorbeeld "de meerderheid", "een kwart") of in cijfers. Exacte percentages zijn niet verplicht. Alleen "sommigen zijn voor, anderen tegen" is te weinig: dan is dat deel maar gedeeltelijk uitgevoerd.',
     nb: 'E-mail aan de directie: formeel register (u).',
     status: 'draft',
   },
