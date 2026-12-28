@@ -323,13 +323,13 @@ function IntroScreen({ set, attempt, lang, onBack, onStart, onFill, onContinue, 
           )}
         </div>
 
-        <ResultHistory set={set} lang={lang} onOpen={(r) => onOpenResult(r.id)} />
-
         {admin && (
           <Suspense fallback={null}>
             <AdminFill set={set} lang={lang} hasAttempt={!!attempt} onFill={onFill} />
           </Suspense>
         )}
+
+        <ResultHistory set={set} lang={lang} onOpen={(r) => onOpenResult(r.id)} />
       </div>
     </div>
   );

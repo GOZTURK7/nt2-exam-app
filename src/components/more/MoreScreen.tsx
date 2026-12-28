@@ -139,6 +139,11 @@ export default function MoreScreen() {
             <div className="flex flex-col gap-3">
               <EvalTestPanel lang={lang} />
               <SchrijfEvalTestPanel lang={lang} />
+              <p className="text-xs text-cyber-muted leading-relaxed px-1">
+                {tr
+                  ? 'Yazma sınavını yazmadan denemek için: Sınavlar → Yazma → Examen 2025 → "Sınava başla"nın altındaki "Hazır cevaplarla dene" kartı.'
+                  : 'To try the writing exam without typing: Exams → Writing → Examen 2025 → the "Try with ready-made answers" card below "Start the exam".'}
+              </p>
             </div>
           </Suspense>
         </Section>
