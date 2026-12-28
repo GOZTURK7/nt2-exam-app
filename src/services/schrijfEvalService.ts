@@ -187,3 +187,35 @@ export function criterionTotals(set: SchrijfSet, r: SchrijfExamResult) {
   }
   return CRITERION_ORDER.map((key) => ({ key, ...out.get(key)! }));
 }
+
+/**
+ * One evaluated attempt as plain text, for the admin to paste into the chat (calibration): every
+ * task's answer exactly as typed (JSON-quoted, so line breaks show as \n), the criteria with
+ * their reasons, the parts, the errors and the server's rules. Reads only what is on the device.
+ */
+export function examReportText(set: SchrijfSet, r: SchrijfExamResult): string {
+  const s = summarizeSchrijf(r);
+  const lines = [
+    `Schrijven ${set.title} · ingeleverd ${new Date(r.handedInAt).toISOString().slice(0, 16)} · ${s.total}/${s.max}` +
+      `${s.estimate !== null ? ` ≈ ${s.estimate}` : ''} · ${Math.round(r.usedMs / 60_000)} min`,
+  ];
+  for (const t of set.tasks) {
+    const res = r.tasks.find((x) => x.taskId === t.id);
+    const sc = res?.score;
+    lines.push('');
+    lines.push(`## ${t.nr}. ${t.title}: ${sc ? `${sc.total}/${sc.max}` : (res?.status ?? 'not-evaluated')}` +
+      (sc ? ` · ${sc.model} · ${sc.rubricVersion} · ${sc.words} woorden` : '') +
+      (res?.errorCode ? ` · ${res.errorCode}` : ''));
+    lines.push(`Antwoord: ${JSON.stringify(r.answers[t.id] ?? '')}`);
+    if (!sc) continue;
+    for (const c of sc.criteria) lines.push(`- ${c.key} ${c.score}/${c.max}: ${c.reason}`);
+    if (sc.parts.length) lines.push(`Delen: ${sc.parts.map((p) => `[${p.done}] ${p.part}${p.note ? ` (${p.note})` : ''}`).join(' | ')}`);
+    if (sc.construction) lines.push(`Constructie: gevraagd ${sc.construction.asked}, gebruikt ${sc.construction.used}${sc.construction.note ? ` (${sc.construction.note})` : ''}`);
+    if (sc.misread) lines.push('Anders gelezen: ja');
+    if (sc.copied.length) lines.push(`Gekopieerd: ${sc.copied.join(' | ')}`);
+    if (sc.errors.length) lines.push(`Fouten: ${sc.errors.map((e) => `${e.fragment} → ${e.correction} (${e.kind})`).join(' | ')}`);
+    if (sc.adjusted.length) lines.push(`Serverregels: ${sc.adjusted.join(', ')}`);
+    lines.push(`Feedback: ${sc.feedback}`);
+  }
+  return lines.join('\n');
+}

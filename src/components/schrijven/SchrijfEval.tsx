@@ -2,11 +2,11 @@
 // total (user decision 2026-12-28), the points per criterion, a task's score, and the history
 // of evaluated attempts. The score is an estimate, not an official score (docs/schrijven-rubric.md).
 import { useState } from 'react';
-import { AlertCircle, CheckCircle2, ChevronRight, CircleDashed, Gauge, History, Loader2, RotateCcw, XCircle } from 'lucide-react';
+import { AlertCircle, Check, CheckCircle2, ChevronRight, CircleDashed, ClipboardCopy, Gauge, History, Loader2, RotateCcw, XCircle } from 'lucide-react';
 import { SCHRIJF_MAX, SCHRIJF_PASS_TOTAL } from '../../data/b2-schrijven-scoring';
 import { CRITERION_LABEL, kindOfType } from '../../lib/schrijfCriteria';
 import { getAccessCode, type EvalErrorCode } from '../../services/evalService';
-import { criterionTotals, startSchrijfEval, summarizeSchrijf, writingTasksToDo } from '../../services/schrijfEvalService';
+import { criterionTotals, examReportText, startSchrijfEval, summarizeSchrijf, writingTasksToDo } from '../../services/schrijfEvalService';
 import { IDLE_RUN, useSchrijfEvalStore, type SchrijfErrorKind, type SchrijfExamResult, type SchrijfTaskResult } from '../../store/useSchrijfEvalStore';
 import type { SchrijfAttempt } from '../../store/useSchrijvenStore';
 import type { SchrijfSet, SchrijfTask } from '../../types';
@@ -108,6 +108,16 @@ export function ExamEvalCard({ set, attempt, lang, historical = false }: {
   const outdated = admin ? writingTasksToDo(set, attempt.answers, true) - todo : 0;
   const s = result ? summarizeSchrijf(result) : null;
   const failed = s?.failed ?? 0;
+  const [copied, setCopied] = useState<'ok' | 'failed' | null>(null);
+  const copyReport = async () => {
+    if (!result) return;
+    try {
+      await navigator.clipboard.writeText(examReportText(set, result));
+      setCopied('ok');
+    } catch {
+      setCopied('failed');
+    }
+  };
 
   return (
     <section className={`${CARD} px-4 py-3 flex flex-col gap-3`}>
@@ -182,6 +192,25 @@ export function ExamEvalCard({ set, attempt, lang, historical = false }: {
           <RotateCcw size={14} />
           {tr ? `Eski talimatla puanlanan ${outdated} görevi yeniden puanla (yönetici)` : `Score ${outdated} task(s) again with the new instructions (admin)`}
         </button>
+      )}
+
+      {admin && result && s && s.scored > 0 && !run.running && (
+        <div className="flex flex-col gap-1.5">
+          <button onClick={copyReport} className={SECONDARY}>
+            {copied === 'ok' ? <Check size={14} className="text-cyber-green" /> : <ClipboardCopy size={14} />}
+            {copied === 'ok'
+              ? (tr ? 'Kopyalandı' : 'Copied')
+              : (tr ? 'Raporu kopyala (yönetici)' : 'Copy the report (admin)')}
+          </button>
+          {copied === 'failed' && (
+            <textarea
+              readOnly
+              value={examReportText(set, result)}
+              onFocus={(e) => e.currentTarget.select()}
+              className="w-full h-40 text-[11px] font-mono bg-cyber-dark border border-cyber-border rounded-lg p-2 text-cyber-text"
+            />
+          )}
+        </div>
       )}
 
       {run.error && !run.running && (
