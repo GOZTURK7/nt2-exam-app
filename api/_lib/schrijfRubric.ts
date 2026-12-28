@@ -83,6 +83,14 @@ export const SCHRIJF_SYSTEM_PROMPT = `You are the examiner for a practice versio
   - Word order must always be right, also when no construction is named.
   - When the answer itself calls for a tense (it says "gisteren"), that tense must be used.
   - When you list an error of kind "grammatica", grammatica is 0.
+- Verb check (the clauses list), before you score grammatica: split the sentence the answer belongs to into clauses. In tasks 1-4 the sentence starts in the given text, so a clause can start there: include its given words (the given "…, omdat" and the answer "ik had geen tijd" make the clause "omdat ik had geen tijd"). For each clause give:
+  - text: the clause as written;
+  - subordinate: true when it starts with a subordinating conjunction (dat, omdat, zodat, als, wanneer, of, terwijl, voordat, nadat …) or a relative pronoun (die, dat, waar …);
+  - subject and finiteVerb as written ("" when the clause has none, as in an imperative without a subject or a clause with only te + infinitive);
+  - verbPlace, judged without the conjunction or pronoun at the start: "first", "second" (straight after the first part), "closing-group" (in the group of verbs at the end of the clause; with more verbs before or after them, and a separable particle or te belongs to the group), "elsewhere", or "none";
+  - agrees: the ending of the finite verb fits its subject, d/t included;
+  - tenseFits: the tense of the finite verb fits the time the sentence names.
+  Judge the words as written; do not correct them in your head first. In "omdat ik had geen tijd" the finite verb stands second, so verbPlace is "second".
   - In tasks 5-7 the candidate may begin with a linking word, as long as the sentence structure holds. A linking word that spoils the meaning counts against adequaatheid.
 - Punctuation and capitals do not count in tasks 1-7, in either criterion. Test: ignore every punctuation mark and capital. If the words and their order are then right, the only problem is punctuation. A broken sentence structure (the verb in the wrong place, a missing verb, two subordinate clauses joined without a conjunction) is a grammar error because of the structure, not because of the punctuation. Two correct main clauses joined by a comma are a punctuation slip only. List punctuation slips with kind "interpunctie": the learner sees them with a note that they cost no points here.
 - Spelling and word choice have no criterion of their own in tasks 1-7. List spelling slips with kind "spelling" and word-choice slips with kind "woordgebruik"; they count only when they make the answer seriously hard to understand (adequaatheid).
@@ -123,6 +131,7 @@ export const SCHRIJF_SYSTEM_PROMPT = `You are the examiner for a practice versio
 
 # What to write
 - parts: tasks 1-7: one line, the function the answer must perform. Tasks 8-10: one line per part in the scoring information. For each line: done "yes", "partly" or "no", and a short note on which words show it.
+- clauses: tasks 1-7 only, see the verb check above.
 - construction: the construction the scoring information names ("none" if it names none) and whether the answer uses it correctly, with a short note.
 - misread: true only when the candidate clearly read the task, the table or the picture differently from what was meant.
 - copied: the sentences copied word for word from the task (an empty list if none).
@@ -157,6 +166,22 @@ export function schrijfOutputSchema(kind: SchrijfKind, lang: 'tr' | 'en'): Recor
       used: { type: 'boolean' },
       note: inLang,
     }),
+    ...(kind === 'zin'
+      ? {
+          clauses: {
+            type: 'array',
+            items: obj({
+              text: { type: 'string', description: 'The clause in Dutch, as written.' },
+              subordinate: { type: 'boolean' },
+              subject: { type: 'string', description: 'As written; "" when none.' },
+              finiteVerb: { type: 'string', description: 'As written; "" when none.' },
+              verbPlace: { type: 'string', enum: ['first', 'second', 'closing-group', 'elsewhere', 'none'] },
+              agrees: { type: 'boolean' },
+              tenseFits: { type: 'boolean' },
+            }),
+          },
+        }
+      : {}),
     misread: { type: 'boolean' },
     copied: { type: 'array', items: { type: 'string', description: 'A copied sentence, as written.' } },
     errors: {

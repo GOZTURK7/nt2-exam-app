@@ -42,6 +42,7 @@ const MAX_CHARS = { zin: 1500, kort: 6000, middel: 8000 } as const;
 const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 /** Claude quotes the sentence tasks with the inline <answer> tag at times; the learner must not see it. */
 const untag = (s: string) => s.replace(/<\/?answer[^>]*>/g, '').trim();
+const short = (s: string) => (s.length > 80 ? `${s.slice(0, 77)}…` : s);
 const round = (n: number, digits = 1) => Math.round(n * 10 ** digits) / 10 ** digits;
 
 // ── Request ──────────────────────────────────────────────────────────────────
@@ -78,8 +79,24 @@ function parseRequest(raw: string): WriteRequest | string {
 type Done = 'yes' | 'partly' | 'no';
 type ErrorKind = 'grammatica' | 'spelling' | 'woordgebruik' | 'interpunctie' | 'genus';
 
+type VerbPlace = 'first' | 'second' | 'closing-group' | 'elsewhere' | 'none';
+const PLACES: VerbPlace[] = ['first', 'second', 'closing-group', 'elsewhere', 'none'];
+
+/** One clause of a sentence task, as Claude reads it: the evidence for the verb rules. */
+interface Clause {
+  text: string;
+  subordinate: boolean;
+  subject: string;
+  finiteVerb: string;
+  verbPlace: VerbPlace;
+  agrees: boolean;
+  tenseFits: boolean;
+}
+
 interface ClaudeAnswer {
   parts: { part: string; done: Done; note: string }[];
+  /** Sentence tasks only. */
+  clauses?: Clause[];
   construction: { asked: 'bijzin' | 'inversie' | 'te-infinitief' | 'none'; used: boolean; note: string };
   misread: boolean;
   copied: string[];
@@ -117,6 +134,14 @@ function validAnswer(a: unknown, task: ServerSchrijfTask): a is ClaudeAnswer {
   if (!x || typeof x.feedback !== 'string' || typeof x.misread !== 'boolean') return false;
   if (!Array.isArray(x.parts) || !Array.isArray(x.errors) || !Array.isArray(x.copied) || !x.criteria || !x.construction) return false;
   if (!x.parts.every((p) => p && DONE.includes(p.done))) return false;
+  if (x.clauses !== undefined) {
+    if (!Array.isArray(x.clauses)) return false;
+    const ok = (c: Clause) =>
+      c && typeof c.text === 'string' && typeof c.subordinate === 'boolean' && typeof c.subject === 'string' &&
+      typeof c.finiteVerb === 'string' && PLACES.includes(c.verbPlace) && typeof c.agrees === 'boolean' &&
+      typeof c.tenseFits === 'boolean';
+    if (!x.clauses.every(ok)) return false;
+  }
   return SCHRIJF_CRITERIA[kindOf(task)].every(({ key, max }) => {
     const c = x.criteria[key];
     return c && Number.isInteger(c.score) && c.score >= 0 && c.score <= max && typeof c.reason === 'string';
@@ -183,6 +208,9 @@ interface Criterion {
  * cannot contradict its evidence (docs/schrijven-rubric.md §2–§5):
  * - adequaatheid 0 → every other criterion 0;
  * - a sentence task without the construction it asks for → grammatica 0;
+ * - a sentence task with a verb error in Claude's own clause check (finite verb not in the
+ *   closing group of a subordinate clause, an ending that does not fit the subject, a tense that
+ *   does not fit) → grammatica 0 (§3: word order always right, one grammar error gives 0; §9 4b);
  * - a text task with a part missing or only partly done → adequaatheid at most 2 (task 8) / 3 (9, 10);
  * - a text task read differently from what was meant → adequaatheid at most 2 / 4.
  * Each change is named in `adjusted` and in the criterion's reason.
@@ -207,6 +235,26 @@ function applyRules(task: ServerSchrijfTask, a: ClaudeAnswer, tr: boolean): { cr
     if (asked && !a.construction.used) {
       lower(get('grammatica'), 0, 'construction-missing',
         tr ? `(İstenen yapı (${asked}) yok: dilbilgisi 0.)` : `(The construction asked (${asked}) is missing: grammar 0.)`);
+    }
+    const gram = get('grammatica');
+    for (const c of a.clauses ?? []) {
+      if (!c.finiteVerb.trim()) continue;
+      const clause = short(untag(c.text));
+      if (c.subordinate && c.verbPlace !== 'closing-group') {
+        lower(gram, 0, 'word-order',
+          tr ? `(Yan cümlede çekimli fiil sondaki fiil grubunda değil: "${clause}": dilbilgisi 0.)`
+            : `(In the subordinate clause the finite verb is not in the closing verb group: "${clause}": grammar 0.)`);
+      }
+      // "ik" never takes a form in -dt ("ik wordt", "ik vindt"): a check that needs no judgement.
+      if (!c.agrees || (/^ik$/i.test(c.subject.trim()) && /dt$/i.test(c.finiteVerb.trim()))) {
+        lower(gram, 0, 'verb-form',
+          tr ? `(Fiilin sonu öznesine uymuyor: "${clause}": dilbilgisi 0.)` : `(The verb ending does not fit its subject: "${clause}": grammar 0.)`);
+      }
+      if (!c.tenseFits) {
+        lower(gram, 0, 'tense',
+          tr ? `(Fiilin zamanı cümlenin söylediği zamana uymuyor: "${clause}": dilbilgisi 0.)`
+            : `(The tense does not fit the time the sentence names: "${clause}": grammar 0.)`);
+      }
     }
   } else {
     const cap = ADEQ_CAP[kind];
@@ -294,6 +342,7 @@ export async function POST(request: Request): Promise<Response> {
       max: criteria.reduce((s, c) => s + c.max, 0),
       parts: answer.parts.map((p) => ({ ...p, note: untag(p.note) })),
       construction: answer.construction,
+      ...(kind === 'zin' ? { clauses: (answer.clauses ?? []).map((c) => ({ ...c, text: untag(c.text) })) } : {}),
       misread: answer.misread,
       copied: answer.copied.slice(0, 5).map(untag),
       errors: answer.errors.slice(0, 10).map((e) => ({ ...e, fragment: untag(e.fragment), correction: untag(e.correction) })),

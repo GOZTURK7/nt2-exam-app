@@ -211,6 +211,7 @@ export function examReportText(set: SchrijfSet, r: SchrijfExamResult): string {
     for (const c of sc.criteria) lines.push(`- ${c.key} ${c.score}/${c.max}: ${c.reason}`);
     if (sc.parts.length) lines.push(`Delen: ${sc.parts.map((p) => `[${p.done}] ${p.part}${p.note ? ` (${p.note})` : ''}`).join(' | ')}`);
     if (sc.construction) lines.push(`Constructie: gevraagd ${sc.construction.asked}, gebruikt ${sc.construction.used}${sc.construction.note ? ` (${sc.construction.note})` : ''}`);
+    if (sc.clauses?.length) lines.push(`Zinsdelen: ${sc.clauses.map((c) => `${c.text} [${c.subordinate ? 'bijzin' : 'hoofdzin'} · ${c.subject || '–'} + ${c.finiteVerb || '–'} · ${c.verbPlace}${c.agrees ? '' : ' · vorm ✗'}${c.tenseFits ? '' : ' · tijd ✗'}]`).join(' | ')}`);
     if (sc.misread) lines.push('Anders gelezen: ja');
     if (sc.copied.length) lines.push(`Gekopieerd: ${sc.copied.join(' | ')}`);
     if (sc.errors.length) lines.push(`Fouten: ${sc.errors.map((e) => `${e.fragment} → ${e.correction} (${e.kind})`).join(' | ')}`);

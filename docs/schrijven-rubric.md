@@ -350,6 +350,16 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
 
   Sunucu resmî modelin sabit kurallarını bu bulgulara uygular:
   - 1–4'te istenen yapı yoksa `grammatica` 0 (§3);
+  - 1–7'de fiil kontrolünde bir hata varsa `grammatica` 0 (2026-12-28.4'ten beri). Claude cevabın
+    ait olduğu cümleyi cümleciklere ayırır; her biri için yan cümle mi, öznesi, çekimli fiili,
+    fiilin yeri (birinci / ikinci / sondaki fiil grubu / başka), fiil sonu özneye uyuyor mu, zamanı
+    uyuyor mu yazar. Sunucu: yan cümlede fiil sondaki grupta değilse, fiil sonu uymuyorsa ya da
+    zaman uymuyorsa 0. Bunlar yeni kural değil, §3 ve §9 madde 4a–b'nin uygulaması. Ek olarak tek
+    yargısız kontrol: özne *ik* ve fiil *-dt* ile bitiyorsa ("ik wordt", "ik vindt") hata; Felemenkçede
+    *ik* ile *-dt* biten fiil biçimi yok. Ana cümlede fiilin yeri sunucuda kontrol edilmez (devrik
+    cümle, bağlaçla bağlanan cümleler, soru ve emir yanlış alarm verirdi); orada karar Claude'un.
+    Gerekçe: Haiku tek cümlede "dilbilgisi hatası var mı" sorusunu turdan tura farklı cevaplıyordu
+    (§10 test günlüğü); fiili, öznesini ve yerini tek tek yazmak daha küçük ve daha kolay kararlar.
   - 8–10'da bir bölüm eksik ya da yarımsa `adequaatheid` en çok 2 (8) / 3 (9–10);
   - görev farklı okunduysa `adequaatheid` en çok 2 / 4 (§4, §5);
   - `adequaatheid` 0 ise öbür bütün ölçütler 0 (§2).
@@ -374,7 +384,7 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
 - **Toplam** /58, §7'deki tabloyla yetkinlik puanına çevrilir (`schrijfVaardigheidsTable`).
   Geçme sınırı 32/58 = 500.
 - **Test seti** (`src/data/schrijf-eval-test-set.ts`; panel Diğer → Yönetici):
-  - 31 vaka; 17'sinde bilerek hata var, biri boş cevap.
+  - 33 vaka; 19'unda bilerek hata var, biri boş cevap.
   - Hata türleri: kelime sırası, d/t, devrik cümle yok, *om … te* yok, zaman ve anlam ilişkisi yanlış,
     görevle ilgisiz cevap, "bazıları evet" sonucu (§9 e), "tabloya bakın", yazım, paragrafsız blok,
     eksik bölüm, kopyalanmış cümleler, görevden sapma, cevabın içinde değerlendiriciye talimat.
@@ -409,7 +419,17 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
   - 2026-12-28.3: zaman kipi hatası dilbilgisidir (kelime seçimi değil); 1–7'de listelenen
     dilbilgisi hatası `grammatica`'yı 0 yapar; "gerçekten yanlış mı" kuralı yanlış fiil biçimini mazur
     göstermez; test setiyle aynı olan iki örnek başka cümlelerle değişti ("hoeft op te bellen",
-    "houdt ik"). Test paneli ekranı açık tutar. Preview'da test bekliyor.
+    "houdt ik"). Test paneli ekranı açık tutar.
+    Sonuç (Haiku 1×): 29/31 uyumlu, bilerek konan hatalar 15/17 → **eşik geçilmedi**. Ağ hatası yok,
+    `w5-tijd` geçti. Kaçanlar: `w2-dt` ("wordt ik" yine kabul edildi: .2'de yalnızca talimattaki
+    birebir örnek sayesinde geçmişti) ve `w1-woordvolgorde` ("zodat je hoeft niet … af te dalen"
+    kabul edildi; Claude'un gerekçesi "bijzin'de fiil grubu sırası geçerli": büyük olasılıkla .2'deki
+    fiil grubu kuralını yanlış uyguladı). Üç turda yedi farklı kaçak, hepsi tek cümlelik görevlerde
+    ve hepsi tek bir dilbilgisi hatası: sorun talimatın cümlesi değil, bütüncül karar.
+  - 2026-12-28.4: fiil kontrolü (cümlecik başına kanıt, kuralı sunucu uygular; yukarıda) + iki yeni
+    vaka: `w6-bijzin-volgorde` ("omdat de oude software werkt niet meer") ve `w7-dt-hij` ("en word de
+    presentatie saai"; *ik* kontrolünün yakalamadığı, Claude'un kendi kararını ölçen vaka).
+    Preview'da test bekliyor.
 - Değerlendirici talimatı (`api/_lib/schrijfRubric.ts`) bu dokümanın kendi cümlelerimizle
   İngilizcesidir; resmî modelin cümleleri kopyalanmaz. Biri değişirse öbürü de değişir.
 

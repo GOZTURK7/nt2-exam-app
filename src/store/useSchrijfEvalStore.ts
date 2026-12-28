@@ -15,6 +15,17 @@ import type { SchrijfCriterionKey, SchrijfKind } from '../lib/schrijfCriteria';
 export type SchrijfErrorKind = 'grammatica' | 'spelling' | 'woordgebruik' | 'interpunctie' | 'genus';
 
 /** One scored answer, as api/score-writing.ts returns it. */
+/** One clause of a sentence-task answer, as the scorer read it. */
+export interface SchrijfClause {
+  text: string;
+  subordinate: boolean;
+  subject: string;
+  finiteVerb: string;
+  verbPlace: 'first' | 'second' | 'closing-group' | 'elsewhere' | 'none';
+  agrees: boolean;
+  tenseFits: boolean;
+}
+
 export interface SchrijfScore {
   taskId: string;
   kind: SchrijfKind;
@@ -27,6 +38,8 @@ export interface SchrijfScore {
   max: number;
   parts: { part: string; done: 'yes' | 'partly' | 'no'; note: string }[];
   construction: { asked: 'bijzin' | 'inversie' | 'te-infinitief' | 'none'; used: boolean; note: string } | null;
+  /** Sentence tasks, from talimat 2026-12-28.4 on: Claude's verb check, clause by clause. */
+  clauses?: SchrijfClause[];
   misread: boolean;
   copied: string[];
   errors: { fragment: string; correction: string; kind: SchrijfErrorKind }[];

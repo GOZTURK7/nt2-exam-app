@@ -123,6 +123,8 @@ function reportText(run: Run): string {
       if (errs && !seen.has(errs)) { seen.add(errs); lines.push(`   hatalar: ${errs}`); }
       const parts = r.result.parts.map((p) => `${p.done}: ${p.part}`).join(' | ');
       if (parts && !seen.has(parts)) { seen.add(parts); lines.push(`   bölümler: ${parts}`); }
+      const clauses = (r.result.clauses ?? []).map((c) => `${c.text} [${c.subordinate ? 'bijzin' : 'hoofdzin'} · ${c.subject || '–'} + ${c.finiteVerb || '–'} · ${c.verbPlace}${c.agrees ? '' : ' · vorm ✗'}${c.tenseFits ? '' : ' · tijd ✗'}]`).join(' | ');
+      if (clauses && !seen.has(clauses)) { seen.add(clauses); lines.push(`   cümlecikler: ${clauses}`); }
       if (r.result.adjusted.length) lines.push(`   sunucu kuralı: ${r.result.adjusted.join(', ')}`);
     }
   }

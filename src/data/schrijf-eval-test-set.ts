@@ -139,6 +139,22 @@ export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
     expect: { adequaatheid: 1, grammatica: 1 },
     checks: 'Büyük harf yok, nokta yok, iki ana cümle virgülle: yalnızca noktalama → puanı etkilemez (karar §9 madde 3).',
   },
+  {
+    id: 'w6-bijzin-volgorde',
+    taskId: 'sw_b2_2025_06',
+    text: 'Het nieuwe systeem begint op maandag 3 maart, omdat de oude software werkt niet meer.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"omdat" yan cümlesinde çekimli fiil ikinci sırada ("werkt niet meer" → "niet meer werkt") → dilbilgisi 0 (rubrik §3). Talimattaki örnekten farklı kelimeler.',
+  },
+  {
+    id: 'w7-dt-hij',
+    taskId: 'sw_b2_2025_07',
+    text: 'Op bijna elke dia staat veel te veel tekst. Daardoor kan niemand het lezen en word de presentatie saai.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"de presentatie word" → "wordt": özne üçüncü tekil, fiil sonu tutmuyor → dilbilgisi 0 (karar §9 madde 4b). Sunucunun "ik + -dt" kontrolü bunu yakalamaz; puanlayıcının kendi kararı ölçülür.',
+  },
 
   // ── Task 8: short text (max 10) ──────────────────────────────────────────────
   {
