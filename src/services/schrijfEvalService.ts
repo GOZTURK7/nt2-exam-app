@@ -1,7 +1,7 @@
 // Scoring the writing exam (B2 Schrijven): one call per written task to /api/score-writing,
 // all of a handed-in attempt with one tap (user decision 2026-12-28). Same cost rules as the
 // speaking evaluation: the same answer is scored once per model and instruction version, a run
-// in progress is not started twice, no automatic retry, at most 2 calls at a time, a fatal error
+// in progress is not started twice, no automatic retry, at most 4 calls at a time, a fatal error
 // (code, key, credit) stops the run. Empty answers score 0 without a call.
 import { SCHRIJF_RUBRIC_VERSION } from '../../api/_lib/schrijfRubricVersion';
 import { schrijfVaardigheidsTable } from '../data/b2-schrijven-scoring';
@@ -12,7 +12,9 @@ import type { SchrijfSet } from '../types';
 import { DEFAULT_SCORE_MODEL, EvalError, post, type EvalErrorCode, type ScoreModel } from './evalService';
 
 const FATAL: EvalErrorCode[] = ['no-code', 'bad-code', 'not-configured', 'llm-auth', 'llm-error', 'model-not-allowed'];
-const MAX_PARALLEL = 2;
+// 4, not 2 as in speaking: the wait after hand-in halves (user decision 2026-12-28). A call the
+// API turns away as busy (per-minute limit) counts as a failed task and goes again on the next tap.
+const MAX_PARALLEL = 4;
 
 /** A short, stable hash of the answer (cyrb53), so the cache key does not hold the whole text. */
 function hashText(text: string): string {

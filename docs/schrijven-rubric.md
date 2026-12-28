@@ -343,7 +343,7 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
   sürümle puanlanmış görevi yalnızca yönetici yeniden puanlatır (spreken'deki kural, 2026-12-21).
 - **Uygulama** (kullanıcı kararı, 2026-12-28):
   - Teslimden sonra "Sınavı değerlendir" düğmesi var. Tek dokunuşla yazılmış her görev ayrı çağrıyla
-    puanlanır, en çok 2'si aynı anda. Boş görev 0 sayılır, çağrı yapılmaz.
+    puanlanır, en çok 4'ü aynı anda (konuşmada 2; bekleme yarıya iner, masraf aynı). Boş görev 0 sayılır, çağrı yapılmaz.
   - Hata veren görev, düğmeye tekrar basınca yeniden gönderilir. Kod ya da kredi hatası turu durdurur.
   - Aynı cevap aynı modelle, aynı talimat sürümünde bir kez puanlanır.
   - Sonuç cihazda saklanır (`localStorage` `nt2-schrijven-eval`). Her değerlendirme cevaplarıyla
