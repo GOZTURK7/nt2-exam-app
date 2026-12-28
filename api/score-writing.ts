@@ -40,6 +40,8 @@ const MAX_BODY = 32_000;
 const MAX_CHARS = { zin: 1500, kort: 6000, middel: 8000 } as const;
 
 const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+/** Claude quotes the sentence tasks with the inline <answer> tag at times; the learner must not see it. */
+const untag = (s: string) => s.replace(/<\/?answer[^>]*>/g, '').trim();
 const round = (n: number, digits = 1) => Math.round(n * 10 ** digits) / 10 ** digits;
 
 // ── Request ──────────────────────────────────────────────────────────────────
@@ -290,11 +292,11 @@ export async function POST(request: Request): Promise<Response> {
       criteria,
       total: criteria.reduce((s, c) => s + c.score, 0),
       max: criteria.reduce((s, c) => s + c.max, 0),
-      parts: answer.parts,
+      parts: answer.parts.map((p) => ({ ...p, note: untag(p.note) })),
       construction: answer.construction,
       misread: answer.misread,
-      copied: answer.copied.slice(0, 5),
-      errors: answer.errors.slice(0, 10),
+      copied: answer.copied.slice(0, 5).map(untag),
+      errors: answer.errors.slice(0, 10).map((e) => ({ ...e, fragment: untag(e.fragment), correction: untag(e.correction) })),
       adjusted,
       feedback: answer.feedback,
       servedBy,

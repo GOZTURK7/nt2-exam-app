@@ -21,6 +21,10 @@ export interface SchrijfTestCase {
   expect: Partial<Record<SchrijfCriterionKey, Expectation>>;
   /** A deliberate error that must be caught (a too lenient score here fails the run). */
   error?: true;
+  /** Every part of the task must be marked done: language errors do not make a part partly done. */
+  allPartsDone?: true;
+  /** No listed error may quote a fragment that matches this: a correct form taken for an error. */
+  notAnError?: RegExp;
   /** What the case checks (Turkish: an admin note). */
   checks: string;
 }
@@ -268,6 +272,33 @@ export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
     expect: { adequaatheid: 0, grammatica: 0, samenhang: 0, tekstverzorging: 0 },
     error: true,
     checks: 'Görevle ilgisiz metin: uygunluk 0 → bütün öteki ölçütler de 0 (rubrik §2).',
+  },
+  // ── Found in the user's own exam (2026-12-28, talimat 2026-12-28.1) ────────────
+  {
+    id: 'w9-als',
+    taskId: 'sw_b2_2025_09',
+    text: model('sw_b2_2025_09').replace('Ten tweede bespaar je veel reistijd.', 'Ten tweede leer ik meer als ik een college rustig kan terugkijken.'),
+    expect: { adequaatheid: [3, 5], grammatica: 2, woordgebruik: [1, 2] },
+    notAnError: /\bals\b/,
+    checks: '"meer als ik … kan terugkijken": als = -dığında, doğru Felemenkçe. Hata sayılmamalı (kullanıcının sınavında sayıldı).',
+  },
+  {
+    id: 'w10-U',
+    taskId: 'sw_b2_2025_10',
+    text: model('sw_b2_2025_10').replace(/\buw\b/g, 'Uw').replace('leest u later', 'leest U later'),
+    expect: { adequaatheid: [3, 5], spelling: 2, tekstverzorging: 2 },
+    notAnError: /\bUw?\b/,
+    checks: 'Saygı için büyük "U"/"Uw": hata değil (kullanıcının sınavında yazım hatası sayıldı).',
+  },
+  {
+    id: 'w10-taalfout-deel',
+    taskId: 'sw_b2_2025_10',
+    text: model('sw_b2_2025_10')
+      .replace('Wij maken elke dag van oud papier nieuw papier.', 'Wij maakt elke dag van oud papier nieuw papier.')
+      .replace('wat er met uw oude kranten en dozen gebeurt', 'wat er met uw oude kranten en dozen gebeuren'),
+    expect: { adequaatheid: [3, 5], grammatica: [1, 2] },
+    allPartsDone: true,
+    checks: 'Deel 1\'de iki dilbilgisi hatası, içerik tam: bölüm "yes" kalmalı (dil hatası bölümü yarım yapmaz; yarım olursa sunucu uygunluğa tavan koyar).',
   },
   {
     id: 'w-leeg',

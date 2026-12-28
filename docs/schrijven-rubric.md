@@ -86,6 +86,9 @@ Açıklama bölümü üç tür sayıyor: bir cümleyi tamamlamak (*zin aanvullen
   olmalı. Ama yapının olması tek başına 1 getirmez: sözcük sırası ya da uyum hatası gibi başka bir
   hata yine 0 yaptırır.
 - Sözcük sırası her zaman doğru olmalı, görev bilgisi bunu ayrıca istemese de.
+- Yan cümlede çekimli fiil sondaki fiil grubundadır. Birden çok fiil varsa çekimli fiil öbürlerinin
+  önünde ya da arkasında durabilir: "dat je niet hoeft af te dalen", "dat je niet af te dalen hoeft"
+  ve "omdat ik heb kunnen werken" üçü de doğru (2026-12-28: test setinde Haiku ilkini hata saydı).
 - Aday kendi yazdığıyla bir zaman kipini gerektiriyorsa (ör. "gisteren" yazdıysa geçmiş zaman), o kip
   kullanılmalı.
 - Ekleme görevinde aday cümlenin başına bir bağlaç koyabilir, yeter ki yapı bozulmasın. Bundan doğan
@@ -108,6 +111,12 @@ Açıklama bölümü üç tür sayıyor: bir cümleyi tamamlamak (*zin aanvullen
 - **Hata sayılmayanlar:** kelimenin cinsiyetiyle (*de/het*) ilgili hatalar ve onlardan doğanlar
   ("een mooie huis", "het boek die").
 - Unutulmuş bir artikel (*lidwoord*) hatadır.
+- Her çekimli fiilin sonu kendi öznesine göre kontrol edilir, devrik cümlede de: "ik word / word ik",
+  "jij wordt / word jij" (*jij/je* fiilden sonra gelince *t* düşer), "hij wordt / wordt hij".
+  "wordt ik" ve "word hij" hatadır (2026-12-28: test setinde "wordt ik" kaçtı).
+- Bir parça hata diye yazılmadan önce standart Felemenkçede gerçekten yanlış mı diye bakılır. Doğru
+  ve anlama uyan bir okuması varsa hata değildir: "ik leer meer als ik in de zaal zit" (*als* =
+  -dığında) doğru; karşılaştırmadaki "meer als jij" ise yanlış (*dan* olmalı).
 
 ## 4. Kısa metin (8)
 
@@ -175,6 +184,13 @@ Ortak modelde var.)
   "Tabloya bakın" yetmez; kullanılan bilgi metinde yazılmalı. "Resmin tamamını kullan" diyen
   görevde resmin her aşaması metinde olmalı.
 - Görev "en az iki/üç…" diyorsa tam puan için o sayı aranır (eksikse görev kısmen yapılmış sayılır).
+- **Bir bölümün yapılıp yapılmadığı yalnızca içeriğe bakar** (bizim çıkarımımız, 2026-12-28).
+  İçerik orada ve anlaşılıyorsa bölüm yapılmıştır, içinde dil hataları olsa da; o hatalar
+  `grammatica`, `spelling` ve `woordgebruik`'te sayılır. "Yarım" demek içerik eksik demek (istenenden
+  az gerekçe, atlanmış bir adım) ya da bölüm okurun ne dediğini anlayamayacağı kadar bozuk. Gerekçe:
+  resmî model "görevin yalnızca bir kısmı yapıldıysa" diyor, dil hatalarını ayrı ölçütlerde
+  puanlıyor; aynı hata iki kez puan kırmasın.
+- Saygı için *U* ve *Uw* büyük harfle yazılabilir: hata değildir (Felemenkçe yazım buna izin veriyor).
 
 ## 7. Toplam puan ve tahmini yetkinlik puanı
 
@@ -339,7 +355,7 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
 - **Uzunluk:** resmî modelde kelime sayısı kuralı yok, biz de ceza eklemedik. Kelime sayısı Claude'a
   yalnızca bilgi olarak gider.
 - **Talimat sürümü** `SCHRIJF_RUBRIC_VERSION` (`api/_lib/schrijfRubricVersion.ts`, ilk sürüm
-  2026-12-28.1). Talimat, şema ya da kural puanı değiştirebilecek biçimde değişince yükseltilir. Eski
+  2026-12-28.1, şimdiki 2026-12-28.2). Talimat, şema ya da kural puanı değiştirebilecek biçimde değişince yükseltilir. Eski
   sürümle puanlanmış görevi yalnızca yönetici yeniden puanlatır (spreken'deki kural, 2026-12-21).
 - **Uygulama** (kullanıcı kararı, 2026-12-28):
   - Teslimden sonra "Sınavı değerlendir" düğmesi var. Tek dokunuşla yazılmış her görev ayrı çağrıyla
@@ -352,14 +368,29 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
 - **Toplam** /58, §7'deki tabloyla yetkinlik puanına çevrilir (`schrijfVaardigheidsTable`).
   Geçme sınırı 32/58 = 500.
 - **Test seti** (`src/data/schrijf-eval-test-set.ts`; panel Diğer → Yönetici):
-  - 28 vaka; 17'sinde bilerek hata var, biri boş cevap.
+  - 31 vaka; 17'sinde bilerek hata var, biri boş cevap.
   - Hata türleri: kelime sırası, d/t, devrik cümle yok, *om … te* yok, zaman ve anlam ilişkisi yanlış,
     görevle ilgisiz cevap, "bazıları evet" sonucu (§9 e), "tabloya bakın", yazım, paragrafsız blok,
     eksik bölüm, kopyalanmış cümleler, görevden sapma, cevabın içinde değerlendiriciye talimat.
   - Model cevaplar tam puana yakın almalı. Genus ve noktalama vakaları puan kaybetmemeli.
+  - Bazı vakalarda puanın yanında kanıt da kontrol edilir: dil hatası olan ama içeriği tam bir
+    metinde bütün bölümler "yes" olmalı; doğru bir biçim (*als* = -dığında, büyük *U*) hata
+    listesinde olmamalı.
   - Kabul eşiği spreken'deki gibi: vakaların en az %90'ı uyumlu ve bilerek konan hataların hepsi
     yakalanmış. Fazla sıkı puanlama kabul edilebilir, fazla hoşgörülü puanlama kabul edilmez.
   - Haiku 1× ≈ 0,08 $.
+- **Test günlüğü:**
+  - 2026-12-28.1 (taban, Haiku 1×): 26/28 uyumlu, bilerek konan hatalar 16/17 → **eşik geçilmedi**.
+    Kaçan iki vaka: `w1-interpunctie` (doğru "hoeft af te dalen" kelime sırası hatası sayıldı; aşağı
+    yönde) ve `w2-dt` ("wordt ik" kabul edildi; yukarı yönde, kabul edilemez). Kullanıcının sesle
+    girdiği sınavın raporunda ayrıca: doğru *als* (= -dığında) hata sayıldı; gerekçesi "neredeyse
+    hiç yazım hatası yok" diyen `spelling` 2 yerine 1 aldı; dil hataları yüzünden bölümler "yarım"
+    işaretlendi (sunucunun `adequaatheid` tavanını tetikleyebilir); büyük *U* yazım hatası sayıldı;
+    bir hata parçasında `</answer>` göründü.
+  - 2026-12-28.2: yukarıdaki kurallar talimata eklendi (yan cümlede fiil grubu, devrik cümlede d/t,
+    "gerçekten yanlış mı", büyük *U*, bölüm = içerik, puan gerekçenin söylediği bantta); sunucu
+    kanıttaki `<answer>` etiketlerini siler; 3 yeni vaka (`w9-als`, `w10-U`, `w10-taalfout-deel`).
+    Preview'da test bekliyor.
 - Değerlendirici talimatı (`api/_lib/schrijfRubric.ts`) bu dokümanın kendi cümlelerimizle
   İngilizcesidir; resmî modelin cümleleri kopyalanmaz. Biri değişirse öbürü de değişir.
 

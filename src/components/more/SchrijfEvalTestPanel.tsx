@@ -72,7 +72,11 @@ function outcomeOf(c: SchrijfTestCase, runs: CaseResult[]): CaseOutcome {
     const got = scored.map((r) => r.result!.criteria.find((x) => x.key === key)?.score ?? null);
     return { key, expected: expectationText(e), got, ok: got.map((g) => g !== null && meets(g, e)) };
   });
-  const okRuns = scored.filter((_, i) => checks.every((k) => k.ok[i])).length;
+  // Evidence checks: every part done, and no correct form listed as an error.
+  const evidenceOk = scored.map((r) =>
+    (!c.allPartsDone || r.result!.parts.every((p) => p.done === 'yes')) &&
+    (!c.notAnError || !r.result!.errors.some((e) => c.notAnError!.test(e.fragment))));
+  const okRuns = scored.filter((_, i) => checks.every((k) => k.ok[i]) && evidenceOk[i]).length;
   const errorRuns = runs.length - scored.length;
   return { c, runs, checks, okRuns, errorRuns, pass: errorRuns === 0 && okRuns === scored.length && scored.length > 0 };
 }
@@ -104,6 +108,8 @@ function reportText(run: Run): string {
     if (o.pass) { passed.push(o.c.id); continue; }
     lines.push(`✗ ${o.c.id} (${taskNr(o.c.taskId)})${o.c.error ? ' [bilerek hata]' : ''}${o.runs.length > 1 ? ` — ${o.okRuns}/${o.runs.length} uyumlu` : ''} — ${o.checks.map((k) => `${SHORT[k.key]} ${k.expected}→${gotText(k.got)}${k.ok.every(Boolean) ? '' : ' ✗'}`).join(', ')}`);
     for (const r of o.runs.filter((x) => x.error)) lines.push(`   hata: ${r.error}`);
+    if (o.c.allPartsDone && o.runs.some((r) => r.result?.parts.some((p) => p.done !== 'yes'))) lines.push('   ✗ bölümlerin hepsi "yes" olmalıydı');
+    if (o.c.notAnError && o.runs.some((r) => r.result?.errors.some((e) => o.c.notAnError!.test(e.fragment)))) lines.push(`   ✗ doğru biçim hata sayıldı (${o.c.notAnError})`);
     const seen = new Set<string>();
     for (const r of o.runs) {
       if (!r.result) continue;
