@@ -4,7 +4,9 @@ Bu doküman uygulamanın yazma cevaplarını nasıl puanlayacağını tanımlar 
 
 **Kaynak:** CvTE'nin üç resmî *Openbaar examen Schrijven Programma II — Beoordelingsmodel* belgesi
 (2023, 2024, 2025). Spreken'deki gibi bu üç belgeden **tek bir ortak model** çıkarıldı ve bütün
-görevlere aynı model uygulanır.
+görevlere aynı model uygulanır. Üç belgenin yazılışı ayrıldığında en güncel yılın yazılışı
+alınır; yıldan yıla değişen sayılar (geçme sınırı, puan tablosu) üç yılın ortalamasıdır (kullanıcı:
+"ortak model kalsın", 2026-12-28).
 
 **Durum (2026-12-24): onaylandı.** Bölüm 9'daki dört kararı kullanıcı onayladı ("hepsini
 onaylıyorum", 2026-12-24). Görev tasarımı ve arayüz geçmiş yılların görev kitapçıkları görüldükten
@@ -185,6 +187,30 @@ Ortak modelde var.)
   | 2023 | 58 | 31 | %53 |
   | 2024 | 58 | 34 | %59 |
   | 2025 | 58 | 31 | %53 |
+
+- **Geçme sınırı nasıl belirleniyor (araştırma, 2026-12-28):**
+  - Yönetmelik (Stcrt. 2022, 408, Schrijven bölümü) iki neden sayıyor: "Het aantal aspecten waarop
+    kandidaten worden beoordeeld, is niet voor elk examen hetzelfde. Bovendien zijn de opgaven niet
+    allemaal even moeilijk." 2023–2025'te üç yıl da 58 puan ve aynı ölçütlerle, yani 31/34/31 farkı
+    yalnızca görevlerin zorluğundan (ve aşağıdaki veriden) geliyor.
+  - Sınav programı (Stcrt. 2023, 3058, bölüm 4): "Het College voor toetsen en examens stelt de cesuur
+    vast op voordracht van de toetsconstructeurs. Deze kan, nadat het examenonderdeel is afgenomen en
+    de gegevens bekend zijn, door het College eventueel bijgesteld worden." Yani sınır iki adımda
+    belirleniyor: sınavı hazırlayanların önerisi (sınavdan önce) + adayların gerçek sonuçlarıyla
+    gerekirse düzeltme (sınavdan sonra). İkinci adımın verisi bizde yok.
+  - Ham puanın ölçeğe nasıl çevrildiği (yöntem, tablo) yayımlanmıyor. Cito başka sınavlarında IRT ve
+    ortak (çapa) sorularla yıllar arası eşitleme yapıyor; Staatsexamen için bunu anlatan bir belge
+    bulunamadı (**bizim çıkarımımız**: benzer bir yöntem olabilir).
+  - 500'ün ölçekteki yeri bir kez araştırmayla belirlendi (Cito, *Staatsexamen NT2. Het gewenste
+    niveau. Deel 2B*, 2005): Schrijven II'de 60 adayın metni 10 değerlendiricinin CEFR B2
+    yargısıyla karşılaştırıldı; öneri 504–512 aralığıydı, haksız yere kalmak daha ağır sayıldı
+    (sınav bir *startkwalificatie* veriyor). 500 değişmedi. Rapor sınavın farklı versiyonlarını
+    "vergelijkbaar" sayıyor.
+  - Forum ve yorum sitelerinde kaynak gösteren bir bilgi bulunamadı (ikincil sitelerin verdiği
+    sınırlar kaynaksız ya da başka programa ait).
+  - Ölçek: bizim tablomuzda 500 civarında 1 ham puan ≈ 3 yetkinlik puanı (31 → 497, 32 → 500,
+    33 → 503, 34 → 506).
+  - Karar bekliyor (kullanıcı, 2026-12-28): her set için zorluğa göre sınır mı, hepsine 32 mi.
 
 - **Ortak tablo (kullanıcı onayladı, 2026-12-24; bkz. 9 madde 1):** Spreken'de aynı en çok puana sahip tabloların
   ortalaması alındı (2024 + 2025; 2023 126 üzerinden olduğu için girmedi). Yazmada üç tablo da 58
