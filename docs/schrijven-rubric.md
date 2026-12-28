@@ -429,7 +429,14 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
   - 2026-12-28.4: fiil kontrolü (cümlecik başına kanıt, kuralı sunucu uygular; yukarıda) + iki yeni
     vaka: `w6-bijzin-volgorde` ("omdat de oude software werkt niet meer") ve `w7-dt-hij` ("en word de
     presentatie saai"; *ik* kontrolünün yakalamadığı, Claude'un kendi kararını ölçen vaka).
-    Preview'da test bekliyor.
+    Sonuç (Haiku 3×, 2026-12-29): 30/33 vaka üç turda da uyumlu; panel "bilerek konan hata 18/19".
+    **Bütün cümle görevleri (1–7) üç turda da doğru**, önceki yedi kaçak dahil. Kalan üç uyumsuzluk
+    metin görevlerinde, her biri üç turun birinde ve **hepsi aşağı yönde** (fazla sıkı):
+    `w8-model` dilbilgisi 1 (doğru "ik adviseer u … in te voeren" *om* olmadan hata sayıldı),
+    `w9-dt` yazım 1 (bilerek konan dilbilgisi hataları üç turda da yakalandı; uyumsuzluk yazımda,
+    gerekçe "neredeyse hiç hata yok" derken), `w10-U` yazım 1 ve `tekstverzorging` 1 (gerekçeler
+    "hata yok" derken). Yukarı yönde hiçbir uyumsuzluk yok. Panelin 18/19'u `w9-dt`'nin yazımdaki
+    aşağı yönlü sapmasından; vakanın bilerek konan hatası her turda yakalandı.
 - Değerlendirici talimatı (`api/_lib/schrijfRubric.ts`) bu dokümanın kendi cümlelerimizle
   İngilizcesidir; resmî modelin cümleleri kopyalanmaz. Biri değişirse öbürü de değişir.
 
