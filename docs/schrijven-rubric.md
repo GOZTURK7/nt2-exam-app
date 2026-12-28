@@ -210,7 +210,8 @@ Ortak modelde var.)
     sınırlar kaynaksız ya da başka programa ait).
   - Ölçek: bizim tablomuzda 500 civarında 1 ham puan ≈ 3 yetkinlik puanı (31 → 497, 32 → 500,
     33 → 503, 34 → 506).
-  - Karar bekliyor (kullanıcı, 2026-12-28): her set için zorluğa göre sınır mı, hepsine 32 mi.
+  - **Karar (kullanıcı, 2026-12-28): bütün setlerde 32 kalır.** Kendi zorluk ölçütlerimizle yapılan deneme
+    (`schrijven-opgaven-analyse.md` §10) resmî sınırların yönüyle çelişmiyor (2024 en kolay), büyüklüğünü vermiyor.
 
 - **Ortak tablo (kullanıcı onayladı, 2026-12-24; bkz. 9 madde 1):** Spreken'de aynı en çok puana sahip tabloların
   ortalaması alındı (2024 + 2025; 2023 126 üzerinden olduğu için girmedi). Yazmada üç tablo da 58

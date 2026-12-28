@@ -218,3 +218,53 @@ Kullanıcı kararı bekleyenler:
    - metin görevlerinde kelime sayacı;
    - süre (100 dk tek sayaç mı, görev başına mı);
    - yazım denetiminin ve otomatik düzeltmenin kapalı olması (yönetmelik: sınavda yazım denetimi yok).
+
+## 10. Zorluk ölçütleri denemesi (2026-12-28)
+
+Soru (kullanıcı): CvTE geçme sınırını her sınavın zorluğuna göre koyuyor (2023: 31, 2024: 34,
+2025: 31 / 58; yüksek sınır = kolay sınav). Kitapçıklara bakarak bu zorluğu kendi ölçütlerimizle
+görebilir miyiz? Ölçütler, hesaplamadan önce yazılıp sabitlendi. Hepsi **bizim çıkarımımız**;
+CvTE'nin hangi özelliklere baktığı yayımlanmıyor (bkz. `schrijven-rubric.md` §7).
+
+**Ölçütler** (yıl başına toplam; sayımlar katalogdan ve kitapçık metninden):
+
+| | Ne ölçüyor | Puanlama |
+|---|---|---|
+| C1 | 1–4'te istenen yapının edinim sırası (Processability Theory) | *te* + mastar 1, devrik 2, yan cümle 3 |
+| C2 | 1–4'te çok kelimeli resmî bağlaç | var 1, yok 0 |
+| C3 | 1–4'te anlam ilişkisi (bağlaçların bilişsel karmaşıklık sırası) | ekleme/zaman 0, neden-sonuç-amaç 1, karşıtlık-ödün-koşul 2, öteki 1 |
+| C4 | 1–7'de okuma yükü | kelime sayısı |
+| T1 | 8–10'da istenen içerik noktası | sayı |
+| T2 | 8–10'da "minimaal" toplamı | sayıların toplamı |
+| T3 | 8–10'da metne gelmeyen, kelimeye çevrilecek malzeme | yok 0, en çok 4 öğe 1, 5+ öğe 2 |
+| T4 | 8–10'da tartışmacı metin (ikna, görüş) | var 1 |
+| T5 | 8–10'da okuma yükü | kelime sayısı |
+
+Her ölçüt beş yıl üzerinden z-puanına çevrildi; cümle ve metin endeksleri puan ağırlığıyla
+(14 / 44) birleştirildi. Yüksek endeks = zor.
+
+**Sonuç:**
+
+| Yıl | Cümle | Metin | Toplam | Resmî sınır |
+|---|---|---|---|---|
+| 2021 | −0,50 | −1,00 | −0,88 | (yok) |
+| 2022 | 0,23 | −0,50 | −0,32 | (yok) |
+| 2023 | 0,38 | 1,07 | 0,90 | 31 |
+| 2024 | −0,45 | −0,04 | −0,14 | 34 |
+| 2025 | 0,35 | 0,46 | 0,43 | 31 |
+
+- Önceden yazılan ölçü: (1) 2024 en kolay çıkmalı, (2) 2023 ile 2025 birbirine 2024'ten daha yakın
+  olmalı. İkisi de tuttu.
+- Sağlamlık: hangi ölçüt çıkarılırsa çıkarılsın, ağırlıklar eşitlense de 2024 en kolay kalıyor.
+  2024'ü kolay yapan başlıca şeyler: 8–10'da daha az "minimaal" (8; 2023'te 16, 2025'te 12),
+  daha kısa cümle görevi metinleri, 1–4'te iki devrik cümle (yan cümle bir tane).
+- (2) ise kırılgan: tek bir ölçüt çıkarılınca 9 denemenin 4'ünde tutmuyor. Endeks 2023'ü 2025'ten
+  belirgin zor buluyor; CvTE ikisine de 31 vermiş.
+- Ne gösteriyor: ölçütler resmî sınırların **yönüyle** çelişmiyor ("2024 kolaydı"), **büyüklüğünü**
+  vermiyor. Üç yılla 2024'ün tesadüfen en kolay çıkma olasılığı 1/3; bu bir kanıt değil.
+  Resmî sınırın bir kısmı sınavdan sonra aday verisiyle düzeltiliyor; o veri bizde yok.
+- Bizim versiyonlarımız C1, C3, T1–T4'ü bilerek koruyor (görev türü, yapı, işlev, maddeler,
+  "minimaal" sayıları, malzeme). Bir yılın versiyonunun zorluğu büyük olasılıkla o yılınkine yakın.
+- Yan bulgu: 2023 #6, 2021 #5'in aynısı (5 yılda tek tekrar). Yıllar arası karşılaştırma için
+  ortak görev kullanılıyor olabilir; tek örnekle söylenemez.
+- Karar (kullanıcı, 2026-12-28): geçme sınırı bütün setlerde **32** kalıyor.
