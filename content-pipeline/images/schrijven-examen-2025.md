@@ -15,7 +15,7 @@
 
 ## Görev 10 — Oud papier recyclen (Opdracht 10)
 
-_U werkt als voorlichter bij een papierfabriek. De gemeente heeft u gevraagd een artikel te schrijven over het recyclen van oud papier._
+_U werkt op de afdeling Communicatie van papierfabriek Hoogland. Veel inwoners weten niet wat er met hun oud papier gebeurt._
 
 ### ⚠ `10a` — Afbeelding: de kringloop van oud papier in negen stappen: 1 papiercontainer, 2 vuilniswagen naar de fabriek, 3 sorteren, 4 papier met water mengen tot pap, 5 inkt eruit halen, 6 water eruit persen, 7 drogen op hete rollen, 8 rollen nieuw papier naar de drukkerij, 9 een krant lezen.
 

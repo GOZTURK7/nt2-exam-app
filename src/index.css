@@ -121,8 +121,14 @@
   }
 }
 
-/* Schrijven: the empty gap inside a sentence keeps a visible, tappable width (WritingFields.tsx). */
+/* Schrijven: the empty gap inside a sentence is a blank line after the cue, as in the booklet
+   (WritingFields.tsx; en spaces keep their width). */
 .sw-gap[data-empty="true"]::before {
-  content: '\2026\2002\2002\2002\2002\2002\2002\2002\2002';
-  color: #64748b;
+  content: '\2002\2002\2002\2002\2002\2002\2002\2002\2002\2002\2002\2002\2002\2002\2002\2002\2002\2002\2002\2002';
+}
+/* Ruled lines for a sentence written between two others (tasks 5–7), like the booklet's lines. */
+.sw-lines {
+  line-height: 30px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 29px, #6b7280 29px, #6b7280 30px);
+  background-attachment: local;
 }

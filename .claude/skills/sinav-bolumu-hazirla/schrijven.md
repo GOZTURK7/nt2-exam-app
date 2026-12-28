@@ -142,8 +142,8 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
   - `after`;
   - `mail` (Van / Aan / Onderwerp) + `greeting` + `closing`, ya da `heading` (metin kutusu).
 - Metin görevi alanları:
-  - `material`: `table` (`parseTable` biçimleri), `post` (tepki verilecek ileti) ya da `image`;
-  - `assignment` ("- " ile başlayan satır madde olur);
+  - `material`: `table` (kitapçıktaki gibi: `caption`, `head`, `rows`; hücrede `\n` yeni satır), `post` (tepki verilecek ileti) ya da `image`;
+  - `assignment` ("- " ile başlayan satır madde olur; `__kelime__` altı çizili, kitapçık "minimaal twee" ve "niet" kelimelerinin altını çizer);
   - `words`.
 - Resim prompt'u veride (`material.imagePrompt`): bir süreç şeması, spreken'in tek sahne stiline uymuyor. Komutlar spreken'dekilerle aynı, set anahtarıyla (`images:prompts schrijven-examen-2025` …).
 - Ekran `src/components/schrijven/`. Kullanıcı kararları (2026-12-24):
@@ -154,6 +154,12 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
   - görevler istenen sırayla, cevaplar teslime kadar değiştirilebilir;
   - yazım yardımları kapalı + klavye uyarısı.
 - Uygulamanın kendi kuralı (gerçek sınavda yok): sınav ekranından çıkınca süre durur. Girişte bu yazar.
+- Görünüş kitapçığın ekran görüntülerinden (kullanıcı, 2026-12-28; resimler repoda yok). Kitapçığa göre gerçek sınav bilgisayarda yapılıyor.
+  - E-posta penceresi: mavi başlık çubuğu (konu + süs pencere düğmeleri), gri menü (Bestand · Bericht · Invoegen · Opties), çerçeveli küçük Van / Aan kutuları, Onderwerp, alt çizgili alanlar.
+  - Metin kutusu: ince siyah çerçeve, ilk satırda kalın başlık. Tepki verilecek ileti de böyle.
+  - Tablo: üstte "Tabel: …", gri başlık satırı, ortalanmış hücreler.
+  - 1–4: ipucudan sonra bir çizgi; 5–7: iki çizgili satır; 8–10: pencerenin ya da kutunun içi boş alan.
+  - Adayın yazdığı mavi (kalem rengi), görevin verdiği metin siyah. Kâğıt iki temada da beyaz.
 - Cümle içi boşluk satır içi bir `contentEditable` alan. Tarayıcı, sona yazılan boşluğu bölünmez boşluk (U+00A0) olarak yazar. Karşılaştırmadan önce normalleştir, yoksa her boşlukta imleç başa atlar.
 
 ## Yaşanan tuzaklar
@@ -167,10 +173,12 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 | Yazım denetimi açık kalırsa puan yüksek çıkar | Yazma alanında yazım denetimi ve otomatik düzeltme kapalı. Telefon klavyesi bunu dinlemeyebilir: girişte uyarı |
 | Cümle içi boşlukta her boşluk tuşunda imleç başa atlıyordu | Bölünmez boşluk (U+00A0) karşılaştırmadan önce normal boşluğa çevrilir (testte bulundu, 2026-12-24) |
 | Set anahtarı spreken'le aynıydı (`examen-2025`) | Schrijven anahtarları `schrijven-` ile başlar |
+| Görev "kendi versiyonumuz" sanıldı ama durum yalnızca isim değişikliğiydi (ilk sürüş dersi + kırık bacak → ilk yemek dersi + kırık el) ve Opdracht cümleleri kitapçığınkini neredeyse aynen izliyordu (2026-12-28) | Yazdıktan sonra her görev kitapçıkla **cümle cümle** karşılaştırılır. Durum, isimler değişince aynı kalıyorsa yeni bir durum yazılır (aynı işlev ve yapı, başka olay). Opdracht da kendi cümlelerimizle; yalnızca istenen bölümler, sayılar ve "minimaal" gibi anahtar kelime kalır |
 
 ## Bir set için "bitti" kontrol listesi (taslak)
 
 - [ ] 10 görev, sıra ve türler sınavdaki gibi; görevin yılı ve hangi görevin versiyonu olduğu kayıtlı.
+- [ ] Her görev kitapçıkla cümle cümle karşılaştırıldı: durum isim değişikliği değil, durum metni, çerçeve metni, Opdracht ve tepki verilecek ileti bizim cümlelerimiz.
 - [ ] 1–4'te yan cümle + devrik cümle + *om … te*; ipucu kelime yapıyı zorluyor.
 - [ ] 5–7'de sonraki cümle işlevi tek yapıyor.
 - [ ] Hayalî adlar; gerçek kurum, marka, kişi yok.

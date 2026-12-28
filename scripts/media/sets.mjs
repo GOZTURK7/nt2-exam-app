@@ -48,7 +48,9 @@ export async function loadSchrijvenSets() {
       return {
         id: t.id, topic: t.title, instructionNl: t.situationNl, deel: `Opdracht ${t.nr}`,
         imageLabels: img ? [img.label] : [], imagePrompt: img?.imagePrompt, imageUrls: [],
-        tableData: t.material?.kind === 'table' ? t.material.data : null,
+        tableData: t.material?.kind === 'table'
+          ? [t.material.caption, ...t.material.rows.map((r) => r.map((c) => c.replace(/\n/g, ' / ')).join(': '))].join('\n')
+          : null,
       };
     }),
   }));

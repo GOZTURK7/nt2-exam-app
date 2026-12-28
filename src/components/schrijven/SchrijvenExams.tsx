@@ -7,14 +7,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   ArrowRight, Calendar, CheckCircle2, ChevronLeft, ChevronRight, Clock, Eye, EyeOff,
-  Image as ImageIcon, Keyboard, Maximize2, RotateCcw, X,
+  Image as ImageIcon, Keyboard, Maximize2, Minus, RotateCcw, Square, X,
 } from 'lucide-react';
 import { b2SchrijvenSets } from '../../data/b2-schrijven-sets';
 import { withSchrijfMedia } from '../../data/simMedia';
 import { useSchrijvenStore, countWords, type SchrijfAttempt } from '../../store/useSchrijvenStore';
-import type { SchrijfSet, SchrijfTask, SchrijfTaskType } from '../../types';
+import type { SchrijfMaterial, SchrijfSet, SchrijfTask, SchrijfTaskType } from '../../types';
 import ScreenHeader from '../ui/ScreenHeader';
-import TaskTable from '../study/TaskTable';
 import { useBackHandler } from '../../hooks/useBackLayers';
 import { InlineGap, GrowingField } from './WritingFields';
 
@@ -486,7 +485,7 @@ function TaskView({ task, value, onChange, lang, onZoom, readOnly = false }: {
           <h3 className="text-lg font-bold text-cyber-text leading-tight">{task.nr}. {task.title}</h3>
         </div>
       )}
-      <p className="text-sm text-cyber-text leading-relaxed">{task.situationNl}</p>
+      <p className="text-sm text-cyber-text leading-relaxed">{rich(task.situationNl)}</p>
 
       {task.material && <Material task={task} lang={lang} onZoom={onZoom} />}
 
@@ -498,17 +497,17 @@ function TaskView({ task, value, onChange, lang, onZoom, readOnly = false }: {
               <ul key={i} className="flex flex-col gap-1.5 pl-1">
                 {g.map((b) => (
                   <li key={b} className="flex gap-2 text-sm text-cyber-text leading-relaxed">
-                    <span className="text-cyber-muted shrink-0">–</span><span>{b}</span>
+                    <span className="text-cyber-muted shrink-0">–</span><span>{rich(b)}</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p key={i} className="text-sm text-cyber-text leading-relaxed">{g}</p>
+              <p key={i} className="text-sm text-cyber-text leading-relaxed">{rich(g)}</p>
             ))}
         </section>
       )}
 
-      <Paper task={task}>
+      <Sheet task={task}>
         {task.greeting && <p>{task.greeting}</p>}
         {task.type === 'aanvullen' ? (
           <>
@@ -516,7 +515,7 @@ function TaskView({ task, value, onChange, lang, onZoom, readOnly = false }: {
             <p>
               {before[before.length - 1]}{' '}
               {readOnly
-                ? <span className="font-semibold text-sky-800">{value.trim() || '…'}</span>
+                ? <span className={`${PEN} border-b border-[#1f2937] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]`}>{value.trim() || '…'}</span>
                 : <InlineGap value={value} onChange={onChange} label={label} />}
             </p>
             {after.map((p) => <p key={p}>{p}</p>)}
@@ -525,19 +524,22 @@ function TaskView({ task, value, onChange, lang, onZoom, readOnly = false }: {
           <>
             {before.map((p) => <p key={p}>{p}</p>)}
             {readOnly
-              ? <p className="font-semibold text-sky-800">{value.trim() || '…'}</p>
-              : <GrowingField value={value} onChange={onChange} label={label} rows={2} noNewlines />}
+              ? <p className={`sw-lines px-0.5 ${PEN}`}>{value.trim() || '…'}</p>
+              : <GrowingField value={value} onChange={onChange} label={label} rows={2} variant="lines" noNewlines />}
             {after.map((p) => <p key={p}>{p}</p>)}
           </>
         ) : readOnly ? (
           paragraphs(value).length
-            ? paragraphs(value).map((p, i) => <p key={i} className="text-sky-900">{p}</p>)
+            ? paragraphs(value).map((p, i) => <p key={i} className={PEN}>{p}</p>)
             : <p className="text-slate-500">…</p>
         ) : (
-          <GrowingField value={value} onChange={onChange} label={label} rows={8} />
+          <GrowingField
+            value={value} onChange={onChange} label={label} rows={10} variant="box"
+            placeholder={tr ? 'Metnini buraya yaz.' : 'Write your text here.'}
+          />
         )}
         {task.closing && <p>{task.closing}</p>}
-      </Paper>
+      </Sheet>
 
       {task.words && <WordCounter text={value} words={task.words} lang={lang} />}
     </div>
@@ -556,39 +558,85 @@ function groupBullets(lines: string[]): (string | string[])[] {
   return out;
 }
 
-/** The e-mail window or text box, on light "paper" like the exam material. */
-function Paper({ task, children }: { task: SchrijfTask; children: ReactNode }) {
-  return (
-    <div className="rounded-xl border border-slate-300 bg-[#fbfaf7] text-slate-800 shadow-sm overflow-hidden">
-      {task.mail ? (
-        <div className="bg-slate-100 border-b border-slate-300 px-3.5 py-2 text-[13px] grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
-          <span className="text-slate-500">Van</span><span className="truncate">{task.mail.from}</span>
-          <span className="text-slate-500">Aan</span><span className="truncate">{task.mail.to}</span>
-          <span className="text-slate-500">Onderwerp</span><span className="font-semibold truncate">{task.mail.subject}</span>
-        </div>
-      ) : task.heading ? (
-        <p className="px-4 py-2 font-semibold bg-slate-100 border-b border-slate-300">{task.heading}</p>
-      ) : null}
-      <div className="px-4 py-3 text-[15px] leading-relaxed flex flex-col gap-3">{children}</div>
+/** The learner's own writing: pen blue, apart from the black text the task gives. */
+const PEN = 'text-[#1d4ed8]';
+
+/** "__word__" in task text = underlined, as the booklet underlines the counts and "niet". */
+function rich(text: string): ReactNode {
+  const parts = text.split(/__(.+?)__/);
+  return parts.length === 1 ? text : parts.map((p, i) => (i % 2 ? <u key={i} className="underline-offset-2">{p}</u> : p));
+}
+
+/**
+ * The e-mail window or the text box, drawn like the exam booklet: white paper in both themes.
+ * The e-mail window: a blue title bar with the subject, a grey menu bar, Van and Aan in small
+ * framed boxes, Onderwerp; the window controls and menu are only decoration. The text box: a
+ * thin black frame with the heading in bold.
+ */
+function Sheet({ task, children }: { task: SchrijfTask; children: ReactNode }) {
+  const body = (
+    <div className="px-4 py-4 flex flex-col gap-4 text-[15px] leading-relaxed text-[#111827]">
+      {!task.mail && task.heading && <p className="font-bold">{task.heading}</p>}
+      {children}
     </div>
+  );
+  if (!task.mail) return <div className="border border-[#374151] bg-white">{body}</div>;
+
+  const { from, to, subject } = task.mail;
+  const label = 'text-[12px] font-bold text-[#374151]';
+  const field = 'min-w-0 truncate border-b border-[#c4c8ce] text-[14px] leading-6 text-[#111827]';
+  return (
+    <div className="border border-[#9ca3af] bg-white shadow-sm">
+      <div className="flex items-center h-8 bg-[#1a6fc4] text-white">
+        <span className="flex-1 min-w-0 truncate px-3 text-[14px]">{subject}</span>
+        <span aria-hidden="true" className="flex items-center gap-3.5 px-3"><Minus size={14} /><Square size={11} /><X size={14} /></span>
+      </div>
+      <div aria-hidden="true" className="flex gap-4 px-3 py-1 bg-[#d4d4d4] text-[11px] text-[#333]">
+        <span>Bestand</span><span>Bericht</span><span>Invoegen</span><span>Opties</span>
+      </div>
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 gap-y-1.5 px-3 pt-2 pb-2.5 border-b border-[#9ca3af]">
+        <span className={`${label} text-center border border-[#9ca3af] leading-5`}>Van</span><span className={field}>{from}</span>
+        <span className={`${label} text-center border border-[#9ca3af] leading-5`}>Aan</span><span className={field}>{to}</span>
+        <span className={label}>Onderwerp</span><span className={field}>{subject}</span>
+      </div>
+      {body}
+    </div>
+  );
+}
+
+/** The table as in the booklet: caption above, grey header row, centred cells. */
+function BookletTable({ table }: { table: Extract<SchrijfMaterial, { kind: 'table' }> }) {
+  const cell = 'border border-[#4b5563] px-2 py-1.5 text-center align-middle whitespace-pre-line';
+  return (
+    <figure className="flex flex-col gap-1.5">
+      <figcaption className="text-sm text-cyber-text">{table.caption}</figcaption>
+      <table className="w-full border-collapse bg-white text-[14px] leading-snug text-[#111827]">
+        <thead>
+          <tr>{table.head.map((h) => <th key={h} scope="col" className={`${cell} bg-[#e5e7eb] font-bold`}>{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={cell}>{c}</td>)}</tr>)}
+        </tbody>
+      </table>
+    </figure>
   );
 }
 
 function Material({ task, lang, onZoom }: { task: SchrijfTask; lang: Lang; onZoom?: (url: string) => void }) {
   const tr = lang === 'tr';
   const m = task.material!;
-  if (m.kind === 'table') return <TaskTable data={m.data} />;
+  if (m.kind === 'table') return <BookletTable table={m} />;
   if (m.kind === 'post') {
     return (
-      <div className="rounded-xl border border-slate-300 bg-[#fbfaf7] text-slate-800 shadow-sm overflow-hidden">
-        <p className="px-4 py-2 font-semibold bg-slate-100 border-b border-slate-300 text-sm">{m.title}</p>
-        <p className="px-4 py-3 text-sm leading-relaxed">{m.text}</p>
+      <div className="border border-[#374151] bg-white px-4 py-4 flex flex-col gap-2 text-[14px] leading-relaxed text-[#111827]">
+        <p className="font-bold">{m.title}</p>
+        <p>{m.text}</p>
       </div>
     );
   }
   if (m.imageUrl) {
     return (
-      <button onClick={() => onZoom?.(m.imageUrl!)} className="relative rounded-xl overflow-hidden border border-slate-300 bg-white">
+      <button onClick={() => onZoom?.(m.imageUrl!)} className="relative border border-[#9ca3af] bg-white">
         <img src={m.imageUrl} alt={m.label} className="w-full h-auto" />
         <span className="absolute bottom-2 right-2 p-1.5 rounded-lg bg-black/50 text-white"><Maximize2 size={14} /></span>
       </button>

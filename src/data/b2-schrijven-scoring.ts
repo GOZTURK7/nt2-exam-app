@@ -36,39 +36,39 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
     status: 'draft',
   },
   sw_b2_2025_02: {
-    functie: 'Een gevolg van de blessure noemen, waardoor de kookles niet kan doorgaan of de cursus beter later kan beginnen.',
+    functie: 'Een gevolg van de verhuizing naar Groningen noemen voor de salsales (bijvoorbeeld niet meer kunnen komen, het lidmaatschap opzeggen).',
     constructie: 'inversie',
-    nb: 'Na "Door deze blessure" volgt direct de persoonsvorm. De e-mail hoeft niet ondertekend te zijn.',
+    nb: 'Na "Hierdoor" volgt direct de persoonsvorm. De e-mail hoeft niet ondertekend te zijn.',
     status: 'draft',
   },
   sw_b2_2025_03: {
-    functie: 'Een vraag stellen of een verzoek doen over het jaarlijkse personeelsuitje (wat de leden willen doen).',
+    functie: 'De bewoners iets vragen over het opknappen van de binnentuin (bijvoorbeeld of ze willen meehelpen).',
     constructie: 'bijzin',
     nb: 'Indirecte vraag na "of": persoonsvorm achteraan. De e-mail hoeft niet ondertekend te zijn.',
     status: 'draft',
   },
   sw_b2_2025_04: {
-    functie: 'Een mededeling doen over een komende verandering in het bedrijf die past bij de groei en het volle kantoor.',
+    functie: 'Een mededeling doen over een plan van de directie dat past bij de dure diesel en de wens van klanten om schoner te vervoeren.',
     constructie: 'te-infinitief',
     nb: 'Het antwoord maakt de zin na "om" af met "te" + infinitief.',
     status: 'draft',
   },
   sw_b2_2025_05: {
-    functie: 'Een reden noemen waarom de schrijver met de opleiding moet stoppen, passend in de context.',
+    functie: 'Een reden noemen waarom de schrijver uitstel nodig heeft, passend in de context.',
     constructie: null,
-    nb: 'De zin ervoor zegt dat de opleiding goed beviel, dus de reden ligt buiten de opleiding (ziekte, geld, werk, verhuizing). "Daarom" in de volgende zin verwijst naar deze reden. De e-mail hoeft niet ondertekend te zijn.',
+    nb: '"Daardoor" in de volgende zin verwijst naar deze reden: het moet iets zijn waardoor de schrijver achterstand heeft opgelopen (bijvoorbeeld ziekte, familieomstandigheden, werk). De e-mail hoeft niet ondertekend te zijn.',
     status: 'draft',
   },
   sw_b2_2025_06: {
-    functie: 'Noemen vanaf wanneer de kantine weer open is.',
+    functie: 'Noemen vanaf wanneer het nieuwe systeem voor vakantieaanvragen werkt.',
     constructie: null,
-    nb: '"Vanaf die dag" in de volgende zin verwijst naar een dag of datum in het antwoord. De e-mail hoeft niet ondertekend te zijn.',
+    nb: '"Vanaf dan" in de volgende zin verwijst naar een dag, datum of moment in het antwoord. De e-mail hoeft niet ondertekend te zijn.',
     status: 'draft',
   },
   sw_b2_2025_07: {
-    functie: 'Beschrijven wat er mis was met het aangeleverde hoofdstuk.',
+    functie: 'Beschrijven wat er mis is met de dia\'s van de medestudent.',
     constructie: null,
-    nb: 'Het probleem moet iets zijn wat herstellen veel tijd kostte en waar de medestudent de volgende keer rekening mee kan houden. De e-mail hoeft niet ondertekend te zijn.',
+    nb: 'Het probleem moet iets zijn wat de medestudent vanavond nog kan aanpassen. De e-mail hoeft niet ondertekend te zijn.',
     status: 'draft',
   },
   sw_b2_2025_08: {
@@ -78,6 +78,8 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
       'De uitkomsten, met minimaal twee voordelen en minimaal twee nadelen van thuiswerken uit de tabel.',
       'Een advies over het invoeren van de thuiswerkdagen dat volgt uit de uitkomsten in de tabel.',
     ],
+    // OPEN (2026-12-28): must the result itself (how many are for or against) be in the text?
+    // The official models have no rule on numbers; the user chooses A / B / C (see CLAUDE.md).
     materiaal: 'Tabel. Die komt niet bij de tekst: de uitkomsten die de schrijver gebruikt, staan in woorden in de tekst. Percentages zijn niet verplicht.',
     nb: 'E-mail aan de directie: formeel register (u).',
     status: 'draft',

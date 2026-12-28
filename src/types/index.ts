@@ -155,9 +155,10 @@ export type SchrijfTaskType = 'aanvullen' | 'tussenvoegen' | 'korte-tekst' | 'mi
 /** The e-mail header above the text, as in the booklet. */
 export interface SchrijfMail { from: string; to: string; subject: string }
 
-/** Exam material of a text task: a table (drawn by the app), a message to react to, or a picture. */
+/** Exam material of a text task: a table (drawn by the app), a message to react to, or a picture.
+ *  The table is drawn as in the booklet: a caption above, a header row, "\n" = a new line in a cell. */
 export type SchrijfMaterial =
-  | { kind: 'table'; data: string }   // formats: src/lib/parseTable.ts
+  | { kind: 'table'; caption: string; head: string[]; rows: string[][] }
   | { kind: 'post'; title: string; text: string }
   | { kind: 'image'; label: string; imagePrompt: string; imageUrl?: string };  // imageUrl: withSchrijfMedia
 
@@ -176,7 +177,8 @@ export interface SchrijfTask {
    *  the cue and the answer finishes that sentence; in 5–7 the answer is a sentence of its own. */
   before?: string;
   after?: string;
-  /** Text tasks: the material and the assignment ("- " = a bullet). */
+  /** Text tasks: the material and the assignment ("- " = a bullet; "__word__" = underlined, as the
+   *  booklet underlines the counts and "niet"). */
   material?: SchrijfMaterial;
   assignment?: string[];
   words?: { min: number; max: number };

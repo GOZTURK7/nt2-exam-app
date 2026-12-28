@@ -69,22 +69,27 @@ export function InlineGap({ value, onChange, disabled, label }: {
       onKeyDown={(e: KeyboardEvent) => { if (e.key === 'Enter') e.preventDefault(); }}
       onPaste={insertPlain}
       onDrop={(e) => e.preventDefault()}
-      className="sw-gap outline-none rounded-sm px-1 py-0.5 border-b-2 border-dashed border-sky-700 bg-sky-100/70
-        text-slate-900 focus:bg-sky-100 focus:border-solid [box-decoration-break:clone] [-webkit-box-decoration-break:clone]"
+      // Like the booklet: the answer is written on a line after the cue. The faint tint shows
+      // where to tap; the learner's text is pen blue.
+      className="sw-gap outline-none px-0.5 border-b border-[#1f2937] bg-[#eef4ff] text-[#1d4ed8]
+        focus:bg-[#dfeaff] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]"
     />
   );
 }
 
 /**
- * A field that grows with its text: one sentence between two others (tasks 5–7, `rows` 2)
- * or a whole text (8–10). In a text, Enter makes a new paragraph.
+ * A field that grows with its text.
+ * - `lines`: one sentence between two others (tasks 5–7) on ruled lines, as in the booklet.
+ * - `box`: a whole text (8–10) inside the e-mail window or text box; Enter makes a new paragraph.
  */
-export function GrowingField({ value, onChange, disabled, label, rows, noNewlines = false }: {
+export function GrowingField({ value, onChange, disabled, label, rows, variant, placeholder, noNewlines = false }: {
   value: string;
   onChange: (text: string) => void;
   disabled?: boolean;
   label: string;
   rows: number;
+  variant: 'lines' | 'box';
+  placeholder?: string;
   noNewlines?: boolean;
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
@@ -103,15 +108,17 @@ export function GrowingField({ value, onChange, disabled, label, rows, noNewline
       value={value}
       rows={rows}
       disabled={disabled}
+      placeholder={placeholder}
       spellCheck={false}
       autoCorrect="off"
       autoCapitalize="off"
       autoComplete="off"
       onChange={(e) => onChange(noNewlines ? e.target.value.replace(/\n/g, ' ') : e.target.value)}
       onKeyDown={(e) => { if (noNewlines && e.key === 'Enter') e.preventDefault(); }}
-      className="w-full resize-none overflow-hidden rounded-lg border-2 border-dashed border-sky-700/70 bg-sky-50
-        px-3 py-2 text-[15px] leading-relaxed text-slate-900 outline-none focus:border-solid focus:border-sky-700
-        disabled:opacity-80"
+      className={`block w-full resize-none overflow-hidden bg-transparent text-[15px] text-[#1d4ed8] outline-none
+        placeholder:text-[#9ca3af] disabled:opacity-80 ${variant === 'lines'
+          ? 'sw-lines px-0.5 py-0 focus:bg-[#f5f8ff]'
+          : 'p-0 leading-relaxed'}`}
     />
   );
 }
