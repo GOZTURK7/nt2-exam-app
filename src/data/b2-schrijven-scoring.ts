@@ -33,43 +33,43 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
     functie: 'Het doel noemen van vroeg vertrekken bij een bergwandeling.',
     constructie: 'bijzin',
     nb: 'Het antwoord maakt de zin na "zodat" af: persoonsvorm achteraan.',
-    status: 'draft',
+    status: 'approved',
   },
   sw_b2_2025_02: {
     functie: 'Een gevolg van de verhuizing naar Groningen noemen voor de salsales (bijvoorbeeld niet meer kunnen komen, het lidmaatschap opzeggen).',
     constructie: 'inversie',
     nb: 'Na "Hierdoor" volgt direct de persoonsvorm. De e-mail hoeft niet ondertekend te zijn.',
-    status: 'draft',
+    status: 'approved',
   },
   sw_b2_2025_03: {
     functie: 'De bewoners iets vragen over het opknappen van de binnentuin (bijvoorbeeld of ze willen meehelpen).',
     constructie: 'bijzin',
     nb: 'Indirecte vraag na "of": persoonsvorm achteraan. De e-mail hoeft niet ondertekend te zijn.',
-    status: 'draft',
+    status: 'approved',
   },
   sw_b2_2025_04: {
     functie: 'Een mededeling doen over een plan van de directie dat past bij de dure diesel en de wens van klanten om schoner te vervoeren.',
     constructie: 'te-infinitief',
     nb: 'Het antwoord maakt de zin na "om" af met "te" + infinitief.',
-    status: 'draft',
+    status: 'approved',
   },
   sw_b2_2025_05: {
     functie: 'Een reden noemen waarom de schrijver uitstel nodig heeft, passend in de context.',
     constructie: null,
     nb: '"Daardoor" in de volgende zin verwijst naar deze reden: het moet iets zijn waardoor de schrijver achterstand heeft opgelopen (bijvoorbeeld ziekte, familieomstandigheden, werk). De e-mail hoeft niet ondertekend te zijn.',
-    status: 'draft',
+    status: 'approved',
   },
   sw_b2_2025_06: {
     functie: 'Noemen vanaf wanneer het nieuwe systeem voor vakantieaanvragen werkt.',
     constructie: null,
     nb: '"Vanaf dan" in de volgende zin verwijst naar een dag, datum of moment in het antwoord. De e-mail hoeft niet ondertekend te zijn.',
-    status: 'draft',
+    status: 'approved',
   },
   sw_b2_2025_07: {
     functie: 'Beschrijven wat er mis is met de dia\'s van de medestudent.',
     constructie: null,
     nb: 'Het probleem moet iets zijn wat de medestudent vanavond nog kan aanpassen. De e-mail hoeft niet ondertekend te zijn.',
-    status: 'draft',
+    status: 'approved',
   },
   sw_b2_2025_08: {
     doel: 'De directie informeren over de uitkomsten van het onderzoek en adviseren over het invoeren van twee thuiswerkdagen per week.',
@@ -82,7 +82,7 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
     // docs/schrijven-rubric.md §9 e.
     materiaal: 'Tabel. Die komt niet bij de tekst: de uitkomsten die de schrijver gebruikt, staan in woorden in de tekst. Het resultaat zelf moet erin staan: hoeveel werknemers voor en hoeveel tegen zijn, in woorden (bijvoorbeeld "de meerderheid", "een kwart") of in cijfers. Exacte percentages zijn niet verplicht. Alleen "sommigen zijn voor, anderen tegen" is te weinig: dan is dat deel maar gedeeltelijk uitgevoerd.',
     nb: 'E-mail aan de directie: formeel register (u).',
-    status: 'draft',
+    status: 'approved',
   },
   sw_b2_2025_09: {
     doel: 'De eigen mening geven over online onderwijs, in een reactie op een bericht op een discussiewebsite.',
@@ -93,7 +93,7 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
     ],
     materiaal: 'Het bericht op de discussiewebsite (alleen als aanleiding).',
     nb: 'Reactie aan een medestudent: informeel register (je) mag.',
-    status: 'draft',
+    status: 'approved',
   },
   sw_b2_2025_10: {
     doel: 'De inwoners informeren over wat er met hun oud papier gebeurt, in een artikel voor de gemeentekrant.',
@@ -103,6 +103,6 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
       'Deel 3: het proces van het recyclen van oud papier, met de hele afbeelding.',
     ],
     materiaal: 'Afbeelding met negen stappen: papiercontainer, ophalen met de vuilniswagen, sorteren, mengen met water tot pap, inkt eruit halen, water eruit persen, drogen op hete rollen, rollen nieuw papier naar de drukkerij, een krant lezen. "De hele afbeelding": elke stap staat in de tekst. De afbeelding komt niet bij de tekst.',
-    status: 'draft',
+    status: 'approved',
   },
 };
