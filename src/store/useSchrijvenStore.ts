@@ -19,6 +19,8 @@ interface SchrijvenStore {
   attempts: Record<string, SchrijfAttempt>;
   /** A new attempt: earlier answers are dropped. */
   start: (setKey: string) => void;
+  /** A new attempt that starts with these answers (admin: ready-made answers for a test). */
+  startWith: (setKey: string, answers: Record<string, string>) => void;
   setAnswer: (setKey: string, taskId: string, text: string) => void;
   setUsed: (setKey: string, usedMs: number) => void;
   finish: (setKey: string, timeUp?: boolean) => void;
@@ -30,6 +32,9 @@ export const useSchrijvenStore = create<SchrijvenStore>()(
       attempts: {},
       start: (setKey) => set((s) => ({
         attempts: { ...s.attempts, [setKey]: { answers: {}, usedMs: 0, startedAt: Date.now() } },
+      })),
+      startWith: (setKey, answers) => set((s) => ({
+        attempts: { ...s.attempts, [setKey]: { answers: { ...answers }, usedMs: 0, startedAt: Date.now() } },
       })),
       setAnswer: (setKey, taskId, text) => set((s) => {
         const a = s.attempts[setKey];

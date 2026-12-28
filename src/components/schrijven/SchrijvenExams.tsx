@@ -4,7 +4,7 @@
 // order, answers can be changed until the exam is handed in, spelling help off (WritingFields).
 // After the hand-in: the one-tap evaluation (SchrijfEval.tsx → api/score-writing.ts, user decision
 // 2026-12-28), the model answers, and the history of evaluated attempts.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   ArrowRight, Calendar, CheckCircle2, ChevronLeft, ChevronRight, Clock, Eye, EyeOff,
@@ -20,6 +20,11 @@ import { InlineGap, GrowingField } from './WritingFields';
 import { useSchrijfEvalStore } from '../../store/useSchrijfEvalStore';
 import { resultId, writingTasksToDo } from '../../services/schrijfEvalService';
 import { CriteriaCard, ExamEvalCard, ResultHistory, TaskScoreBadge, TaskScorePanel, attemptOf, latestEstimate, resultLabel } from './SchrijfEval';
+import { getAccessCode } from '../../services/evalService';
+import { isAdminState, useEvalAccess } from '../../hooks/useEvalAccess';
+
+/** Admin only, loaded on demand: ready-made answers for testing (user request, 2026-12-29). */
+const AdminFill = lazy(() => import('./AdminFill'));
 
 type Lang = 'tr' | 'en';
 type Phase = 'list' | 'intro' | 'exam' | 'review' | 'history';
@@ -58,6 +63,7 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
   const [taskIdx, setTaskIdx] = useState(0);
   const attempts = useSchrijvenStore((s) => s.attempts);
   const start = useSchrijvenStore((s) => s.start);
+  const startWith = useSchrijvenStore((s) => s.startWith);
   const results = useSchrijfEvalStore((s) => s.results);
   const [historyId, setHistoryId] = useState<string | null>(null);
 
@@ -179,6 +185,7 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
       lang={lang}
       onBack={toList}
       onStart={() => { start(set.key); begin(0); }}
+      onFill={(answers) => { startWith(set.key, answers); begin(0); }}
       onContinue={() => begin(Math.max(0, set.tasks.findIndex((t) => !answered(attempt, t.id))))}
       onReview={() => { setPhase('review'); window.scrollTo(0, 0); }}
       onOpenResult={(id) => { setHistoryId(id); setPhase('history'); window.scrollTo(0, 0); }}
@@ -188,12 +195,13 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
 
 // ── Intro: the keyboard warning, the rules, start ─────────────────────────────
 
-function IntroScreen({ set, attempt, lang, onBack, onStart, onContinue, onReview, onOpenResult }: {
+function IntroScreen({ set, attempt, lang, onBack, onStart, onFill, onContinue, onReview, onOpenResult }: {
   set: SchrijfSet;
   attempt?: SchrijfAttempt;
   lang: Lang;
   onBack: () => void;
   onStart: () => void;
+  onFill: (answers: Record<string, string>) => void;
   onContinue: () => void;
   onReview: () => void;
   onOpenResult: (resultId: string) => void;
@@ -202,6 +210,8 @@ function IntroScreen({ set, attempt, lang, onBack, onStart, onContinue, onReview
   const [confirmRestart, setConfirmRestart] = useState(false);
   const limit = set.minutes * 60_000;
   const inProgress = !!attempt && !attempt.finishedAt;
+  const code = getAccessCode();
+  const admin = isAdminState(useEvalAccess(code));
 
   const rules = tr
     ? [
@@ -314,6 +324,12 @@ function IntroScreen({ set, attempt, lang, onBack, onStart, onContinue, onReview
         </div>
 
         <ResultHistory set={set} lang={lang} onOpen={(r) => onOpenResult(r.id)} />
+
+        {admin && (
+          <Suspense fallback={null}>
+            <AdminFill set={set} lang={lang} hasAttempt={!!attempt} onFill={onFill} />
+          </Suspense>
+        )}
       </div>
     </div>
   );
