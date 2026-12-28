@@ -75,12 +75,18 @@ console.log(
   if (noVisual.length) console.log(`⚠ Resmi ya da tablosu olmayan görevler: ${noVisual.join(', ')}`);
 }
 
-// The scoring function reads its own copy of the task data (api/_lib/tasks.ts).
-const { buildScoreData } = await import('./export-score-data.mjs');
-const serverData = path.join(ROOT, 'api/_lib/tasks.ts');
-const stored = existsSync(serverData) ? readFileSync(serverData, 'utf8').replace(/\r\n/g, '\n') : '';
-console.log(
-  stored === (await buildScoreData()).text
-    ? '\nSunucu görev verisi (api/_lib/tasks.ts): güncel'
-    : '\n⚠ Sunucu görev verisi (api/_lib/tasks.ts) güncel değil → npm run score:data',
-);
+// The scoring functions read their own copy of the task data (api/_lib/tasks.ts for speaking,
+// api/_lib/schrijfTasks.ts for writing).
+const { buildScoreData, buildSchrijfScoreData } = await import('./export-score-data.mjs');
+const readServer = (rel) => {
+  const f = path.join(ROOT, rel);
+  return existsSync(f) ? readFileSync(f, 'utf8').replace(/\r\n/g, '\n') : '';
+};
+console.log('');
+for (const [rel, build] of [['api/_lib/tasks.ts', buildScoreData], ['api/_lib/schrijfTasks.ts', buildSchrijfScoreData]]) {
+  console.log(
+    readServer(rel) === (await build()).text
+      ? `Sunucu görev verisi (${rel}): güncel`
+      : `⚠ Sunucu görev verisi (${rel}) güncel değil → npm run score:data`,
+  );
+}

@@ -300,18 +300,68 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
      yok. Gerekçe: metin tablo olmadan anlaşılmalı ve tavsiye sonuca dayanmalı. Seçenekler: A sayı
      zorunlu değil, B bu kural, C yüzdeler zorunlu; kullanıcı B'yi seçti.
 
-## 10. Değerlendirme hattı için notlar (tasarım aşamasında ayrıntılanacak)
+## 10. Değerlendirme hattı (2026-12-28, dal `schrijven-eval`)
 
-- **Azure yok, yalnızca Claude.** Cevap zaten yazı: yanlış duyma sorunu yok, maliyet düşük.
+- **Azure yok, yalnızca Claude.** Cevap zaten yazı: yanlış duyma sorunu yok, maliyet düşük
+  (Haiku ile bir sınav ≈ 0,02–0,03 $).
 - **Metin birebir gider:** noktalama, büyük harf, paragraflar korunur. Spreken'in tersine
   (orada noktalama siliniyordu), burada `spelling` ve `tekstverzorging` tam bunlara bakıyor.
-- Görev başına ayrı çağrı (spreken'deki gerekçeyle: tek istekte birden çok cevap puanlatmak doğruluğu
-  düşürüyor). Varsayılan model Haiku; Opus/Sonnet yalnızca yöneticide.
-- Maliyet koruması aynı: erişim kodu sunucuda önce kontrol edilir, boyut sınırı, aynı cevap aynı
-  talimat sürümüyle bir kez puanlanır, otomatik tekrar yok. Ayrı bir talimat sürümü
-  (`RUBRIC_VERSION` benzeri) ve ayrı bir test seti (spreken'deki kabul eşiği kuralıyla).
-- Değerlendirici talimatı bu dokümanın kendi cümlelerimizle İngilizcesi olur; resmî modelin
-  cümleleri kopyalanmaz.
+- **Uç nokta** `POST /api/score-writing` (`api/score-writing.ts`). Kontrol sırası:
+  1. erişim kodu;
+  2. Claude anahtarı var mı;
+  3. boyut (≤ 32 KB);
+  4. istek biçimi: görev kimliği sunucudaki listede, cevap en çok 1 500 (1–7) / 6 000 (8) / 8 000 (9–10) karakter;
+  5. model izni;
+  6. boş cevap Claude'a gitmeden 0.
+
+  İstek yalnızca görev kimliği + model + dil + cevap taşır. Görev verisi sunucuda
+  (`api/_lib/schrijfTasks.ts`, `npm run score:data` üretir). İçinde resim prompt'u ve model cevap yok.
+- **Claude:** Haiku 5.5; JSON şeması zorunlu, `effort: medium`, `max_tokens` 8000, SDK tekrar denemesi
+  kapalı, talimat önbellekte. Opus/Sonnet yalnızca yöneticide, reddetme yedeğiyle (spreken'deki gibi).
+- **Kanıtı Claude verir, sabit kuralları sunucu uygular** (`applyRules`). Claude şunları verir:
+  - görevin her bölümü yapıldı mı (evet / yarım / hayır);
+  - istenen yapı kullanıldı mı;
+  - görev farklı mı okunmuş;
+  - görevden kopyalanan cümleler;
+  - hatalar (tür: grammatica / spelling / woordgebruik / interpunctie / genus);
+  - ölçüt puanları.
+
+  Sunucu resmî modelin sabit kurallarını bu bulgulara uygular:
+  - 1–4'te istenen yapı yoksa `grammatica` 0 (§3);
+  - 8–10'da bir bölüm eksik ya da yarımsa `adequaatheid` en çok 2 (8) / 3 (9–10);
+  - görev farklı okunduysa `adequaatheid` en çok 2 / 4 (§4, §5);
+  - `adequaatheid` 0 ise öbür bütün ölçütler 0 (§2).
+
+  Gerekçe: puan, modelin kendi bulgusuyla çelişemez. Sunucunun yaptığı her değişiklik ölçütün
+  gerekçesine yazılır.
+- **Ekranda hata türleri:** de/het hiçbir görevde puanı etkilemez (§6). 1–7'de noktalama puanı
+  etkilemez (§9 c). Yazım ve kelime seçiminin 1–7'de ayrı puanı yok. Bu notlar hatanın yanında yazar.
+- **Uzunluk:** resmî modelde kelime sayısı kuralı yok, biz de ceza eklemedik. Kelime sayısı Claude'a
+  yalnızca bilgi olarak gider.
+- **Talimat sürümü** `SCHRIJF_RUBRIC_VERSION` (`api/_lib/schrijfRubricVersion.ts`, ilk sürüm
+  2026-12-28.1). Talimat, şema ya da kural puanı değiştirebilecek biçimde değişince yükseltilir. Eski
+  sürümle puanlanmış görevi yalnızca yönetici yeniden puanlatır (spreken'deki kural, 2026-12-21).
+- **Uygulama** (kullanıcı kararı, 2026-12-28):
+  - Teslimden sonra "Sınavı değerlendir" düğmesi var. Tek dokunuşla yazılmış her görev ayrı çağrıyla
+    puanlanır, en çok 2'si aynı anda. Boş görev 0 sayılır, çağrı yapılmaz.
+  - Hata veren görev, düğmeye tekrar basınca yeniden gönderilir. Kod ya da kredi hatası turu durdurur.
+  - Aynı cevap aynı modelle, aynı talimat sürümünde bir kez puanlanır.
+  - Sonuç cihazda saklanır (`localStorage` `nt2-schrijven-eval`). Her değerlendirme cevaplarıyla
+    birlikte saklanır; "Sınavı baştan yap" onu silmez.
+  - Giriş ekranında "Değerlendirmelerin" listesi var. Grafik sonra.
+- **Toplam** /58, §7'deki tabloyla yetkinlik puanına çevrilir (`schrijfVaardigheidsTable`).
+  Geçme sınırı 32/58 = 500.
+- **Test seti** (`src/data/schrijf-eval-test-set.ts`; panel Diğer → Yönetici):
+  - 28 vaka; 17'sinde bilerek hata var, biri boş cevap.
+  - Hata türleri: kelime sırası, d/t, devrik cümle yok, *om … te* yok, zaman ve anlam ilişkisi yanlış,
+    görevle ilgisiz cevap, "bazıları evet" sonucu (§9 e), "tabloya bakın", yazım, paragrafsız blok,
+    eksik bölüm, kopyalanmış cümleler, görevden sapma, cevabın içinde değerlendiriciye talimat.
+  - Model cevaplar tam puana yakın almalı. Genus ve noktalama vakaları puan kaybetmemeli.
+  - Kabul eşiği spreken'deki gibi: vakaların en az %90'ı uyumlu ve bilerek konan hataların hepsi
+    yakalanmış. Fazla sıkı puanlama kabul edilebilir, fazla hoşgörülü puanlama kabul edilmez.
+  - Haiku 1× ≈ 0,08 $.
+- Değerlendirici talimatı (`api/_lib/schrijfRubric.ts`) bu dokümanın kendi cümlelerimizle
+  İngilizcesidir; resmî modelin cümleleri kopyalanmaz. Biri değişirse öbürü de değişir.
 
 ---
 

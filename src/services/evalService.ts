@@ -275,7 +275,7 @@ const SERVER_ERRORS: EvalErrorCode[] = [
 ];
 
 /** POSTs to an evaluation function and turns every failure into an EvalError. */
-async function post<T>(path: string, body: BodyInit, contentType: string, headers: Record<string, string> = {}): Promise<T> {
+export async function post<T>(path: string, body: BodyInit, contentType: string, headers: Record<string, string> = {}): Promise<T> {
   const code = getAccessCode();
   if (!code) throw new EvalError('no-code');
   let res: Response;

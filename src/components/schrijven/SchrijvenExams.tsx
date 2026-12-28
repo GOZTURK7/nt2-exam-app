@@ -2,7 +2,8 @@
 // Decisions (CLAUDE.md, 2026-12-24): the screen looks like the booklet (e-mail window or text
 // box), the gap sits inside the sentence, a word counter, one timer for the whole exam, free task
 // order, answers can be changed until the exam is handed in, spelling help off (WritingFields).
-// No evaluation yet: after the exam the learner compares with the model answers.
+// After the hand-in: the one-tap evaluation (SchrijfEval.tsx → api/score-writing.ts, user decision
+// 2026-12-28), the model answers, and the history of evaluated attempts.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
@@ -16,9 +17,12 @@ import type { SchrijfMaterial, SchrijfSet, SchrijfTask, SchrijfTaskType } from '
 import ScreenHeader from '../ui/ScreenHeader';
 import { useBackHandler } from '../../hooks/useBackLayers';
 import { InlineGap, GrowingField } from './WritingFields';
+import { useSchrijfEvalStore } from '../../store/useSchrijfEvalStore';
+import { resultId, writingTasksToDo } from '../../services/schrijfEvalService';
+import { CriteriaCard, ExamEvalCard, ResultHistory, TaskScoreBadge, TaskScorePanel, attemptOf, latestEstimate, resultLabel } from './SchrijfEval';
 
 type Lang = 'tr' | 'en';
-type Phase = 'list' | 'intro' | 'exam' | 'review';
+type Phase = 'list' | 'intro' | 'exam' | 'review' | 'history';
 
 const SETS: SchrijfSet[] = b2SchrijvenSets.map((s) => ({ ...s, tasks: s.tasks.map(withSchrijfMedia) }));
 
@@ -54,6 +58,8 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
   const [taskIdx, setTaskIdx] = useState(0);
   const attempts = useSchrijvenStore((s) => s.attempts);
   const start = useSchrijvenStore((s) => s.start);
+  const results = useSchrijfEvalStore((s) => s.results);
+  const [historyId, setHistoryId] = useState<string | null>(null);
 
   useEffect(() => { onImmersiveChange(phase !== 'list'); }, [phase, onImmersiveChange]);
   useEffect(() => () => onImmersiveChange(false), [onImmersiveChange]);
@@ -63,7 +69,7 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
 
   // The phone's back gesture goes one screen back, as the back buttons do (useBackLayers).
   useBackHandler(() => {
-    if (phase === 'exam' || phase === 'review') { toIntro(); return true; }
+    if (phase === 'exam' || phase === 'review' || phase === 'history') { toIntro(); return true; }
     if (phase === 'intro') { toList(); return true; }
     return false;
   });
@@ -85,6 +91,7 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
               const a = attempts[s.key];
               const done = s.tasks.filter((t) => answered(a, t.id)).length;
               const year = s.title.replace(/\D/g, '');
+              const est = latestEstimate(results, s.key);
               return (
                 <button
                   key={s.key}
@@ -102,6 +109,9 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
                       <span className={a.finishedAt ? 'text-cyber-green' : 'text-cyber-yellow'}>
                         {' · '}{a.finishedAt ? (tr ? 'bitti' : 'done') : `${done}/${s.tasks.length}`}
                       </span>
+                    )}
+                    {est !== null && (
+                      <span className={est >= 500 ? 'text-cyber-green' : 'text-cyber-warn'}>{' · '}≈ {est}</span>
                     )}
                   </p>
                 </button>
@@ -147,6 +157,21 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
     );
   }
 
+  const old = phase === 'history' ? results.find((r) => r.id === historyId) : undefined;
+  if (old) {
+    const isCurrent = !!attempt?.finishedAt && old.id === resultId(set.key, attempt.startedAt);
+    return (
+      <ReviewScreen
+        set={set}
+        attempt={attemptOf(old)}
+        lang={lang}
+        onBack={toIntro}
+        historical={!isCurrent}
+        onRestart={isCurrent ? () => { start(set.key); begin(0); } : undefined}
+      />
+    );
+  }
+
   return (
     <IntroScreen
       set={set}
@@ -156,13 +181,14 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
       onStart={() => { start(set.key); begin(0); }}
       onContinue={() => begin(Math.max(0, set.tasks.findIndex((t) => !answered(attempt, t.id))))}
       onReview={() => { setPhase('review'); window.scrollTo(0, 0); }}
+      onOpenResult={(id) => { setHistoryId(id); setPhase('history'); window.scrollTo(0, 0); }}
     />
   );
 }
 
 // ── Intro: the keyboard warning, the rules, start ─────────────────────────────
 
-function IntroScreen({ set, attempt, lang, onBack, onStart, onContinue, onReview }: {
+function IntroScreen({ set, attempt, lang, onBack, onStart, onContinue, onReview, onOpenResult }: {
   set: SchrijfSet;
   attempt?: SchrijfAttempt;
   lang: Lang;
@@ -170,6 +196,7 @@ function IntroScreen({ set, attempt, lang, onBack, onStart, onContinue, onReview
   onStart: () => void;
   onContinue: () => void;
   onReview: () => void;
+  onOpenResult: (resultId: string) => void;
 }) {
   const tr = lang === 'tr';
   const [confirmRestart, setConfirmRestart] = useState(false);
@@ -267,7 +294,9 @@ function IntroScreen({ set, attempt, lang, onBack, onStart, onContinue, onReview
             confirmRestart ? (
               <div className={`${CARD} px-4 py-3 flex flex-col gap-2`}>
                 <p className="text-xs text-cyber-text">
-                  {tr ? 'Bu sınavdaki cevapların silinir ve süre baştan başlar.' : 'Your answers in this exam are deleted and the timer starts again.'}
+                  {tr
+                    ? 'Bu sınavdaki cevapların silinir ve süre baştan başlar. Değerlendirdiğin denemeler geçmişte kalır.'
+                    : 'Your answers in this exam are deleted and the timer starts again. Evaluated attempts stay in your history.'}
                 </p>
                 <div className="flex gap-2">
                   <button onClick={() => setConfirmRestart(false)} className={`${SECONDARY} flex-1`}>{tr ? 'Vazgeç' : 'Cancel'}</button>
@@ -283,6 +312,8 @@ function IntroScreen({ set, attempt, lang, onBack, onStart, onContinue, onReview
             )
           )}
         </div>
+
+        <ResultHistory set={set} lang={lang} onOpen={(r) => onOpenResult(r.id)} />
       </div>
     </div>
   );
@@ -669,47 +700,43 @@ function WordCounter({ text, words, lang }: { text: string; words: { min: number
 
 // ── After the exam: the answers next to the model answers ─────────────────────
 
-function ReviewScreen({ set, attempt, lang, onBack, onRestart }: {
+function ReviewScreen({ set, attempt, lang, onBack, onRestart, historical = false }: {
   set: SchrijfSet;
   attempt: SchrijfAttempt;
   lang: Lang;
   onBack: () => void;
-  onRestart: () => void;
+  /** Missing for an older attempt from the history: only the current attempt can be taken again. */
+  onRestart?: () => void;
+  historical?: boolean;
 }) {
   const tr = lang === 'tr';
   const [open, setOpen] = useState<string | null>(null);
   const [model, setModel] = useState<Record<string, boolean>>({});
   const [confirmRestart, setConfirmRestart] = useState(false);
-  const written = set.tasks.filter((t) => answered(attempt, t.id)).length;
-  const minutes = Math.round(attempt.usedMs / 60_000);
+  const result = useSchrijfEvalStore((s) => s.results.find((r) => r.id === resultId(set.key, attempt.startedAt)));
+  const running = useSchrijfEvalStore((s) => s.runs[set.key]?.running ?? false);
+  // One orange button per screen: evaluating comes first; once everything is scored, taking the exam again.
+  const restartIsMain = writingTasksToDo(set, attempt.answers) === 0 && !running;
 
   return (
     <div className="pb-6">
       <ScreenHeader onBack={onBack}>
-        <p className="tabular-nums text-[11px] text-cyber-muted truncate">B2 · Schrijven · {set.title}</p>
-        <h2 className="text-sm font-bold text-cyber-text">{tr ? 'Cevapların' : 'Your answers'}</h2>
+        <p className="tabular-nums text-[11px] text-cyber-muted truncate">
+          B2 · Schrijven · {set.title}{historical && result ? ` · ${resultLabel(result, lang)}` : ''}
+        </p>
+        <h2 className="text-sm font-bold text-cyber-text">
+          {historical ? (tr ? 'Önceki değerlendirme' : 'Earlier evaluation') : (tr ? 'Cevapların' : 'Your answers')}
+        </h2>
       </ScreenHeader>
       <div className="max-w-lg mx-auto px-4 py-5 flex flex-col gap-4">
-        <section className={`${CARD} px-4 py-3 flex flex-col gap-1`}>
-          <p className="text-sm font-bold text-cyber-text">
-            {attempt.timeUp ? (tr ? 'Süre doldu, sınav teslim edildi' : 'Time is up; the exam was handed in') : (tr ? 'Sınav teslim edildi' : 'Exam handed in')}
-          </p>
-          <p className="text-xs text-cyber-muted tabular-nums">
-            {tr
-              ? `${written}/${set.tasks.length} görev yazıldı · ${minutes} dakika kullanıldı`
-              : `${written}/${set.tasks.length} tasks written · ${minutes} minutes used`}
-          </p>
-          <p className="text-xs text-cyber-text leading-relaxed mt-1">
-            {tr
-              ? 'Puanlama henüz yok, sonraki adımda gelecek. Şimdilik her görevde cevabını model cevapla karşılaştır.'
-              : 'Scoring is not here yet; it comes in a next step. For now, compare each answer with the model answer.'}
-          </p>
-        </section>
+        <ExamEvalCard set={set} attempt={attempt} lang={lang} historical={historical} />
+        {result && <CriteriaCard set={set} result={result} lang={lang} />}
 
         <ul className={`${CARD} divide-y divide-cyber-border/70 overflow-hidden`}>
           {set.tasks.map((t) => {
             const isOpen = open === t.id;
-            const has = answered(attempt, t.id);
+            const has = !!attempt.answers[t.id]?.trim();
+            const res = result?.tasks.find((x) => x.taskId === t.id);
             return (
               <li key={t.id}>
                 <button onClick={() => setOpen(isOpen ? null : t.id)} className="w-full flex items-center gap-3 px-4 py-3 text-left">
@@ -718,16 +745,21 @@ function ReviewScreen({ set, attempt, lang, onBack, onRestart }: {
                     <p className="text-[11px] text-cyber-muted">{TYPE_HINT[t.type][lang]}</p>
                     <p className="text-sm font-semibold text-cyber-text truncate">{t.title}</p>
                   </div>
-                  <span className={`text-[11px] shrink-0 ${has ? 'text-cyber-green' : 'text-cyber-warn'}`}>
-                    {has
-                      ? (t.words ? (tr ? `${countWords(attempt.answers[t.id])} kelime` : `${countWords(attempt.answers[t.id])} words`) : (tr ? 'yazıldı' : 'written'))
-                      : (tr ? 'boş' : 'empty')}
-                  </span>
+                  {res?.score ? (
+                    <TaskScoreBadge res={res} />
+                  ) : (
+                    <span className={`text-[11px] shrink-0 ${has ? 'text-cyber-green' : 'text-cyber-warn'}`}>
+                      {has
+                        ? (t.words ? (tr ? `${countWords(attempt.answers[t.id])} kelime` : `${countWords(attempt.answers[t.id])} words`) : (tr ? 'yazıldı' : 'written'))
+                        : (tr ? 'boş' : 'empty')}
+                    </span>
+                  )}
                   <ChevronRight size={16} className={`text-cyber-muted shrink-0 transition-transform ${isOpen ? 'rotate-90' : ''}`} />
                 </button>
                 {isOpen && (
                   <div className="px-4 pb-4 flex flex-col gap-3">
                     <TaskView task={t} value={attempt.answers[t.id] ?? ''} onChange={() => {}} lang={lang} readOnly />
+                    <TaskScorePanel task={t} res={res} lang={lang} />
                     <button
                       onClick={() => setModel((m) => ({ ...m, [t.id]: !m[t.id] }))}
                       className="self-start flex items-center gap-1.5 text-xs font-semibold text-cyber-brand"
@@ -754,21 +786,23 @@ function ReviewScreen({ set, attempt, lang, onBack, onRestart }: {
           })}
         </ul>
 
-        {confirmRestart ? (
+        {onRestart && (confirmRestart ? (
           <div className={`${CARD} px-4 py-3 flex flex-col gap-2`}>
             <p className="text-xs text-cyber-text">
-              {tr ? 'Bu sınavdaki cevapların silinir ve süre baştan başlar.' : 'Your answers in this exam are deleted and the timer starts again.'}
+              {tr
+                ? 'Bu sınavdaki cevapların silinir ve süre baştan başlar. Değerlendirdiğin denemeler geçmişte kalır.'
+                : 'Your answers in this exam are deleted and the timer starts again. Evaluated attempts stay in your history.'}
             </p>
             <div className="flex gap-2">
               <button onClick={() => setConfirmRestart(false)} className={`${SECONDARY} flex-1`}>{tr ? 'Vazgeç' : 'Cancel'}</button>
-              <button onClick={onRestart} className={`${ACCENT} flex-1`}><RotateCcw size={15} /> {tr ? 'Sil ve başla' : 'Delete and start'}</button>
+              <button onClick={onRestart} className={`${restartIsMain ? ACCENT : SECONDARY} flex-1`}><RotateCcw size={15} /> {tr ? 'Sil ve başla' : 'Delete and start'}</button>
             </div>
           </div>
         ) : (
-          <button onClick={() => setConfirmRestart(true)} className={ACCENT}>
+          <button onClick={() => setConfirmRestart(true)} className={restartIsMain ? ACCENT : SECONDARY}>
             <RotateCcw size={16} /> {tr ? 'Sınavı baştan yap' : 'Take the exam again'}
           </button>
-        )}
+        ))}
       </div>
     </div>
   );

@@ -106,3 +106,21 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
     status: 'approved',
   },
 };
+
+/**
+ * Points (0–58) → estimated vaardigheidsscore: the average of the three official tables
+ * (2023, 2024, 2025), rounded (docs/schrijven-rubric.md §7; user decision 2026-12-24). 32 → 500:
+ * the pass mark for every set (user decision 2026-12-28). Index = points.
+ */
+export const schrijfVaardigheidsTable: readonly number[] = [
+  306, 343, 362, 374, 384, 393, 399, 405, 411, 416,
+  421, 425, 430, 434, 438, 442, 446, 449, 453, 456,
+  460, 463, 466, 470, 473, 476, 480, 483, 486, 490,
+  493, 497, 500, 503, 506, 510, 513, 517, 521, 524,
+  528, 532, 535, 539, 543, 548, 552, 557, 561, 566,
+  572, 578, 584, 591, 600, 610, 623, 641, 679,
+];
+
+/** The lowest total whose estimated score is 500 (B2 passed): 32 of 58. */
+export const SCHRIJF_PASS_TOTAL = schrijfVaardigheidsTable.findIndex((v) => v >= 500);
+export const SCHRIJF_MAX = schrijfVaardigheidsTable.length - 1; // 58

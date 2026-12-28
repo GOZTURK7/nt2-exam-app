@@ -8,6 +8,9 @@
     },
     "api/score.ts": {
       "maxDuration": 300
+    },
+    "api/score-writing.ts": {
+      "maxDuration": 300
     }
   }
 }

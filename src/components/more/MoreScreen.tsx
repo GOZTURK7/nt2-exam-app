@@ -19,6 +19,7 @@ const CARD = 'bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-car
 
 // Admin tools load only for admins, so the test set stays out of everyone else's download.
 const EvalTestPanel = lazy(() => import('./EvalTestPanel'));
+const SchrijfEvalTestPanel = lazy(() => import('./SchrijfEvalTestPanel'));
 
 /** The "More" tab: settings, exam dates, the evaluation access code, and how scores and data work. */
 export default function MoreScreen() {
@@ -135,7 +136,10 @@ export default function MoreScreen() {
           note={tr ? 'Yalnızca yönetici kodunda görünür.' : 'Shown only for an admin code.'}
         >
           <Suspense fallback={<p className="text-xs text-cyber-muted px-1">…</p>}>
-            <EvalTestPanel lang={lang} />
+            <div className="flex flex-col gap-3">
+              <EvalTestPanel lang={lang} />
+              <SchrijfEvalTestPanel lang={lang} />
+            </div>
           </Suspense>
         </Section>
       )}
