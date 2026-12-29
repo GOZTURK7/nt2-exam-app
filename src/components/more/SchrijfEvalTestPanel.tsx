@@ -132,6 +132,12 @@ function reportText(run: Run): string {
   }
   if (passed.length) lines.push(`✓ ${passed.join(', ')}`);
   if (s.wrongLang.length) lines.push(`Dil ✗ (açıklama Felemenkçe): ${s.wrongLang.join(', ')}`);
+  for (const r of run.results.filter((x) => x.result?.wrongLanguage)) {
+    lines.push(`   ${r.id}: geri bildirim: ${r.result!.feedback}`);
+    lines.push(`   ${r.id}: gerekçeler: ${r.result!.criteria.map((c) => `${c.key} ${c.reason}`).join(' | ')}`);
+    const parts = r.result!.parts.map((x) => x.part).join(' | ');
+    if (parts) lines.push(`   ${r.id}: bölümler: ${parts}`);
+  }
   return lines.join('\n');
 }
 

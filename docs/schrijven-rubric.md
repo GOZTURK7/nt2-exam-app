@@ -449,6 +449,12 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
     işaretini cevaba ve log'a yazar. **İşaret puanı değiştirmez**; yönetici raporunda ("Taal: ✗") ve
     test panelinde ("yanlış dil N") görünür. Puanı etkileyebilecek bir değişiklik olmadığı halde sürüm
     yükseltildi, çünkü talimat değişti (sürüm kuralı).
+    Sonuç (Haiku 1×, 2026-12-29): 32/33 uyumlu, panel "bilerek konan hata 18/19"; tek sapma yine
+    `w9-dt` yazım 1 (aşağı yönde; vakanın dilbilgisi hataları yakalandı). Puanlar bozulmadı. **Dil
+    düzelmedi:** 33 puanlamanın 4'ü Felemenkçe işaretli (`w8-spelling`, `w8-genus`, `w10-kantine`,
+    `w10-stappen`; hepsi metin görevi). Dil kuralı artık dört yerde yazıyor (şemadaki her metin alanı,
+    isteğin başı ve sonu, sistem notu); bir cümle daha eklemek çözüm görünmüyor. Test raporu bundan
+    sonra işaretli vakaların geri bildirimini, gerekçelerini ve bölüm adlarını da yazar.
 - Değerlendirici talimatı (`api/_lib/schrijfRubric.ts`) bu dokümanın kendi cümlelerimizle
   İngilizcesidir; resmî modelin cümleleri kopyalanmaz. Biri değişirse öbürü de değişir.
 
