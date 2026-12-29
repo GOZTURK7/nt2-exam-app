@@ -455,6 +455,11 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
     `w10-stappen`; hepsi metin görevi). Dil kuralı artık dört yerde yazıyor (şemadaki her metin alanı,
     isteğin başı ve sonu, sistem notu); bir cümle daha eklemek çözüm görünmüyor. Test raporu bundan
     sonra işaretli vakaların geri bildirimini, gerekçelerini ve bölüm adlarını da yazar.
+    Aynı gün hazır cevap turu ("Hatalı deneme", aynı talimat): 51/58 ≈ 578, 10 görevin hepsi
+    beklenen aralıkta ve **hepsi Türkçe**; 4 görev aynı anda, ≈ 40 sn, hata yok. Küçük bulgular
+    (puanı beklenen aralıktan çıkarmıyor): 10. görevde `adequaatheid` 4, gerekçe "bilgi eksiksiz"
+    derken (aşağı yönde, puan ile gerekçe uyuşmuyor; önceki turda aynı metin 5 almıştı); 7. görevde
+    tam puana rağmen geri bildirim "puanını artırmak için" diyor ve "siz" yerine "sen" kullanıyor.
 - Değerlendirici talimatı (`api/_lib/schrijfRubric.ts`) bu dokümanın kendi cümlelerimizle
   İngilizcesidir; resmî modelin cümleleri kopyalanmaz. Biri değişirse öbürü de değişir.
 
