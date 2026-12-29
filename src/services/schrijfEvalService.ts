@@ -216,6 +216,7 @@ export function examReportText(set: SchrijfSet, r: SchrijfExamResult): string {
     if (sc.copied.length) lines.push(`Gekopieerd: ${sc.copied.join(' | ')}`);
     if (sc.errors.length) lines.push(`Fouten: ${sc.errors.map((e) => `${e.fragment} → ${e.correction} (${e.kind})`).join(' | ')}`);
     if (sc.adjusted.length) lines.push(`Serverregels: ${sc.adjusted.join(', ')}`);
+    if (sc.wrongLanguage) lines.push(`Taal: ✗ uitleg niet in ${sc.lang} (lijkt Nederlands)`);
     lines.push(`Feedback: ${sc.feedback}`);
   }
   return lines.join('\n');

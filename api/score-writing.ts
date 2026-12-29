@@ -17,10 +17,12 @@ import {
   SCHRIJF_RUBRIC_VERSION,
   SCHRIJF_SYSTEM_PROMPT,
   kindOf,
+  schrijfLanguageNote,
   schrijfOutputSchema,
   schrijfUserMessage,
   type SchrijfCriterion,
 } from './_lib/schrijfRubric.js';
+import { wrongLanguage } from './_lib/schrijfLang.js';
 
 /** Price per million tokens in USD, for the cost shown to the admin (approximate). Same as score.ts. */
 const MODELS = {
@@ -158,7 +160,10 @@ async function askClaude(task: ServerSchrijfTask, req: WriteRequest, apiKey: str
     // Refusal fallback: if a safety classifier declines, the API re-runs the request on its
     // recommended model in the same call. Not offered for Haiku.
     ...(model.fallbacks ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const } : {}),
-    system: [{ type: 'text', text: SCHRIJF_SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } }],
+    system: [
+      { type: 'text', text: SCHRIJF_SYSTEM_PROMPT, cache_control: { type: 'ephemeral' } },
+      { type: 'text', text: schrijfLanguageNote(req.lang) },
+    ],
     output_config: { effort: 'medium', format: { type: 'json_schema', schema: schrijfOutputSchema(kind, req.lang) } },
     messages: [{ role: 'user', content: schrijfUserMessage(task, req.text, countWords(req.text), req.lang) }],
   });
@@ -333,7 +338,8 @@ export async function POST(request: Request): Promise<Response> {
   try {
     const { answer, usage, servedBy } = await askClaude(task, req, apiKey);
     const { criteria, adjusted } = applyRules(task, answer, tr);
-    log('ok', { ...usage, ...(adjusted.length ? { adjusted } : {}) });
+    const langWrong = wrongLanguage(answer.feedback, criteria.map((c) => c.reason), req.lang);
+    log('ok', { ...usage, ...(adjusted.length ? { adjusted } : {}), ...(langWrong ? { wrongLanguage: true } : {}) });
     return reply(200, {
       ...base,
       empty: false,
@@ -348,6 +354,7 @@ export async function POST(request: Request): Promise<Response> {
       errors: answer.errors.slice(0, 10).map((e) => ({ ...e, fragment: untag(e.fragment), correction: untag(e.correction) })),
       adjusted,
       feedback: answer.feedback,
+      wrongLanguage: langWrong,
       servedBy,
       usage,
     });

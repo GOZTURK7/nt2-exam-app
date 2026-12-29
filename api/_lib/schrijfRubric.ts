@@ -130,17 +130,25 @@ export const SCHRIJF_SYSTEM_PROMPT = `You are the examiner for a practice versio
 - A part is done when it holds everything the scoring information names for it, with the counts asked. Whether a part is done is about its content only: when the content is there and can be understood, the part is "yes", also with language errors in it; those errors count in grammatica, spelling and woordgebruik. "partly" means content is missing (fewer reasons than asked, a step left out) or the part is so garbled that the reader cannot tell what it says.
 
 # What to write
-- parts: tasks 1-7: one line, the function the answer must perform. Tasks 8-10: one line per part in the scoring information. For each line: done "yes", "partly" or "no", and a short note on which words show it.
+- parts: tasks 1-7: one line, the function the answer must perform. Tasks 8-10: one line per part in the scoring information. Name each part in the request's language: translate the Dutch part names of the scoring information, do not copy them. For each line: done "yes", "partly" or "no", and a short note on which words show it.
 - clauses: tasks 1-7 only, see the verb check above.
 - construction: the construction the scoring information names ("none" if it names none) and whether the answer uses it correctly, with a short note.
 - misread: true only when the candidate clearly read the task, the table or the picture differently from what was meant.
 - copied: the sentences copied word for word from the task (an empty list if none).
 - errors: the most important errors, at most 10, each with the fragment as written, a correction and its kind (grammatica, spelling, woordgebruik, interpunctie, genus). Count all errors for the scores, also those you do not list.
 - criteria: for every criterion a score and one or two sentences of reason that name the band you used. The score is the band your reason names: a reason that says "(almost) no errors" goes with the top score.
-- feedback: for the learner, what went well and the one or two changes that would raise the score most; concrete and friendly. At most two sentences for tasks 1-7, at most four for tasks 8-10.
+- feedback: for the learner, what went well and the one or two changes that would raise the score most; concrete and friendly. At most two sentences for tasks 1-7, at most four for tasks 8-10. Say each correction once.
 Write the parts, notes, reasons and feedback in the language the request names. Quote the candidate's Dutch exactly as written, and write corrections in Dutch.`;
 
 const LANGUAGE = { tr: 'Turkish', en: 'English' } as const;
+
+/**
+ * A short system block after the cached rubric, so the language is set at the system level too
+ * (Haiku drifted into Dutch in 4 of 20 tasks on 2026-12-29, also with the language named in the
+ * request). Not cached: it differs per language and is a few tokens.
+ */
+export const schrijfLanguageNote = (lang: 'tr' | 'en') =>
+  `The learner reads ${LANGUAGE[lang]}, not Dutch. Write every part name, note, reason and the whole feedback in ${LANGUAGE[lang]}, also when the answer is good and there is little to say. Only quotes of the candidate and corrections are in Dutch.`;
 
 /** JSON schema of Claude's answer for one kind of task. Evidence first, then scores, then feedback. */
 export function schrijfOutputSchema(kind: SchrijfKind, lang: 'tr' | 'en'): Record<string, unknown> {
@@ -159,7 +167,7 @@ export function schrijfOutputSchema(kind: SchrijfKind, lang: 'tr' | 'en'): Recor
   return obj({
     parts: {
       type: 'array',
-      items: obj({ part: inLang, done: { type: 'string', enum: ['yes', 'partly', 'no'] }, note: inLang }),
+      items: obj({ part: { type: 'string', description: `The part, named in ${LANGUAGE[lang]}: translate the Dutch part name.` }, done: { type: 'string', enum: ['yes', 'partly', 'no'] }, note: inLang }),
     },
     construction: obj({
       asked: { type: 'string', enum: ['bijzin', 'inversie', 'te-infinitief', 'none'] },

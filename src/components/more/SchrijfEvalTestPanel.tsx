@@ -91,6 +91,8 @@ function summaryOf(run: Run) {
     errorsAll: deliberate.length,
     unstable: outcomes.filter((o) => o.okRuns > 0 && !o.pass).length,
     failures: outcomes.reduce((s, o) => s + o.errorRuns, 0),
+    /** Scorings whose feedback or reasons came back in Dutch (from talimat 2026-12-29.1); does not change a case's pass. */
+    wrongLang: run.results.filter((r) => r.result?.wrongLanguage).map((r) => r.id),
     cost: run.results.reduce((s, r) => s + (r.result?.usage?.costUsd ?? 0), 0),
     version: run.results.find((r) => r.result)?.result?.rubricVersion,
   };
@@ -102,7 +104,7 @@ function reportText(run: Run): string {
   const s = summaryOf(run);
   const lines: string[] = [];
   lines.push(`Yazma test seti · ${MODEL_LABEL[run.model]} · ${run.repeats}× · talimat ${s.version ?? '?'} · ${run.host} · ${new Date(run.startedAt).toLocaleString('nl-NL')}`);
-  lines.push(`Uyum: ${s.casesOk}/${s.outcomes.length} vaka · bilerek konan hata ${s.errorsCaught}/${s.errorsAll} yakalandı${s.unstable ? ` · kararsız ${s.unstable}` : ''}${s.failures ? ` · hata ${s.failures}` : ''} · ≈ $${s.cost.toFixed(3)}${run.stopped ? ' · yarıda durduruldu' : ''}`);
+  lines.push(`Uyum: ${s.casesOk}/${s.outcomes.length} vaka · bilerek konan hata ${s.errorsCaught}/${s.errorsAll} yakalandı${s.unstable ? ` · kararsız ${s.unstable}` : ''}${s.failures ? ` · hata ${s.failures}` : ''}${s.wrongLang.length ? ` · yanlış dil ${s.wrongLang.length}` : ''} · ≈ $${s.cost.toFixed(3)}${run.stopped ? ' · yarıda durduruldu' : ''}`);
   const passed: string[] = [];
   for (const o of s.outcomes) {
     if (o.pass) { passed.push(o.c.id); continue; }
@@ -129,6 +131,7 @@ function reportText(run: Run): string {
     }
   }
   if (passed.length) lines.push(`✓ ${passed.join(', ')}`);
+  if (s.wrongLang.length) lines.push(`Dil ✗ (açıklama Felemenkçe): ${s.wrongLang.join(', ')}`);
   return lines.join('\n');
 }
 
@@ -287,6 +290,7 @@ export default function SchrijfEvalTestPanel({ lang }: { lang: Lang }) {
                 </span>
                 {summary.unstable > 0 && <span className="text-cyber-warn">{tr ? ` · ${summary.unstable} kararsız` : ` · ${summary.unstable} unstable`}</span>}
                 {summary.failures > 0 && <span className="text-cyber-warn">{tr ? ` · ${summary.failures} hata` : ` · ${summary.failures} errors`}</span>}
+                {summary.wrongLang.length > 0 && <span className="text-cyber-warn">{tr ? ` · ${summary.wrongLang.length} yanlış dil` : ` · ${summary.wrongLang.length} wrong language`}</span>}
               </p>
               <p className="text-[11px] text-cyber-muted tabular-nums">
                 {MODEL_LABEL[run.model]}

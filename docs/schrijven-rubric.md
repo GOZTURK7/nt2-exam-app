@@ -437,6 +437,18 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
     gerekçe "neredeyse hiç hata yok" derken), `w10-U` yazım 1 ve `tekstverzorging` 1 (gerekçeler
     "hata yok" derken). Yukarı yönde hiçbir uyumsuzluk yok. Panelin 18/19'u `w9-dt`'nin yazımdaki
     aşağı yönlü sapmasından; vakanın bilerek konan hatası her turda yakalandı.
+  - 2026-12-29.1 (dil): kullanıcının iki hazır cevap turunda (2026-12-29) 20 görev puanlamasının
+    4'ünde gerekçeler ve geri bildirim Türkçe yerine Felemenkçe geldi (model cevaplarda 2, 3 ve 9;
+    hatalı denemede 9). Bir görevde geri bildirim aynı düzeltmeyi tekrar tekrar yazdı. Puanlar doğruydu.
+    Büyük olasılıkla Claude, puanlama bilgisindeki Felemenkçe bölüm adlarını kopyalayınca Felemenkçe
+    devam ediyor. Düzeltme: talimat bölüm adlarını istenen dile çevirmesini ve her düzeltmeyi bir kez
+    söylemesini istiyor; önbellekteki talimatın arkasına ikinci, kısa bir sistem notu eklendi ("okuyan
+    kişi Türkçe okuyor; gerekçe, not ve geri bildirim Türkçe, yalnızca adayın sözleri ve düzeltmeler
+    Felemenkçe"). Sunucu her cevabı ayrıca kontrol eder (`api/_lib/schrijfLang.ts`: tırnak içi alıntılar
+    çıkarıldıktan sonra Türkçe harf yok ve Felemenkçe sık kelimeler var mı) ve `wrongLanguage`
+    işaretini cevaba ve log'a yazar. **İşaret puanı değiştirmez**; yönetici raporunda ("Taal: ✗") ve
+    test panelinde ("yanlış dil N") görünür. Puanı etkileyebilecek bir değişiklik olmadığı halde sürüm
+    yükseltildi, çünkü talimat değişti (sürüm kuralı).
 - Değerlendirici talimatı (`api/_lib/schrijfRubric.ts`) bu dokümanın kendi cümlelerimizle
   İngilizcesidir; resmî modelin cümleleri kopyalanmaz. Biri değişirse öbürü de değişir.
 

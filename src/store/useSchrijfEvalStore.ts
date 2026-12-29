@@ -46,6 +46,8 @@ export interface SchrijfScore {
   /** The fixed rules of the official model the server applied to Claude's scores. */
   adjusted: string[];
   feedback: string;
+  /** From talimat 2026-12-29.1 on: the feedback or reasons read as Dutch, not the language asked. */
+  wrongLanguage?: boolean;
   scoringApproved: boolean;
   rubricVersion: string;
   servedBy: string | null;
