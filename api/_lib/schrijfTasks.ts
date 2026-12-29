@@ -17,7 +17,7 @@ export interface ServerSchrijfTask {
   after: string | null;
   assignment: string[];
   material:
-    | { kind: 'table'; caption: string; head: string[]; rows: string[][] }
+    | { kind: 'table'; caption: string; head: string[]; rows: string[][]; note?: string }
     | { kind: 'post'; title: string; text: string }
     | { kind: 'image'; label: string }
     | null;
@@ -350,5 +350,330 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "materiaal": "Afbeelding met negen stappen: papiercontainer, ophalen met de vuilniswagen, sorteren, mengen met water tot pap, inkt eruit halen, water eruit persen, drogen op hete rollen, rollen nieuw papier naar de drukkerij, een krant lezen. \"De hele afbeelding\": elke stap staat in de tekst. De afbeelding komt niet bij de tekst."
     },
     "scoringApproved": true
+  },
+  "sw_b2_2024_01": {
+    "setKey": "schrijven-examen-2024",
+    "nr": 1,
+    "type": "aanvullen",
+    "title": "Na de verbouwing",
+    "situationNl": "U bent bedrijfsleider van supermarkt Dekker in Zwolle. U stuurt een e-mail naar alle medewerkers van de winkel.",
+    "mail": {
+      "from": "bedrijfsleider@supermarktdekker.nl",
+      "to": "personeel@supermarktdekker.nl",
+      "subject": "Na de verbouwing"
+    },
+    "heading": null,
+    "greeting": "Beste collega's,",
+    "closing": "Hartelijke groet,",
+    "before": "De afgelopen zes weken is onze winkel verbouwd. In die tijd zijn we geen dag dicht geweest, en de klanten hebben bijna geen last gehad van de werkzaamheden. Dat hebben we te danken aan jullie flexibiliteit. Daarom",
+    "after": "Ik ben er trots op dat ik met zo'n team mag werken.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een mededeling doen die volgt uit het feit dat de winkel tijdens de verbouwing open kon blijven dankzij de medewerkers (bijvoorbeeld een beloning of een bedankje).",
+      "constructie": "inversie",
+      "nb": "Na \"Daarom\" volgt direct de persoonsvorm. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": false
+  },
+  "sw_b2_2024_02": {
+    "setKey": "schrijven-examen-2024",
+    "nr": 2,
+    "type": "aanvullen",
+    "title": "Een kat in huis",
+    "situationNl": "U woont met twee andere studenten in een studentenhuis in Nijmegen. U stuurt een e-mail naar uw huisgenoten.",
+    "mail": {
+      "from": "kandidaat@mail.nl",
+      "to": "lotte.vos@mail.nl; ahmed.kaya@mail.nl",
+      "subject": "Een kat in huis"
+    },
+    "heading": null,
+    "greeting": "Hoi Lotte en Ahmed,",
+    "closing": "Groetjes,",
+    "before": "Ik heb gisteren onze verhuurder gebeld over de kat die we graag willen nemen. Hij vindt het goed, op voorwaarde dat",
+    "after": "Volgens mij is dat geen probleem. Zullen we zaterdag samen naar het asiel gaan?",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een voorwaarde noemen waaronder de verhuurder de kat in huis goedvindt.",
+      "constructie": "bijzin",
+      "nb": "Na \"op voorwaarde dat\": persoonsvorm achteraan. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": false
+  },
+  "sw_b2_2024_03": {
+    "setKey": "schrijven-examen-2024",
+    "nr": 3,
+    "type": "aanvullen",
+    "title": "Afscheid Ans",
+    "situationNl": "U werkt bij ingenieursbureau Kortland. Uw collega Ans gaat over twee weken met pensioen. Samen met uw collega Ruud regelt u haar afscheid. U stuurt Ruud een e-mail.",
+    "mail": {
+      "from": "kandidaat@kortland.nl",
+      "to": "ruud@kortland.nl",
+      "subject": "Afscheid Ans"
+    },
+    "heading": null,
+    "greeting": "Hoi Ruud,",
+    "closing": "Groet,",
+    "before": "Iedereen van de afdeling heeft geld gegeven voor een afscheidscadeau voor Ans. We hebben nu bijna 300 euro, maar we weten nog steeds niet wat we haar willen geven. Ik stel voor dat we morgen in de lunchpauze even bij elkaar gaan zitten om",
+    "after": "Ik zit vanaf half één in de kantine. Lukt dat jou ook?",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Het doel noemen van de afspraak met Ruud over het afscheid van Ans (bijvoorbeeld samen een cadeau kiezen).",
+      "constructie": "te-infinitief",
+      "nb": "Het antwoord maakt de zin na \"om\" af met \"te\" + infinitief. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": false
+  },
+  "sw_b2_2024_04": {
+    "setKey": "schrijven-examen-2024",
+    "nr": 4,
+    "type": "aanvullen",
+    "title": "Niet sneller",
+    "situationNl": "U loopt sinds een paar maanden hard. U plaatst een bericht op een forum voor hardlopers.",
+    "mail": null,
+    "heading": "Onderwerp: Niet sneller",
+    "greeting": null,
+    "closing": null,
+    "before": "Geplaatst: zondag om 19:10 uur\nIk train sinds januari drie keer per week en ik let ook goed op wat ik eet. Toch",
+    "after": "Doe ik iets verkeerd? Ik hoor graag hoe dat bij jullie ging.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een tegenstelling beschrijven met het feit dat de schrijver al maanden veel traint en goed op zijn eten let (bijvoorbeeld: hij wordt niet sneller).",
+      "constructie": "inversie",
+      "nb": "Na \"Toch\" volgt direct de persoonsvorm. Een forumbericht hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": false
+  },
+  "sw_b2_2024_05": {
+    "setKey": "schrijven-examen-2024",
+    "nr": 5,
+    "type": "tussenvoegen",
+    "title": "Cursus Spaans",
+    "situationNl": "U werkt bij de administratie van taleninstituut Tweespraak in Haarlem. Fatima heeft zich ingeschreven voor een cursus Spaans. U stuurt haar een e-mail.",
+    "mail": {
+      "from": "kandidaat@tweespraak.nl",
+      "to": "fatima.amrani@mail.nl",
+      "subject": "Cursus Spaans"
+    },
+    "heading": null,
+    "greeting": "Beste Fatima,",
+    "closing": "Met vriendelijke groet,",
+    "before": "Bedankt voor je inschrijving voor de cursus Spaans voor beginners. De cursus begint op dinsdag 9 september. Ik zie alleen dat het cursusgeld van 245 euro nog niet is betaald.",
+    "after": "Zonder betaling kan ik je plaats in de groep helaas niet vasthouden.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Fatima iets vragen over het cursusgeld dat nog niet betaald is (bijvoorbeeld het bedrag op tijd overmaken).",
+      "constructie": null,
+      "nb": "\"Zonder betaling\" in de volgende zin sluit aan bij dit verzoek. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": false
+  },
+  "sw_b2_2024_06": {
+    "setKey": "schrijven-examen-2024",
+    "nr": 6,
+    "type": "tussenvoegen",
+    "title": "Trainingsrooster jeugd",
+    "situationNl": "U bent vrijwilliger bij voetbalvereniging SV Hoogveld in Amersfoort. Samen met twee andere trainers maakt u het trainingsrooster voor de jeugd. U stuurt de twee trainers een e-mail.",
+    "mail": {
+      "from": "kandidaat@svhoogveld.nl",
+      "to": "kees@svhoogveld.nl; mila@svhoogveld.nl",
+      "subject": "Trainingsrooster jeugd"
+    },
+    "heading": null,
+    "greeting": "Hoi Kees en Mila,",
+    "closing": "Groeten,",
+    "before": "Dank jullie wel voor het nieuwe trainingsrooster. Ik heb het net rustig bekeken.",
+    "after": "Kunnen jullie dat nog veranderen voordat we het rooster naar de ouders sturen?",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een probleem met het trainingsrooster beschrijven.",
+      "constructie": null,
+      "nb": "\"dat\" in de volgende zin verwijst naar dit probleem: het moet iets zijn wat de andere trainers in het rooster kunnen veranderen. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": false
+  },
+  "sw_b2_2024_07": {
+    "setKey": "schrijven-examen-2024",
+    "nr": 7,
+    "type": "tussenvoegen",
+    "title": "Werkweek op Texel",
+    "situationNl": "U bent docent aan het Lindecollege in Assen. Samen met uw collega Joyce organiseert u een werkweek voor uw klas. U stuurt Joyce een e-mail.",
+    "mail": {
+      "from": "kandidaat@lindecollege.nl",
+      "to": "joyce@lindecollege.nl",
+      "subject": "Werkweek op Texel"
+    },
+    "heading": null,
+    "greeting": "Hoi Joyce,",
+    "closing": "Groet,",
+    "before": "Ik heb gisteren groepshuis De Duinpieper op Texel gebeld. In de week van 12 mei hebben ze nog plaats voor onze klas.",
+    "after": "Bovendien is er een grote keuken, zodat we met de leerlingen zelf kunnen koken. Wat vind jij ervan?",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een voordeel noemen van het groepshuis op Texel.",
+      "constructie": null,
+      "nb": "\"Bovendien\" in de volgende zin laat zien dat hier al een voordeel staat. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": false
+  },
+  "sw_b2_2024_08": {
+    "setKey": "schrijven-examen-2024",
+    "nr": 8,
+    "type": "korte-tekst",
+    "title": "Opruimochtenden",
+    "situationNl": "U zit in het bestuur van wijkvereniging De Hoge Akker. De vereniging wil de wijk schoner maken en organiseert daarom twee opruimochtenden. Daarvoor zijn vrijwilligers nodig. U schrijft er een stukje over voor de wijkkrant.",
+    "mail": null,
+    "heading": "Help mee met de opruimochtenden!",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf een bericht van ongeveer 50 tot 100 woorden. Langer mag ook.",
+      "Zet in uw bericht:",
+      "- waarom u dit bericht schrijft;",
+      "- wat voor vereniging de wijkvereniging is, bijvoorbeeld hoeveel leden ze heeft en wat ze organiseert;",
+      "- waar en wanneer de opruimochtenden zijn, en wat de vrijwilligers op elke ochtend gaan doen;",
+      "- waarom bewoners mee zouden moeten doen, en hoe ze zich kunnen aanmelden.",
+      "U mag alles zelf bedenken.",
+      "Met het bericht wilt u wijkbewoners overhalen om zich als vrijwilliger aan te melden."
+    ],
+    "material": null,
+    "words": {
+      "min": 50,
+      "max": 100
+    },
+    "scoring": {
+      "doel": "Wijkbewoners overhalen om zich als vrijwilliger aan te melden voor de opruimochtenden, in een bericht voor de wijkkrant.",
+      "onderdelen": [
+        "Waarom de schrijver het bericht schrijft.",
+        "Informatie over de wijkvereniging (bijvoorbeeld aantal leden, activiteiten; mag verzonnen zijn).",
+        "Waar en wanneer de opruimochtenden zijn, en wat de vrijwilligers op elke ochtend doen (mag verzonnen zijn).",
+        "Waarom bewoners mee zouden moeten doen, en hoe ze zich kunnen aanmelden (mag verzonnen zijn)."
+      ],
+      "nb": "Het bericht is voor alle wijkbewoners: de schrijver mag de lezers met u of met je aanspreken."
+    },
+    "scoringApproved": false
+  },
+  "sw_b2_2024_09": {
+    "setKey": "schrijven-examen-2024",
+    "nr": 9,
+    "type": "middellange-tekst",
+    "title": "Gevaarlijke tocht voor padden",
+    "situationNl": "U werkt bij natuurvereniging De Groene Poel. Die vereniging beschermt kikkers, padden en andere dieren die in en bij het water leven. Elk voorjaar trekken duizenden padden van het bos naar een vijver om daar hun eitjes te leggen. Onderweg komen ze veel gevaren tegen. U schrijft daarover een artikel voor de nieuwsbrief van de vereniging. Bekijk de afbeelding.",
+    "mail": null,
+    "heading": "Gevaarlijke tocht voor padden",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf een artikel voor de nieuwsbrief van ongeveer 100 tot 150 woorden. Langer mag ook. Met het artikel wilt u de leden ervan overtuigen dat er iets moet gebeuren om de padden te beschermen.",
+      "Het artikel heeft twee delen:",
+      "- Deel 1: u vertelt wat de vereniging vindt van de situatie van de padden. Dit mag u bedenken. Daarna beschrijft u de tocht van de padden en de gevaren die ze onderweg tegenkomen. Gebruik daarvoor de __hele__ afbeelding.",
+      "- Deel 2: u geeft __minimaal twee__ ideeën om de padden te beschermen. U legt ook uit hoe de leden de vereniging daarbij kunnen helpen. Ook dit mag u bedenken.",
+      "De lezers zien de afbeelding __niet__. Uw artikel moet dus ook zonder de afbeelding duidelijk zijn."
+    ],
+    "material": {
+      "kind": "image",
+      "label": "Afbeelding: kaartje van de paddentrek in maart: de padden lopen 's avonds van het bos naar de vijver. Drie gevaren onderweg: 1 een drukke weg, waar auto's padden overrijden; 2 hoge stoepranden waar de padden niet overheen kunnen, en een put in de straat waar ze in vallen; 3 vies water in de vijver, doordat er bruin water van een akker in stroomt."
+    },
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "De leden ervan overtuigen dat er iets moet gebeuren om de padden op hun tocht te beschermen, in een artikel voor de nieuwsbrief.",
+      "onderdelen": [
+        "Deel 1: wat de vereniging vindt van de situatie van de padden (mag verzonnen zijn), en de tocht van de padden van het bos naar de vijver met de gevaren onderweg, met de hele afbeelding.",
+        "Deel 2: minimaal twee ideeën om de padden te beschermen, en hoe de leden de vereniging daarbij kunnen helpen (mag verzonnen zijn)."
+      ],
+      "materiaal": "Afbeelding (kaartje): in maart lopen de padden 's avonds van het bos naar de vijver. Drie gevaren onderweg: 1 een drukke weg waar auto's padden overrijden; 2 hoge stoepranden waar ze niet overheen kunnen, en een put in de straat waar ze in vallen; 3 vies water in de vijver doordat er water van een akker in stroomt. \"De hele afbeelding\": de tocht en alle drie de gevaren staan in de tekst. De afbeelding komt niet bij de tekst."
+    },
+    "scoringApproved": false
+  },
+  "sw_b2_2024_10": {
+    "setKey": "schrijven-examen-2024",
+    "nr": 10,
+    "type": "middellange-tekst",
+    "title": "Evaluatie inwerkweek",
+    "situationNl": "U werkt op de afdeling Personeelszaken van zorgorganisatie De Wilgenhof. Elke nieuwe medewerker begint met een inwerkweek. De directie wil weten of die week goed werkt. Daarom hebt u de nieuwe medewerkers van dit jaar om hun mening gevraagd. Hun oordelen staan in de tabel.",
+    "mail": null,
+    "heading": "Evaluatie inwerkweek",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf het verslag in ongeveer 100 tot 150 woorden. Langer mag ook. Met het verslag laat u de directie weten hoe tevreden de nieuwe medewerkers over de inwerkweek zijn, en geeft u advies over verbeteringen.",
+      "Het verslag heeft drie delen:",
+      "- Deel 1: u vertelt waarom u dit verslag schrijft. U legt uit wat u hebt onderzocht en op welke manier. Dit mag u bedenken.",
+      "- Deel 2: u beschrijft hoe de nieuwe medewerkers over de inwerkweek oordelen. Noem __minimaal twee__ positieve en __minimaal twee__ negatieve oordelen uit de tabel. U legt ook uit waarom de medewerkers die onderdelen goed of slecht vonden. Dit mag u bedenken.",
+      "- Deel 3: u doet __minimaal twee__ concrete voorstellen om de inwerkweek te verbeteren. Dit mag u bedenken.",
+      "De directie krijgt de tabel __niet__ te zien. Uw verslag moet dus ook zonder de tabel duidelijk zijn."
+    ],
+    "material": {
+      "kind": "table",
+      "caption": "Tabel: Oordeel van nieuwe medewerkers over de inwerkweek",
+      "head": [
+        "Onderdeel van de inwerkweek",
+        "Oordeel"
+      ],
+      "rows": [
+        [
+          "Rondleiding door het gebouw",
+          "+"
+        ],
+        [
+          "Kennismaking met het eigen team",
+          "++"
+        ],
+        [
+          "Uitleg over het computersysteem",
+          "--"
+        ],
+        [
+          "Meelopen met een ervaren collega",
+          "++"
+        ],
+        [
+          "Informatiemap voor nieuwe medewerkers",
+          "-"
+        ],
+        [
+          "Welkomstlunch met de directie",
+          "+/-"
+        ]
+      ],
+      "note": "++ = zeer positief, + = positief, +/- = neutraal, - = negatief, -- = zeer negatief"
+    },
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "De directie informeren over hoe tevreden de nieuwe medewerkers over de inwerkweek zijn, en adviseren over verbeteringen.",
+      "onderdelen": [
+        "Deel 1: de aanleiding van het verslag, wat er is onderzocht en hoe (mag verzonnen zijn).",
+        "Deel 2: minimaal twee positieve en minimaal twee negatieve oordelen uit de tabel, en waarom de medewerkers die onderdelen goed of slecht vonden (de uitleg mag verzonnen zijn).",
+        "Deel 3: minimaal twee concrete voorstellen om de inwerkweek te verbeteren (mag verzonnen zijn)."
+      ],
+      "materiaal": "Tabel met zes onderdelen en een oordeel van ++ (zeer positief) tot -- (zeer negatief): rondleiding door het gebouw +, kennismaking met het eigen team ++, uitleg over het computersysteem --, meelopen met een ervaren collega ++, informatiemap -, welkomstlunch met de directie +/-. De tabel komt niet bij de tekst: elk oordeel dat de schrijver gebruikt, staat in woorden in de tekst, met het onderdeel waar het over gaat. Een neutraal oordeel (+/-) telt niet als positief of negatief.",
+      "nb": "Verslag voor de directie: formeel register (u)."
+    },
+    "scoringApproved": false
   }
 };

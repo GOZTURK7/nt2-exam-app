@@ -159,7 +159,7 @@ export interface ServerSchrijfTask {
   after: string | null;
   assignment: string[];
   material:
-    | { kind: 'table'; caption: string; head: string[]; rows: string[][] }
+    | { kind: 'table'; caption: string; head: string[]; rows: string[][]; note?: string }
     | { kind: 'post'; title: string; text: string }
     | { kind: 'image'; label: string }
     | null;

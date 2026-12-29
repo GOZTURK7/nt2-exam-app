@@ -226,7 +226,7 @@ function materialLines(m: ServerSchrijfTask['material']): string[] {
   if (!m) return [];
   if (m.kind === 'table') {
     const cell = (c: string) => c.replace(/\n/g, ' / ');
-    return ['Table shown to the candidate:', m.caption, m.head.map(cell).join(' | '), ...m.rows.map((r) => r.map(cell).join(' | '))];
+    return ['Table shown to the candidate:', m.caption, m.head.map(cell).join(' | '), ...m.rows.map((r) => r.map(cell).join(' | ')), ...(m.note ? [m.note] : [])];
   }
   if (m.kind === 'post') return ['Message shown to the candidate:', `${m.title}: ${m.text}`];
   return ['Picture shown to the candidate:', m.label];

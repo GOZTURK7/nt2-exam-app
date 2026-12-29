@@ -4,7 +4,7 @@
 // order, answers can be changed until the exam is handed in, spelling help off (WritingFields).
 // After the hand-in: the one-tap evaluation (SchrijfEval.tsx → api/score-writing.ts, user decision
 // 2026-12-28), the model answers, and the history of evaluated attempts.
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
   ArrowRight, Calendar, CheckCircle2, ChevronLeft, ChevronRight, Clock, Eye, EyeOff,
@@ -665,6 +665,7 @@ function BookletTable({ table }: { table: Extract<SchrijfMaterial, { kind: 'tabl
           {table.rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} className={cell}>{c}</td>)}</tr>)}
         </tbody>
       </table>
+      {table.note && <p className="text-xs text-cyber-text">{table.note.split(', ').map((part, i) => <Fragment key={i}>{i > 0 && ', '}<span className="whitespace-nowrap">{part}</span></Fragment>)}</p>}
     </figure>
   );
 }

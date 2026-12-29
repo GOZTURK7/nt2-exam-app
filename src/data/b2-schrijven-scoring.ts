@@ -105,6 +105,81 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
     materiaal: 'Afbeelding met negen stappen: papiercontainer, ophalen met de vuilniswagen, sorteren, mengen met water tot pap, inkt eruit halen, water eruit persen, drogen op hete rollen, rollen nieuw papier naar de drukkerij, een krant lezen. "De hele afbeelding": elke stap staat in de tekst. De afbeelding komt niet bij de tekst.',
     status: 'approved',
   },
+
+  // ── Examen 2024 ────────────────────────────────────────────────────────────
+  sw_b2_2024_01: {
+    functie: 'Een mededeling doen die volgt uit het feit dat de winkel tijdens de verbouwing open kon blijven dankzij de medewerkers (bijvoorbeeld een beloning of een bedankje).',
+    constructie: 'inversie',
+    nb: 'Na "Daarom" volgt direct de persoonsvorm. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'draft',
+  },
+  sw_b2_2024_02: {
+    functie: 'Een voorwaarde noemen waaronder de verhuurder de kat in huis goedvindt.',
+    constructie: 'bijzin',
+    nb: 'Na "op voorwaarde dat": persoonsvorm achteraan. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'draft',
+  },
+  sw_b2_2024_03: {
+    functie: 'Het doel noemen van de afspraak met Ruud over het afscheid van Ans (bijvoorbeeld samen een cadeau kiezen).',
+    constructie: 'te-infinitief',
+    nb: 'Het antwoord maakt de zin na "om" af met "te" + infinitief. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'draft',
+  },
+  sw_b2_2024_04: {
+    functie: 'Een tegenstelling beschrijven met het feit dat de schrijver al maanden veel traint en goed op zijn eten let (bijvoorbeeld: hij wordt niet sneller).',
+    constructie: 'inversie',
+    nb: 'Na "Toch" volgt direct de persoonsvorm. Een forumbericht hoeft niet ondertekend te zijn.',
+    status: 'draft',
+  },
+  sw_b2_2024_05: {
+    functie: 'Fatima iets vragen over het cursusgeld dat nog niet betaald is (bijvoorbeeld het bedrag op tijd overmaken).',
+    constructie: null,
+    nb: '"Zonder betaling" in de volgende zin sluit aan bij dit verzoek. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'draft',
+  },
+  sw_b2_2024_06: {
+    functie: 'Een probleem met het trainingsrooster beschrijven.',
+    constructie: null,
+    nb: '"dat" in de volgende zin verwijst naar dit probleem: het moet iets zijn wat de andere trainers in het rooster kunnen veranderen. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'draft',
+  },
+  sw_b2_2024_07: {
+    functie: 'Een voordeel noemen van het groepshuis op Texel.',
+    constructie: null,
+    nb: '"Bovendien" in de volgende zin laat zien dat hier al een voordeel staat. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'draft',
+  },
+  sw_b2_2024_08: {
+    doel: 'Wijkbewoners overhalen om zich als vrijwilliger aan te melden voor de opruimochtenden, in een bericht voor de wijkkrant.',
+    onderdelen: [
+      'Waarom de schrijver het bericht schrijft.',
+      'Informatie over de wijkvereniging (bijvoorbeeld aantal leden, activiteiten; mag verzonnen zijn).',
+      'Waar en wanneer de opruimochtenden zijn, en wat de vrijwilligers op elke ochtend doen (mag verzonnen zijn).',
+      'Waarom bewoners mee zouden moeten doen, en hoe ze zich kunnen aanmelden (mag verzonnen zijn).',
+    ],
+    nb: 'Het bericht is voor alle wijkbewoners: de schrijver mag de lezers met u of met je aanspreken.',
+    status: 'draft',
+  },
+  sw_b2_2024_09: {
+    doel: 'De leden ervan overtuigen dat er iets moet gebeuren om de padden op hun tocht te beschermen, in een artikel voor de nieuwsbrief.',
+    onderdelen: [
+      'Deel 1: wat de vereniging vindt van de situatie van de padden (mag verzonnen zijn), en de tocht van de padden van het bos naar de vijver met de gevaren onderweg, met de hele afbeelding.',
+      'Deel 2: minimaal twee ideeën om de padden te beschermen, en hoe de leden de vereniging daarbij kunnen helpen (mag verzonnen zijn).',
+    ],
+    materiaal: 'Afbeelding (kaartje): in maart lopen de padden \'s avonds van het bos naar de vijver. Drie gevaren onderweg: 1 een drukke weg waar auto\'s padden overrijden; 2 hoge stoepranden waar ze niet overheen kunnen, en een put in de straat waar ze in vallen; 3 vies water in de vijver doordat er water van een akker in stroomt. "De hele afbeelding": de tocht en alle drie de gevaren staan in de tekst. De afbeelding komt niet bij de tekst.',
+    status: 'draft',
+  },
+  sw_b2_2024_10: {
+    doel: 'De directie informeren over hoe tevreden de nieuwe medewerkers over de inwerkweek zijn, en adviseren over verbeteringen.',
+    onderdelen: [
+      'Deel 1: de aanleiding van het verslag, wat er is onderzocht en hoe (mag verzonnen zijn).',
+      'Deel 2: minimaal twee positieve en minimaal twee negatieve oordelen uit de tabel, en waarom de medewerkers die onderdelen goed of slecht vonden (de uitleg mag verzonnen zijn).',
+      'Deel 3: minimaal twee concrete voorstellen om de inwerkweek te verbeteren (mag verzonnen zijn).',
+    ],
+    materiaal: 'Tabel met zes onderdelen en een oordeel van ++ (zeer positief) tot -- (zeer negatief): rondleiding door het gebouw +, kennismaking met het eigen team ++, uitleg over het computersysteem --, meelopen met een ervaren collega ++, informatiemap -, welkomstlunch met de directie +/-. De tabel komt niet bij de tekst: elk oordeel dat de schrijver gebruikt, staat in woorden in de tekst, met het onderdeel waar het over gaat. Een neutraal oordeel (+/-) telt niet als positief of negatief.',
+    nb: 'Verslag voor de directie: formeel register (u).',
+    status: 'draft',
+  },
 };
 
 /**

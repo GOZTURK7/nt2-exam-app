@@ -158,7 +158,8 @@ export interface SchrijfMail { from: string; to: string; subject: string }
 /** Exam material of a text task: a table (drawn by the app), a message to react to, or a picture.
  *  The table is drawn as in the booklet: a caption above, a header row, "\n" = a new line in a cell. */
 export type SchrijfMaterial =
-  | { kind: 'table'; caption: string; head: string[]; rows: string[][] }
+  /** note: a line under the table, as in the booklet (e.g. what ++ and -- mean). */
+  | { kind: 'table'; caption: string; head: string[]; rows: string[][]; note?: string }
   | { kind: 'post'; title: string; text: string }
   | { kind: 'image'; label: string; imagePrompt: string; imageUrl?: string };  // imageUrl: withSchrijfMedia
 
