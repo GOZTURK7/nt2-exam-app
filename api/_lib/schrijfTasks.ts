@@ -1027,5 +1027,281 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "nb": "Verslag aan de manager: formeel register (u). De verbeteringen hoeven niet uit de tabel te komen."
     },
     "scoringApproved": true
+  },
+  "sw_b2_2022_01": {
+    "setKey": "schrijven-examen-2022",
+    "nr": 1,
+    "type": "aanvullen",
+    "title": "Een nieuwe tuin",
+    "situationNl": "U hebt samen met uw partner een huis met een grote achtertuin gekocht. De tuin moet helemaal opnieuw worden aangelegd. U stuurt een e-mail naar hoveniersbedrijf Tuinwerk Bosveld.",
+    "mail": {
+      "from": "kandidaat@mail.nl",
+      "to": "info@tuinwerkbosveld.nl",
+      "subject": "Aanleg achtertuin"
+    },
+    "heading": null,
+    "greeting": "Geachte heer, mevrouw,",
+    "closing": "Met vriendelijke groet,",
+    "before": "Sinds kort wonen wij in Zwolle, in een huis met een achtertuin van ruim 80 vierkante meter. Op dit moment ligt er alleen gras met een paar oude tegels. Wij laten de nieuwe tuin graag door een vakman aanleggen, aangezien",
+    "after": "Ik hoor graag wanneer u een keer kunt komen kijken. Op werkdagen ben ik na 17.00 uur thuis.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een reden geven waarom de schrijver de nieuwe tuin door een vakman wil laten aanleggen (bijvoorbeeld: zelf geen verstand van tuinen of geen tijd hebben).",
+      "constructie": "bijzin",
+      "nb": "Na \"aangezien\": persoonsvorm achteraan. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2022_02": {
+    "setKey": "schrijven-examen-2022",
+    "nr": 2,
+    "type": "aanvullen",
+    "title": "Tien jaar Pixelbrug",
+    "situationNl": "Softwarebedrijf Pixelbrug in Utrecht bestaat tien jaar. Namens de personeelsvereniging nodigt u alle collega's uit voor een feest.",
+    "mail": null,
+    "heading": "Tien jaar Pixelbrug!",
+    "greeting": "Beste collega's,",
+    "closing": "Groeten van de personeelsvereniging",
+    "before": "Op vrijdag 27 juni vieren we op het dakterras dat ons bedrijf tien jaar bestaat. Om 16.00 uur beginnen we met een quiz over tien jaar Pixelbrug, met een mooie prijs voor het winnende team. Daarna",
+    "after": "Partners zijn ook van harte welkom. Laat je uiterlijk 20 juni aan Mirjam weten of je komt?",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Vertellen wat er op het feest na de quiz gebeurt: het volgende onderdeel van het programma.",
+      "constructie": "inversie",
+      "nb": "Na \"Daarna\" volgt direct de persoonsvorm."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2022_03": {
+    "setKey": "schrijven-examen-2022",
+    "nr": 3,
+    "type": "aanvullen",
+    "title": "Binnenstad autovrij",
+    "situationNl": "U schrijft nieuwsberichten voor een regionale nieuwssite. Vandaag gaat uw bericht over een besluit van de gemeente Lindewoude.",
+    "mail": null,
+    "heading": "Centrum Lindewoude overdag autovrij",
+    "greeting": null,
+    "closing": null,
+    "before": "LINDEWOUDE - Vanaf 1 maart mogen er tussen 11.00 en 18.00 uur geen auto's meer in de binnenstad rijden. De gemeenteraad heeft dat gisteravond besloten, met de bedoeling om",
+    "after": "Bewoners van het centrum krijgen een pasje, zodat ze wel met de auto bij hun huis kunnen komen.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Het doel noemen van het besluit om de binnenstad overdag autovrij te maken (bijvoorbeeld het centrum veiliger, rustiger of schoner maken).",
+      "constructie": "te-infinitief",
+      "nb": "Het antwoord maakt de zin na \"met de bedoeling om\" af met \"te\" + infinitief."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2022_04": {
+    "setKey": "schrijven-examen-2022",
+    "nr": 4,
+    "type": "aanvullen",
+    "title": "Geld terug",
+    "situationNl": "U had een kaartje gekocht voor een concert in poppodium De Kiezel. Het concert is afgelast. U stuurt een e-mail naar de kaartverkoop van het poppodium.",
+    "mail": {
+      "from": "kandidaat@mail.nl",
+      "to": "kaartverkoop@dekiezel.nl",
+      "subject": "Geld terug voor afgelast concert"
+    },
+    "heading": null,
+    "greeting": "Geachte heer, mevrouw,",
+    "closing": "Met vriendelijke groet,",
+    "before": "Volgens uw e-mail van 10 maart krijgt iedereen met een kaartje voor het afgelaste concert van 8 maart zijn geld binnen tien werkdagen terug. Er staat nog steeds geen geld op mijn rekening, hoewel",
+    "after": "Wilt u het bedrag van 42 euro zo snel mogelijk overmaken?",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een toegeving: iets noemen waardoor het geld er eigenlijk al had moeten zijn (bijvoorbeeld: de tien werkdagen zijn al voorbij, of de schrijver heeft al gebeld).",
+      "constructie": "bijzin",
+      "nb": "Na \"hoewel\": persoonsvorm achteraan. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2022_05": {
+    "setKey": "schrijven-examen-2022",
+    "nr": 5,
+    "type": "tussenvoegen",
+    "title": "Publieksavonden",
+    "situationNl": "U bent vrijwilliger bij een volkssterrenwacht en u maakt de nieuwe pagina voor bezoekers op de website.",
+    "mail": null,
+    "heading": "Publieksavonden",
+    "greeting": null,
+    "closing": null,
+    "before": "Onze sterrenwacht is niet alleen voor sterrenkundigen: op vrijdagavond zijn ook andere bezoekers van harte welkom. U kunt vanaf 20.00 uur binnenlopen.",
+    "after": "Bovendien mag u bij helder weer daarna zelf door onze grote telescoop kijken. Kinderen tot 12 jaar betalen de helft.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Informatie geven over wat bezoekers op een publieksavond van de sterrenwacht doen of te horen krijgen.",
+      "constructie": null,
+      "nb": "\"Bovendien … daarna\" in de volgende zin laat zien dat hier al een onderdeel van de avond staat."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2022_06": {
+    "setKey": "schrijven-examen-2022",
+    "nr": 6,
+    "type": "tussenvoegen",
+    "title": "Nieuwe ouderraad",
+    "situationNl": "Uw kinderen zitten op de basisschool in uw wijk. Dit jaar vormt u samen met drie andere ouders de nieuwe ouderraad van de school. U stuurt de andere ouders een e-mail.",
+    "mail": {
+      "from": "kandidaat@mail.nl",
+      "to": "inge.jansen@mail.nl; tom.peters@mail.nl; noor.visser@mail.nl",
+      "subject": "Nieuwe ouderraad"
+    },
+    "heading": null,
+    "greeting": "Hallo Inge, Tom en Noor,",
+    "closing": "Groetjes,",
+    "before": "Dit jaar zijn wij met z'n vieren de nieuwe ouderraad. In de komende maanden moeten we het sinterklaasfeest, de kerstmarkt en de sportdag organiseren, en we hebben nog niets afgesproken.",
+    "after": "Dan weet iedereen meteen wat hij moet doen, en kunnen we op tijd hulp vragen aan andere ouders.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een voorstel doen voor een eerste stap van de nieuwe ouderraad (bijvoorbeeld samen afspreken om de taken te verdelen).",
+      "constructie": null,
+      "nb": "\"Dan weet iedereen meteen wat hij moet doen\" in de volgende zin verwijst naar dit voorstel. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2022_07": {
+    "setKey": "schrijven-examen-2022",
+    "nr": 7,
+    "type": "tussenvoegen",
+    "title": "Zelf lenen",
+    "situationNl": "U werkt bij de openbare bibliotheek van uw stad. Op de website zet u een bericht over iets nieuws in de bibliotheek.",
+    "mail": null,
+    "heading": "Nieuw: zelf lenen en inleveren",
+    "greeting": null,
+    "closing": null,
+    "before": "Sinds 1 mei staan er bij de ingang van de bibliotheek drie zelfservicezuilen. Daarmee kunt u uw boeken zelf lenen en inleveren. De zuilen maken uw bezoek een stuk makkelijker:\n1)",
+    "after": "2) Bovendien hoeft u niet meer in de rij voor de balie te staan.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een eerste voordeel noemen van de zelfservicezuilen voor de bezoekers van de bibliotheek.",
+      "constructie": null,
+      "nb": "\"2) Bovendien\" in de volgende zin laat zien dat hier het eerste voordeel staat. Het moet een ander voordeel zijn dan het tweede (niet in de rij voor de balie staan)."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2022_08": {
+    "setKey": "schrijven-examen-2022",
+    "nr": 8,
+    "type": "korte-tekst",
+    "title": "Naar het festival",
+    "situationNl": "Het jeugdorkest van muziekvereniging De Notenbalk is uitgenodigd voor een muziekfestival in het buitenland. De reis is duur, en de vereniging hoopt op een bijdrage van Stichting Fonds Koperwiek, die culturele activiteiten van jongeren steunt. Als voorzitter van de vereniging schrijft u de stichting een brief.",
+    "mail": null,
+    "heading": "Betreft: bijdrage voor festivalreis jeugdorkest",
+    "greeting": "Geachte heer, mevrouw,",
+    "closing": "Met vriendelijke groet,",
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf een brief van ongeveer 50 tot 100 woorden. Langer mag ook.",
+      "Zet in uw brief:",
+      "- waarom u de stichting schrijft;",
+      "- waar de reis naartoe gaat, en kort wat het orkest daar gaat doen;",
+      "- waarom het orkest voor dit festival kiest: geef __minimaal twee__ redenen;",
+      "- waarom uw vereniging de bijdrage verdient: geef __minimaal één__ argument.",
+      "Alle informatie mag verzonnen zijn.",
+      "Met uw brief probeert u de stichting over te halen om uw vereniging geld te geven voor de reis."
+    ],
+    "material": null,
+    "words": {
+      "min": 50,
+      "max": 100
+    },
+    "scoring": {
+      "doel": "De stichting overhalen om de muziekvereniging geld te geven voor de festivalreis van het jeugdorkest.",
+      "onderdelen": [
+        "Waarom de schrijver de stichting schrijft.",
+        "Waar de reis naartoe gaat, en kort wat het orkest daar doet (mag verzonnen zijn).",
+        "Minimaal twee redenen waarom het orkest voor dit festival kiest (mag verzonnen zijn).",
+        "Minimaal één argument waarom de vereniging de bijdrage verdient (mag verzonnen zijn)."
+      ],
+      "nb": "Formele brief aan een stichting (u)."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2022_09": {
+    "setKey": "schrijven-examen-2022",
+    "nr": 9,
+    "type": "middellange-tekst",
+    "title": "Van melk tot ijsje",
+    "situationNl": "U werkt bij ijsfabriek De Koude Lepel in Friesland. Het bedrijf wil op zijn website laten zien hoe het ijs wordt gemaakt en hoe het bij de klanten komt. U schrijft die tekst. Bekijk de afbeelding.",
+    "mail": null,
+    "heading": "Van melk tot ijsje",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf een tekst van ongeveer 100 tot 150 woorden voor de website. Langer mag ook. Met de tekst vertelt u de bezoekers van de website hoe het ijs van uw bedrijf wordt gemaakt en verkocht.",
+      "De tekst heeft twee delen:",
+      "- Deel 1: wat doet uw bedrijf, voor wie, en welke soorten ijs maakt het? Dit mag u bedenken.",
+      "- Deel 2: hoe wordt het ijs gemaakt, en hoe komt het bij de klanten? Beschrijf __elke__ stap van de afbeelding.",
+      "De lezers zien de afbeelding __niet__. Uw tekst moet dus ook zonder de afbeelding duidelijk zijn."
+    ],
+    "material": {
+      "kind": "image",
+      "label": "Afbeelding: schema van de productie en verkoop van ijs in elf stappen: 1 verse melk van de boer, 2 mengen met room en suiker, 3 verhitten, 4 afkoelen, 5 smaak toevoegen (bijvoorbeeld fruit of chocolade), 6 bevriezen, 7 het ijs in bakjes vullen, 8 bewaren in de vriescel, 9 vervoer met de koelwagen, 10 naar ijssalons en naar strandpaviljoens, 11 klanten eten het ijs."
+    },
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "Bezoekers van de website vertellen wat het bedrijf doet, en hoe het ijs wordt gemaakt en bij de klanten komt.",
+      "onderdelen": [
+        "Deel 1: wat het bedrijf doet, voor wie, en welke soorten ijs het maakt (mag verzonnen zijn).",
+        "Deel 2: hoe het ijs wordt gemaakt en bij de klanten komt, met elke stap van de afbeelding."
+      ],
+      "materiaal": "Afbeelding (schema) met elf stappen: 1 verse melk van de boer, 2 mengen met room en suiker, 3 verhitten, 4 afkoelen, 5 smaak toevoegen, 6 bevriezen, 7 in bakjes vullen, 8 bewaren in de vriescel, 9 vervoer met de koelwagen, 10 naar ijssalons en naar strandpaviljoens, 11 de klanten. \"Elke stap\": alle stappen staan in de tekst. De afbeelding komt niet bij de tekst."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2022_10": {
+    "setKey": "schrijven-examen-2022",
+    "nr": 10,
+    "type": "middellange-tekst",
+    "title": "Folder Bos- en natuurbeheer",
+    "situationNl": "Uw opleiding Bos- en natuurbeheer aan Hogeschool Veldwijk in Zutphen krijgt steeds minder nieuwe studenten. Daarom vraagt de opleiding een paar studenten, onder wie u, om een tekst te schrijven voor een nieuwe folder. De folder is voor scholieren die nog moeten kiezen wat ze gaan studeren.",
+    "mail": null,
+    "heading": "Studeren tussen de bomen",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf een tekst van ongeveer 100 tot 150 woorden voor de folder. Langer mag ook. Met de tekst informeert u scholieren over de opleiding, en u probeert hen over te halen om voor Bos- en natuurbeheer aan Hogeschool Veldwijk te kiezen.",
+      "De tekst heeft twee delen:",
+      "- Deel 1: overtuig de lezers om voor deze opleiding én voor deze hogeschool te kiezen. Geef __minimaal twee__ redenen om de opleiding te kiezen, en __minimaal twee__ redenen om voor Hogeschool Veldwijk te kiezen.",
+      "- Deel 2: vertel meer over de opleiding, bijvoorbeeld welk diploma je nodig hebt, hoe lang de opleiding duurt of hoe de lessen eruitzien. Vertel ook wat je in de opleiding leert, en noem __minimaal twee__ beroepen die je na de opleiding kunt doen.",
+      "Alle informatie mag verzonnen zijn."
+    ],
+    "material": null,
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "Scholieren informeren over de opleiding Bos- en natuurbeheer en hen overhalen om voor deze opleiding aan Hogeschool Veldwijk te kiezen.",
+      "onderdelen": [
+        "Deel 1: minimaal twee redenen om de opleiding Bos- en natuurbeheer te kiezen en minimaal twee redenen om voor Hogeschool Veldwijk te kiezen (mag verzonnen zijn).",
+        "Deel 2: meer informatie over de opleiding, wat je in de opleiding leert, en minimaal twee beroepen na de opleiding (mag verzonnen zijn)."
+      ],
+      "nb": "Folder voor scholieren: de schrijver mag de lezers met je of met u aanspreken. De voorbeelden in deel 2 (diploma, duur, lessen) zijn voorbeelden: niet alle drie hoeven erin."
+    },
+    "scoringApproved": true
   }
 };

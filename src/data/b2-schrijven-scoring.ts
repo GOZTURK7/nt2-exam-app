@@ -256,6 +256,79 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
     nb: 'Verslag aan de manager: formeel register (u). De verbeteringen hoeven niet uit de tabel te komen.',
     status: 'approved',
   },
+
+  // ── Examen 2022 ────────────────────────────────────────────────────────────
+  sw_b2_2022_01: {
+    functie: 'Een reden geven waarom de schrijver de nieuwe tuin door een vakman wil laten aanleggen (bijvoorbeeld: zelf geen verstand van tuinen of geen tijd hebben).',
+    constructie: 'bijzin',
+    nb: 'Na "aangezien": persoonsvorm achteraan. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_2022_02: {
+    functie: 'Vertellen wat er op het feest na de quiz gebeurt: het volgende onderdeel van het programma.',
+    constructie: 'inversie',
+    nb: 'Na "Daarna" volgt direct de persoonsvorm.',
+    status: 'approved',
+  },
+  sw_b2_2022_03: {
+    functie: 'Het doel noemen van het besluit om de binnenstad overdag autovrij te maken (bijvoorbeeld het centrum veiliger, rustiger of schoner maken).',
+    constructie: 'te-infinitief',
+    nb: 'Het antwoord maakt de zin na "met de bedoeling om" af met "te" + infinitief.',
+    status: 'approved',
+  },
+  sw_b2_2022_04: {
+    functie: 'Een toegeving: iets noemen waardoor het geld er eigenlijk al had moeten zijn (bijvoorbeeld: de tien werkdagen zijn al voorbij, of de schrijver heeft al gebeld).',
+    constructie: 'bijzin',
+    nb: 'Na "hoewel": persoonsvorm achteraan. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_2022_05: {
+    functie: 'Informatie geven over wat bezoekers op een publieksavond van de sterrenwacht doen of te horen krijgen.',
+    constructie: null,
+    nb: '"Bovendien … daarna" in de volgende zin laat zien dat hier al een onderdeel van de avond staat.',
+    status: 'approved',
+  },
+  sw_b2_2022_06: {
+    functie: 'Een voorstel doen voor een eerste stap van de nieuwe ouderraad (bijvoorbeeld samen afspreken om de taken te verdelen).',
+    constructie: null,
+    nb: '"Dan weet iedereen meteen wat hij moet doen" in de volgende zin verwijst naar dit voorstel. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_2022_07: {
+    functie: 'Een eerste voordeel noemen van de zelfservicezuilen voor de bezoekers van de bibliotheek.',
+    constructie: null,
+    nb: '"2) Bovendien" in de volgende zin laat zien dat hier het eerste voordeel staat. Het moet een ander voordeel zijn dan het tweede (niet in de rij voor de balie staan).',
+    status: 'approved',
+  },
+  sw_b2_2022_08: {
+    doel: 'De stichting overhalen om de muziekvereniging geld te geven voor de festivalreis van het jeugdorkest.',
+    onderdelen: [
+      'Waarom de schrijver de stichting schrijft.',
+      'Waar de reis naartoe gaat, en kort wat het orkest daar doet (mag verzonnen zijn).',
+      'Minimaal twee redenen waarom het orkest voor dit festival kiest (mag verzonnen zijn).',
+      'Minimaal één argument waarom de vereniging de bijdrage verdient (mag verzonnen zijn).',
+    ],
+    nb: 'Formele brief aan een stichting (u).',
+    status: 'approved',
+  },
+  sw_b2_2022_09: {
+    doel: 'Bezoekers van de website vertellen wat het bedrijf doet, en hoe het ijs wordt gemaakt en bij de klanten komt.',
+    onderdelen: [
+      'Deel 1: wat het bedrijf doet, voor wie, en welke soorten ijs het maakt (mag verzonnen zijn).',
+      'Deel 2: hoe het ijs wordt gemaakt en bij de klanten komt, met elke stap van de afbeelding.',
+    ],
+    materiaal: 'Afbeelding (schema) met elf stappen: 1 verse melk van de boer, 2 mengen met room en suiker, 3 verhitten, 4 afkoelen, 5 smaak toevoegen, 6 bevriezen, 7 in bakjes vullen, 8 bewaren in de vriescel, 9 vervoer met de koelwagen, 10 naar ijssalons en naar strandpaviljoens, 11 de klanten. "Elke stap": alle stappen staan in de tekst. De afbeelding komt niet bij de tekst.',
+    status: 'approved',
+  },
+  sw_b2_2022_10: {
+    doel: 'Scholieren informeren over de opleiding Bos- en natuurbeheer en hen overhalen om voor deze opleiding aan Hogeschool Veldwijk te kiezen.',
+    onderdelen: [
+      'Deel 1: minimaal twee redenen om de opleiding Bos- en natuurbeheer te kiezen en minimaal twee redenen om voor Hogeschool Veldwijk te kiezen (mag verzonnen zijn).',
+      'Deel 2: meer informatie over de opleiding, wat je in de opleiding leert, en minimaal twee beroepen na de opleiding (mag verzonnen zijn).',
+    ],
+    nb: 'Folder voor scholieren: de schrijver mag de lezers met je of met u aanspreken. De voorbeelden in deel 2 (diploma, duur, lessen) zijn voorbeelden: niet alle drie hoeven erin.',
+    status: 'approved',
+  },
 };
 
 /**

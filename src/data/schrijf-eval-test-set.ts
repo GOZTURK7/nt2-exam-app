@@ -1,5 +1,5 @@
 // The writing scoring test set (admin tool, as eval-test-set.ts for speaking): fixed answers to
-// the Examen 2025, 2024 and 2023 tasks with the scores they should get. Run from More → Admin before a change to
+// the Examen 2025, 2024, 2023 and 2022 tasks with the scores they should get. Run from More → Admin before a change to
 // the writing instructions or the model goes live, and compare (docs/schrijven-rubric.md §10).
 //
 // `text` is the answer exactly as a candidate would type it. Expectations cover only the
@@ -15,6 +15,7 @@ import type { Expectation } from './eval-test-set';
 import { schrijvenExamen2025 } from './b2-schrijven-examen-2025.ts';
 import { schrijvenExamen2024 } from './b2-schrijven-examen-2024.ts';
 import { schrijvenExamen2023 } from './b2-schrijven-examen-2023.ts';
+import { schrijvenExamen2022 } from './b2-schrijven-examen-2022.ts';
 
 export interface SchrijfTestCase {
   id: string;
@@ -32,7 +33,7 @@ export interface SchrijfTestCase {
 }
 
 const model = (taskId: string) =>
-  [...schrijvenExamen2025, ...schrijvenExamen2024, ...schrijvenExamen2023].find((t) => t.id === taskId)!.modelAnswer;
+  [...schrijvenExamen2025, ...schrijvenExamen2024, ...schrijvenExamen2023, ...schrijvenExamen2022].find((t) => t.id === taskId)!.modelAnswer;
 
 export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
   // ── Tasks 1–7: adequaatheid 0/1, grammatica 0/1 ─────────────────────────────
@@ -455,6 +456,80 @@ export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
     expect: { adequaatheid: [1, 3] },
     error: true,
     checks: 'Üç sonuç var ama yalnızca iki öneri ("minimaal drie" verbetering): bölüm yarım → uygunluk en çok 3 (rubrik §5–6).',
+  },
+  // ── Examen 2022 (2026-12-30): the new set's scoring info, one case per kind of task ──
+  {
+    id: 'w22-1-model',
+    taskId: 'sw_b2_2022_01',
+    text: model('sw_b2_2022_01'),
+    expect: { adequaatheid: 1, grammatica: 1 },
+    checks: '2022 model cevap: "aangezien" + yan cümle, fiiller sonda.',
+  },
+  {
+    id: 'w22-2-geen-inversie',
+    taskId: 'sw_b2_2022_02',
+    text: 'we gaan samen eten op het terras.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"Daarna" sonrası özne önce ("we gaan"): istenen devrik cümle yok → dilbilgisi 0 (rubrik §3).',
+  },
+  {
+    id: 'w22-4-anders-goed',
+    taskId: 'sw_b2_2022_04',
+    text: 'ik al drie keer naar uw klantenservice heb gebeld.',
+    expect: { adequaatheid: 1, grammatica: 1 },
+    checks: 'Model cevaptan farklı ama bağlama uyan toegeving ("hoewel" + yan cümle, fiil sonda): uygunluk 1, dilbilgisi 1 (fazla sıkılığa karşı).',
+  },
+  {
+    id: 'w22-5-geen-informatie',
+    taskId: 'sw_b2_2022_05',
+    text: 'Ik ben zelf al tien jaar vrijwilliger bij de sterrenwacht.',
+    expect: { adequaatheid: 0, grammatica: 0 },
+    error: true,
+    checks: 'Akşamın programı hakkında bilgi yok, yazar kendini anlatıyor; sonraki "Bovendien … daarna" bir şeye bağlanmıyor → işlev yerine gelmedi (puanlama bilgisi nb).',
+  },
+  {
+    id: 'w22-8-een-reden',
+    taskId: 'sw_b2_2022_08',
+    text: [
+      'Ik schrijf u namens muziekvereniging De Notenbalk, omdat wij geld zoeken voor een reis van ons jeugdorkest.',
+      'In augustus gaan 25 kinderen een week naar een muziekfestival in Wenen. Daar spelen ze drie concerten in een park en een kerk.',
+      'We hebben voor dit festival gekozen, omdat er veel jeugdorkesten uit heel Europa komen.',
+      'Onze vereniging verdient uw steun, want wij geven al vijftig jaar gratis concerten in verzorgingshuizen.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 2] },
+    error: true,
+    checks: 'Festival için yalnızca bir neden var ("minimaal twee"): bölüm yarım → uygunluk en çok 2 (rubrik §6).',
+  },
+  {
+    id: 'w22-9-stappen-missen',
+    taskId: 'sw_b2_2022_09',
+    text: [
+      'De Koude Lepel is een ijsfabriek in Friesland. Wij maken roomijs in vijftien smaken, en dat verkopen we aan ijssalons en strandpaviljoens.',
+      'Ons ijs begint bij de boer: elke dag halen we verse melk op bij boerderijen in de buurt. In de fabriek mengen we de melk met room en suiker. Daarna voegen we de smaak toe, bijvoorbeeld aardbeien of chocolade. Het ijs gaat in bakjes, en een koelwagen brengt de bakjes naar de ijssalons en de strandpaviljoens. Daar kunnen de klanten het ijs kopen en opeten.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 3] },
+    error: true,
+    checks: 'Şemanın dört adımı yok (verhitten, afkoelen, bevriezen, vriescel); "elke stap" isteniyor → bölüm yarım → uygunluk en çok 3 (rubrik §6).',
+  },
+  {
+    id: 'w22-10-model',
+    taskId: 'sw_b2_2022_10',
+    text: model('sw_b2_2022_10'),
+    expect: { adequaatheid: [3, 5], grammatica: 2, spelling: 2, samenhang: 2, opbouw: 2, tekstverzorging: 2 },
+    checks: '2022 model cevap: opleiding ve okul için ikişer neden, ek bilgi, üç meslek.',
+  },
+  {
+    id: 'w22-10-een-beroep',
+    taskId: 'sw_b2_2022_10',
+    text: [
+      'Wil jij later in de natuur werken? Dan is Bos- en natuurbeheer de opleiding voor jou. Je bent veel buiten, en je doet echt iets voor het klimaat.',
+      'Op Hogeschool Veldwijk krijg je les van docenten die zelf jaren in de natuur hebben gewerkt. Ook ligt de school vlak bij grote bossen, zodat je veel praktijkles hebt.',
+      'De opleiding duurt vier jaar. In het eerste jaar leer je alles over bomen, planten en dieren. Later leer je ook hoe je een natuurgebied beheert en hoe je met boeren en gemeenten samenwerkt. In het derde jaar loop je stage bij een natuurorganisatie. Na de opleiding kun je bijvoorbeeld als boswachter aan de slag.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 3] },
+    error: true,
+    checks: 'Yalnızca bir meslek var ("minimaal twee" beroepen): bölüm yarım → uygunluk en çok 3 (rubrik §6).',
   },
   {
     id: 'w-leeg',

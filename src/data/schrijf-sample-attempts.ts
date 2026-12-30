@@ -8,7 +8,7 @@
 // - a written attempt with deliberate errors (here, for sets that have one), with the expected
 //   score per task. Examen 2025: the texts first given in the chat on 2026-12-28. Examen 2024:
 //   written for the set on 2026-12-30, with the same mix (some tasks right, a few known errors).
-//   Examen 2023: the same, written on 2026-12-30.
+//   Examen 2023 and Examen 2022: the same, written on 2026-12-30.
 import type { SchrijfSet } from '../types';
 
 export interface SampleAttempt {
@@ -144,6 +144,47 @@ const WITH_ERRORS: Record<string, SampleAttempt> = {
       sw_b2_2023_08: '9-10/10: two things from the life, one strong and one weak point, a verdict with a reason',
       sw_b2_2023_09: '13-16/17: all four parts; spelling slips (zondag ochtend, open gaan) and "sinds tien jaar"',
       sw_b2_2023_10: '12-16/17: three results with a short explanation, three measures with arguments; spelling slips (possitief, fitnestoestellen), one grammar slip ("ruim 60 procent vind")',
+    },
+  },
+  'schrijven-examen-2022': {
+    id: 'errors',
+    label: { tr: 'Hatalı deneme', en: 'Attempt with errors' },
+    expected: '≈ 47–54/58',
+    answers: {
+      sw_b2_2022_01: 'wij weinig tijd hebben en zelf niet weten hoe je een terras moet leggen.',
+      sw_b2_2022_02: 'gaan we samen eten in het restaurant naast ons kantoor.',
+      sw_b2_2022_03: 'het centrum veiliger maken voor fietsers en voetgangers.',
+      sw_b2_2022_04: 'ik het formulier op uw website al op 12 maart heb ingevuld.',
+      sw_b2_2022_05: 'Eerst houdt een sterrenkundige een korte lezing over de maan en de planeten.',
+      sw_b2_2022_06: 'Zullen we op dinsdagavond samen een lijst maken met alle taken voor dit jaar?',
+      sw_b2_2022_07: 'De zuilen werkt ook als de balie gesloten is, dus u kunt uw boeken altijd terugbrengen.',
+      sw_b2_2022_08: [
+        'Ik schrijf u als voorzitter van muziekvereniging De Notenbalk. Wij vragen een bijdrage voor de reis van ons jeugdorkest.',
+        'In augustus gaan 25 jonge muzikanten een week naar een festival in Wenen. Daar geven zij drie concerten in een park en in een kerk.',
+        'We kiezen voor dit festival, omdat er jeugdorkesten uit heel Europa komen en de kinderen daar les krijgen van bekende muziekanten.',
+        'Onze vereniging verdient uw steun, want wij geven al vijftig jaar gratis consserten in verzorgingshuizen.',
+      ].join('\n\n'),
+      sw_b2_2022_09: [
+        'De Koude Lepel is een ijsfabriek in Friesland. Wij maken roomijs in vijftien smaken voor ijssalons en strandpaviljoens in het noorden van het land.',
+        'Hoe komt ons ijs bij u? Elke ochtend halen we verse melk op bij boeren in de buurt. In de fabriek mengen we de melk met room en suiker. Dan verhitten we het mengsel, zodat het veilig is om te eten, en daarna koelen we het weer af. Nu voegen we de smaak toe, bijvoorbeeld aardbeien of chocolade. Een machine bevriest het mengsel en maakt er zacht ijs van. Het ijs gaat in bakjes, en de bakjes bewaren we in de vriescel. Een koelwagen brengt het ijs ten slotte naar de ijssalons en de strandpaviljoens. Daar kunnen de klanten het ijs kopen en lekker opeten.',
+      ].join('\n\n'),
+      sw_b2_2022_10: [
+        'Hou jij van de natuur? Dan is Bos- en natuurbeheer echt iets voor jou. Je bent bijna elke dag buiten, en je zorgt ervoor dat bossen en dieren gezond blijven. Ook is er veel werk voor natuurbeheerders, dus je vind na je studie makkelijk een baan.',
+        'Waarom Hogeschool Veldwijk? De school ligt midden in een groot bos, zodat je veel praktijklessen hebt. Bovendien zijn de docenten vriendelijk en helpen ze je altijd.',
+        'De opleiding duurt vier jaar en je hebt een havodiploma nodig. Je leert alles over bomen, planten en dieren, en ook hoe je een natuurgebied beheert. In het derde jaar loop je stage. Na de opleiding kun je bijvoorbeeld als boswachter of als natuurgids werken, of je kan advizeur bij een gemeente worden.',
+      ].join('\n\n'),
+    },
+    expect: {
+      sw_b2_2022_01: '2/2',
+      sw_b2_2022_02: '2/2',
+      sw_b2_2022_03: '1/2: after "met de bedoeling om" the infinitive has no "te" ("veiliger te maken")',
+      sw_b2_2022_04: '2/2',
+      sw_b2_2022_05: '2/2',
+      sw_b2_2022_06: '2/2',
+      sw_b2_2022_07: '1/2: "De zuilen werkt": the verb does not agree with the plural subject ("werken")',
+      sw_b2_2022_08: '8-10/10: every part (two reasons for the festival, one argument); spelling slips (muziekanten, consserten)',
+      sw_b2_2022_09: '14-17/17: both parts, every step of the picture in order',
+      sw_b2_2022_10: '13-16/17: two reasons for the study and two for the school, more information, three professions; spelling slips (advizeur), one grammar slip ("je vind")',
     },
   },
 };
