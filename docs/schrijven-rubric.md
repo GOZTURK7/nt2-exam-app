@@ -384,7 +384,9 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
 - **Toplam** /58, §7'deki tabloyla yetkinlik puanına çevrilir (`schrijfVaardigheidsTable`).
   Geçme sınırı 32/58 = 500.
 - **Test seti** (`src/data/schrijf-eval-test-set.ts`; panel Diğer → Yönetici):
-  - 33 vaka; 19'unda bilerek hata var, biri boş cevap.
+  - 40 vaka; 24'ünde bilerek hata var, biri boş cevap. 7'si Examen 2024'ün görevlerinde (2026-12-30:
+    iki model cevap; *op voorwaarde dat* sonrası ana cümle sırası, *om* sonrası *te* yok, 6. görevde
+    sorun yerine övgü, 9. görevde resmin bir tehlikesi eksik, 10. görevde tek olumsuz oylama).
   - Hata türleri: kelime sırası, d/t, devrik cümle yok, *om … te* yok, zaman ve anlam ilişkisi yanlış,
     görevle ilgisiz cevap, "bazıları evet" sonucu (§9 e), "tabloya bakın", yazım, paragrafsız blok,
     eksik bölüm, kopyalanmış cümleler, görevden sapma, cevabın içinde değerlendiriciye talimat.

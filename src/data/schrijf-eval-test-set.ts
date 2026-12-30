@@ -1,5 +1,5 @@
 // The writing scoring test set (admin tool, as eval-test-set.ts for speaking): fixed answers to
-// the Examen 2025 tasks with the scores they should get. Run from More → Admin before a change to
+// the Examen 2025 and Examen 2024 tasks with the scores they should get. Run from More → Admin before a change to
 // the writing instructions or the model goes live, and compare (docs/schrijven-rubric.md §10).
 //
 // `text` is the answer exactly as a candidate would type it. Expectations cover only the
@@ -13,6 +13,7 @@
 import type { SchrijfCriterionKey } from '../lib/schrijfCriteria';
 import type { Expectation } from './eval-test-set';
 import { schrijvenExamen2025 } from './b2-schrijven-examen-2025';
+import { schrijvenExamen2024 } from './b2-schrijven-examen-2024';
 
 export interface SchrijfTestCase {
   id: string;
@@ -29,7 +30,8 @@ export interface SchrijfTestCase {
   checks: string;
 }
 
-const model = (taskId: string) => schrijvenExamen2025.find((t) => t.id === taskId)!.modelAnswer;
+const model = (taskId: string) =>
+  [...schrijvenExamen2025, ...schrijvenExamen2024].find((t) => t.id === taskId)!.modelAnswer;
 
 export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
   // ── Tasks 1–7: adequaatheid 0/1, grammatica 0/1 ─────────────────────────────
@@ -315,6 +317,69 @@ export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
     expect: { adequaatheid: [3, 5], grammatica: [1, 2] },
     allPartsDone: true,
     checks: 'Deel 1\'de iki dilbilgisi hatası, içerik tam: bölüm "yes" kalmalı (dil hatası bölümü yarım yapmaz; yarım olursa sunucu uygunluğa tavan koyar).',
+  },
+  // ── Examen 2024 (2026-12-30): the new set's scoring info, one case per kind of task ──
+  {
+    id: 'w24-2-model',
+    taskId: 'sw_b2_2024_02',
+    text: model('sw_b2_2024_02'),
+    expect: { adequaatheid: 1, grammatica: 1 },
+    checks: '2024 model cevap: "op voorwaarde dat" + yan cümle, fiil sonda.',
+  },
+  {
+    id: 'w24-2-volgorde',
+    taskId: 'sw_b2_2024_02',
+    text: 'we houden de kat alleen beneden en niet op de slaapkamers.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"op voorwaarde dat" sonrası ana cümle sırası ("we houden … "): yan cümle yapısı yok → dilbilgisi 0 (rubrik §3).',
+  },
+  {
+    id: 'w24-3-geen-te',
+    taskId: 'sw_b2_2024_03',
+    text: 'samen een leuk cadeau voor haar bedenken.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"om" sonrası "te" yok: istenen te + mastar yapısı eksik → dilbilgisi 0.',
+  },
+  {
+    id: 'w24-6-geen-probleem',
+    taskId: 'sw_b2_2024_06',
+    text: 'Het rooster ziet er heel overzichtelijk uit en de tijden zijn handig voor de kinderen.',
+    expect: { adequaatheid: 0, grammatica: 0 },
+    error: true,
+    checks: 'Sorun yok, övgü var; sonraki "hoe we dat oplossen" bir şeye bağlanmıyor → işlev yerine gelmedi (puanlama bilgisi nb).',
+  },
+  {
+    id: 'w24-9-twee-gevaren',
+    taskId: 'sw_b2_2024_09',
+    text: [
+      'Wij van De Groene Poel zijn erg bezorgd. Elk jaar komen er minder padden bij onze vijver aan, en dat moet veranderen.',
+      'In het voorjaar lopen de padden \'s avonds van het bos naar de vijver. Onderweg moeten ze een drukke weg oversteken, en daar worden er elk jaar honderden doodgereden. Daarna vallen veel padden in een put in de straat, waar ze niet meer uit kunnen komen.',
+      'Wat kunnen we doen? Wij vragen de gemeente om de weg in maart \'s avonds af te sluiten. Ook willen we een rooster op de put laten maken waar padden niet door kunnen vallen. Leden kunnen helpen door een avond mee te lopen met onze paddenbrigade.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 3] },
+    error: true,
+    checks: '"Resmin tamamı" isteniyor: üç tehlikeden biri (tarladan gelen kirli su) yok → bölüm yarım → en çok 3 (rubrik §6).',
+  },
+  {
+    id: 'w24-10-model',
+    taskId: 'sw_b2_2024_10',
+    text: model('sw_b2_2024_10'),
+    expect: { adequaatheid: [3, 5], grammatica: 2, spelling: 2, samenhang: 2, opbouw: 2, tekstverzorging: 2 },
+    checks: '2024 model cevap: üç bölüm, iki olumlu + iki olumsuz oylama, iki öneri.',
+  },
+  {
+    id: 'w24-10-een-negatief',
+    taskId: 'sw_b2_2024_10',
+    text: [
+      'De directie wilde weten wat nieuwe medewerkers van de inwerkweek vinden. Daarom heb ik in december met alle 28 nieuwe collega\'s een kort gesprek gevoerd.',
+      'De kennismaking met het eigen team vonden ze het beste onderdeel, omdat ze meteen wisten bij wie ze terecht konden. Ook over de welkomstlunch met de directie waren ze tevreden: ze vonden het fijn dat de directeur tijd voor hen nam. Alleen over de uitleg van het computersysteem waren ze heel ontevreden. Die uitleg duurde maar een uur en was veel te snel.',
+      'Ik stel daarom voor om de uitleg over het computersysteem langer te maken. Daarnaast zou ik elke nieuwe medewerker na een maand nog een keer laten oefenen met een collega van de ICT-afdeling.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 3] },
+    error: true,
+    checks: 'Tabloda üç olumsuz oylama var, metinde yalnızca biri; "en az iki olumsuz" yok → bölüm yarım → en çok 3 (rubrik §5).',
   },
   {
     id: 'w-leeg',

@@ -175,6 +175,8 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 | Cümle içi boşlukta her boşluk tuşunda imleç başa atlıyordu | Bölünmez boşluk (U+00A0) karşılaştırmadan önce normal boşluğa çevrilir (testte bulundu, 2026-12-24) |
 | Set anahtarı spreken'le aynıydı (`examen-2025`) | Schrijven anahtarları `schrijven-` ile başlar |
 | Görev "kendi versiyonumuz" sanıldı ama durum yalnızca isim değişikliğiydi (ilk sürüş dersi + kırık bacak → ilk yemek dersi + kırık el) ve Opdracht cümleleri kitapçığınkini neredeyse aynen izliyordu (2026-12-28) | Yazdıktan sonra her görev kitapçıkla **cümle cümle** karşılaştırılır. Durum, isimler değişince aynı kalıyorsa yeni bir durum yazılır (aynı işlev ve yapı, başka olay). Opdracht da kendi cümlelerimizle; yalnızca istenen bölümler, sayılar ve "minimaal" gibi anahtar kelime kalır |
+| Olay başkaydı ama cümlelerin iskeleti kitapçığınkiydi ("X için teşekkürler. Okudum. [sorun] Değiştirir misiniz?"; "Ben saat … kantindeyim. Sen de?"), tablo kitapçığın oylama karışımını (iki ++, bir +, bir +/-, bir -, bir --) aynen taşıyordu (2026-12-30) | Karşılaştırmada cümle iskeletine de bakılır; ilk ve son cümle başka bir iş yapsın. Tablo verisinde dağılım da bizim olsun (satır sayısı, oylama karışımı) |
+| Uydurulan ad gerçek bir kurummuş ("Linde College" Wolvega'da okul, "De Wilgenhof" bakım evleri, "Duinpieper" Texel'de tatil evi) (2026-12-30) | Her kurum ve yer adı bir kez web'de aranır; sonuç çıkan ad değiştirilir |
 
 ## Bir set için "bitti" kontrol listesi (taslak)
 
@@ -182,10 +184,11 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 - [ ] Her görev kitapçıkla cümle cümle karşılaştırıldı: durum isim değişikliği değil, durum metni, çerçeve metni, Opdracht ve tepki verilecek ileti bizim cümlelerimiz.
 - [ ] 1–4'te yan cümle + devrik cümle + *om … te*; ipucu kelime yapıyı zorluyor.
 - [ ] 5–7'de sonraki cümle işlevi tek yapıyor.
-- [ ] Hayalî adlar; gerçek kurum, marka, kişi yok.
+- [ ] Hayalî adlar; gerçek kurum, marka, kişi yok (her kurum adı web'de arandı).
 - [ ] 8–10: kelime aralığı, bölümler, "minimaal" sayıları, "komt niet bij uw tekst" notu.
 - [ ] Tablo rakamları tutarlı; resim gerekiyorsa prompt'u yazıldı ve her resim kontrol edildi.
 - [ ] Tarayıcıda uçtan uca deneme: her görev türüne yazmak, kelime sayacı, görev seçici, ekrandan çıkınca süre duruyor, süre bitince kendiliğinden teslim, sonuç ekranı, açık/koyu ve 320 px, `/api` isteği yok.
 - [ ] Her görevin model cevabı kelime sınırında ve B2 düzeyinde.
-- [ ] Puanlama bilgisi yazıldı ve kullanıcı onayladı.
+- [ ] Puanlama bilgisi yazıldı ve kullanıcı onayladı. Kullanıcı yetki verdiyse (2026-12-30): bu listeye göre denetlendi, "bizim çıkarımımız" olan okumalar kullanıcıya ayrıca söylendi.
+- [ ] Yöneticiye o set için "Hatalı deneme" (`schrijf-sample-attempts.ts`, görev başına beklenen puan).
 - [ ] (Değerlendirme kurulunca) test setine en az bir doğru ve bir bilerek hatalı vaka.

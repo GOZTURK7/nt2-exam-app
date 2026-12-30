@@ -365,7 +365,7 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
     "heading": null,
     "greeting": "Beste collega's,",
     "closing": "Hartelijke groet,",
-    "before": "De afgelopen zes weken is onze winkel verbouwd. In die tijd zijn we geen dag dicht geweest, en de klanten hebben bijna geen last gehad van de werkzaamheden. Dat hebben we te danken aan jullie flexibiliteit. Daarom",
+    "before": "De afgelopen zes weken is onze winkel verbouwd. In die tijd zijn we geen dag dicht geweest, en de klanten hebben bijna geen last gehad van de werkzaamheden. Dat is alleen gelukt omdat jullie steeds flexibel waren met jullie werktijden. Daarom",
     "after": "Ik ben er trots op dat ik met zo'n team mag werken.",
     "assignment": [],
     "material": null,
@@ -375,7 +375,7 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "constructie": "inversie",
       "nb": "Na \"Daarom\" volgt direct de persoonsvorm. De e-mail hoeft niet ondertekend te zijn."
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sw_b2_2024_02": {
     "setKey": "schrijven-examen-2024",
@@ -401,7 +401,7 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "constructie": "bijzin",
       "nb": "Na \"op voorwaarde dat\": persoonsvorm achteraan. De e-mail hoeft niet ondertekend te zijn."
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sw_b2_2024_03": {
     "setKey": "schrijven-examen-2024",
@@ -417,8 +417,8 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
     "heading": null,
     "greeting": "Hoi Ruud,",
     "closing": "Groet,",
-    "before": "Iedereen van de afdeling heeft geld gegeven voor een afscheidscadeau voor Ans. We hebben nu bijna 300 euro, maar we weten nog steeds niet wat we haar willen geven. Ik stel voor dat we morgen in de lunchpauze even bij elkaar gaan zitten om",
-    "after": "Ik zit vanaf half één in de kantine. Lukt dat jou ook?",
+    "before": "Iedereen van de afdeling heeft geld gegeven voor een afscheidscadeau voor Ans. We hebben nu bijna 300 euro, maar we weten nog steeds niet wat we haar willen geven. Ik stel voor dat we donderdag in de lunchpauze even bij elkaar gaan zitten om",
+    "after": "Dan kan ik het cadeau vrijdag nog bestellen.",
     "assignment": [],
     "material": null,
     "words": null,
@@ -427,7 +427,7 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "constructie": "te-infinitief",
       "nb": "Het antwoord maakt de zin na \"om\" af met \"te\" + infinitief. De e-mail hoeft niet ondertekend te zijn."
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sw_b2_2024_04": {
     "setKey": "schrijven-examen-2024",
@@ -445,11 +445,11 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
     "material": null,
     "words": null,
     "scoring": {
-      "functie": "Een tegenstelling beschrijven met het feit dat de schrijver al maanden veel traint en goed op zijn eten let (bijvoorbeeld: hij wordt niet sneller).",
+      "functie": "Een tegenstelling beschrijven met het feit dat de schrijver al maanden veel traint en goed op het eten let (bijvoorbeeld: de schrijver wordt niet sneller).",
       "constructie": "inversie",
       "nb": "Na \"Toch\" volgt direct de persoonsvorm. Een forumbericht hoeft niet ondertekend te zijn."
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sw_b2_2024_05": {
     "setKey": "schrijven-examen-2024",
@@ -475,7 +475,7 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "constructie": null,
       "nb": "\"Zonder betaling\" in de volgende zin sluit aan bij dit verzoek. De e-mail hoeft niet ondertekend te zijn."
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sw_b2_2024_06": {
     "setKey": "schrijven-examen-2024",
@@ -491,34 +491,34 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
     "heading": null,
     "greeting": "Hoi Kees en Mila,",
     "closing": "Groeten,",
-    "before": "Dank jullie wel voor het nieuwe trainingsrooster. Ik heb het net rustig bekeken.",
-    "after": "Kunnen jullie dat nog veranderen voordat we het rooster naar de ouders sturen?",
+    "before": "Vanaf 1 september trainen de jeugdteams volgens het nieuwe rooster dat jullie hebben gemaakt. Voordat we het naar de ouders sturen, heb ik het nog één keer naast de lijst met teams en velden gelegd.",
+    "after": "Zullen we zaterdag na de wedstrijden even kijken hoe we dat oplossen?",
     "assignment": [],
     "material": null,
     "words": null,
     "scoring": {
       "functie": "Een probleem met het trainingsrooster beschrijven.",
       "constructie": null,
-      "nb": "\"dat\" in de volgende zin verwijst naar dit probleem: het moet iets zijn wat de andere trainers in het rooster kunnen veranderen. De e-mail hoeft niet ondertekend te zijn."
+      "nb": "\"dat\" in de volgende zin verwijst naar dit probleem: het moet een probleem in het rooster zijn dat de trainers samen kunnen oplossen. De e-mail hoeft niet ondertekend te zijn."
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sw_b2_2024_07": {
     "setKey": "schrijven-examen-2024",
     "nr": 7,
     "type": "tussenvoegen",
     "title": "Werkweek op Texel",
-    "situationNl": "U bent docent aan het Lindecollege in Assen. Samen met uw collega Joyce organiseert u een werkweek voor uw klas. U stuurt Joyce een e-mail.",
+    "situationNl": "U bent docent aan het Esmeer College in Assen. Samen met uw collega Joyce organiseert u een werkweek voor uw klas. U stuurt Joyce een e-mail.",
     "mail": {
-      "from": "kandidaat@lindecollege.nl",
-      "to": "joyce@lindecollege.nl",
+      "from": "kandidaat@esmeercollege.nl",
+      "to": "joyce@esmeercollege.nl",
       "subject": "Werkweek op Texel"
     },
     "heading": null,
     "greeting": "Hoi Joyce,",
     "closing": "Groet,",
-    "before": "Ik heb gisteren groepshuis De Duinpieper op Texel gebeld. In de week van 12 mei hebben ze nog plaats voor onze klas.",
-    "after": "Bovendien is er een grote keuken, zodat we met de leerlingen zelf kunnen koken. Wat vind jij ervan?",
+    "before": "Ik heb gisteren groepshuis Het Helmgras op Texel gebeld. In de week van 12 mei hebben ze nog plaats voor onze klas.",
+    "after": "Bovendien is er een grote keuken, zodat we met de leerlingen zelf kunnen koken. Zal ik het huis vast reserveren?",
     "assignment": [],
     "material": null,
     "words": null,
@@ -527,14 +527,14 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "constructie": null,
       "nb": "\"Bovendien\" in de volgende zin laat zien dat hier al een voordeel staat. De e-mail hoeft niet ondertekend te zijn."
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sw_b2_2024_08": {
     "setKey": "schrijven-examen-2024",
     "nr": 8,
     "type": "korte-tekst",
     "title": "Opruimochtenden",
-    "situationNl": "U zit in het bestuur van wijkvereniging De Hoge Akker. De vereniging wil de wijk schoner maken en organiseert daarom twee opruimochtenden. Daarvoor zijn vrijwilligers nodig. U schrijft er een stukje over voor de wijkkrant.",
+    "situationNl": "Wijkvereniging De Hoge Akker houdt dit voorjaar twee opruimochtenden: bewoners ruimen dan samen het zwerfafval in de wijk op. U zit in het bestuur van de vereniging en zoekt vrijwilligers. Daarom schrijft u een stukje voor de wijkkrant.",
     "mail": null,
     "heading": "Help mee met de opruimochtenden!",
     "greeting": null,
@@ -544,12 +544,12 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
     "assignment": [
       "Schrijf een bericht van ongeveer 50 tot 100 woorden. Langer mag ook.",
       "Zet in uw bericht:",
-      "- waarom u dit bericht schrijft;",
-      "- wat voor vereniging de wijkvereniging is, bijvoorbeeld hoeveel leden ze heeft en wat ze organiseert;",
-      "- waar en wanneer de opruimochtenden zijn, en wat de vrijwilligers op elke ochtend gaan doen;",
-      "- waarom bewoners mee zouden moeten doen, en hoe ze zich kunnen aanmelden.",
-      "U mag alles zelf bedenken.",
-      "Met het bericht wilt u wijkbewoners overhalen om zich als vrijwilliger aan te melden."
+      "- de aanleiding van uw bericht;",
+      "- iets over de wijkvereniging zelf, bijvoorbeeld het aantal leden en wat de vereniging zoal doet;",
+      "- de plaats en de datum van elke opruimochtend, en wat vrijwilligers die ochtend precies doen;",
+      "- redenen om mee te helpen, en hoe bewoners zich kunnen opgeven.",
+      "Alle informatie mag verzonnen zijn.",
+      "Het bericht moet wijkbewoners zo enthousiast maken dat ze zich als vrijwilliger opgeven."
     ],
     "material": null,
     "words": {
@@ -557,23 +557,23 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "max": 100
     },
     "scoring": {
-      "doel": "Wijkbewoners overhalen om zich als vrijwilliger aan te melden voor de opruimochtenden, in een bericht voor de wijkkrant.",
+      "doel": "Wijkbewoners zo enthousiast maken dat ze zich als vrijwilliger opgeven voor de opruimochtenden, in een bericht voor de wijkkrant.",
       "onderdelen": [
-        "Waarom de schrijver het bericht schrijft.",
-        "Informatie over de wijkvereniging (bijvoorbeeld aantal leden, activiteiten; mag verzonnen zijn).",
-        "Waar en wanneer de opruimochtenden zijn, en wat de vrijwilligers op elke ochtend doen (mag verzonnen zijn).",
-        "Waarom bewoners mee zouden moeten doen, en hoe ze zich kunnen aanmelden (mag verzonnen zijn)."
+        "De aanleiding van het bericht.",
+        "Informatie over de wijkvereniging zelf (bijvoorbeeld aantal leden, activiteiten; mag verzonnen zijn).",
+        "De plaats en de datum van elke opruimochtend, en wat de vrijwilligers die ochtend doen (mag verzonnen zijn).",
+        "Redenen om mee te helpen, en hoe bewoners zich kunnen opgeven (mag verzonnen zijn)."
       ],
       "nb": "Het bericht is voor alle wijkbewoners: de schrijver mag de lezers met u of met je aanspreken."
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sw_b2_2024_09": {
     "setKey": "schrijven-examen-2024",
     "nr": 9,
     "type": "middellange-tekst",
     "title": "Gevaarlijke tocht voor padden",
-    "situationNl": "U werkt bij natuurvereniging De Groene Poel. Die vereniging beschermt kikkers, padden en andere dieren die in en bij het water leven. Elk voorjaar trekken duizenden padden van het bos naar een vijver om daar hun eitjes te leggen. Onderweg komen ze veel gevaren tegen. U schrijft daarover een artikel voor de nieuwsbrief van de vereniging. Bekijk de afbeelding.",
+    "situationNl": "U bent vrijwilliger bij natuurvereniging De Groene Poel. De leden van die vereniging tellen elk jaar de kikkers en padden in de gemeente en zorgen voor hun vijvers. Elk voorjaar lopen duizenden padden van het bos naar een vijver om daar hun eitjes te leggen, maar elk jaar komen er minder aan. U schrijft daarover een artikel voor de nieuwsbrief van de vereniging. Bekijk de afbeelding.",
     "mail": null,
     "heading": "Gevaarlijke tocht voor padden",
     "greeting": null,
@@ -581,10 +581,10 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
     "before": null,
     "after": null,
     "assignment": [
-      "Schrijf een artikel voor de nieuwsbrief van ongeveer 100 tot 150 woorden. Langer mag ook. Met het artikel wilt u de leden ervan overtuigen dat er iets moet gebeuren om de padden te beschermen.",
+      "Schrijf een artikel voor de nieuwsbrief van ongeveer 100 tot 150 woorden. Langer mag ook. Uw artikel moet de leden laten zien dat er dringend iets moet gebeuren voor de padden.",
       "Het artikel heeft twee delen:",
-      "- Deel 1: u vertelt wat de vereniging vindt van de situatie van de padden. Dit mag u bedenken. Daarna beschrijft u de tocht van de padden en de gevaren die ze onderweg tegenkomen. Gebruik daarvoor de __hele__ afbeelding.",
-      "- Deel 2: u geeft __minimaal twee__ ideeën om de padden te beschermen. U legt ook uit hoe de leden de vereniging daarbij kunnen helpen. Ook dit mag u bedenken.",
+      "- Deel 1: hoe denkt de vereniging over wat er met de padden gebeurt? Daarna volgt de tocht van het bos naar de vijver, met alles wat de padden onderweg bedreigt. De __hele__ afbeelding moet in uw tekst terugkomen. De mening van de vereniging mag u bedenken.",
+      "- Deel 2: u stelt __minimaal twee__ maatregelen voor die de padden beschermen, en u vertelt wat de leden zelf kunnen doen om de vereniging te helpen. Ook dit mag verzonnen zijn.",
       "De lezers zien de afbeelding __niet__. Uw artikel moet dus ook zonder de afbeelding duidelijk zijn."
     ],
     "material": {
@@ -596,21 +596,21 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "max": 150
     },
     "scoring": {
-      "doel": "De leden ervan overtuigen dat er iets moet gebeuren om de padden op hun tocht te beschermen, in een artikel voor de nieuwsbrief.",
+      "doel": "De leden laten zien dat er dringend iets moet gebeuren om de padden op hun tocht te beschermen, in een artikel voor de nieuwsbrief.",
       "onderdelen": [
-        "Deel 1: wat de vereniging vindt van de situatie van de padden (mag verzonnen zijn), en de tocht van de padden van het bos naar de vijver met de gevaren onderweg, met de hele afbeelding.",
-        "Deel 2: minimaal twee ideeën om de padden te beschermen, en hoe de leden de vereniging daarbij kunnen helpen (mag verzonnen zijn)."
+        "Deel 1: hoe de vereniging denkt over wat er met de padden gebeurt (mag verzonnen zijn), en de tocht van het bos naar de vijver met de gevaren onderweg, met de hele afbeelding.",
+        "Deel 2: minimaal twee maatregelen die de padden beschermen, en wat de leden zelf kunnen doen om de vereniging te helpen (mag verzonnen zijn)."
       ],
       "materiaal": "Afbeelding (kaartje): in maart lopen de padden 's avonds van het bos naar de vijver. Drie gevaren onderweg: 1 een drukke weg waar auto's padden overrijden; 2 hoge stoepranden waar ze niet overheen kunnen, en een put in de straat waar ze in vallen; 3 vies water in de vijver doordat er water van een akker in stroomt. \"De hele afbeelding\": de tocht en alle drie de gevaren staan in de tekst. De afbeelding komt niet bij de tekst."
     },
-    "scoringApproved": false
+    "scoringApproved": true
   },
   "sw_b2_2024_10": {
     "setKey": "schrijven-examen-2024",
     "nr": 10,
     "type": "middellange-tekst",
     "title": "Evaluatie inwerkweek",
-    "situationNl": "U werkt op de afdeling Personeelszaken van zorgorganisatie De Wilgenhof. Elke nieuwe medewerker begint met een inwerkweek. De directie wil weten of die week goed werkt. Daarom hebt u de nieuwe medewerkers van dit jaar om hun mening gevraagd. Hun oordelen staan in de tabel.",
+    "situationNl": "U werkt op de afdeling Personeelszaken van zorgorganisatie Wieldijk. Elke nieuwe medewerker begint met een inwerkweek. De directie wil weten of die week goed werkt. Daarom hebt u de nieuwe medewerkers van dit jaar om hun mening gevraagd. De tabel geeft hun oordeel per onderdeel.",
     "mail": null,
     "heading": "Evaluatie inwerkweek",
     "greeting": null,
@@ -618,11 +618,11 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
     "before": null,
     "after": null,
     "assignment": [
-      "Schrijf het verslag in ongeveer 100 tot 150 woorden. Langer mag ook. Met het verslag laat u de directie weten hoe tevreden de nieuwe medewerkers over de inwerkweek zijn, en geeft u advies over verbeteringen.",
+      "Schrijf het verslag in ongeveer 100 tot 150 woorden. Langer mag ook. De directie wil uit uw verslag twee dingen weten: hoe de nieuwe medewerkers de inwerkweek hebben ervaren, en wat er beter kan.",
       "Het verslag heeft drie delen:",
-      "- Deel 1: u vertelt waarom u dit verslag schrijft. U legt uit wat u hebt onderzocht en op welke manier. Dit mag u bedenken.",
-      "- Deel 2: u beschrijft hoe de nieuwe medewerkers over de inwerkweek oordelen. Noem __minimaal twee__ positieve en __minimaal twee__ negatieve oordelen uit de tabel. U legt ook uit waarom de medewerkers die onderdelen goed of slecht vonden. Dit mag u bedenken.",
-      "- Deel 3: u doet __minimaal twee__ concrete voorstellen om de inwerkweek te verbeteren. Dit mag u bedenken.",
+      "- Deel 1: waarom schrijft u dit verslag, wat wilde u te weten komen, en hoe hebt u dat gedaan (bijvoorbeeld met een vragenlijst of met gesprekken)? Dit mag u bedenken.",
+      "- Deel 2: wat vonden de nieuwe medewerkers van hun eerste week? Gebruik de tabel en bespreek __minimaal twee__ onderdelen waar ze tevreden over zijn en __minimaal twee__ waar ze ontevreden over zijn. Bedenk ook waarom ze er zo over denken.",
+      "- Deel 3: u adviseert de directie wat er volgend jaar beter kan, met __minimaal twee__ concrete verbeteringen. Dit mag u bedenken.",
       "De directie krijgt de tabel __niet__ te zien. Uw verslag moet dus ook zonder de tabel duidelijk zijn."
     ],
     "material": {
@@ -635,7 +635,7 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "rows": [
         [
           "Rondleiding door het gebouw",
-          "+"
+          "+/-"
         ],
         [
           "Kennismaking met het eigen team",
@@ -647,7 +647,7 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
         ],
         [
           "Meelopen met een ervaren collega",
-          "++"
+          "+"
         ],
         [
           "Informatiemap voor nieuwe medewerkers",
@@ -655,7 +655,11 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
         ],
         [
           "Welkomstlunch met de directie",
-          "+/-"
+          "+"
+        ],
+        [
+          "Eindgesprek met de leidinggevende",
+          "-"
         ]
       ],
       "note": "++ = zeer positief, + = positief, +/- = neutraal, - = negatief, -- = zeer negatief"
@@ -665,15 +669,15 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "max": 150
     },
     "scoring": {
-      "doel": "De directie informeren over hoe tevreden de nieuwe medewerkers over de inwerkweek zijn, en adviseren over verbeteringen.",
+      "doel": "De directie laten weten hoe de nieuwe medewerkers de inwerkweek hebben ervaren en wat er beter kan.",
       "onderdelen": [
-        "Deel 1: de aanleiding van het verslag, wat er is onderzocht en hoe (mag verzonnen zijn).",
-        "Deel 2: minimaal twee positieve en minimaal twee negatieve oordelen uit de tabel, en waarom de medewerkers die onderdelen goed of slecht vonden (de uitleg mag verzonnen zijn).",
-        "Deel 3: minimaal twee concrete voorstellen om de inwerkweek te verbeteren (mag verzonnen zijn)."
+        "Deel 1: waarom het verslag er is, wat de schrijver wilde weten en hoe dat is onderzocht (mag verzonnen zijn).",
+        "Deel 2: minimaal twee onderdelen waar de nieuwe medewerkers tevreden over zijn en minimaal twee waar ze ontevreden over zijn, uit de tabel, en waarom ze er zo over denken (de uitleg mag verzonnen zijn).",
+        "Deel 3: minimaal twee concrete verbeteringen voor volgend jaar (mag verzonnen zijn)."
       ],
-      "materiaal": "Tabel met zes onderdelen en een oordeel van ++ (zeer positief) tot -- (zeer negatief): rondleiding door het gebouw +, kennismaking met het eigen team ++, uitleg over het computersysteem --, meelopen met een ervaren collega ++, informatiemap -, welkomstlunch met de directie +/-. De tabel komt niet bij de tekst: elk oordeel dat de schrijver gebruikt, staat in woorden in de tekst, met het onderdeel waar het over gaat. Een neutraal oordeel (+/-) telt niet als positief of negatief.",
+      "materiaal": "Tabel met zeven onderdelen en een oordeel van ++ (zeer positief) tot -- (zeer negatief): rondleiding door het gebouw +/-, kennismaking met het eigen team ++, uitleg over het computersysteem --, meelopen met een ervaren collega +, informatiemap -, welkomstlunch met de directie +, eindgesprek met de leidinggevende -. De tabel komt niet bij de tekst: elk oordeel dat de schrijver gebruikt, staat in woorden in de tekst, met het onderdeel waar het over gaat. Een neutraal oordeel (+/-) telt niet als positief of negatief.",
       "nb": "Verslag voor de directie: formeel register (u)."
     },
-    "scoringApproved": false
+    "scoringApproved": true
   }
 };

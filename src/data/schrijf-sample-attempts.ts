@@ -6,7 +6,8 @@
 // Two kinds per set:
 // - the set's own model answers (built from the set data, any set): should score close to full marks;
 // - a written attempt with deliberate errors (here, for sets that have one), with the expected
-//   score per task. The texts are the ones first given in the chat on 2026-12-28.
+//   score per task. Examen 2025: the texts first given in the chat on 2026-12-28. Examen 2024:
+//   written for the set on 2026-12-30, with the same mix (some tasks right, a few known errors).
 import type { SchrijfSet } from '../types';
 
 export interface SampleAttempt {
@@ -58,6 +59,47 @@ const WITH_ERRORS: Record<string, SampleAttempt> = {
       sw_b2_2025_08: '8-9/10: four spelling slips (reistijt, rustieger, collegas, adviez) → spelling 0; content complete',
       sw_b2_2025_09: '12-15/17: part 3 (the future) left out on purpose → adequaatheid at most 3; "als" = when is correct',
       sw_b2_2025_10: '14-16/17: all nine steps; two grammar slips ("worden het papier", "rollen … gaat")',
+    },
+  },
+  'schrijven-examen-2024': {
+    id: 'errors',
+    label: { tr: 'Hatalı deneme', en: 'Attempt with errors' },
+    expected: '≈ 46–54/58',
+    answers: {
+      sw_b2_2024_01: 'krijgen jullie allemaal een cadeaubon van 50 euro.',
+      sw_b2_2024_02: 'de kat alleen binnen blijft en niet in de tuin van de buren komt.',
+      sw_b2_2024_03: 'samen een cadeau kiezen dat Ans echt leuk vindt.',
+      sw_b2_2024_04: 'ik ben na al die maanden nog steeds niet sneller geworden.',
+      sw_b2_2024_05: 'kun je het bedrag voor 1 september op onze rekening overmaken',
+      sw_b2_2024_06: 'Ik zie dat het jongste team op dinsdag en donderdag geen veld heeft.',
+      sw_b2_2024_07: 'Het huis heeft twaalf slaapkamers, zodat de jongens en de meisjes apart kunnen slapen.',
+      sw_b2_2024_08: [
+        'Wij zoeken vrijwilligers! Wijkvereniging De Hoge Akker heeft 150 leden. Wij organiseren elk jaar een buurtfeest en in de winter een kerstmarkt.',
+        'Op zaterdag 22 maart ruimen we van 9.30 tot 12.00 uur het afval op in het speeltuintje aan de Akkerweg. Op zaterdag 29 maart doen we het zelfde langs de sloot achter de school. Wij zorgen voor handschoenen, vuilniszakken en koffie.',
+        'Waarom zou u mee doen? Een schoone wijk is voor iedereen fijn, en het is ook gezelig om samen met de buren te werken. U kunt zich aanmelden via onze website of bij Petra op nummer 14.',
+      ].join('\n\n'),
+      sw_b2_2024_09: [
+        'Wij van De Groene Poel maken ons grote zorgen over de padden. Elk jaar komen er minder bij de vijver aan, en wij vinden dat de gemeente er iets aan moet doen.',
+        'In het voorjaar lopen de padden \'s avonds van het bos naar de vijver. Eerst moeten ze een drukke weg oversteken, waar veel padden door auto\'s worden overreden. Daarna komen ze bij een hoge stoeprand, waar ze niet overheen kunnen. Veel padden vallen ook in een put in de straat. Als ze eindelijk bij de vijver komen, is het water vies, want er stroomt bruin water van een akker in.',
+        'Wij hebben twee ideeën. Ten eerste moet de gemeente een tunnel onder de weg maken, zodat de padden veilig kunnen oversteken. Ten tweede willen we lage stoepranden en een fijn rooster op de put. U kunt ons helpen als u in maart een avond meeloopt om padden over de weg te dragen.',
+      ].join('\n\n'),
+      sw_b2_2024_10: [
+        'De directie wilde weten of de inwerkweek goed werkt. Daarom heb ik alle 32 nieuwe medewerkers een vragenlijst gestuurd. 30 mensen hebben hem ingevuld.',
+        'Over de kennismaking met het eigen team zijn de medewerkers zeer positief, omdat ze daardoor snel hun collega\'s leren kennen. Ook de welkomstlunch met de directie vinden ze goed. Maar de uitleg over het computersysteem vinden ze zeer negatief, want die was veel te kort. Ook de informatiemap vind de meeste medewerkers niet goed, omdat er oude informatie in staat.',
+        'Ik heb twee voorstellen. Ten eerste moet de uitleg over het computersysteem twee keer zo lang worden. Ten tweede is het goed als de informatiemap elk jaar wordt gecontroleerd.',
+      ].join('\n\n'),
+    },
+    expect: {
+      sw_b2_2024_01: '2/2',
+      sw_b2_2024_02: '2/2',
+      sw_b2_2024_03: '1/2: after "om" there is no "te" ("kiezen" should be "te kiezen")',
+      sw_b2_2024_04: '1/2: after "Toch" the verb comes first ("ben ik"); the inversion asked is missing',
+      sw_b2_2024_05: '2/2: capital and question mark missing, no points in tasks 1-7',
+      sw_b2_2024_06: '2/2',
+      sw_b2_2024_07: '2/2',
+      sw_b2_2024_08: '8-9/10: four spelling slips (het zelfde, mee doen, schoone, gezelig) → spelling 0; content complete',
+      sw_b2_2024_09: '15-17/17: the whole picture (road, kerb, drain, dirty water) and two ideas',
+      sw_b2_2024_10: '13-16/17: two positive and two negative judgements; one grammar slip ("de informatiemap vind de meeste medewerkers")',
     },
   },
 };
