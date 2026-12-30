@@ -16,10 +16,13 @@ const digest = (s: string) => createHash('sha256').update(s).digest();
 /**
  * EVAL_ACCESS_CODES = "name:code,name:code". Returns the holder's name, null for a wrong or
  * missing code, or undefined when the variable is not set. Compares every entry in constant time.
+ * EVAL_TEST_CODES has the same form and is set in Vercel for Preview only: the code of Claude's
+ * test script (scripts/eval-preview.mjs; CLAUDE.md 2026-12-30). It works on no production
+ * deployment and, unless its name is in EVAL_PREMIUM_HOLDERS, only with Haiku.
  */
 export function codeHolder(request: Request): string | null | undefined {
-  const raw = process.env.EVAL_ACCESS_CODES;
-  if (!raw) return undefined;
+  if (!process.env.EVAL_ACCESS_CODES) return undefined;
+  const raw = [process.env.EVAL_ACCESS_CODES, process.env.EVAL_TEST_CODES].filter(Boolean).join(',');
   const given = (request.headers.get('x-access-code') ?? '').trim();
   if (!given || given.length > 200) return null;
   const givenHash = digest(given);

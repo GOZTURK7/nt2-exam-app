@@ -144,7 +144,9 @@ maliyet çıkmamalı. Yeni bir ücretli uç nokta açılırken bu maddelerin hep
 5. Her görev ayrı bir çağrıyla puanlanır. Tek istekte çok cevap puanlatmak doğruluğu düşürür.
 6. Görev verisi sunucudadır (`npm run score:data`). İstek yalnızca görev kimliğini ve cevabı taşır.
 7. Bilgisayardan gerçek istek atılmaz (anahtar yok). Yerel testler sahte istekle yapılır; gerçek
-   test Vercel preview'dadır.
+   test Vercel preview'dadır. Tek istisna: Claude'un test script'i (`npm run eval:preview`), yalnızca
+   preview'a, yalnızca Haiku ile, yalnızca Preview ortamındaki ayrı test koduyla (CLAUDE.md
+   2026-12-30). Kod ve Vercel giriş anahtarı proje dışındaki bir dosyadadır; Claude o dosyayı açmaz.
 8. Bulut komut satırı araçları (`az`, `ant`, `vercel` vb.) kurulmaz ve bunlarla giriş yapılmaz.
    `~/.claude/settings.json` içindeki yasak kuralları dolanılmaz.
 
@@ -168,6 +170,11 @@ maliyet çıkmamalı. Yeni bir ücretli uç nokta açılırken bu maddelerin hep
 - Test turunda telefon ekranı açık tutulur (Wake Lock); kilitlenen ekran süren istekleri düşürür.
 - Turu varsayılan olarak 1× çalıştır. 3× yalnızca bir vaka kararsız görünüyorsa, çünkü masrafı üçe
   katlar. Daha pahalı modelle karşılaştırma yalnızca Haiku eşiğin altına düşerse yapılır.
+- Preview'daki turu Claude çalıştırır (kullanıcı kararı, 2026-12-30): `npm run eval:preview` önce
+  `--yes` olmadan (ücretsiz kontroller + plan), sonra `--yes` ile. Yeni set ya da talimat değişikliği
+  preview'a çıkınca test seti + yeni setin hazır denemesi kendiliğinden çalıştırılır; 3× ya da tekrar
+  tur önce sorulur. Sonuç kısaca yazılır, düzeltme gerekiyorsa önce sorulur. Yeni bir beceri için
+  script'e o becerinin test seti eklenir.
 
 ### 6. Uygulama
 - Beceri Çalış ve Sınavlar akışına bağlanır (bkz. [seviyeye-bagli-yerler.md](seviyeye-bagli-yerler.md)).

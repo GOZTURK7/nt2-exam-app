@@ -12,8 +12,8 @@
 // for every new scoring mistake found.
 import type { SchrijfCriterionKey } from '../lib/schrijfCriteria';
 import type { Expectation } from './eval-test-set';
-import { schrijvenExamen2025 } from './b2-schrijven-examen-2025';
-import { schrijvenExamen2024 } from './b2-schrijven-examen-2024';
+import { schrijvenExamen2025 } from './b2-schrijven-examen-2025.ts';
+import { schrijvenExamen2024 } from './b2-schrijven-examen-2024.ts';
 
 export interface SchrijfTestCase {
   id: string;

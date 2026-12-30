@@ -397,6 +397,9 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
   - Kabul eşiği spreken'deki gibi: vakaların en az %90'ı uyumlu ve bilerek konan hataların hepsi
     yakalanmış. Fazla sıkı puanlama kabul edilebilir, fazla hoşgörülü puanlama kabul edilmez.
   - Haiku 1× ≈ 0,04 $ (gerçek kullanımdan, 2026-12-28).
+  - 2026-12-30'dan beri preview'daki turu Claude çalıştırır: `npm run eval:preview` aynı vakaları
+    aynı karşılaştırmayla (`src/lib/schrijfTestReport.ts`) gönderir, yalnızca Haiku ile ve
+    yalnızca Preview'da geçerli ayrı bir test koduyla (CLAUDE.md, karar "Testleri Claude çalıştırır").
   - **Talimattaki örnekler test setindeki cümlelerden farklıdır.** Aynı cümle talimatta da olursa
     test, kuralın öğrenilip öğrenilmediğini değil o cümlenin ezberini ölçer.
   - Test sırasında telefon ekranı açık kalır (Wake Lock); ekran kilitlenince süren istekler

@@ -13,6 +13,7 @@
     "images:review": "node --no-warnings scripts/media/review-images.mjs",
     "audio:generate": "node --no-warnings scripts/media/generate-audio.mjs",
     "score:data": "node --no-warnings scripts/export-score-data.mjs",
+    "eval:preview": "node --no-warnings scripts/eval-preview.mjs",
     "icon:make": "node --no-warnings scripts/media/make-app-icon.mjs",
     "home:picture": "node --no-warnings scripts/media/import-home-picture.mjs"
   },
