@@ -201,6 +201,9 @@ maliyet çıkmamalı. Yeni bir ücretli uç nokta açılırken bu maddelerin hep
 - **Tamamlanmış içerik seti** onay beklemeden main'e alınabilir (kullanıcı kararı, 2026-12-17).
   Koşullar: resimler içe aktarıldı ve hepsi kontrol edildi, sesler hazır, build geçiyor. Kullanıcıya
   haber verilir. Yarım set canlıya gitmez.
+- **Yazma seti** de onay beklemeden main'e alınır (kullanıcı kararı, 2026-12-30), şu şartlarla: kod
+  değişikliği yok, preview'da `npm run eval:preview -- all --set <set> --yes` kabul eşiğini geçti ve
+  Hatalı denemenin görevleri beklenen aralıkta. Geçmezse canlıya gitmez; kullanıcıya kısaca sorulur.
 - **Canlıda doğrulama:**
   - GitHub API: `/repos/GOZTURK7/nt2-exam-app/deployments?sha=<sha>&environment=Production` →
     durumu `success` olmalı.

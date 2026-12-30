@@ -1,5 +1,5 @@
 // The writing scoring test set (admin tool, as eval-test-set.ts for speaking): fixed answers to
-// the Examen 2025 and Examen 2024 tasks with the scores they should get. Run from More → Admin before a change to
+// the Examen 2025, 2024 and 2023 tasks with the scores they should get. Run from More → Admin before a change to
 // the writing instructions or the model goes live, and compare (docs/schrijven-rubric.md §10).
 //
 // `text` is the answer exactly as a candidate would type it. Expectations cover only the
@@ -14,6 +14,7 @@ import type { SchrijfCriterionKey } from '../lib/schrijfCriteria';
 import type { Expectation } from './eval-test-set';
 import { schrijvenExamen2025 } from './b2-schrijven-examen-2025.ts';
 import { schrijvenExamen2024 } from './b2-schrijven-examen-2024.ts';
+import { schrijvenExamen2023 } from './b2-schrijven-examen-2023.ts';
 
 export interface SchrijfTestCase {
   id: string;
@@ -31,7 +32,7 @@ export interface SchrijfTestCase {
 }
 
 const model = (taskId: string) =>
-  [...schrijvenExamen2025, ...schrijvenExamen2024].find((t) => t.id === taskId)!.modelAnswer;
+  [...schrijvenExamen2025, ...schrijvenExamen2024, ...schrijvenExamen2023].find((t) => t.id === taskId)!.modelAnswer;
 
 export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
   // ── Tasks 1–7: adequaatheid 0/1, grammatica 0/1 ─────────────────────────────
@@ -380,6 +381,80 @@ export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
     expect: { adequaatheid: [1, 3] },
     error: true,
     checks: 'Tabloda üç olumsuz oylama var, metinde yalnızca biri; "en az iki olumsuz" yok → bölüm yarım → en çok 3 (rubrik §5).',
+  },
+  // ── Examen 2023 (2026-12-30): the new set's scoring info, one case per kind of task ──
+  {
+    id: 'w23-1-model',
+    taskId: 'sw_b2_2023_01',
+    text: model('sw_b2_2023_01'),
+    expect: { adequaatheid: 1, grammatica: 1 },
+    checks: '2023 model cevap: "met als gevolg dat" + yan cümle, fiil sonda.',
+  },
+  {
+    id: 'w23-4-hoofdzin',
+    taskId: 'sw_b2_2023_04',
+    text: 'het antwoord staat gewoon op onze website.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"terwijl" sonrası ana cümle sırası ("het antwoord staat …"): yan cümle yapısı yok → dilbilgisi 0 (rubrik §3).',
+  },
+  {
+    id: 'w23-3-anders-goed',
+    taskId: 'sw_b2_2023_03',
+    text: 'hebben we genoeg verdiend om iedereen een kerstbonus te geven.',
+    expect: { adequaatheid: 1, grammatica: 1 },
+    checks: 'Model cevaptan farklı ama bağlama uyan cevap ("Toch" + devrik, om … te doğru): uygunluk 1, dilbilgisi 1 (resmî kural: yaratıcı ama uyan cevap).',
+  },
+  {
+    id: 'w23-5-geen-voorstel',
+    taskId: 'sw_b2_2023_05',
+    text: 'Ik vind het heel fijn dat er nu ook \'s nachts gasten bij ons kunnen komen.',
+    expect: { adequaatheid: 0, grammatica: 0 },
+    error: true,
+    checks: 'Öneri yok, yalnızca sevinç; sonraki "Zou dat voor jullie haalbaar zijn?" bir şeye bağlanmıyor → işlev yerine gelmedi (puanlama bilgisi nb).',
+  },
+  {
+    id: 'w23-8-geen-negatief',
+    taskId: 'sw_b2_2023_08',
+    text: [
+      'Vorige week ben ik naar de tentoonstelling over de schilder Teun Vlasblom in het Stadsmuseum geweest.',
+      'Teun Vlasblom werd in 1902 in een klein dorp geboren en verloor op zijn twintigste een oog. Daarna ging hij juist meer schilderen, vooral de rivier bij zijn huis.',
+      'Ik vond de tentoonstelling erg mooi, omdat de zalen licht zijn en je bij elk schilderij een korte film kunt bekijken. Ik raad alle studenten aan om te gaan, want je leert er veel over een schilder die bijna niemand kent.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 2] },
+    error: true,
+    checks: 'Olumsuz nokta yok ("minimaal één" minder goed punt): bölüm yarım → uygunluk en çok 2 (rubrik §6).',
+  },
+  {
+    id: 'w23-9-geen-poging',
+    taskId: 'sw_b2_2023_09',
+    text: [
+      'Ik schrijf u deze e-mail omdat ik al sinds mei veel last heb van de padelbanen op sportpark De Kievitsweide. Ik woon in de Kievitstraat, precies achter de banen.',
+      'Elke avond tot elf uur hoor ik de ballen tegen het glas slaan, ook in het weekend. Bovendien praten en lachen de spelers heel hard op het terras naast de banen. Ik kan daardoor niet meer in mijn tuin zitten, en mijn kinderen worden \'s avonds steeds wakker.',
+      'Ik vind dat de gemeente hier iets aan moet doen. Mijn voorstel is dat er na negen uur \'s avonds niet meer gespeeld mag worden. Ook zou het helpen als de club een hoge haag tussen de banen en de huizen plant. Dan wordt het voor iedereen weer prettig wonen.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 3] },
+    error: true,
+    checks: '3. bölüm (yazar kendisi ne denedi, neden olmadı) yok → bölüm eksik → uygunluk en çok 3 (rubrik §6).',
+  },
+  {
+    id: 'w23-10-model',
+    taskId: 'sw_b2_2023_10',
+    text: model('sw_b2_2023_10'),
+    expect: { adequaatheid: [3, 5], grammatica: 2, spelling: 2, samenhang: 2, opbouw: 2, tekstverzorging: 2 },
+    checks: '2023 model cevap: üç sonuç açıklamasıyla, üç öneri gerekçesiyle.',
+  },
+  {
+    id: 'w23-10-twee-maatregelen',
+    taskId: 'sw_b2_2023_10',
+    text: [
+      'U wilde weten waarom we dit jaar zoveel leden zijn kwijtgeraakt. Daarom heb ik in april met 50 leden een kort gesprek gevoerd bij de balie.',
+      'Bijna alle leden zijn blij met het personeel, omdat de medewerkers altijd helpen. Over de kleedkamers zijn ze minder tevreden: meer dan de helft vindt ze niet schoon. Ook vindt ongeveer 70 procent het abonnement te duur, want andere sportscholen in Hengelo zijn goedkoper.',
+      'Ik heb twee adviezen. Ten eerste zou ik een extra schoonmaker aannemen, zodat de kleedkamers de hele dag schoon blijven. Ten tweede kunnen we leden die langer dan een jaar lid zijn korting geven, want dan blijven ze langer bij ons.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 3] },
+    error: true,
+    checks: 'Üç sonuç var ama yalnızca iki öneri ("minimaal drie" verbetering): bölüm yarım → uygunluk en çok 3 (rubrik §5–6).',
   },
   {
     id: 'w-leeg',

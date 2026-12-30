@@ -180,6 +180,82 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
     nb: 'Verslag voor de directie: formeel register (u).',
     status: 'approved',
   },
+
+  // ── Examen 2023 ────────────────────────────────────────────────────────────
+  sw_b2_2023_01: {
+    functie: 'Een gevolg noemen van het sluiten van het zwembad van 1 tot en met 21 juli, voor de kinderen die op zwemles zitten (bijvoorbeeld: de zwemlessen gaan niet door).',
+    constructie: 'bijzin',
+    nb: 'Na "met als gevolg dat": persoonsvorm achteraan. "Die lessen" in de volgende zin sluit aan bij een gevolg voor de zwemlessen. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_2023_02: {
+    functie: 'Het doel noemen van het koppelen van elke nieuwe internationale student aan een Nederlandse buddy (bijvoorbeeld de student wegwijs maken, helpen contacten te leggen).',
+    constructie: 'te-infinitief',
+    nb: 'Het antwoord maakt de zin na "om" af met "te" + infinitief. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_2023_03: {
+    functie: 'Een tegenstelling beschrijven met het moeilijke jaar van de drukkerij (bijvoorbeeld: de medewerkers krijgen toch een kerstpakket, of het bedrijf heeft het jaar toch goed afgesloten).',
+    constructie: 'inversie',
+    nb: 'Na "Toch" volgt direct de persoonsvorm. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_2023_04: {
+    functie: 'Een tegenstelling beschrijven met het feit dat de meeste klanten bellen met een vraag over hun factuur (bijvoorbeeld: het antwoord staat al op de website).',
+    constructie: 'bijzin',
+    nb: 'Na "terwijl": persoonsvorm achteraan. "die informatie" in de volgende zin sluit aan bij informatie die klanten ook zonder te bellen kunnen vinden. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_2023_05: {
+    functie: 'Een voorstel doen voor de nachtdienst aan de receptie (bijvoorbeeld: om de beurt een week nachtdienst doen).',
+    constructie: null,
+    nb: '"dat" in de volgende zin ("Zou dat voor jullie haalbaar zijn?") verwijst naar dit voorstel: zonder voorstel past die zin nergens bij. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_2023_06: {
+    functie: 'Henk vragen om op de open dag iets over zijn bijen te doen voor de kinderen (bijvoorbeeld vertellen hoe hij bijen houdt, een bijenkast laten zien).',
+    constructie: null,
+    nb: '"Je hoeft niets voor te bereiden" in de volgende zin sluit aan bij een verzoek om mee te doen. Het verzoek mag een vraag zijn of een zin als "ik wil je vragen om …". De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_2023_07: {
+    functie: 'Een voorstel doen voor het probleem dat Sanne op de nieuwe datum al op een bruiloft fotografeert (bijvoorbeeld: een collega-fotograaf sturen).',
+    constructie: null,
+    nb: '"dat" in de volgende zin ("of dat zou lukken") verwijst naar dit voorstel. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_2023_08: {
+    doel: 'Medestudenten laten weten wat de schrijver vindt van een tentoonstelling over het leven van een bekende schilder(es), in een verslag voor de website van de studievereniging.',
+    onderdelen: [
+      'In welk museum de tentoonstelling is en over welke kunstenaar ze gaat (mag verzonnen zijn).',
+      'Minimaal twee dingen uit het leven van de kunstenaar die de schrijver opvielen (mag verzonnen zijn).',
+      'Minimaal één punt dat de schrijver goed vond aan de tentoonstelling en minimaal één punt dat minder goed was (mag verzonnen zijn).',
+      'Een eindoordeel: of de medestudenten moeten gaan kijken, en waarom.',
+    ],
+    status: 'approved',
+  },
+  sw_b2_2023_09: {
+    doel: 'De gemeente laten weten welke overlast de schrijver van de nieuwe padelbanen heeft, en de gemeente overhalen om maatregelen te nemen.',
+    onderdelen: [
+      'Deel 1: de aanleiding van de e-mail, waar de schrijver woont en sinds wanneer de overlast er is (mag verzonnen zijn).',
+      'Deel 2: minimaal twee voorbeelden van overlast door de padelbanen, en wat die overlast met de schrijver doet (mag verzonnen zijn).',
+      'Deel 3: wat de schrijver zelf al heeft gedaan om het probleem op te lossen, en waarom dat niet hielp (mag verzonnen zijn).',
+      'Deel 4: de gemeente overhalen om maatregelen te nemen, met minimaal één voorstel (mag verzonnen zijn).',
+    ],
+    nb: 'Formele e-mail aan de gemeente (u).',
+    status: 'approved',
+  },
+  sw_b2_2023_10: {
+    doel: 'De manager informeren over het ledenonderzoek en haar overhalen om het sportcentrum op een aantal punten te verbeteren.',
+    onderdelen: [
+      'Deel 1: waarom het onderzoek is gedaan en hoe het is aangepakt (mag verzonnen zijn).',
+      'Deel 2: minimaal drie belangrijke uitkomsten uit de tabel, elk met een korte toelichting (de toelichting mag verzonnen zijn).',
+      'Deel 3: minimaal drie verbeteringen, elk met minimaal één argument (mag verzonnen zijn).',
+    ],
+    materiaal: 'Tabel met zeven uitspraken en het percentage leden dat het eens / oneens is: het personeel is vriendelijk en behulpzaam 92% / 8%; de kleedkamers zijn schoon 38% / 62%; er zijn genoeg fitnesstoestellen, ook in de drukke uren 44% / 56%; de groepslessen zijn leuk en afwisselend 81% / 19%; de openingstijden passen 57% / 43%; het abonnement is niet te duur 29% / 71%; je kunt makkelijk parkeren 66% / 34%. De tabel komt niet bij de tekst: elke uitkomst die de schrijver gebruikt, staat in woorden in de tekst, met de uitspraak waar ze over gaat. Een exact percentage is niet nodig, maar wat de leden vinden moet duidelijk zijn.',
+    nb: 'Verslag aan de manager: formeel register (u). De verbeteringen hoeven niet uit de tabel te komen.',
+    status: 'approved',
+  },
 };
 
 /**

@@ -8,6 +8,7 @@
 // - a written attempt with deliberate errors (here, for sets that have one), with the expected
 //   score per task. Examen 2025: the texts first given in the chat on 2026-12-28. Examen 2024:
 //   written for the set on 2026-12-30, with the same mix (some tasks right, a few known errors).
+//   Examen 2023: the same, written on 2026-12-30.
 import type { SchrijfSet } from '../types';
 
 export interface SampleAttempt {
@@ -100,6 +101,49 @@ const WITH_ERRORS: Record<string, SampleAttempt> = {
       sw_b2_2024_08: '8-9/10: four spelling slips (het zelfde, mee doen, schoone, gezelig) → spelling 0; content complete',
       sw_b2_2024_09: '15-17/17: the whole picture (road, kerb, drain, dirty water) and two ideas',
       sw_b2_2024_10: '13-16/17: two positive and two negative judgements; one grammar slip ("de informatiemap vind de meeste medewerkers")',
+    },
+  },
+  'schrijven-examen-2023': {
+    id: 'errors',
+    label: { tr: 'Hatalı deneme', en: 'Attempt with errors' },
+    expected: '≈ 46–54/58',
+    answers: {
+      sw_b2_2023_01: 'de lessen van uw kind in die weken gaan niet door.',
+      sw_b2_2023_02: 'de nieuwe studenten te helpen om hier snel vrienden te maken.',
+      sw_b2_2023_03: 'krijgen alle medewerkers in december een extra bonus van 200 euro.',
+      sw_b2_2023_04: 'ze het antwoord ook op onze website kunnen vinden',
+      sw_b2_2023_05: 'Ik stel voor dat iedereen één week per maand de nachtdienst doet.',
+      sw_b2_2023_06: 'Wil jij die dag aan de kinderen vertellen hoe een bijenkast werkt?',
+      sw_b2_2023_07: 'Misschien je kunt een andere fotograaf vragen om op het feest foto\'s te maken.',
+      sw_b2_2023_08: [
+        'In de vakantie ben ik naar Museum Rijnoever in Arnhem geweest. Daar is nu een tentoonstelling over de schilder Bram Oudeland.',
+        'Hij was eerst bakker en begon pas op zijn veertigste met schilderen. Later woonde hij twintig jaar in Spanje, en dat zie je aan de warme kleuren in zijn werk.',
+        'Het mooiste vond ik de grote zaal met zijn portretten. Minder leuk was dat het heel druk was, zodat je bijna niet bij de schilderijen kon komen.',
+        'Toch moeten jullie zeker gaan, want je ziet hoe iemand op latere leeftijd nog kunstenaar kan worden.',
+      ].join('\n\n'),
+      sw_b2_2023_09: [
+        'Ik schrijf deze e-mail omdat ik veel overlast heb van de padelbanen bij sportpark De Kievitsweide. Ik woon sinds tien jaar aan de Weidelaan 8, en sinds maart is er elke dag lawaai.',
+        'De ballen maken een hard geluid tegen de wanden, ook op zondag ochtend om acht uur. Daarnaast staan de lampen tot laat aan en die schijnen in mijn woonkamer. Ik ben daardoor heel moe en ik ben ook vaak boos.',
+        'Ik heb een brief aan de padelclub geschreven, maar ik heb nooit een antwoord gekregen.',
+        'Ik wil u vragen om iets te doen. Kunt u regelen dat de banen in het weekend pas om tien uur open gaan? En misschien kunnen de lampen om negen uur uit. Ik hoop dat u mij kunt helpen.',
+      ].join('\n\n'),
+      sw_b2_2023_10: [
+        'Omdat het sportcentrum dit jaar veel leden is kwijtgeraakt, heb ik een onderzoek gedaan. Ik wilde weten wat de leden van ons centrum vinden. In april hebben 300 leden een vragenlijst op hun telefoon ingevuld.',
+        'De leden zijn heel possitief over de groepslessen, omdat er veel verschillende lessen zijn. Over de kleedkamers zijn ze niet tevreden: ruim 60 procent vind ze vies. Ook vinden veel leden het abonnement te duur, want het kost meer dan bij andere sportscholen.',
+        'Ik heb drie voorstellen. Ten eerste moet er vaker worden schoongemaakt, want dan voelen leden zich prettiger. Ten tweede kunnen we een goedkoper abonnement voor overdag maken, zodat meer mensen lid blijven. Ten derde stel ik voor om meer fitnestoestellen te kopen, omdat leden nu vaak moeten wachten.',
+      ].join('\n\n'),
+    },
+    expect: {
+      sw_b2_2023_01: '1/2: after "met als gevolg dat" the verb is not at the end ("gaan … niet door" should be "niet doorgaan")',
+      sw_b2_2023_02: '2/2',
+      sw_b2_2023_03: '2/2',
+      sw_b2_2023_04: '2/2: no full stop, no points in tasks 1-7',
+      sw_b2_2023_05: '2/2',
+      sw_b2_2023_06: '2/2',
+      sw_b2_2023_07: '1/2: after "Misschien" the verb comes first ("kun je"); the word order is wrong',
+      sw_b2_2023_08: '9-10/10: two things from the life, one strong and one weak point, a verdict with a reason',
+      sw_b2_2023_09: '13-16/17: all four parts; spelling slips (zondag ochtend, open gaan) and "sinds tien jaar"',
+      sw_b2_2023_10: '12-16/17: three results with a short explanation, three measures with arguments; spelling slips (possitief, fitnestoestellen), one grammar slip ("ruim 60 procent vind")',
     },
   },
 };

@@ -177,6 +177,7 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 | Görev "kendi versiyonumuz" sanıldı ama durum yalnızca isim değişikliğiydi (ilk sürüş dersi + kırık bacak → ilk yemek dersi + kırık el) ve Opdracht cümleleri kitapçığınkini neredeyse aynen izliyordu (2026-12-28) | Yazdıktan sonra her görev kitapçıkla **cümle cümle** karşılaştırılır. Durum, isimler değişince aynı kalıyorsa yeni bir durum yazılır (aynı işlev ve yapı, başka olay). Opdracht da kendi cümlelerimizle; yalnızca istenen bölümler, sayılar ve "minimaal" gibi anahtar kelime kalır |
 | Olay başkaydı ama cümlelerin iskeleti kitapçığınkiydi ("X için teşekkürler. Okudum. [sorun] Değiştirir misiniz?"; "Ben saat … kantindeyim. Sen de?"), tablo kitapçığın oylama karışımını (iki ++, bir +, bir +/-, bir -, bir --) aynen taşıyordu (2026-12-30) | Karşılaştırmada cümle iskeletine de bakılır; ilk ve son cümle başka bir iş yapsın. Tablo verisinde dağılım da bizim olsun (satır sayısı, oylama karışımı) |
 | Uydurulan ad gerçek bir kurummuş ("Linde College" Wolvega'da okul, "De Wilgenhof" bakım evleri, "Duinpieper" Texel'de tatil evi) (2026-12-30) | Her kurum ve yer adı bir kez web'de aranır; sonuç çıkan ad değiştirilir |
+| Model cevap görevin bir maddesini karşılamıyordu (2023 #10: her sonuca kısa açıklama yok) ve kelime sınırını aşıyordu (2023 #8: 105/100) (2026-12-30) | Model cevap görevin her maddesiyle tek tek karşılaştırılır; kelime sayısı script'le sayılır |
 
 ## Bir set için "bitti" kontrol listesi (taslak)
 
@@ -192,3 +193,4 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 - [ ] Puanlama bilgisi yazıldı ve kullanıcı onayladı. Kullanıcı yetki verdiyse (2026-12-30): bu listeye göre denetlendi, "bizim çıkarımımız" olan okumalar kullanıcıya ayrıca söylendi.
 - [ ] Yöneticiye o set için "Hatalı deneme" (`schrijf-sample-attempts.ts`, görev başına beklenen puan).
 - [ ] (Değerlendirme kurulunca) test setine en az bir doğru ve bir bilerek hatalı vaka.
+- [ ] Preview'da `npm run eval:preview` turu (test seti + setin Hatalı denemesi) geçti; kod değişikliği yoksa set canlıya (2026-12-30).

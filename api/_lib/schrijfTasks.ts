@@ -679,5 +679,353 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "nb": "Verslag voor de directie: formeel register (u)."
     },
     "scoringApproved": true
+  },
+  "sw_b2_2023_01": {
+    "setKey": "schrijven-examen-2023",
+    "nr": 1,
+    "type": "aanvullen",
+    "title": "Zwemles in juli",
+    "situationNl": "U werkt bij de administratie van zwembad De Waterspin in Apeldoorn. U stuurt een e-mail naar de ouders van de kinderen die op zwemles zitten.",
+    "mail": {
+      "from": "administratie@dewaterspin.nl",
+      "to": "ouders@dewaterspin.nl",
+      "subject": "Zwemles in juli"
+    },
+    "heading": null,
+    "greeting": "Geachte ouders en verzorgers,",
+    "closing": "Met vriendelijke groet,",
+    "before": "Deze zomer krijgt ons zwembad een nieuw dak en worden de kleedkamers vernieuwd. Het zwembad is daarom van 1 tot en met 21 juli dicht, met als gevolg dat",
+    "after": "Die lessen hoeft u natuurlijk niet te betalen. Vanaf 22 juli zwemt elke groep weer op de vertrouwde dag en tijd.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een gevolg noemen van het sluiten van het zwembad van 1 tot en met 21 juli, voor de kinderen die op zwemles zitten (bijvoorbeeld: de zwemlessen gaan niet door).",
+      "constructie": "bijzin",
+      "nb": "Na \"met als gevolg dat\": persoonsvorm achteraan. \"Die lessen\" in de volgende zin sluit aan bij een gevolg voor de zwemlessen. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2023_02": {
+    "setKey": "schrijven-examen-2023",
+    "nr": 2,
+    "type": "aanvullen",
+    "title": "Buddy gezocht",
+    "situationNl": "U bent coördinator van het buddyproject van Hogeschool Lindenhorst in Enschede. U stuurt een e-mail naar alle tweedejaarsstudenten.",
+    "mail": {
+      "from": "buddyproject@lindenhorst.nl",
+      "to": "tweedejaars@lindenhorst.nl",
+      "subject": "Buddy gezocht"
+    },
+    "heading": null,
+    "greeting": "Beste studenten,",
+    "closing": "Met vriendelijke groet,",
+    "before": "Na de zomer beginnen er zo'n zestig internationale studenten aan onze hogeschool. De meesten kennen hier nog niemand. Daarom koppelen we elke nieuwe student aan een Nederlandse buddy om",
+    "after": "Als buddy spreek je in het eerste halfjaar een paar keer met je student af. Dat kost je ongeveer twee uur per maand, en je leert er zelf ook veel van.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Het doel noemen van het koppelen van elke nieuwe internationale student aan een Nederlandse buddy (bijvoorbeeld de student wegwijs maken, helpen contacten te leggen).",
+      "constructie": "te-infinitief",
+      "nb": "Het antwoord maakt de zin na \"om\" af met \"te\" + infinitief. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2023_03": {
+    "setKey": "schrijven-examen-2023",
+    "nr": 3,
+    "type": "aanvullen",
+    "title": "Einde van het jaar",
+    "situationNl": "U bent directeur van drukkerij Brinkhorst in Deventer. Het jaar loopt bijna af, en u stuurt alle medewerkers een e-mail.",
+    "mail": {
+      "from": "directie@drukkerijbrinkhorst.nl",
+      "to": "medewerkers@drukkerijbrinkhorst.nl",
+      "subject": "Einde van het jaar"
+    },
+    "heading": null,
+    "greeting": "Beste medewerkers,",
+    "closing": "Hartelijke groet,",
+    "before": "Het was geen gemakkelijk jaar voor ons bedrijf. We kregen veel minder opdrachten dan we hadden verwacht, en ook het papier werd flink duurder. Toch",
+    "after": "Jullie hebben het hele jaar hard gewerkt, en dat wil ik graag belonen.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een tegenstelling beschrijven met het moeilijke jaar van de drukkerij (bijvoorbeeld: de medewerkers krijgen toch een kerstpakket, of het bedrijf heeft het jaar toch goed afgesloten).",
+      "constructie": "inversie",
+      "nb": "Na \"Toch\" volgt direct de persoonsvorm. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2023_04": {
+    "setKey": "schrijven-examen-2023",
+    "nr": 4,
+    "type": "aanvullen",
+    "title": "Drukte aan de telefoon",
+    "situationNl": "U bent teamleider bij de klantenservice van internetprovider Glaslijn. U stuurt een e-mail naar de medewerkers van uw team.",
+    "mail": {
+      "from": "teamleider@glaslijn.nl",
+      "to": "klantenservice@glaslijn.nl",
+      "subject": "Drukte aan de telefoon"
+    },
+    "heading": null,
+    "greeting": "Hoi allemaal,",
+    "closing": "Groet,",
+    "before": "Sinds onze nieuwe tarieven in maart zijn ingegaan, bellen er bijna twee keer zo veel klanten als normaal. Ze moeten nu soms twintig minuten wachten. De meeste klanten hebben een vraag over hun nieuwe factuur, terwijl",
+    "after": "Misschien kunnen we in het keuzemenu van de telefoon naar die informatie verwijzen. Dan hoeven veel klanten niet meer te wachten.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een tegenstelling beschrijven met het feit dat de meeste klanten bellen met een vraag over hun factuur (bijvoorbeeld: het antwoord staat al op de website).",
+      "constructie": "bijzin",
+      "nb": "Na \"terwijl\": persoonsvorm achteraan. \"die informatie\" in de volgende zin sluit aan bij informatie die klanten ook zonder te bellen kunnen vinden. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2023_05": {
+    "setKey": "schrijven-examen-2023",
+    "nr": 5,
+    "type": "tussenvoegen",
+    "title": "Nachtdienst receptie",
+    "situationNl": "U bent hoofd van de receptie van hotel De Zeekoet in Den Helder. U stuurt een e-mail naar de receptiemedewerkers.",
+    "mail": {
+      "from": "receptie@hoteldezeekoet.nl",
+      "to": "team.receptie@hoteldezeekoet.nl",
+      "subject": "Nachtdienst receptie"
+    },
+    "heading": null,
+    "greeting": "Hallo allemaal,",
+    "closing": "Groet,",
+    "before": "Vanaf 1 juni kunnen gasten bij ons ook 's nachts inchecken. Er moet dan de hele nacht iemand achter de balie zitten, maar in ons rooster is daar nog geen plek voor.",
+    "after": "Zou dat voor jullie haalbaar zijn? Laat het me deze week weten, dan maak ik het nieuwe rooster.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een voorstel doen voor de nachtdienst aan de receptie (bijvoorbeeld: om de beurt een week nachtdienst doen).",
+      "constructie": null,
+      "nb": "\"dat\" in de volgende zin (\"Zou dat voor jullie haalbaar zijn?\") verwijst naar dit voorstel: zonder voorstel past die zin nergens bij. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2023_06": {
+    "setKey": "schrijven-examen-2023",
+    "nr": 6,
+    "type": "tussenvoegen",
+    "title": "Open dag",
+    "situationNl": "U zit in de activiteitencommissie van volkstuinvereniging Het Wortelveld in Leiden. Henk heeft een tuin vlak bij de uwe en houdt bijen. U stuurt hem een e-mail.",
+    "mail": {
+      "from": "kandidaat@hetwortelveld.nl",
+      "to": "henk.bakker@mail.nl",
+      "subject": "Open dag"
+    },
+    "heading": null,
+    "greeting": "Hoi Henk,",
+    "closing": "Groetjes,",
+    "before": "Vorige week vertelde je me dat je al twintig jaar bijen houdt. Op zaterdag 14 juni is onze open dag, en daar komen altijd veel kinderen uit de buurt op af.",
+    "after": "Je hoeft niets voor te bereiden: we zetten een tafel en een paar stoelen voor je klaar.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Henk vragen om op de open dag iets over zijn bijen te doen voor de kinderen (bijvoorbeeld vertellen hoe hij bijen houdt, een bijenkast laten zien).",
+      "constructie": null,
+      "nb": "\"Je hoeft niets voor te bereiden\" in de volgende zin sluit aan bij een verzoek om mee te doen. Het verzoek mag een vraag zijn of een zin als \"ik wil je vragen om …\". De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2023_07": {
+    "setKey": "schrijven-examen-2023",
+    "nr": 7,
+    "type": "tussenvoegen",
+    "title": "Nieuwe datum",
+    "situationNl": "U werkt als projectleider bij evenementenbureau Lampion. Voor een jubileumfeest hebt u fotograaf Sanne ingehuurd. U stuurt haar een e-mail.",
+    "mail": {
+      "from": "kandidaat@lampion.nl",
+      "to": "s.mulder@mail.nl",
+      "subject": "Nieuwe datum"
+    },
+    "heading": null,
+    "greeting": "Beste Sanne,",
+    "closing": "Met vriendelijke groet,",
+    "before": "Het jubileumfeest waarvoor je de foto's zou maken, is verplaatst van 12 naar 19 oktober. Je vertelde me eerder dat je op 19 oktober al op een bruiloft fotografeert.",
+    "after": "Laat je me voor vrijdag weten of dat zou lukken?",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een voorstel doen voor het probleem dat Sanne op de nieuwe datum al op een bruiloft fotografeert (bijvoorbeeld: een collega-fotograaf sturen).",
+      "constructie": null,
+      "nb": "\"dat\" in de volgende zin (\"of dat zou lukken\") verwijst naar dit voorstel. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2023_08": {
+    "setKey": "schrijven-examen-2023",
+    "nr": 8,
+    "type": "korte-tekst",
+    "title": "Tentoonstellingsverslag",
+    "situationNl": "U volgt de opleiding Kunstgeschiedenis. Een museum in uw stad laat dit jaar het leven en het werk van een bekende schilder(es) zien, en vorige week bent u gaan kijken. Voor de website van uw studievereniging schrijft u een verslag van uw bezoek. De lezers zijn uw medestudenten.",
+    "mail": null,
+    "heading": "Tentoonstellingsverslag",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf een verslag van ongeveer 50 tot 100 woorden. Langer mag ook.",
+      "Zet in uw verslag:",
+      "- in welk museum de tentoonstelling is en over welke kunstenaar ze gaat;",
+      "- __minimaal twee__ dingen uit het leven van de kunstenaar die u opvielen;",
+      "- wat u goed vond aan de tentoonstelling (__minimaal één__ punt) en wat minder goed (__minimaal één__ punt);",
+      "- uw eindoordeel: raadt u uw medestudenten aan om te gaan kijken? Leg ook uit waarom.",
+      "Alle informatie mag verzonnen zijn.",
+      "Met uw verslag laat u uw medestudenten weten wat u van de tentoonstelling vindt."
+    ],
+    "material": null,
+    "words": {
+      "min": 50,
+      "max": 100
+    },
+    "scoring": {
+      "doel": "Medestudenten laten weten wat de schrijver vindt van een tentoonstelling over het leven van een bekende schilder(es), in een verslag voor de website van de studievereniging.",
+      "onderdelen": [
+        "In welk museum de tentoonstelling is en over welke kunstenaar ze gaat (mag verzonnen zijn).",
+        "Minimaal twee dingen uit het leven van de kunstenaar die de schrijver opvielen (mag verzonnen zijn).",
+        "Minimaal één punt dat de schrijver goed vond aan de tentoonstelling en minimaal één punt dat minder goed was (mag verzonnen zijn).",
+        "Een eindoordeel: of de medestudenten moeten gaan kijken, en waarom."
+      ]
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2023_09": {
+    "setKey": "schrijven-examen-2023",
+    "nr": 9,
+    "type": "middellange-tekst",
+    "title": "Overlast padelbanen",
+    "situationNl": "U woont in een rijtjeshuis naast sportpark De Kievitsweide in de gemeente Haverland. Sinds dit voorjaar liggen er vier nieuwe padelbanen vlak achter uw tuin, en daar hebt u veel last van. De gemeente heeft de padelclub toestemming gegeven voor de banen. U stuurt een e-mail naar de afdeling Sport van de gemeente.",
+    "mail": {
+      "from": "kandidaat@mail.nl",
+      "to": "sport@haverland.nl",
+      "subject": "Overlast padelbanen"
+    },
+    "heading": null,
+    "greeting": "Geachte heer, mevrouw,",
+    "closing": "Met vriendelijke groet,",
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf een e-mail van ongeveer 100 tot 150 woorden. Langer mag ook. Met uw e-mail laat u de gemeente weten welke overlast u hebt, en u probeert de gemeente over te halen om er iets aan te doen.",
+      "De e-mail heeft vier delen:",
+      "- Deel 1: waarom schrijft u deze e-mail? Vertel ook waar u woont en sinds wanneer u last hebt van de padelbanen.",
+      "- Deel 2: geef __minimaal twee__ voorbeelden van de overlast, en vertel wat die overlast met u doet.",
+      "- Deel 3: wat hebt u zelf al gedaan om het probleem op te lossen, en waarom heeft dat niet geholpen?",
+      "- Deel 4: probeer de gemeente over te halen om maatregelen te nemen, zodat het weer prettig wonen is naast het sportpark. Doe __minimaal één__ voorstel.",
+      "Alle informatie mag verzonnen zijn."
+    ],
+    "material": null,
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "De gemeente laten weten welke overlast de schrijver van de nieuwe padelbanen heeft, en de gemeente overhalen om maatregelen te nemen.",
+      "onderdelen": [
+        "Deel 1: de aanleiding van de e-mail, waar de schrijver woont en sinds wanneer de overlast er is (mag verzonnen zijn).",
+        "Deel 2: minimaal twee voorbeelden van overlast door de padelbanen, en wat die overlast met de schrijver doet (mag verzonnen zijn).",
+        "Deel 3: wat de schrijver zelf al heeft gedaan om het probleem op te lossen, en waarom dat niet hielp (mag verzonnen zijn).",
+        "Deel 4: de gemeente overhalen om maatregelen te nemen, met minimaal één voorstel (mag verzonnen zijn)."
+      ],
+      "nb": "Formele e-mail aan de gemeente (u)."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2023_10": {
+    "setKey": "schrijven-examen-2023",
+    "nr": 10,
+    "type": "middellange-tekst",
+    "title": "Uitkomsten ledenonderzoek",
+    "situationNl": "Sportcentrum Het Vliegwiel in Hengelo heeft dit jaar veel leden verloren. U werkt bij het sportcentrum en hebt in opdracht van de manager, mevrouw Kroeze, aan de leden gevraagd wat ze van het centrum vinden. De tabel laat zien hoeveel procent van de leden het eens of oneens was met een aantal uitspraken.",
+    "mail": {
+      "from": "kandidaat@hetvliegwiel.nl",
+      "to": "m.kroeze@hetvliegwiel.nl",
+      "subject": "Uitkomsten ledenonderzoek"
+    },
+    "heading": null,
+    "greeting": "Geachte mevrouw Kroeze,",
+    "closing": "Met vriendelijke groet,",
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf het verslag in ongeveer 100 tot 150 woorden. Langer mag ook. Met uw verslag informeert u de manager over het onderzoek, en u probeert haar over te halen om het sportcentrum op een aantal punten te verbeteren.",
+      "Het verslag heeft drie delen:",
+      "- Deel 1: waarom is het onderzoek gedaan, en hoe hebt u het aangepakt (bijvoorbeeld hoeveel leden hebben meegedaan)? Dit mag u bedenken.",
+      "- Deel 2: bespreek __minimaal drie__ belangrijke uitkomsten uit de tabel, en geef bij elke uitkomst een korte toelichting. De toelichting mag u bedenken.",
+      "- Deel 3: stel __minimaal drie__ verbeteringen voor, en geef bij elke verbetering __minimaal één__ argument. Dit mag u bedenken.",
+      "De manager krijgt de tabel __niet__ te zien. Uw verslag moet dus ook zonder de tabel duidelijk zijn."
+    ],
+    "material": {
+      "kind": "table",
+      "caption": "Tabel: Wat vinden de leden van Het Vliegwiel? (percentage van de leden)",
+      "head": [
+        "Uitspraak",
+        "Eens",
+        "Oneens"
+      ],
+      "rows": [
+        [
+          "Het personeel is vriendelijk en behulpzaam.",
+          "92%",
+          "8%"
+        ],
+        [
+          "De kleedkamers zijn schoon.",
+          "38%",
+          "62%"
+        ],
+        [
+          "Er zijn genoeg fitnesstoestellen, ook in de drukke uren.",
+          "44%",
+          "56%"
+        ],
+        [
+          "De groepslessen zijn leuk en afwisselend.",
+          "81%",
+          "19%"
+        ],
+        [
+          "De openingstijden passen bij mijn agenda.",
+          "57%",
+          "43%"
+        ],
+        [
+          "Het abonnement is niet te duur.",
+          "29%",
+          "71%"
+        ],
+        [
+          "Je kunt makkelijk parkeren.",
+          "66%",
+          "34%"
+        ]
+      ]
+    },
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "De manager informeren over het ledenonderzoek en haar overhalen om het sportcentrum op een aantal punten te verbeteren.",
+      "onderdelen": [
+        "Deel 1: waarom het onderzoek is gedaan en hoe het is aangepakt (mag verzonnen zijn).",
+        "Deel 2: minimaal drie belangrijke uitkomsten uit de tabel, elk met een korte toelichting (de toelichting mag verzonnen zijn).",
+        "Deel 3: minimaal drie verbeteringen, elk met minimaal één argument (mag verzonnen zijn)."
+      ],
+      "materiaal": "Tabel met zeven uitspraken en het percentage leden dat het eens / oneens is: het personeel is vriendelijk en behulpzaam 92% / 8%; de kleedkamers zijn schoon 38% / 62%; er zijn genoeg fitnesstoestellen, ook in de drukke uren 44% / 56%; de groepslessen zijn leuk en afwisselend 81% / 19%; de openingstijden passen 57% / 43%; het abonnement is niet te duur 29% / 71%; je kunt makkelijk parkeren 66% / 34%. De tabel komt niet bij de tekst: elke uitkomst die de schrijver gebruikt, staat in woorden in de tekst, met de uitspraak waar ze over gaat. Een exact percentage is niet nodig, maar wat de leden vinden moet duidelijk zijn.",
+      "nb": "Verslag aan de manager: formeel register (u). De verbeteringen hoeven niet uit de tabel te komen."
+    },
+    "scoringApproved": true
   }
 };
