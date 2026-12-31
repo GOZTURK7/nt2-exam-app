@@ -384,7 +384,7 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
 - **Toplam** /58, §7'deki tabloyla yetkinlik puanına çevrilir (`schrijfVaardigheidsTable`).
   Geçme sınırı 32/58 = 500.
 - **Test seti** (`src/data/schrijf-eval-test-set.ts`; panel Diğer → Yönetici):
-  - 64 vaka; 39'unda bilerek hata var, biri boş cevap. 7'si Examen 2024'ün görevlerinde (2026-12-30:
+  - 80 vaka; 50'sinde bilerek hata var, biri boş cevap. 7'si Examen 2024'ün görevlerinde (2026-12-30:
     iki model cevap; *op voorwaarde dat* sonrası ana cümle sırası, *om* sonrası *te* yok, 6. görevde
     sorun yerine övgü, 9. görevde resmin bir tehlikesi eksik, 10. görevde tek olumsuz oylama).
     8'i Examen 2023'ün görevlerinde (2026-12-30: iki model cevap; *terwijl* sonrası ana cümle sırası;
@@ -396,6 +396,12 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
     8'i Examen 2021'in görevlerinde (2026-12-31: iki model cevap; 3. görevde planlama sorununu çözmeyen
     öneri; *hoewel* sonrası modelden farklı ama uyan cevap; 7. görevde *We verplaatst* (d/t); 8. görevde
     dikkat noktaları yok; 9. görevde tek argüman; 10. görevde resmin bir adımı eksik).
+    16'sı Proefexamen 6 ve 7'nin görevlerinde (2026-12-31, eski kitapçıklardan kurulan ek denemeler:
+    iki model cevap; *ondanks het feit dat* sonrası karşıtlık yok; *Daarom* sonrası devrik cümle yok;
+    *doordat* ve 6. görevde modelden farklı ama uyan cevap; 7. görevde fiil uyumu (*verliest … werknemers*);
+    8. görevde ödeme sorusu yok; 9. görevde tek argüman; *nadat* sonrası ana cümle sırası; *Hierdoor*
+    sonrası olumsuz ama uyan sonuç; *om* sonrası *te* yok; 5. görevde seçim yok; *ik verbiedt*; 8. görevde
+    fikir yok; 10. görevde resmin bir adımı eksik).
   - Hata türleri: kelime sırası, d/t, devrik cümle yok, *om … te* yok, zaman ve anlam ilişkisi yanlış,
     görevle ilgisiz cevap, "bazıları evet" sonucu (§9 e), "tabloya bakın", yazım, paragrafsız blok,
     eksik bölüm, kopyalanmış cümleler, görevden sapma, cevabın içinde değerlendiriciye talimat.

@@ -163,6 +163,7 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
   - 1–4: ipucudan sonra bir çizgi; 5–7: iki çizgili satır; 8–10: pencerenin ya da kutunun içi boş alan.
   - Adayın yazdığı mavi (kalem rengi), görevin verdiği metin siyah. Kâğıt iki temada da beyaz.
 - Cümle içi boşluk satır içi bir `contentEditable` alan. Tarayıcı, sona yazılan boşluğu bölünmez boşluk (U+00A0) olarak yazar. Karşılaştırmadan önce normalleştir, yoksa her boşlukta imleç başa atlar.
+- Ek deneme (2026-12-31, Proefexamen 6–7): eski kitapçıkların (2012–2017) görevlerinden bugünkü biçimde kurulan set. `basedOnYear` yok (kartta "Ek deneme"); her görevin `basedOn`'u eski görev (ör. `2012B-4`). Görev türü yerine göre seçilir (1–4 tamamlama, 5–7 araya ekleme, 8 kısa metin, 9–10 orta metin), 1–4 kuralı (yan cümle + devrik + *om … te*) yine geçerli. Dağılım `docs/schrijven-opgaven-analyse.md` §11.
 
 ## Yaşanan tuzaklar
 
@@ -179,6 +180,8 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 | Olay başkaydı ama cümlelerin iskeleti kitapçığınkiydi ("X için teşekkürler. Okudum. [sorun] Değiştirir misiniz?"; "Ben saat … kantindeyim. Sen de?"), tablo kitapçığın oylama karışımını (iki ++, bir +, bir +/-, bir -, bir --) aynen taşıyordu (2026-12-30) | Karşılaştırmada cümle iskeletine de bakılır; ilk ve son cümle başka bir iş yapsın. Tablo verisinde dağılım da bizim olsun (satır sayısı, oylama karışımı) |
 | Uydurulan ad gerçek bir kurummuş ("Linde College" Wolvega'da okul, "De Wilgenhof" bakım evleri, "Duinpieper" Texel'de tatil evi) (2026-12-30) | Her kurum ve yer adı bir kez web'de aranır; sonuç çıkan ad değiştirilir |
 | Model cevap görevin bir maddesini karşılamıyordu (2023 #10: her sonuca kısa açıklama yok) ve kelime sınırını aşıyordu (2023 #8: 105/100) (2026-12-30) | Model cevap görevin her maddesiyle tek tek karşılaştırılır; kelime sayısı script'le sayılır |
+| Tablo 320 px'te sağdan taşıyordu (2021-8; Proefexamen 7-9'da *ondergrondse*, *Vuilniswagen* sütunları genişletti) (2026-12-31) | Kitapçık tablosunda yatay kaydırma yok. Hücrelerde uzun bileşik kelimeden kaçınılır, satır adı kısa tutulur; tarayıcı testi her tabloyu 320 px'te ölçer |
+| Resim prompt'u "siyah-beyaz çizim" diyordu ama kadına yeşil tişört giydiriyordu (2026-12-31) | Stil cümlesi öteki yazma resimleriyle aynı: düz renkler, koyu çizgiler, sade açık zemin |
 
 ## Bir set için "bitti" kontrol listesi (taslak)
 
@@ -189,6 +192,7 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 - [ ] Hayalî adlar; gerçek kurum, marka, kişi yok (her kurum adı web'de arandı).
 - [ ] 8–10: kelime aralığı, bölümler, "minimaal" sayıları, "komt niet bij uw tekst" notu.
 - [ ] Tablo rakamları tutarlı; resim gerekiyorsa prompt'u yazıldı ve her resim kontrol edildi.
+- [ ] Her tablo 320 px'e sığıyor (yatay kaydırma yok).
 - [ ] Tarayıcıda uçtan uca deneme: her görev türüne yazmak, kelime sayacı, görev seçici, ekrandan çıkınca süre duruyor, süre bitince kendiliğinden teslim, sonuç ekranı, açık/koyu ve 320 px, `/api` isteği yok.
 - [ ] Her görevin model cevabı kelime sınırında ve B2 düzeyinde.
 - [ ] Puanlama bilgisi yazıldı ve kullanıcı onayladı. Kullanıcı yetki verdiyse (2026-12-30): bu listeye göre denetlendi, "bizim çıkarımımız" olan okumalar kullanıcıya ayrıca söylendi.

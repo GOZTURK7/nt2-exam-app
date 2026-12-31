@@ -7,7 +7,7 @@
 import { Fragment, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import {
-  ArrowRight, Calendar, CheckCircle2, ChevronLeft, ChevronRight, Clock, Eye, EyeOff,
+  ArrowRight, Calendar, CheckCircle2, ChevronLeft, ChevronRight, ClipboardCheck, Clock, Eye, EyeOff,
   Image as ImageIcon, Keyboard, Maximize2, Minus, RotateCcw, Square, X,
 } from 'lucide-react';
 import { b2SchrijvenSets } from '../../data/b2-schrijven-sets';
@@ -97,6 +97,7 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
               const a = attempts[s.key];
               const done = s.tasks.filter((t) => answered(a, t.id)).length;
               const year = s.basedOnYear;
+              const KindIcon = year ? Calendar : ClipboardCheck;
               const est = latestEstimate(results, s.key);
               return (
                 <button
@@ -105,8 +106,10 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
                   className={`${CARD} p-3.5 min-[360px]:p-4 text-left hover:border-cyber-blue/50 transition-all active:scale-[0.98] flex flex-col gap-1.5`}
                 >
                   <div className="flex items-center gap-2">
-                    <Calendar size={12} className="text-cyber-muted shrink-0" />
-                    <span className="text-[11px] text-cyber-muted">{tr ? `${year} sınavı tarzında` : `Modelled on ${year}`}</span>
+                    <KindIcon size={12} className="text-cyber-muted shrink-0" />
+                    <span className="text-[11px] text-cyber-muted">
+                      {year ? (tr ? `${year} sınavı tarzında` : `Modelled on ${year}`) : (tr ? 'Ek deneme' : 'Extra practice')}
+                    </span>
                   </div>
                   <p className="text-sm min-[360px]:text-base font-bold text-cyber-text leading-tight whitespace-nowrap">{s.title}</p>
                   <p className="tabular-nums text-[11px] text-cyber-muted">
@@ -126,8 +129,8 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
           </div>
           <p className="text-[11px] text-cyber-muted leading-relaxed px-1">
             {tr
-              ? 'Her sınav, o yılın gerçek sınavının bizim yazdığımız versiyonu: görev türleri, istenen yapılar ve madde sayıları aynı; durumlar ve metinler bizim.'
-              : 'Each exam is our own version of that year\'s real exam: the task types, required structures and number of points are the same; the situations and texts are ours.'}
+              ? 'Yıllı sınavlar, o yılın gerçek sınavının bizim yazdığımız versiyonu; ek denemeler, 2012–2017 eski örnek sınavlarının görevlerinden bugünkü biçimde kuruldu. Görev türleri, istenen yapılar ve madde sayıları aynı; durumlar ve metinler bizim.'
+              : 'The exams with a year are our own version of that year\'s real exam; the extra exams are built in today\'s format from the tasks of the old 2012–2017 sample exams. The task types, required structures and number of points are the same; the situations and texts are ours.'}
           </p>
         </section>
       </div>
@@ -678,7 +681,7 @@ function Material({ task, lang, onZoom }: { task: SchrijfTask; lang: Lang; onZoo
     return (
       <div className="border border-[#374151] bg-white px-4 py-4 flex flex-col gap-2 text-[14px] leading-relaxed text-[#111827]">
         <p className="font-bold">{m.title}</p>
-        <p>{m.text}</p>
+        <p className="whitespace-pre-line">{m.text}</p>
       </div>
     );
   }

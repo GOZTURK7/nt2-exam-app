@@ -9,6 +9,7 @@
 //   score per task. Examen 2025: the texts first given in the chat on 2026-12-28. Examen 2024:
 //   written for the set on 2026-12-30, with the same mix (some tasks right, a few known errors).
 //   Examen 2023 and Examen 2022: the same, written on 2026-12-30; Examen 2021 on 2026-12-31.
+//   Proefexamen 6 and 7 (the extra sets from the old booklets): the same, written on 2026-12-31.
 import type { SchrijfSet } from '../types';
 
 export interface SampleAttempt {
@@ -225,6 +226,89 @@ const WITH_ERRORS: Record<string, SampleAttempt> = {
       sw_b2_2021_08: '8-10/10: every part, an attention point for each of the five tasks; spelling slips (belanrijk, medailes)',
       sw_b2_2021_09: '14-17/17: both parts, two arguments with a weak point',
       sw_b2_2021_10: '14-17/17: both parts, every step of the picture in order; one spelling slip (kenismakingsgesprek)',
+    },
+  },
+  'schrijven-proefexamen-6': {
+    id: 'errors',
+    label: { tr: 'Hatalı deneme', en: 'Attempt with errors' },
+    expected: '≈ 47–55/58',
+    answers: {
+      sw_b2_p6_01: 'het pontje in de winter veel geld kost en weinig passagiers heeft.',
+      sw_b2_p6_02: 'krijgen alle magazijnmedewerkers volgende week een training over het veilig stapelen van pallets.',
+      sw_b2_p6_03: 'zorgen dat leerlingen beter opletten.',
+      sw_b2_p6_04: 'er een storing in de seinen was.',
+      sw_b2_p6_05: 'Kan ik misschien mijn deel van de presentatie een week eerder alleen aan u laten zien?',
+      sw_b2_p6_06: 'Wilt u de test voor vrijdag 6 juni maken?',
+      sw_b2_p6_07: 'Daardoor de fabriek gaat drie maanden dicht en honderd mensen verliezen hun werk.',
+      sw_b2_p6_08: [
+        'Ik schrijf u omdat er op onze afdeling steeds meer problemen zijn met boze patiënten en bezoekers. Gisteren werd een collega uitgescholden omdat iemand te lang moest wachten. In een vakblad zag ik een tweedaagse training "Rustig blijven bij agressie" van Trainingsinstituut Kalmte.',
+        'De training is op donderdag 12 en vrijdag 13 maart. Mag ik op die dagen naar de training? En kan het ziekenhuis de kosten van € 595 betalen?',
+        'Ik vind deze training erg belangrijk. Ten eerste voel ik me nu soms onzeker als een patient boos wordt, en na de training weet ik beter wat ik moet doen. Ten tweede kan ik daarna op een teamoverleg vertellen wat ik geleerd heb, zodat ook mijn colega\'s er iets aan hebben.',
+        'Ik hoor graag van u.',
+      ].join('\n\n'),
+      sw_b2_p6_09: [
+        'Wij hebben uw brief over het nieuwe parkeerterrein gelezen. De bewoners zijn hier niet blij mee. Op het grasveld spelen elke dag veel kinderen, en zonder speeltuin moeten ze op straat spelen. Ook vinden wij de oude bomen heel mooi, en er wonen veel vogels in.',
+        'Wij hebben een andere oplossing. Bij het winkelcentrum zijn veel parkeerplaatsen die \'s avonds leeg zijn. Misschien kunnen de bewoners daar met een vergunning parkeren. Dat kost bijna niks, want de plaatsen zijn er al. En het is maar vijf minuten lopen naar onze flats.',
+        'Wij vragen u om dit plan niet door te gaan. Kunt u met het winkelcentrum praten over de parkeervergunningen?',
+      ].join('\n\n'),
+      sw_b2_p6_10: [
+        'In de krant stond dat jongeren bijna geen boeken meer lezen. Maar bij onze bibliotheek is dat niet zo. Jongeren lenen nog steeds ongeveer evenveel papieren boeken als in 2022, ruim 8.000 per jaar. Het aantal e-books en luisterboeken is zelfs veel gestegen: de luisterboeken van 600 naar 2.900. Alleen de tijdschriften worden minder geleend, van 3.000 naar 1.300. In totaal lenen jongeren dus meer dan vroeger.',
+        'Er zijn verschillende verklaringen. Veel jongeren luisteren in de trein of op de fiets naar een luisterboek, omdat dat makkelijk is met hun telefoon. E-books zijn ook handig, want je hoeft niet naar de bibliotheek te komen. En tijdschriften lezen ze nu vaak op internet. Het artikel klopt dus niet hellemaal.',
+      ].join('\n\n'),
+    },
+    expect: {
+      sw_b2_p6_01: '2/2',
+      sw_b2_p6_02: '2/2',
+      sw_b2_p6_03: '1/2: after "om" the infinitive needs "te" ("om ervoor te zorgen dat …")',
+      sw_b2_p6_04: '2/2',
+      sw_b2_p6_05: '2/2',
+      sw_b2_p6_06: '2/2',
+      sw_b2_p6_07: '1/2: after "Daardoor" the verb comes first ("gaat de fabriek"); the word order is wrong',
+      sw_b2_p6_08: '8-10/10: every part, two arguments; spelling slips (patient, colega\'s)',
+      sw_b2_p6_09: '14-17/17: three parts, two reasons, two arguments, one step; one grammar slip ("dit plan niet door te gaan")',
+      sw_b2_p6_10: '13-17/17: the figures in words and the comparison with the article, three explanations; one spelling slip (hellemaal)',
+    },
+  },
+  'schrijven-proefexamen-7': {
+    id: 'errors',
+    label: { tr: 'Hatalı deneme', en: 'Attempt with errors' },
+    expected: '≈ 47–55/58',
+    answers: {
+      sw_b2_p7_01: 'de vereniging met de buren had afgesproken dat het feest om één uur stopt.',
+      sw_b2_p7_02: 'hebben de kinderen meer energie en slapen ze beter.',
+      sw_b2_p7_03: 'over te stappen naar de groep van donderdagavond?',
+      sw_b2_p7_04: 'jij hebt meer kans op een baan.',
+      sw_b2_p7_05: 'Vanaf april mogen we zelf kiezen: vier lange dagen of vijf gewone dagen.',
+      sw_b2_p7_06: 'Vanaf nu moet iedereen elke drie maanden een nieuw wachtwoord kiest.',
+      sw_b2_p7_07: 'Zo hoopt het museum dat ook mensen die overdag werken, vaker komen.',
+      sw_b2_p7_08: [
+        'Ik schrijf u deze brief, omdat ik en veel medestudenten graag een tijd in het buitenland willen studeren. Bij onze opleiding is dat nog niet mogelijk.',
+        'Mijn vraag is of de opleiding afspraken kan maken met hogescholen in het buitenland. Dan kunnen studenten daar een halfjaar studeren en punten halen voor hun diploma.',
+        'Ik denk dat dit heel belangrijk is voor ons. In het toerisme moet je goed engels en liefst nog een andere taal spreken, en in het buitenland leer je dat veel sneller dan in de klas.',
+        'Een idee is om te beginnen met één hogeschool, bijvoorbeeld in Portugal. Zo kan de opleiding eerst kijken of het goed gaat.',
+      ].join('\n\n'),
+      sw_b2_p7_09: [
+        'Bewoners van de binnenstad zetten hun vuilniszakken op de stoep, maar meeuwen en katten maken de zakken open. Daardoor ligt er veel afval op straat. Daarom zijn twee oplossingen onderzocht.',
+        'Oplossing 1 is twaalf ondergrondse containers. Het voordeel is dat de straten schoon blijven en dat er maar één keer per week een vuilniswagen komt. Het nadeel is de prijs van € 240.000 en dat bewoners tot 150 meter moeten lopen. Oplossing 2 is elke ochtend de zakken ophalen. Het voordeel is dat het al over een maand kan beginnen. Het nadeel is dat het elk jaar € 90.000 kost en dat er elke dag een vuilniswagen door de smalle straten rijdt.',
+        'Ik adviseer oplossing 1, omdat het op lange termijn goedkoper is en de binnenstad mooier wordt.',
+      ].join('\n\n'),
+      sw_b2_p7_10: [
+        'Na een wandeling in het bos of de duinen kunt u een teek hebben. Het is belangrijk om dan snel te handelen, want een teek kan de ziekte van Lyme geven. Ook is het belangrijk omdat de kans op ziekte kleiner word als de teek snel weg is.',
+        'Bekijk daarom na de wandeling goed uw benen. Als u een klein zwart puntje ziet, bijvoorbeeld in uw knieholte, is dat een teek. Pak de teek met een tekentang vlak bij de huid en trek hem eruit. Maak daarna het plekje schoon met een ontsmettingsdoekje. Kijk de weken daarna nog een paar keer naar het plekje. Ziet u een rode plek, bel dan de huisarts.',
+        'De tekentang van Tekvrij is goed, want u pakt de teek in één keer. De doekjes van Tekvrij zijn klein, dus u kunt ze altijd meenemen.',
+      ].join('\n\n'),
+    },
+    expect: {
+      sw_b2_p7_01: '2/2',
+      sw_b2_p7_02: '2/2',
+      sw_b2_p7_03: '2/2',
+      sw_b2_p7_04: '1/2: after "zodat" the verb goes to the end ("je meer kans op een baan hebt"); here main-clause order',
+      sw_b2_p7_05: '2/2',
+      sw_b2_p7_06: '1/2: after "moet" an infinitive ("kiezen"), not "kiest"',
+      sw_b2_p7_07: '2/2',
+      sw_b2_p7_08: '8-10/10: every part, one argument, one idea; spelling slip (engels)',
+      sw_b2_p7_09: '14-17/17: both parts, an advantage and a disadvantage for each solution, the advice with reasons',
+      sw_b2_p7_10: '13-17/17: two reasons, all five steps in order, two arguments; one grammar slip ("word")',
     },
   },
 };

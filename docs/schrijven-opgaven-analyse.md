@@ -211,7 +211,7 @@ Kesinleşmiş olanlar:
 
 Kullanıcı kararı bekleyenler:
 
-1. **Eski kitapçıklar (33 farklı görev):** ayrı sınav olarak mı kalsın, yoksa spreken'deki Deel alıştırması gibi görev türü havuzuna mı girsin? Havuz örneği: "cümle görevleri" ve "metin görevleri". Öneri: havuz. Gerekçe: eski biçim (6 görev, 60 dk) bugünkü sınava benzemiyor, ama görevlerin kendisi iyi alıştırma.
+1. ~~**Eski kitapçıklar (33 farklı görev):** ayrı sınav olarak mı kalsın, yoksa spreken'deki Deel alıştırması gibi görev türü havuzuna mı girsin? Havuz örneği: "cümle görevleri" ve "metin görevleri". Öneri: havuz. Gerekçe: eski biçim (6 görev, 60 dk) bugünkü sınava benzemiyor, ama görevlerin kendisi iyi alıştırma.~~ → Karar 2026-12-24: havuz; 2026-12-31: 20'si iki ek denemede, 13'ü havuzda (§11).
 2. **Arayüz:**
    - e-posta penceresi ve metin kutusu görünümü;
    - boşluğun metnin içinde mi, altında mı olacağı;
@@ -268,3 +268,28 @@ Her ölçüt beş yıl üzerinden z-puanına çevrildi; cümle ve metin endeksle
 - Yan bulgu: 2023 #6, 2021 #5'in aynısı (5 yılda tek tekrar). Yıllar arası karşılaştırma için
   ortak görev kullanılıyor olabilir; tek örnekle söylenemez.
 - Karar (kullanıcı, 2026-12-28): geçme sınırı bütün setlerde **32** kalıyor.
+
+## 11. Eski görevlerden iki ek deneme (2026-12-31)
+
+Karar (kullanıcı, 2026-12-31: "bir ile üç"): eski kitapçıkların (2012–2017) her biri kendi biçiminde
+tam bir sınav (6 görev, 60 dk), ama bu biçimin puan → 500 tablosu yok. Bu yüzden 33 farklı eski
+görevin 20'sinden bugünkü biçimde (10 görev, 100 dk) iki ek deneme kuruldu: **Proefexamen 6** ve
+**Proefexamen 7** (adlandırma kuralı, 2026-12-31). Kalan 13 görev, yazma görev alıştırmasının
+havuzuna girecek (sonraki iş).
+
+| Yer | Proefexamen 6 | Proefexamen 7 |
+|---|---|---|
+| 1–4 (tamamlama) | 2012B-4, 2017A-2, 2012A-2, 2014A-2 | 2017B-2, 2014B-1, 2017B-3, 2017A-3 |
+| 5–7 (araya ekleme) | 2017A-4, 2012B-3, 2014B-4 | 2017B-4, 2014B-3, 2014A-4 |
+| 8 (kısa metin) | 2012B-5 | 2014A-5 |
+| 9–10 (orta metin) | 2017A-6, 2014A-6 | 2012A-6, 2017B-6 |
+
+- Kural (2021–2025'ten, §4): her sette 1–4'te yan cümle + devrik cümle + *om … te*. İkisinde de var.
+- 8. görevde kelime aralığı yok (eski kitapçıklardaki gibi; 2021-8 de böyle).
+- 2012A-6'nın iki tablosu tek karşılaştırma tablosu oldu; 2014A-6'nın tablosu başka dağılımla (biri
+  sabit, ikisi artıyor, biri düşüyor; yüzde değil sayı).
+- 2017B-6'nın resmi (beş numaralı resim, ürünlerde uydurma marka): bizim resim de numaralar + uydurma
+  "Tekvrij" (resim yazısı kuralı: o kitapçığın resmine göre).
+- Havuzda kalanlar: tamamlama 2012A-1, 2012A-3, 2012B-1, 2012B-2, 2014B-2, 2017A-1, 2017B-1;
+  araya ekleme 2012A-4; kısa metin 2012A-5, 2017A-5, 2017B-5; orta metin 2012B-6, 2014B-6.
+  Tekrarlar (2014A-1 = 2012A-3, 2014A-3 = 2012B-3, 2014B-5 = 2012A-5) bir kez sayıldı.

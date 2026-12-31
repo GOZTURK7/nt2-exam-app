@@ -195,7 +195,7 @@ export interface SchrijfSet {
   key: string;        // stable; 'schrijven-examen-2025' (spreken uses 'examen-2025')
   kind: SimSetKind;
   title: string;      // same naming standard as spreken: 'Proefexamen 1'
-  basedOnYear: number; // the exam year this set is our own version of
+  basedOnYear?: number; // the exam year this set is our own version of; none for the extra sets built from old tasks
   minutes: number;    // one timer for the whole exam, as in the real exam
   tasks: SchrijfTask[];
 }

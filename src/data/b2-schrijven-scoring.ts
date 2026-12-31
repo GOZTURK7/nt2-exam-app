@@ -404,6 +404,156 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
     nb: 'Gids voor studenten: de schrijver mag de lezers met je of met u aanspreken.',
     status: 'approved',
   },
+
+  // ── Proefexamen 6 (old voorbeeldexamens 2012–2017, 2026-12-31) ─────────────
+  sw_b2_p6_01: {
+    functie: 'Een toegeving: iets noemen wat tegen het besluit pleit (bijvoorbeeld dat er in de winter weinig mensen met de pont gaan, of dat het veel geld kost).',
+    constructie: 'bijzin',
+    nb: 'Na "ondanks het feit dat": persoonsvorm achteraan. Het antwoord moet iets noemen wat tegen het besluit pleit; een reden vóór het besluit past niet bij "ondanks".',
+    status: 'approved',
+  },
+  sw_b2_p6_02: {
+    functie: 'Een gevolg: een maatregel die de directeur neemt omdat er pallets zijn omgevallen (bijvoorbeeld een regel over hoe hoog pallets gestapeld mogen worden).',
+    constructie: 'inversie',
+    nb: 'Na "Daarom" volgt direct de persoonsvorm. Elke maatregel die bij het probleem past (te hoog gestapelde pallets), is goed.',
+    status: 'approved',
+  },
+  sw_b2_p6_03: {
+    functie: 'Een doel: zeggen waarom scholen de telefoons in een kluisje laten leggen (bijvoorbeeld zodat leerlingen beter opletten of minder afgeleid zijn).',
+    constructie: 'te-infinitief',
+    nb: 'Na "om" volgt "te" + infinitief.',
+    status: 'approved',
+  },
+  sw_b2_p6_04: {
+    functie: 'Een reden: zeggen waardoor er geen treinen reden (bijvoorbeeld een storing, een boom op het spoor of een ongeluk).',
+    constructie: 'bijzin',
+    nb: 'Na "doordat": persoonsvorm achteraan. De zinnen erna laten zien dat het een probleem was dat binnen een paar uur opgelost kon worden.',
+    status: 'approved',
+  },
+  sw_b2_p6_05: {
+    functie: 'Een voorstel: een oplossing voorstellen voor de presentatie op de dag van de bruiloft (bijvoorbeeld het eigen deel op video opnemen, of de presentatie op een andere dag geven).',
+    constructie: null,
+    nb: 'De zinnen erna ("Mijn groepsgenoten vinden dit goed. Mag het van u ook?") laten zien dat hier een voorstel staat. Alleen het probleem herhalen of vragen wat de student moet doen, is geen voorstel. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_p6_06: {
+    functie: 'Een instructie: de sollicitant vertellen wat ze met de online test moet doen (de test maken, en wanneer of hoe).',
+    constructie: null,
+    nb: 'Uit de zinnen ervoor blijkt dat de test vóór het gesprek gemaakt moet worden. Alleen herhalen dat de link in de brief staat, zonder te zeggen wat de sollicitant moet doen, is geen instructie. De brief hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_p6_07: {
+    functie: 'Een gevolg: zeggen wat de problemen betekenen voor de fabriek en de werknemers (bijvoorbeeld dat er minder gemaakt wordt, dat de fabriek tijdelijk dichtgaat of dat mensen hun baan verliezen).',
+    constructie: null,
+    nb: 'De zin erna (de vakbond is boos) laat zien dat het gevolg de werknemers raakt; een gevolg dat alleen over prijzen of klanten gaat, past niet.',
+    status: 'approved',
+  },
+  sw_b2_p6_08: {
+    doel: 'Het afdelingshoofd overtuigen dat de schrijver de training moet volgen.',
+    onderdelen: [
+      'De reden van de e-mail: hoe het op de afdeling gaat (patiënten en bezoekers worden vaker boos of agressief) en om welke training het gaat.',
+      'De vraag om toestemming om op de twee werkdagen naar de training te gaan, en de vraag of het ziekenhuis de kosten betaalt.',
+      'Minimaal twee argumenten waarom de training belangrijk is voor de schrijver en de afdeling (mag verzonnen zijn).',
+    ],
+    materiaal: 'Advertentie van de tweedaagse training "Rustig blijven bij agressie" voor medewerkers in de zorg: donderdag 12 en vrijdag 13 maart, Trainingsinstituut Kalmte in Utrecht; wat je leert (boze patiënten en bezoekers rustig te woord staan, een ruzie stoppen, na een incident voor jezelf en je collega\'s zorgen); kosten € 595; aanmelden tot 15 februari. De e-mail hoeft niet alle gegevens te noemen; wel moet duidelijk zijn om welke training het gaat.',
+    nb: 'De opdracht noemt geen aantal woorden. Het tweede onderdeel vraagt twee dingen: toestemming én betaling van de kosten. Staat er maar één van in de e-mail, dan is dat onderdeel half gedaan.',
+    status: 'approved',
+  },
+  sw_b2_p6_09: {
+    doel: 'Woningcorporatie Eikendal overtuigen om het parkeerterrein niet op het grasveld aan te leggen.',
+    onderdelen: [
+      'Deel 1: de reactie van de bewoners op het plan, met minimaal twee redenen waarom zij het er niet mee eens zijn.',
+      'Deel 2: een andere oplossing voor het parkeerprobleem (mag verzonnen zijn), met minimaal twee argumenten waarom die beter is dan het plan van Eikendal.',
+      'Deel 3: een oproep aan Eikendal om in actie te komen, met minimaal één concrete stap die Eikendal kan zetten.',
+    ],
+    nb: 'De brief is namens de bewoners: wij of ik mogen allebei. Alleen vragen om het grasveld te laten zoals het is, lost het parkeerprobleem niet op en is dus geen andere oplossing.',
+    status: 'approved',
+  },
+  sw_b2_p6_10: {
+    doel: 'De lezers van de krant informeren over het lezen van jongeren en met de cijfers van de bibliotheek reageren op het artikel.',
+    onderdelen: [
+      'De cijfers uit de tabel beschreven en vergeleken met wat het artikel beweert (jongeren lezen bijna geen boeken meer).',
+      'Mogelijke verklaringen voor de cijfers (mag verzonnen zijn).',
+    ],
+    materiaal: 'Tabel met de uitleningen aan jongeren van 12 tot 18 jaar in 2022, 2023 en 2024: papieren boeken 8.400, 8.100, 8.200 (ongeveer gelijk); e-books 1.200, 2.300, 3.500 (stijgt); luisterboeken 600, 1.500, 2.900 (stijgt sterk); tijdschriften 3.000, 2.200, 1.300 (daalt). Samen 13.200, 14.100, 15.900. De tabel komt niet in de krant: de tekst moet in woorden zeggen hoe de soorten zich ontwikkelen (gelijk, stijgend, dalend). Alle cijfers overnemen hoeft niet.',
+    nb: '"Mogelijke verklaringen" staat in het meervoud: met maar één verklaring is dat onderdeel half gedaan. Krantenstuk: je of u mogen allebei, of geen aanspreekvorm.',
+    status: 'approved',
+  },
+
+  // ── Proefexamen 7 (old voorbeeldexamens 2012–2017, 2026-12-31) ─────────────
+  sw_b2_p7_01: {
+    functie: 'Tijd: zeggen wat er gebeurd was voordat het bestuur toestemming gaf (bijvoorbeeld dat de vereniging iets had beloofd of afspraken met de buren had gemaakt).',
+    constructie: 'bijzin',
+    nb: 'Na "nadat": persoonsvorm achteraan. Wat er gebeurd was, moet passen bij de klachten over lawaai en de toestemming.',
+    status: 'approved',
+  },
+  sw_b2_p7_02: {
+    functie: 'Een gevolg van het dagelijkse buitenspelen (bijvoorbeeld dat de kinderen veel bewegen, minder vaak ziek zijn of beter slapen, of dat ze soms nat en vies worden).',
+    constructie: 'inversie',
+    nb: 'Na "Hierdoor" volgt direct de persoonsvorm.',
+    status: 'approved',
+  },
+  sw_b2_p7_03: {
+    functie: 'Een verzoek: vragen of de cursist de cursus op een ander moment kan volgen (bijvoorbeeld in de groep van donderdagavond).',
+    constructie: 'te-infinitief',
+    nb: 'Na "om" volgt "te" + infinitief. Een ander verzoek dat het probleem met het werkrooster oplost, past ook. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_p7_04: {
+    functie: 'Een doel: zeggen waarvoor het uitzendbureau de cursus betaalt (bijvoorbeeld zodat Daniel het diploma haalt en sneller werk in de bouw vindt).',
+    constructie: 'bijzin',
+    nb: 'Na "zodat": persoonsvorm achteraan. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_p7_05: {
+    functie: 'Een mededeling: het nieuws over de werktijden doorgeven (wat er verandert, bijvoorbeeld dat iedereen zelf mag kiezen hoe hij zijn uren werkt).',
+    constructie: null,
+    nb: 'De zin erna ("Laat me voor vrijdag weten wat jij kiest") laat zien dat de collega\'s iets mogen kiezen: de mededeling moet een keuze bevatten. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_p7_06: {
+    functie: 'Een maatregel: zeggen wat het kantoor gaat doen zodat niemand meer op een nepmail ingaat of zodat onbekenden niet meer in mailboxen kunnen kijken (bijvoorbeeld inloggen met een extra code, of alle wachtwoorden veranderen).',
+    constructie: null,
+    nb: '"Daarnaast" in de zin erna laat zien dat hier al een maatregel staat. Het moet een andere maatregel zijn dan de training over nepmails (die staat in de zin erna). De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_p7_07: {
+    functie: 'Een doel: zeggen waarom het museum op donderdag langer open is (bijvoorbeeld zodat mensen die overdag werken ook kunnen komen, of om meer bezoekers te trekken).',
+    constructie: null,
+    nb: 'De zinnen ervoor noemen alleen wat er verandert; hier hoort het doel van die verandering. "Bovendien" in de zin erna laat zien dat hier al iets positiefs over de avonden staat.',
+    status: 'approved',
+  },
+  sw_b2_p7_08: {
+    doel: 'Het opleidingsbestuur overtuigen om studeren in het buitenland mogelijk te maken.',
+    onderdelen: [
+      'De reden van de brief.',
+      'Wat de schrijver van de opleiding vraagt (afspraken met buitenlandse hogescholen, zodat studenten een tijd in het buitenland kunnen studeren).',
+      'Minimaal één argument waarom dat belangrijk is (mag verzonnen zijn).',
+      'Minimaal één idee hoe de opleiding een studie in het buitenland mogelijk kan maken (mag verzonnen zijn).',
+    ],
+    nb: 'De opdracht noemt geen aantal woorden. De reden van de brief en wat de schrijver vraagt, mogen in één zin staan, als ze allebei duidelijk zijn.',
+    status: 'approved',
+  },
+  sw_b2_p7_09: {
+    doel: 'Het college informeren over twee oplossingen voor het afval in de binnenstad en adviseren welke het beste is.',
+    onderdelen: [
+      'Deel 1: de aanleiding voor het onderzoek (vuilniszakken op de stoep worden opengescheurd, er ligt afval op straat) en de twee oplossingen, met bij elke oplossing minimaal één voordeel en minimaal één nadeel.',
+      'Deel 2: welke oplossing de schrijver adviseert en waarom (mag verzonnen zijn).',
+    ],
+    materiaal: 'Tabel met twee oplossingen. Oplossing 1: twaalf containers onder de grond; € 240.000, één keer; bewoners lopen hoogstens 150 meter; klaar over een jaar; één keer per week ophalen. Oplossing 2: de zakken elke ochtend ophalen; € 90.000 per jaar; de zak voor de deur; klaar over een maand; elke ochtend ophalen. De voordelen en nadelen mogen uit de tabel komen; een ander voordeel of nadeel dat bij de oplossing past, telt ook.',
+    nb: 'Advies voor oplossing 1, oplossing 2 of een combinatie: alle drie zijn goed, als de schrijver uitlegt waarom.',
+    status: 'approved',
+  },
+  sw_b2_p7_10: {
+    doel: 'De lezers informeren over wat ze na een tekenbeet moeten doen, en hen overtuigen om daarvoor de producten van Tekvrij te gebruiken.',
+    onderdelen: [
+      'Deel 1: waarom het belangrijk is om na een tekenbeet goed te handelen, met minimaal twee redenen (mag verzonnen zijn); daarna de stappen, met alle vijf de plaatjes in de goede volgorde.',
+      'Deel 2: welke producten van Tekvrij hierbij helpen, met minimaal twee argumenten om ze te gebruiken (mag verzonnen zijn).',
+    ],
+    materiaal: 'Afbeelding met vijf genummerde plaatjes: 1 na een wandeling de huid bekijken; 2 een teek vinden (een klein zwart puntje in de knieholte); 3 de teek met een tekentang van Tekvrij vlak bij de huid vastpakken en eruit trekken; 4 het plekje schoonmaken met een ontsmettingsdoekje van Tekvrij; 5 een paar weken later nog eens naar het plekje kijken. De afbeelding staat naast de tekst: de tekst moet erbij aansluiten, en elk plaatje komt in de tekst terug, in de goede volgorde. De nummers hoeven niet in de tekst.',
+    nb: 'Folder voor iedereen: je of u mogen allebei.',
+    status: 'approved',
+  },
 };
 
 /**

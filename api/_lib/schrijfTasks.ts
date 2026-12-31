@@ -1620,5 +1620,624 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "nb": "Gids voor studenten: de schrijver mag de lezers met je of met u aanspreken."
     },
     "scoringApproved": true
+  },
+  "sw_b2_p6_01": {
+    "setKey": "schrijven-proefexamen-6",
+    "nr": 1,
+    "type": "aanvullen",
+    "title": "Pont in de winter",
+    "situationNl": "U schrijft een kort bericht voor de nieuwsbrief van uw dorp. Het gaat over het pontje over de IJssel.",
+    "mail": null,
+    "heading": "Pont vaart ook deze winter",
+    "greeting": null,
+    "closing": null,
+    "before": "Goed nieuws voor fietsers en scholieren: het pontje over de IJssel blijft deze winter elke dag varen. Tot nu toe lag de pont van november tot maart stil. De provincie betaalt de extra kosten, ondanks het feit dat",
+    "after": "Volgens de provincie is de pont voor veel scholieren de kortste en veiligste weg naar school.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een toegeving: iets noemen wat tegen het besluit pleit (bijvoorbeeld dat er in de winter weinig mensen met de pont gaan, of dat het veel geld kost).",
+      "constructie": "bijzin",
+      "nb": "Na \"ondanks het feit dat\": persoonsvorm achteraan. Het antwoord moet iets noemen wat tegen het besluit pleit; een reden vóór het besluit past niet bij \"ondanks\"."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p6_02": {
+    "setKey": "schrijven-proefexamen-6",
+    "nr": 2,
+    "type": "aanvullen",
+    "title": "Omgevallen pallets",
+    "situationNl": "U bent directeur van distributiecentrum Hekveld. U stuurt alle medewerkers van het magazijn een e-mail.",
+    "mail": {
+      "from": "directie@dchekveld.nl",
+      "to": "magazijn@dchekveld.nl",
+      "subject": "Veiligheid in het magazijn"
+    },
+    "heading": null,
+    "greeting": "Beste collega's,",
+    "closing": "Met vriendelijke groet,",
+    "before": "De afgelopen maand zijn er in ons magazijn drie keer pallets omgevallen, omdat ze te hoog gestapeld waren. Gelukkig is er niemand gewond geraakt, maar het had heel anders kunnen aflopen. Daarom",
+    "after": "Twijfel je? Vraag het dan altijd even aan je teamleider.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een gevolg: een maatregel die de directeur neemt omdat er pallets zijn omgevallen (bijvoorbeeld een regel over hoe hoog pallets gestapeld mogen worden).",
+      "constructie": "inversie",
+      "nb": "Na \"Daarom\" volgt direct de persoonsvorm. Elke maatregel die bij het probleem past (te hoog gestapelde pallets), is goed."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p6_03": {
+    "setKey": "schrijven-proefexamen-6",
+    "nr": 3,
+    "type": "aanvullen",
+    "title": "Telefoon in de kluis",
+    "situationNl": "U schrijft een stukje voor een tijdschrift over onderwijs. Het gaat over een nieuwe regel op middelbare scholen.",
+    "mail": null,
+    "heading": "Telefoon de klas uit",
+    "greeting": null,
+    "closing": null,
+    "before": "Op steeds meer middelbare scholen moeten leerlingen hun mobiele telefoon aan het begin van de dag in een kluisje leggen. Pas na de laatste les krijgen ze hem terug. De scholen doen dit om",
+    "after": "Volgens veel docenten werkt de regel: leerlingen letten beter op en praten in de pauze weer meer met elkaar.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een doel: zeggen waarom scholen de telefoons in een kluisje laten leggen (bijvoorbeeld zodat leerlingen beter opletten of minder afgeleid zijn).",
+      "constructie": "te-infinitief",
+      "nb": "Na \"om\" volgt \"te\" + infinitief."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p6_04": {
+    "setKey": "schrijven-proefexamen-6",
+    "nr": 4,
+    "type": "aanvullen",
+    "title": "Geen treinen",
+    "situationNl": "U schrijft voor een regionale nieuwswebsite een kort bericht over het treinverkeer van gisteren.",
+    "mail": null,
+    "heading": "Urenlang geen treinen tussen Zwolle en Meppel",
+    "greeting": null,
+    "closing": null,
+    "before": "Reizigers tussen Zwolle en Meppel moesten gisterochtend lang wachten. Tussen zeven en tien uur reden er op dat traject geen treinen, doordat",
+    "after": "Rond half elf was het probleem opgelost. Daarna reden de treinen weer volgens de dienstregeling.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een reden: zeggen waardoor er geen treinen reden (bijvoorbeeld een storing, een boom op het spoor of een ongeluk).",
+      "constructie": "bijzin",
+      "nb": "Na \"doordat\": persoonsvorm achteraan. De zinnen erna laten zien dat het een probleem was dat binnen een paar uur opgelost kon worden."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p6_05": {
+    "setKey": "schrijven-proefexamen-6",
+    "nr": 5,
+    "type": "tussenvoegen",
+    "title": "Presentatie",
+    "situationNl": "U volgt de opleiding Social Work aan een hogeschool. U stuurt uw studiebegeleider een e-mail.",
+    "mail": {
+      "from": "kandidaat@mail.nl",
+      "to": "a.kramer@mail.nl",
+      "subject": "Presentatie 14 mei"
+    },
+    "heading": null,
+    "greeting": "Beste mevrouw Kramer,",
+    "closing": "Met vriendelijke groet,",
+    "before": "Op 14 mei geeft mijn projectgroep de eindpresentatie van ons project over eenzaamheid bij ouderen. Die dag trouwt mijn zus in Turkije, en ik ben de hele week bij de bruiloft.",
+    "after": "Mijn groepsgenoten vinden dit goed. Mag het van u ook?",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een voorstel: een oplossing voorstellen voor de presentatie op de dag van de bruiloft (bijvoorbeeld het eigen deel op video opnemen, of de presentatie op een andere dag geven).",
+      "constructie": null,
+      "nb": "De zinnen erna (\"Mijn groepsgenoten vinden dit goed. Mag het van u ook?\") laten zien dat hier een voorstel staat. Alleen het probleem herhalen of vragen wat de student moet doen, is geen voorstel. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p6_06": {
+    "setKey": "schrijven-proefexamen-6",
+    "nr": 6,
+    "type": "tussenvoegen",
+    "title": "Online test",
+    "situationNl": "U werkt op de afdeling personeelszaken van ingenieursbureau Waalstroom. U nodigt een sollicitant uit voor een tweede gesprek en schrijft haar een brief.",
+    "mail": null,
+    "heading": null,
+    "greeting": "Geachte mevrouw Bulut,",
+    "closing": "Met vriendelijke groet,",
+    "before": "Graag nodigen wij u uit voor een tweede gesprek over de functie van constructeur, op dinsdag 10 juni om 14.00 uur. Voor dit gesprek vragen wij alle sollicitanten om eerst een korte online test te maken. In deze brief vindt u de link naar de test.",
+    "after": "De uitslag van de test bespreken we tijdens het gesprek.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een instructie: de sollicitant vertellen wat ze met de online test moet doen (de test maken, en wanneer of hoe).",
+      "constructie": null,
+      "nb": "Uit de zinnen ervoor blijkt dat de test vóór het gesprek gemaakt moet worden. Alleen herhalen dat de link in de brief staat, zonder te zeggen wat de sollicitant moet doen, is geen instructie. De brief hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p6_07": {
+    "setKey": "schrijven-proefexamen-6",
+    "nr": 7,
+    "type": "tussenvoegen",
+    "title": "Minder fietsen verkocht",
+    "situationNl": "U schrijft voor een regionale krant een bericht over een fietsenfabriek.",
+    "mail": null,
+    "heading": "Fietsenfabriek in de problemen",
+    "greeting": null,
+    "closing": null,
+    "before": "Na een paar drukke jaren kopen Nederlanders veel minder nieuwe fietsen. Een grote fietsenfabriek in Overijssel heeft daardoor duizenden fietsen in het magazijn staan die niemand wil hebben.",
+    "after": "De vakbond is boos en wil volgende week met de directie praten.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een gevolg: zeggen wat de problemen betekenen voor de fabriek en de werknemers (bijvoorbeeld dat er minder gemaakt wordt, dat de fabriek tijdelijk dichtgaat of dat mensen hun baan verliezen).",
+      "constructie": null,
+      "nb": "De zin erna (de vakbond is boos) laat zien dat het gevolg de werknemers raakt; een gevolg dat alleen over prijzen of klanten gaat, past niet."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p6_08": {
+    "setKey": "schrijven-proefexamen-6",
+    "nr": 8,
+    "type": "korte-tekst",
+    "title": "Cursus omgaan met agressie",
+    "situationNl": "U werkt als verpleegkundige op de spoedeisende hulp van een ziekenhuis. De laatste tijd worden patiënten en bezoekers op uw afdeling steeds vaker boos of zelfs agressief. In een vakblad ziet u de advertentie hieronder. De training is op twee werkdagen, en het ziekenhuis betaalt een cursus alleen als uw leidinggevende het goedvindt.",
+    "mail": {
+      "from": "kandidaat@mail.nl",
+      "to": "m.hoekstra@mail.nl",
+      "subject": "Training Rustig blijven bij agressie"
+    },
+    "heading": null,
+    "greeting": "Beste mevrouw Hoekstra,",
+    "closing": "Met vriendelijke groet,",
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf een e-mail aan uw afdelingshoofd, mevrouw Hoekstra. Zet in uw e-mail:",
+      "- de reden van uw e-mail: hoe het op uw afdeling gaat, en om welke training het gaat;",
+      "- uw vraag: mag u op die twee werkdagen naar de training, en betaalt het ziekenhuis de kosten?",
+      "- __minimaal twee__ argumenten waarom de training belangrijk is voor u en voor de afdeling. Dit mag u bedenken.",
+      "Met de e-mail wilt u mevrouw Hoekstra overtuigen dat u deze training moet volgen."
+    ],
+    "material": {
+      "kind": "post",
+      "title": "Training: Rustig blijven bij agressie",
+      "text": "Tweedaagse training voor medewerkers in de zorg\nDonderdag 12 en vrijdag 13 maart, 9.00–16.30 uur\nTrainingsinstituut Kalmte, Utrecht\n\nWat leert u?\n– boze patiënten en bezoekers rustig te woord staan\n– een ruzie stoppen voordat die uit de hand loopt\n– na een vervelend incident goed voor uzelf en uw collega's zorgen\n\nKosten: € 595 per persoon, inclusief lunch\nAanmelden kan tot 15 februari."
+    },
+    "words": null,
+    "scoring": {
+      "doel": "Het afdelingshoofd overtuigen dat de schrijver de training moet volgen.",
+      "onderdelen": [
+        "De reden van de e-mail: hoe het op de afdeling gaat (patiënten en bezoekers worden vaker boos of agressief) en om welke training het gaat.",
+        "De vraag om toestemming om op de twee werkdagen naar de training te gaan, en de vraag of het ziekenhuis de kosten betaalt.",
+        "Minimaal twee argumenten waarom de training belangrijk is voor de schrijver en de afdeling (mag verzonnen zijn)."
+      ],
+      "materiaal": "Advertentie van de tweedaagse training \"Rustig blijven bij agressie\" voor medewerkers in de zorg: donderdag 12 en vrijdag 13 maart, Trainingsinstituut Kalmte in Utrecht; wat je leert (boze patiënten en bezoekers rustig te woord staan, een ruzie stoppen, na een incident voor jezelf en je collega's zorgen); kosten € 595; aanmelden tot 15 februari. De e-mail hoeft niet alle gegevens te noemen; wel moet duidelijk zijn om welke training het gaat.",
+      "nb": "De opdracht noemt geen aantal woorden. Het tweede onderdeel vraagt twee dingen: toestemming én betaling van de kosten. Staat er maar één van in de e-mail, dan is dat onderdeel half gedaan."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p6_09": {
+    "setKey": "schrijven-proefexamen-6",
+    "nr": 9,
+    "type": "middellange-tekst",
+    "title": "Speeltuin of parkeerterrein",
+    "situationNl": "U woont in een flat van woningcorporatie Eikendal aan de Lijsterbeslaan. Tussen de flats ligt een grasveld met een speeltuin en een paar grote bomen. Eikendal wil daar een parkeerterrein met veertig plaatsen aanleggen, omdat bewoners nu vaak geen plek voor hun auto vinden. U en de meeste andere bewoners zijn het niet eens met dit plan.",
+    "mail": null,
+    "heading": "Betreft: parkeerterrein op het grasveld aan de Lijsterbeslaan",
+    "greeting": "Geachte heer, mevrouw,",
+    "closing": "Met vriendelijke groet,",
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf namens de bewoners een brief van ongeveer 100 tot 150 woorden aan woningcorporatie Eikendal. Langer mag ook. Met de brief wilt u Eikendal overtuigen om het parkeerterrein niet op het grasveld aan te leggen.",
+      "De brief heeft drie delen:",
+      "- Deel 1: vertel hoe de bewoners op het plan reageren. Geef __minimaal twee__ redenen waarom zij het er niet mee eens zijn.",
+      "- Deel 2: stel een andere oplossing voor het parkeerprobleem voor. Die mag u zelf bedenken. Geef __minimaal twee__ argumenten waarom uw oplossing beter is dan het plan van Eikendal.",
+      "- Deel 3: roep Eikendal op om nu in actie te komen. Noem __minimaal één__ concrete stap die Eikendal kan zetten."
+    ],
+    "material": null,
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "Woningcorporatie Eikendal overtuigen om het parkeerterrein niet op het grasveld aan te leggen.",
+      "onderdelen": [
+        "Deel 1: de reactie van de bewoners op het plan, met minimaal twee redenen waarom zij het er niet mee eens zijn.",
+        "Deel 2: een andere oplossing voor het parkeerprobleem (mag verzonnen zijn), met minimaal twee argumenten waarom die beter is dan het plan van Eikendal.",
+        "Deel 3: een oproep aan Eikendal om in actie te komen, met minimaal één concrete stap die Eikendal kan zetten."
+      ],
+      "nb": "De brief is namens de bewoners: wij of ik mogen allebei. Alleen vragen om het grasveld te laten zoals het is, lost het parkeerprobleem niet op en is dus geen andere oplossing."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p6_10": {
+    "setKey": "schrijven-proefexamen-6",
+    "nr": 10,
+    "type": "middellange-tekst",
+    "title": "Lezen jongeren minder?",
+    "situationNl": "Vorige week stond in de regionale krant een artikel met de kop \"Jongeren lezen bijna geen boeken meer\". U bent medewerker van Bibliotheek De Leesmolen, en de cijfers van uw bibliotheek laten iets anders zien. U schrijft een stuk voor de rubriek \"Lezers schrijven\" van de krant.",
+    "mail": null,
+    "heading": "Lezen jongeren echt minder?",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf voor de krant een reactie van ongeveer 100 tot 150 woorden. Langer mag ook.",
+      "- Beschrijf de cijfers uit de tabel en vergelijk ze met wat het artikel beweert.",
+      "- Geef ook mogelijke verklaringen voor de cijfers.",
+      "Met uw stuk informeert u de lezers over het lezen van jongeren, en u laat met de cijfers zien wat er niet klopt aan het artikel.",
+      "De tabel komt niet in de krant. Uw stuk moet dus ook zonder de tabel duidelijk zijn."
+    ],
+    "material": {
+      "kind": "table",
+      "caption": "Tabel: Uitleningen aan jongeren van 12 tot 18 jaar bij Bibliotheek De Leesmolen",
+      "head": [
+        "Soort",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "rows": [
+        [
+          "Papieren boeken",
+          "8.400",
+          "8.100",
+          "8.200"
+        ],
+        [
+          "E-books",
+          "1.200",
+          "2.300",
+          "3.500"
+        ],
+        [
+          "Luisterboeken",
+          "600",
+          "1.500",
+          "2.900"
+        ],
+        [
+          "Tijdschriften",
+          "3.000",
+          "2.200",
+          "1.300"
+        ]
+      ]
+    },
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "De lezers van de krant informeren over het lezen van jongeren en met de cijfers van de bibliotheek reageren op het artikel.",
+      "onderdelen": [
+        "De cijfers uit de tabel beschreven en vergeleken met wat het artikel beweert (jongeren lezen bijna geen boeken meer).",
+        "Mogelijke verklaringen voor de cijfers (mag verzonnen zijn)."
+      ],
+      "materiaal": "Tabel met de uitleningen aan jongeren van 12 tot 18 jaar in 2022, 2023 en 2024: papieren boeken 8.400, 8.100, 8.200 (ongeveer gelijk); e-books 1.200, 2.300, 3.500 (stijgt); luisterboeken 600, 1.500, 2.900 (stijgt sterk); tijdschriften 3.000, 2.200, 1.300 (daalt). Samen 13.200, 14.100, 15.900. De tabel komt niet in de krant: de tekst moet in woorden zeggen hoe de soorten zich ontwikkelen (gelijk, stijgend, dalend). Alle cijfers overnemen hoeft niet.",
+      "nb": "\"Mogelijke verklaringen\" staat in het meervoud: met maar één verklaring is dat onderdeel half gedaan. Krantenstuk: je of u mogen allebei, of geen aanspreekvorm."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p7_01": {
+    "setKey": "schrijven-proefexamen-7",
+    "nr": 1,
+    "type": "aanvullen",
+    "title": "Feest in de kelder",
+    "situationNl": "U studeert aan Hogeschool Rietland en schrijft voor de studentenkrant een kort bericht.",
+    "mail": null,
+    "heading": "Kwintijn mag weer feesten",
+    "greeting": null,
+    "closing": null,
+    "before": "Studentenvereniging Kwintijn mag vanaf oktober weer feestavonden houden in de kelder van het hoofdgebouw. Vorig jaar was dat verboden, omdat de buren klaagden over lawaai. Het bestuur van de hogeschool gaf deze week toestemming, nadat",
+    "after": "De eerste feestavond is op donderdag 9 oktober. Kaartjes zijn te koop bij de bar van de vereniging.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Tijd: zeggen wat er gebeurd was voordat het bestuur toestemming gaf (bijvoorbeeld dat de vereniging iets had beloofd of afspraken met de buren had gemaakt).",
+      "constructie": "bijzin",
+      "nb": "Na \"nadat\": persoonsvorm achteraan. Wat er gebeurd was, moet passen bij de klachten over lawaai en de toestemming."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p7_02": {
+    "setKey": "schrijven-proefexamen-7",
+    "nr": 2,
+    "type": "aanvullen",
+    "title": "Elke dag naar buiten",
+    "situationNl": "U bent leidinggevende van peuterspeelzaal Het Klimrek. U schrijft een tekst voor de website, voor ouders die hun kind willen aanmelden.",
+    "mail": null,
+    "heading": "Buiten spelen bij Het Klimrek",
+    "greeting": null,
+    "closing": null,
+    "before": "Bij Het Klimrek spelen de kinderen elke dag minstens een uur buiten, ook als het regent of koud is. In onze tuin kunnen ze klimmen, in de zandbak graven en hutten bouwen. Hierdoor",
+    "after": "Geef uw kind daarom altijd laarzen en een regenjas mee.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een gevolg van het dagelijkse buitenspelen (bijvoorbeeld dat de kinderen veel bewegen, minder vaak ziek zijn of beter slapen, of dat ze soms nat en vies worden).",
+      "constructie": "inversie",
+      "nb": "Na \"Hierdoor\" volgt direct de persoonsvorm."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p7_03": {
+    "setKey": "schrijven-proefexamen-7",
+    "nr": 3,
+    "type": "aanvullen",
+    "title": "Andere lesavond",
+    "situationNl": "U volgt een cursus pottenbakken bij Creatief Centrum De Draaischijf. U stuurt uw docent een e-mail.",
+    "mail": {
+      "from": "kandidaat@mail.nl",
+      "to": "monique@dedraaischijf.nl",
+      "subject": "Andere lesavond"
+    },
+    "heading": null,
+    "greeting": "Beste Monique,",
+    "closing": "Groetjes,",
+    "before": "Ik volg op woensdagavond de cursus pottenbakken voor beginners, en ik vind het erg leuk. Helaas verandert mijn werkrooster: vanaf maart moet ik op woensdagavond werken. Is het mogelijk om",
+    "after": "Ik zag op de website dat er op donderdagavond ook een beginnersgroep is.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een verzoek: vragen of de cursist de cursus op een ander moment kan volgen (bijvoorbeeld in de groep van donderdagavond).",
+      "constructie": "te-infinitief",
+      "nb": "Na \"om\" volgt \"te\" + infinitief. Een ander verzoek dat het probleem met het werkrooster oplost, past ook. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p7_04": {
+    "setKey": "schrijven-proefexamen-7",
+    "nr": 4,
+    "type": "aanvullen",
+    "title": "VCA-cursus",
+    "situationNl": "U werkt bij Uitzendbureau Werkbrug. U stuurt een e-mail naar iemand die zich net bij het uitzendbureau heeft ingeschreven.",
+    "mail": {
+      "from": "kandidaat@werkbrug.nl",
+      "to": "d.osei@mail.nl",
+      "subject": "Cursus VCA"
+    },
+    "heading": null,
+    "greeting": "Beste Daniel,",
+    "closing": "Met vriendelijke groet,",
+    "before": "Leuk dat je je bij ons hebt ingeschreven! Je zoekt werk in de bouw, en daar is op dit moment veel vraag naar. Wel vragen bijna alle bouwbedrijven om een VCA-diploma, en dat heb je nog niet. Wij betalen de cursus en het examen voor je, zodat",
+    "after": "De volgende cursus begint op 3 februari. Laat je me weten of je mee wilt doen?",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een doel: zeggen waarvoor het uitzendbureau de cursus betaalt (bijvoorbeeld zodat Daniel het diploma haalt en sneller werk in de bouw vindt).",
+      "constructie": "bijzin",
+      "nb": "Na \"zodat\": persoonsvorm achteraan. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p7_05": {
+    "setKey": "schrijven-proefexamen-7",
+    "nr": 5,
+    "type": "tussenvoegen",
+    "title": "Nieuwe werktijden",
+    "situationNl": "U werkt op de administratie van een groothandel. U stuurt de collega's van uw team een e-mail.",
+    "mail": {
+      "from": "kandidaat@groothandel.nl",
+      "to": "administratie@groothandel.nl",
+      "subject": "Werktijden"
+    },
+    "heading": null,
+    "greeting": "Hoi allemaal,",
+    "closing": "Groetjes,",
+    "before": "Vanochtend heb ik met onze teamleider gepraat over de werktijden. Veel van jullie willen al lang wat flexibeler werken, en daar heeft ze nu een antwoord op.",
+    "after": "Laat me voor vrijdag weten wat jij kiest, dan maak ik het nieuwe rooster.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een mededeling: het nieuws over de werktijden doorgeven (wat er verandert, bijvoorbeeld dat iedereen zelf mag kiezen hoe hij zijn uren werkt).",
+      "constructie": null,
+      "nb": "De zin erna (\"Laat me voor vrijdag weten wat jij kiest\") laat zien dat de collega's iets mogen kiezen: de mededeling moet een keuze bevatten. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p7_06": {
+    "setKey": "schrijven-proefexamen-7",
+    "nr": 6,
+    "type": "tussenvoegen",
+    "title": "Nepmails",
+    "situationNl": "U bent directeur van een accountantskantoor. U stuurt alle medewerkers een e-mail.",
+    "mail": {
+      "from": "directie@kantoor.nl",
+      "to": "medewerkers@kantoor.nl",
+      "subject": "Nepmails"
+    },
+    "heading": null,
+    "greeting": "Beste medewerkers,",
+    "closing": "Met vriendelijke groet,",
+    "before": "De afgelopen weken kregen veel van jullie e-mails die van onze bank leken te komen, met de vraag om je wachtwoord in te vullen. Twee collega's hebben dat gedaan, en daardoor konden onbekenden in hun mailbox kijken. We willen voorkomen dat dit nog eens gebeurt.",
+    "after": "Daarnaast krijgt iedereen in april een korte training over het herkennen van nepmails.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een maatregel: zeggen wat het kantoor gaat doen zodat niemand meer op een nepmail ingaat of zodat onbekenden niet meer in mailboxen kunnen kijken (bijvoorbeeld inloggen met een extra code, of alle wachtwoorden veranderen).",
+      "constructie": null,
+      "nb": "\"Daarnaast\" in de zin erna laat zien dat hier al een maatregel staat. Het moet een andere maatregel zijn dan de training over nepmails (die staat in de zin erna). De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p7_07": {
+    "setKey": "schrijven-proefexamen-7",
+    "nr": 7,
+    "type": "tussenvoegen",
+    "title": "Museum 's avonds open",
+    "situationNl": "U bent persvoorlichter van Museum De Zilverwerf. U schrijft een persbericht over de nieuwe openingstijden.",
+    "mail": null,
+    "heading": "Persbericht: Museum De Zilverwerf op donderdag tot 22.00 uur open",
+    "greeting": null,
+    "closing": null,
+    "before": "Vanaf 1 mei is Museum De Zilverwerf elke donderdag tot 22.00 uur open. Op de andere dagen sluit het museum zoals altijd om 17.00 uur.",
+    "after": "In juli en augustus kunnen bezoekers op donderdagavond bovendien gratis mee met een rondleiding.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een doel: zeggen waarom het museum op donderdag langer open is (bijvoorbeeld zodat mensen die overdag werken ook kunnen komen, of om meer bezoekers te trekken).",
+      "constructie": null,
+      "nb": "De zinnen ervoor noemen alleen wat er verandert; hier hoort het doel van die verandering. \"Bovendien\" in de zin erna laat zien dat hier al iets positiefs over de avonden staat."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p7_08": {
+    "setKey": "schrijven-proefexamen-7",
+    "nr": 8,
+    "type": "korte-tekst",
+    "title": "Studeren in het buitenland",
+    "situationNl": "U studeert Toerisme aan Hogeschool Rietland. Veel van uw medestudenten willen graag een halfjaar aan een hogeschool in het buitenland studeren, maar de opleiding heeft geen afspraken met buitenlandse scholen. U wilt dat de opleiding zulke afspraken maakt, en u schrijft het opleidingsbestuur een brief.",
+    "mail": null,
+    "heading": "Betreft: studeren in het buitenland",
+    "greeting": "Geacht bestuur,",
+    "closing": "Met vriendelijke groet,",
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf de brief aan het opleidingsbestuur. Zet in uw brief:",
+      "- de reden van uw brief;",
+      "- wat u van de opleiding vraagt;",
+      "- __minimaal één__ argument waarom dat belangrijk is;",
+      "- __minimaal één__ idee hoe de opleiding een studie in het buitenland mogelijk kan maken. Dit mag u bedenken.",
+      "Met de brief wilt u het opleidingsbestuur overtuigen om studeren in het buitenland mogelijk te maken."
+    ],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "doel": "Het opleidingsbestuur overtuigen om studeren in het buitenland mogelijk te maken.",
+      "onderdelen": [
+        "De reden van de brief.",
+        "Wat de schrijver van de opleiding vraagt (afspraken met buitenlandse hogescholen, zodat studenten een tijd in het buitenland kunnen studeren).",
+        "Minimaal één argument waarom dat belangrijk is (mag verzonnen zijn).",
+        "Minimaal één idee hoe de opleiding een studie in het buitenland mogelijk kan maken (mag verzonnen zijn)."
+      ],
+      "nb": "De opdracht noemt geen aantal woorden. De reden van de brief en wat de schrijver vraagt, mogen in één zin staan, als ze allebei duidelijk zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p7_09": {
+    "setKey": "schrijven-proefexamen-7",
+    "nr": 9,
+    "type": "middellange-tekst",
+    "title": "Afval in de binnenstad",
+    "situationNl": "In de oude binnenstad van uw gemeente zetten bewoners hun vuilniszakken twee keer per week op de stoep. Meeuwen en katten scheuren de zakken vaak open, en dan ligt er afval op straat. Als beleidsmedewerker hebt u twee oplossingen onderzocht. In de tabel ziet u de resultaten. U schrijft een advies voor het college van burgemeester en wethouders.",
+    "mail": null,
+    "heading": "Advies: afval in de binnenstad",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf een advies van ongeveer 100 tot 150 woorden. Langer mag ook. Met het advies informeert u het college over de twee oplossingen, en u adviseert welke het beste is.",
+      "Het advies heeft twee delen:",
+      "- Deel 1: beschrijf waarom dit onderzoek nodig was, en beschrijf de twee oplossingen. Noem bij elke oplossing __minimaal één__ voordeel en __minimaal één__ nadeel.",
+      "- Deel 2: schrijf welke oplossing u adviseert en waarom. Dit mag u bedenken."
+    ],
+    "material": {
+      "kind": "table",
+      "caption": "Tabel: Twee oplossingen voor het afval in de binnenstad",
+      "head": [
+        "",
+        "Oplossing 1",
+        "Oplossing 2"
+      ],
+      "rows": [
+        [
+          "Wat",
+          "Twaalf containers onder de grond",
+          "De zakken elke ochtend ophalen"
+        ],
+        [
+          "Kosten",
+          "€ 240.000, één keer",
+          "€ 90.000 per jaar"
+        ],
+        [
+          "Afstand voor bewoners",
+          "Hoogstens 150 meter lopen",
+          "Zak voor de deur"
+        ],
+        [
+          "Klaar",
+          "Over een jaar",
+          "Over een maand"
+        ],
+        [
+          "Ophalen",
+          "Eén keer per week",
+          "Elke ochtend"
+        ]
+      ]
+    },
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "Het college informeren over twee oplossingen voor het afval in de binnenstad en adviseren welke het beste is.",
+      "onderdelen": [
+        "Deel 1: de aanleiding voor het onderzoek (vuilniszakken op de stoep worden opengescheurd, er ligt afval op straat) en de twee oplossingen, met bij elke oplossing minimaal één voordeel en minimaal één nadeel.",
+        "Deel 2: welke oplossing de schrijver adviseert en waarom (mag verzonnen zijn)."
+      ],
+      "materiaal": "Tabel met twee oplossingen. Oplossing 1: twaalf containers onder de grond; € 240.000, één keer; bewoners lopen hoogstens 150 meter; klaar over een jaar; één keer per week ophalen. Oplossing 2: de zakken elke ochtend ophalen; € 90.000 per jaar; de zak voor de deur; klaar over een maand; elke ochtend ophalen. De voordelen en nadelen mogen uit de tabel komen; een ander voordeel of nadeel dat bij de oplossing past, telt ook.",
+      "nb": "Advies voor oplossing 1, oplossing 2 of een combinatie: alle drie zijn goed, als de schrijver uitlegt waarom."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_p7_10": {
+    "setKey": "schrijven-proefexamen-7",
+    "nr": 10,
+    "type": "middellange-tekst",
+    "title": "Gebeten door een teek",
+    "situationNl": "Het bedrijf Tekvrij maakt producten tegen tekenbeten, zoals een tekentang en ontsmettingsdoekjes. Voor drogisterijen maakt Tekvrij een folder over wat je moet doen na een tekenbeet, en u schrijft de tekst. De afbeelding laat de stappen zien.",
+    "mail": null,
+    "heading": "Gebeten door een teek? Zo pakt u het aan",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf de tekst voor de folder: ongeveer 100 tot 150 woorden. Langer mag ook. Met de folder informeert u de lezers over wat ze na een tekenbeet moeten doen, en u overtuigt hen om daarvoor de producten van Tekvrij te gebruiken.",
+      "De folder heeft twee delen:",
+      "- Deel 1: leg uit waarom het belangrijk is om na een tekenbeet goed te handelen. Geef __minimaal twee__ redenen. Beschrijf daarna de stappen. Gebruik daarbij __alle__ plaatjes, in de goede volgorde.",
+      "- Deel 2: vertel welke producten van Tekvrij hierbij helpen. Overtuig de lezers om die producten te gebruiken, met __minimaal twee__ argumenten.",
+      "In de folder staat de afbeelding naast uw tekst. Uw tekst moet er dus bij aansluiten."
+    ],
+    "material": {
+      "kind": "image",
+      "label": "Afbeelding: vijf genummerde plaatjes. 1: een vrouw kijkt na een wandeling in het bos goed naar haar benen. 2: in haar knieholte zit een teek, een klein zwart puntje. 3: ze pakt de teek met een tekentang van Tekvrij vlak bij de huid vast en trekt hem eruit. 4: ze maakt het plekje schoon met een ontsmettingsdoekje van Tekvrij. 5: een paar weken later kijkt ze thuis nog eens goed naar het plekje."
+    },
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "De lezers informeren over wat ze na een tekenbeet moeten doen, en hen overtuigen om daarvoor de producten van Tekvrij te gebruiken.",
+      "onderdelen": [
+        "Deel 1: waarom het belangrijk is om na een tekenbeet goed te handelen, met minimaal twee redenen (mag verzonnen zijn); daarna de stappen, met alle vijf de plaatjes in de goede volgorde.",
+        "Deel 2: welke producten van Tekvrij hierbij helpen, met minimaal twee argumenten om ze te gebruiken (mag verzonnen zijn)."
+      ],
+      "materiaal": "Afbeelding met vijf genummerde plaatjes: 1 na een wandeling de huid bekijken; 2 een teek vinden (een klein zwart puntje in de knieholte); 3 de teek met een tekentang van Tekvrij vlak bij de huid vastpakken en eruit trekken; 4 het plekje schoonmaken met een ontsmettingsdoekje van Tekvrij; 5 een paar weken later nog eens naar het plekje kijken. De afbeelding staat naast de tekst: de tekst moet erbij aansluiten, en elk plaatje komt in de tekst terug, in de goede volgorde. De nummers hoeven niet in de tekst.",
+      "nb": "Folder voor iedereen: je of u mogen allebei."
+    },
+    "scoringApproved": true
   }
 };

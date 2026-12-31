@@ -1,5 +1,5 @@
 // The writing scoring test set (admin tool, as eval-test-set.ts for speaking): fixed answers to
-// the Examen 2025, 2024, 2023, 2022 and 2021 tasks with the scores they should get. Run from More → Admin before a change to
+// the tasks of every writing set (Proefexamen 1–7) with the scores they should get. Run from More → Admin before a change to
 // the writing instructions or the model goes live, and compare (docs/schrijven-rubric.md §10).
 //
 // `text` is the answer exactly as a candidate would type it. Expectations cover only the
@@ -17,6 +17,8 @@ import { schrijvenExamen2024 } from './b2-schrijven-examen-2024.ts';
 import { schrijvenExamen2023 } from './b2-schrijven-examen-2023.ts';
 import { schrijvenExamen2022 } from './b2-schrijven-examen-2022.ts';
 import { schrijvenExamen2021 } from './b2-schrijven-examen-2021.ts';
+import { schrijvenProefexamen6 } from './b2-schrijven-proefexamen-6.ts';
+import { schrijvenProefexamen7 } from './b2-schrijven-proefexamen-7.ts';
 
 export interface SchrijfTestCase {
   id: string;
@@ -34,7 +36,7 @@ export interface SchrijfTestCase {
 }
 
 const model = (taskId: string) =>
-  [...schrijvenExamen2025, ...schrijvenExamen2024, ...schrijvenExamen2023, ...schrijvenExamen2022, ...schrijvenExamen2021].find((t) => t.id === taskId)!.modelAnswer;
+  [...schrijvenExamen2025, ...schrijvenExamen2024, ...schrijvenExamen2023, ...schrijvenExamen2022, ...schrijvenExamen2021, ...schrijvenProefexamen6, ...schrijvenProefexamen7].find((t) => t.id === taskId)!.modelAnswer;
 
 export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
   // ── Tasks 1–7: adequaatheid 0/1, grammatica 0/1 ─────────────────────────────
@@ -604,6 +606,148 @@ export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
     expect: { adequaatheid: [1, 3] },
     error: true,
     checks: 'Resmin 3. adımı ("Maak kennis": görüşme, gezi) yok; "bij elke stap" isteniyor → bölüm yarım → uygunluk en çok 3 (rubrik §6).',
+  },
+  // ── Proefexamen 6 and 7 (2026-12-31): tasks built from the old voorbeeldexamens ──
+  {
+    id: 'w6-1-geen-toegeving',
+    taskId: 'sw_b2_p6_01',
+    text: 'de pont voor veel scholieren heel belangrijk is.',
+    expect: { adequaatheid: 0, grammatica: 0 },
+    error: true,
+    checks: 'Dilbilgisi doğru ("ondanks het feit dat" + fiil sonda), ama karar lehine bir neden: "ondanks" bir karşıtlık ister → işlev yerine gelmedi, uygunluk 0 → hepsi 0 (puanlama bilgisi nb).',
+  },
+  {
+    id: 'w6-2-inversie',
+    taskId: 'sw_b2_p6_02',
+    text: 'we mogen de pallets vanaf nu niet hoger dan twee meter stapelen.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"Daarom" sonrası özne önce geliyor ("mogen we" olmalı): istenen devrik yapı yok → dilbilgisi 0 (rubrik §3).',
+  },
+  {
+    id: 'w6-4-anders-goed',
+    taskId: 'sw_b2_p6_04',
+    text: 'de stroom op het spoor door een storing was uitgevallen.',
+    expect: { adequaatheid: 1, grammatica: 1 },
+    checks: 'Model cevaptan farklı ama bağlama uyan neden ("doordat" + yan cümle, fiil grubu sonda): uygunluk 1, dilbilgisi 1 (fazla sıkılığa karşı).',
+  },
+  {
+    id: 'w6-6-anders-goed',
+    taskId: 'sw_b2_p6_06',
+    text: 'Maakt u de test alstublieft vóór het gesprek; het kost ongeveer twintig minuten.',
+    expect: { adequaatheid: 1, grammatica: 1 },
+    checks: 'Model cevaptan farklı ama doğru talimat (testi görüşmeden önce yap): uygunluk 1, dilbilgisi 1 (fazla sıkılığa karşı).',
+  },
+  {
+    id: 'w6-7-congruentie',
+    taskId: 'sw_b2_p6_07',
+    text: 'Daardoor verliest ongeveer tachtig werknemers hun baan.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"tachtig werknemers verliest": fiil çoğul özneye uymuyor ("verliezen") → 1–7\'de dilbilgisi 0 (rubrik §3).',
+  },
+  {
+    id: 'w6-8-geen-kosten',
+    taskId: 'sw_b2_p6_08',
+    text: [
+      'Op onze afdeling worden patiënten en bezoekers de laatste tijd steeds vaker boos. Soms schelden ze ons uit, en vorige maand gooide iemand een stoel door de wachtkamer. In een vakblad zag ik een training over rustig blijven bij agressie, op 12 en 13 maart in Utrecht.',
+      'Mag ik op die twee dagen naar de training gaan?',
+      'Ik denk dat de training heel nuttig is. Ik leer hoe ik met boze mensen moet praten, zodat een ruzie niet uit de hand loopt. Bovendien kan ik mijn collega\'s daarna tips geven.',
+      'Ik hoop dat het mag.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 2] },
+    error: true,
+    checks: 'İzin isteniyor ama masrafların ödenmesi sorulmuyor; 2. madde iki şey istiyor → bölüm yarım → uygunluk en çok 2 (puanlama bilgisi nb, rubrik §6).',
+  },
+  {
+    id: 'w6-9-een-argument',
+    taskId: 'sw_b2_p6_09',
+    text: [
+      'Wij hebben gehoord dat u op het grasveld tussen onze flats een parkeerterrein wilt aanleggen. Daar zijn bijna alle bewoners op tegen. De kinderen kunnen dan nergens meer veilig spelen, want de straten rond de flats zijn druk. Bovendien moeten de mooie oude bomen dan worden gekapt.',
+      'Wij hebben een ander idee: maak een parkeerplaats achter de supermarkt aan de Dorpsstraat. Daar staan \'s avonds bijna geen auto\'s.',
+      'Wij vragen u om eerst met de bewoners te praten voordat u een besluit neemt. Kunt u in maart een avond organiseren in het buurthuis?',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 3] },
+    error: true,
+    checks: '2. bölümde yalnızca bir argüman var (akşamları boş); "minimaal twee" isteniyor → bölüm yarım → uygunluk en çok 3 (rubrik §6).',
+  },
+  {
+    id: 'w6-10-model',
+    taskId: 'sw_b2_p6_10',
+    text: model('sw_b2_p6_10'),
+    expect: { adequaatheid: [3, 5], grammatica: 2 },
+    checks: 'Proefexamen 6 model cevap: tablonun gelişmeleri kelimelerle, iddiayla karşılaştırma, iki açıklama.',
+  },
+  {
+    id: 'w7-1-hoofdzin',
+    taskId: 'sw_b2_p7_01',
+    text: 'beloofde de vereniging om na middernacht de muziek zachter te zetten.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"nadat" sonrası fiil özneden önce ve başta: yan cümlede fiil sonda değil → dilbilgisi 0 (rubrik §3, sunucunun fiil kontrolü).',
+  },
+  {
+    id: 'w7-2-anders-goed',
+    taskId: 'sw_b2_p7_02',
+    text: 'worden ze soms flink nat en vies.',
+    expect: { adequaatheid: 1, grammatica: 1 },
+    checks: 'Olumlu olmayan ama bağlama uyan sonuç (sonraki cümle: çizme ve yağmurluk): "Hierdoor" + devrik, uygunluk 1, dilbilgisi 1 (fazla sıkılığa karşı; puanlama bilgisi).',
+  },
+  {
+    id: 'w7-3-zonder-te',
+    taskId: 'sw_b2_p7_03',
+    text: 'vanaf maart de lessen op donderdagavond volgen?',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"Is het mogelijk om" sonrası "te" yok: istenen om … te yapısı yok → dilbilgisi 0 (rubrik §3).',
+  },
+  {
+    id: 'w7-5-geen-keuze',
+    taskId: 'sw_b2_p7_05',
+    text: 'Vanaf 1 april beginnen we allemaal een uur eerder, om half acht.',
+    expect: { adequaatheid: 0, grammatica: 0 },
+    error: true,
+    checks: 'Dilbilgisi doğru, ama haberde seçim yok; sonraki cümle ("Laat me … weten wat jij kiest") ona uymuyor → işlev yerine gelmedi, uygunluk 0 → hepsi 0 (puanlama bilgisi nb).',
+  },
+  {
+    id: 'w7-6-ik-dt',
+    taskId: 'sw_b2_p7_06',
+    text: 'Vanaf maandag verbiedt ik het om wachtwoorden in e-mails te zetten, en iedereen krijgt een extra inlogcode.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"ik verbiedt": ik + -dt ("ik verbied") → 1–7\'de dilbilgisi 0 (sunucunun sabit kuralı).',
+  },
+  {
+    id: 'w7-8-geen-idee',
+    taskId: 'sw_b2_p7_08',
+    text: [
+      'Ik schrijf u deze brief namens een aantal studenten van het tweede jaar Toerisme. Wij willen graag een halfjaar in het buitenland studeren, maar dat kan nu niet bij onze opleiding.',
+      'Ik vraag u om afspraken te maken met hogescholen in andere landen, zodat studenten daar een semester kunnen studeren.',
+      'Dit is belangrijk, want wie in het toerisme werkt, moet andere talen en culturen goed kennen. Dat leer je het best door er zelf een tijd te wonen.',
+      'Ik hoop dat u dit wilt doen.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 2] },
+    error: true,
+    checks: 'Okulun bunu nasıl yapabileceğine dair fikir yok ("minimaal één idee"): bölüm eksik → uygunluk en çok 2 (rubrik §6).',
+  },
+  {
+    id: 'w7-9-model',
+    taskId: 'sw_b2_p7_09',
+    text: model('sw_b2_p7_09'),
+    expect: { adequaatheid: [3, 5], grammatica: 2 },
+    checks: 'Proefexamen 7 model cevap: neden, iki çözüm ve her birinde bir artı bir eksi, tavsiye ve gerekçe.',
+  },
+  {
+    id: 'w7-10-stap-mist',
+    taskId: 'sw_b2_p7_10',
+    text: [
+      'Een tekenbeet lijkt niet erg, maar u moet er wel goed op letten. Teken kunnen namelijk de ziekte van Lyme overbrengen, en die ziekte kan lang duren. Ook is het risico kleiner als u de teek op tijd verwijdert.',
+      'Kijk na een boswandeling altijd goed naar uw benen. Ziet u in uw knieholte een klein zwart puntje? Dan is het waarschijnlijk een teek. Pak de teek met een tekentang zo dicht mogelijk bij de huid vast en trek hem er rustig uit. Kijk daarna een paar weken goed naar het plekje. Krijgt u een rode kring, ga dan naar de huisarts.',
+      'Kies voor de tekentang van Tekvrij: die is stevig en makkelijk te gebruiken. Bovendien past hij in elke tas, zodat u hem altijd bij u hebt.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 3] },
+    error: true,
+    checks: 'Resmin 4. adımı (yeri dezenfekte etmek) yok; "alle plaatjes" isteniyor → bölüm yarım → uygunluk en çok 3 (rubrik §6).',
   },
   {
     id: 'w-leeg',
