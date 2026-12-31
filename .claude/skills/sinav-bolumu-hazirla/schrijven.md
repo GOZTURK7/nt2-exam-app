@@ -123,6 +123,7 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 - Tablolar uygulamada çizilir (spreken kararı: rakamlar birebir).
 - Yüzdeler toplamı tutmalı. Olumlu ve olumsuz değerlendirmeler, "minimaal" sayısından az olmamalı.
 - Süreç şeması ChatGPT'de tek resim olarak üretilebiliyor (Examen 2025 #10: 9 numaralı sahne, daire şeklinde oklar; resimde yalnızca rakamlar ve gereken tek kelime). Prompt veride (`material.imagePrompt`). Kontrolde sıra ve oklar da bakılır.
+- **Resimdeki yazılar o yılın kitapçığındaki resme göre** (2026-12-31, kullanıcı sordu): kitapçıkta her adımın altında adı varsa bizimkinde de var (2022 #9, 2021 #10), yalnızca numara varsa yalnızca numara (2025 #10). Böylece resim sınavdakinden ne kolay ne zor olur. Aday her adımı yine cümleyle anlatır.
 - Harita, resim dizisi ya da sahne gerekirse spreken'deki düzen geçerli: prompt listesi → kullanıcı ChatGPT'de üretir → her resim kontrol edilir.
 
 ### Puanlama bilgisinin yazılışı
