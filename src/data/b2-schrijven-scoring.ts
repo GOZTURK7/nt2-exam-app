@@ -329,6 +329,81 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
     nb: 'Folder voor scholieren: de schrijver mag de lezers met je of met u aanspreken. De voorbeelden in deel 2 (diploma, duur, lessen) zijn voorbeelden: niet alle drie hoeven erin.',
     status: 'approved',
   },
+
+  // ── Examen 2021 ────────────────────────────────────────────────────────────
+  sw_b2_2021_01: {
+    functie: 'Een instructie: zeggen wat leden bij het aanmelden voor het toernooi moeten doen (bijvoorbeeld hun niveau invullen of het inschrijfgeld betalen).',
+    constructie: 'te-infinitief',
+    nb: 'Het antwoord maakt de zin na "Vergeet … niet om" af met "te" + infinitief.',
+    status: 'approved',
+  },
+  sw_b2_2021_02: {
+    functie: 'Nog een eis noemen die de brasserie aan de nieuwe kok stelt (een vaardigheid, een eigenschap of wanneer de kok kan werken).',
+    constructie: 'inversie',
+    nb: 'Na "Daarnaast" volgt direct de persoonsvorm.',
+    status: 'approved',
+  },
+  sw_b2_2021_03: {
+    functie: 'Een voorstel doen waarmee de schrijver en Sanne allebei vakantie kunnen hebben, terwijl er toch altijd een van hen op de afdeling is (bijvoorbeeld elk één van de twee weken).',
+    constructie: 'bijzin',
+    nb: 'Na "Ik wil voorstellen dat": persoonsvorm achteraan. De zin erna ("Dan is er de hele zomer iemand van ons op de afdeling") laat zien dat het voorstel het probleem van de planning oplost; een voorstel waarbij niemand op de afdeling is, past niet.',
+    status: 'approved',
+  },
+  sw_b2_2021_04: {
+    functie: 'Een toegeving: zeggen waarom de bus misschien pas na 18.00 uur terug is (bijvoorbeeld door de drukte op de weg).',
+    constructie: 'bijzin',
+    nb: 'Na "hoewel": persoonsvorm achteraan. De zinnen erna (met de trein naar huis) laten zien dat het later kan worden. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_2021_05: {
+    functie: 'Een verzoek: Ahmed vragen om op de reparatiemiddag elektrische apparaten te repareren.',
+    constructie: null,
+    nb: 'De zin erna ("Laat je het me voor 1 maart weten?") laat zien dat hier een vraag of verzoek staat. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_2021_06: {
+    functie: 'Een reden geven waarom kinderen beter lopend of op de fiets naar school kunnen komen.',
+    constructie: null,
+    nb: '"Bovendien" in de volgende zin laat zien dat hier al een reden staat. Het moet een andere reden zijn dan de veiligheid rond de school (die staat in de volgende zin).',
+    status: 'approved',
+  },
+  sw_b2_2021_07: {
+    functie: 'Meedelen wat er met het concert gebeurt: het wordt verplaatst naar een andere datum (en eventueel naar een andere zaal).',
+    constructie: null,
+    nb: 'De zin erna ("Zodra we een nieuwe datum hebben…") verwijst naar deze mededeling. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_2021_08: {
+    doel: 'De collega\'s informeren over de taakverdeling op de sportdag.',
+    onderdelen: [
+      'De reden van de e-mail.',
+      'Minimaal één reden waarom de sportdag veel betekent voor de school, zodat iedereen zich er goed voor inzet (mag verzonnen zijn).',
+      'De onderdelen uit de tabel en wie elk onderdeel begeleidt, met bij elk onderdeel minimaal één punt om extra op te letten (mag verzonnen zijn).',
+      'Wat een collega kan doen als hij of zij liever een andere taak heeft (mag verzonnen zijn).',
+    ],
+    materiaal: 'Tabel met vijf onderdelen: estafette groep 3 tot en met 5 (grasveld achter de school, Bas); touwtrekken en zaklopen (schoolplein, Fatima en Johan); EHBO-post (gymzaal, Linda); water en fruit uitdelen (kantine, Mehmet); prijsuitreiking (podium bij de hoofdingang, Joyce). De tabel staat onder de e-mail: de plekken hoeven niet in de tekst, maar elk onderdeel, wie het begeleidt en minimaal één aandachtspunt per onderdeel wel.',
+    nb: 'E-mail aan collega\'s: je of u mogen allebei. De opdracht noemt geen aantal woorden.',
+    status: 'approved',
+  },
+  sw_b2_2021_09: {
+    doel: 'Andere fietsers informeren over de fietsreis en hen overtuigen van het oordeel van de schrijver.',
+    onderdelen: [
+      'Deel 1: waarom de schrijver voor deze reis koos, en een beschrijving van de hotels, de service van de reisorganisatie en de route (mag verzonnen zijn).',
+      'Deel 2: het oordeel van de schrijver over de reis, met minimaal twee argumenten voor of tegen de reis (mag verzonnen zijn).',
+    ],
+    nb: 'De argumenten mogen voor, tegen of gemengd zijn. Recensie op een website: je of u mogen allebei.',
+    status: 'approved',
+  },
+  sw_b2_2021_10: {
+    doel: 'Tweedejaars studenten advies geven over hoe ze het best een stageplek kunnen zoeken.',
+    onderdelen: [
+      'Deel 1: een inleiding (waar de tekst over gaat), waarom een goede stageplek belangrijk is, en waarom het zoeken soms lastig is (mag verzonnen zijn).',
+      'Deel 2: de stappen van de afbeelding in de goede volgorde, met bij elke stap wat een student moet doen.',
+    ],
+    materiaal: 'Afbeelding met vier stappen: 1 "Wat wil je leren?" (leerdoelen, interesses); 2 "Zoek plekken" (stagebank, zorginstellingen, tips van ouderejaars); 3 "Maak kennis" (kennismakingsgesprek, rondleiding); 4 "Leg het vast!" (stageovereenkomst). De afbeelding staat naast de tekst: de tekst moet erbij aansluiten, en elke stap staat in de tekst, met wat de student bij die stap doet.',
+    nb: 'Gids voor studenten: de schrijver mag de lezers met je of met u aanspreken.',
+    status: 'approved',
+  },
 };
 
 /**

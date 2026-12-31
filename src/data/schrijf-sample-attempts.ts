@@ -8,7 +8,7 @@
 // - a written attempt with deliberate errors (here, for sets that have one), with the expected
 //   score per task. Examen 2025: the texts first given in the chat on 2026-12-28. Examen 2024:
 //   written for the set on 2026-12-30, with the same mix (some tasks right, a few known errors).
-//   Examen 2023 and Examen 2022: the same, written on 2026-12-30.
+//   Examen 2023 and Examen 2022: the same, written on 2026-12-30; Examen 2021 on 2026-12-31.
 import type { SchrijfSet } from '../types';
 
 export interface SampleAttempt {
@@ -185,6 +185,46 @@ const WITH_ERRORS: Record<string, SampleAttempt> = {
       sw_b2_2022_08: '8-10/10: every part (two reasons for the festival, one argument); spelling slips (muziekanten, consserten)',
       sw_b2_2022_09: '14-17/17: both parts, every step of the picture in order',
       sw_b2_2022_10: '13-16/17: two reasons for the study and two for the school, more information, three professions; spelling slips (advizeur), one grammar slip ("je vind")',
+    },
+  },
+  'schrijven-examen-2021': {
+    id: 'errors',
+    label: { tr: 'Hatalı deneme', en: 'Attempt with errors' },
+    expected: '≈ 47–55/58',
+    answers: {
+      sw_b2_2021_01: 'je niveau in te vullen en het inschrijfgeld van 10 euro te betalen.',
+      sw_b2_2021_02: 'u kunt goed in een team werken en u blijft rustig als het druk is.',
+      sw_b2_2021_03: 'ik de eerste week vrij neem en Sanne de tweede week.',
+      sw_b2_2021_04: 'het door files op de snelweg ook later kan worden.',
+      sw_b2_2021_05: 'Zou jij die middag willen komen om kapotte apparaten te repareren?',
+      sw_b2_2021_06: 'Kinderen die lopen of fietsen, bewegen meer en zijn daardoor fitter.',
+      sw_b2_2021_07: 'Daarom we gaan het concert verplaatsen naar een andere datum in mei.',
+      sw_b2_2021_08: [
+        'In deze e-mail lezen jullie wie wat doet op de sportdag van vrijdag. Het is een belanrijke dag, want de ouders komen ook kijken en dan willen we laten zien dat onze school sportief is.',
+        'Bas doet de estafette op het grasveld. Let erop dat de kinderen niet op de lijnen stappen. Fatima en Johan begeleiden het touwtrekken en zaklopen; pas op dat de touwen niet te zwaar zijn voor de kleine kinderen. Linda zit bij de EHBO-post en houdt een lijst bij van alle kinderen die ze helpt. Mehmet deelt water en fruit uit en zorgt dat er geen afval blijft liggen. Joyce doet de prijsuitreiking en moet de medailes de dag ervoor tellen.',
+        'Wil je een andere taak? Mail me dan voor woensdag.',
+      ].join('\n\n'),
+      sw_b2_2021_09: [
+        'Vorige maand heb ik vijf dagen langs de Maas gefietst. Ik koos voor Fietsreizen Maaskant, omdat ik nog nooit een fietsvakantie had gemaakt en alles goed geregeld wilde hebben.',
+        'De hotels waren klein en gezellig, met vriendelijke eigenaren. De service was goed: elke ochtend werd onze bagage naar het volgende hotel gebracht en er was een telefoonnummer dat je altijd kon bellen als je fiets kapot ging. De route ging langs de rivier, door kleine dorpjes en over de dijken, en was elke dag ongeveer vijftig kilometer.',
+        'Ik vind deze reis een aanrader. Ten eerste hoef je zelf niks te regelen, dus je hebt echt vakantie. Ten tweede is de route heel mooi en rustig, maar soms ook een beetje saai omdat het overal vlak is. Toch zou ik hem zeker opnieuw boeken.',
+      ].join('\n\n'),
+      sw_b2_2021_10: [
+        'In deze tekst geven we je tips om een goede stageplek te vinden. Dat is belangrijk, want op je stage leer je het werk echt kennen. Het is soms moeilijk, omdat veel studenten tegelijk zoeken.',
+        'Begin met de vraag: wat wil ik leren? Schrijf je leerdoelen op en denk na waar je interesses liggen. Zoek daarna plekken in de stagebank en op websites van zorginstellingen, en vraag ouderejaars om tips. Als je een paar leuke plekken hebt gevonden, maak je kennis: je vraagt om een kenismakingsgesprek en een rondleiding. Daarna kies je de beste plek en leg je alles vast in een stageovereenkomst. Die moet door jou, je school en de instelling worden getekend.',
+      ].join('\n\n'),
+    },
+    expect: {
+      sw_b2_2021_01: '2/2',
+      sw_b2_2021_02: '1/2: after "Daarnaast" the verb must come first ("kunt u"); here the subject comes first',
+      sw_b2_2021_03: '2/2',
+      sw_b2_2021_04: '2/2',
+      sw_b2_2021_05: '2/2',
+      sw_b2_2021_06: '2/2',
+      sw_b2_2021_07: '1/2: after "Daarom" the verb comes first ("gaan we"); the word order is wrong',
+      sw_b2_2021_08: '8-10/10: every part, an attention point for each of the five tasks; spelling slips (belanrijk, medailes)',
+      sw_b2_2021_09: '14-17/17: both parts, two arguments with a weak point',
+      sw_b2_2021_10: '14-17/17: both parts, every step of the picture in order; one spelling slip (kenismakingsgesprek)',
     },
   },
 };

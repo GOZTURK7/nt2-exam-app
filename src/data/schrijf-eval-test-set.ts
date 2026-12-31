@@ -1,5 +1,5 @@
 // The writing scoring test set (admin tool, as eval-test-set.ts for speaking): fixed answers to
-// the Examen 2025, 2024, 2023 and 2022 tasks with the scores they should get. Run from More → Admin before a change to
+// the Examen 2025, 2024, 2023, 2022 and 2021 tasks with the scores they should get. Run from More → Admin before a change to
 // the writing instructions or the model goes live, and compare (docs/schrijven-rubric.md §10).
 //
 // `text` is the answer exactly as a candidate would type it. Expectations cover only the
@@ -16,6 +16,7 @@ import { schrijvenExamen2025 } from './b2-schrijven-examen-2025.ts';
 import { schrijvenExamen2024 } from './b2-schrijven-examen-2024.ts';
 import { schrijvenExamen2023 } from './b2-schrijven-examen-2023.ts';
 import { schrijvenExamen2022 } from './b2-schrijven-examen-2022.ts';
+import { schrijvenExamen2021 } from './b2-schrijven-examen-2021.ts';
 
 export interface SchrijfTestCase {
   id: string;
@@ -33,7 +34,7 @@ export interface SchrijfTestCase {
 }
 
 const model = (taskId: string) =>
-  [...schrijvenExamen2025, ...schrijvenExamen2024, ...schrijvenExamen2023, ...schrijvenExamen2022].find((t) => t.id === taskId)!.modelAnswer;
+  [...schrijvenExamen2025, ...schrijvenExamen2024, ...schrijvenExamen2023, ...schrijvenExamen2022, ...schrijvenExamen2021].find((t) => t.id === taskId)!.modelAnswer;
 
 export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
   // ── Tasks 1–7: adequaatheid 0/1, grammatica 0/1 ─────────────────────────────
@@ -530,6 +531,79 @@ export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
     expect: { adequaatheid: [1, 3] },
     error: true,
     checks: 'Yalnızca bir meslek var ("minimaal twee" beroepen): bölüm yarım → uygunluk en çok 3 (rubrik §6).',
+  },
+  // ── Examen 2021 (2026-12-31): the new set's scoring info, one case per kind of task ──
+  {
+    id: 'w21-1-model',
+    taskId: 'sw_b2_2021_01',
+    text: model('sw_b2_2021_01'),
+    expect: { adequaatheid: 1, grammatica: 1 },
+    checks: '2021 model cevap: "Vergeet … niet om" + iki te-mastar.',
+  },
+  {
+    id: 'w21-3-geen-oplossing',
+    taskId: 'sw_b2_2021_03',
+    text: 'Sanne en ik allebei in die twee weken vrij nemen.',
+    expect: { adequaatheid: 0, grammatica: 0 },
+    error: true,
+    checks: 'Dilbilgisi doğru ("dat" + fiil sonda), ama öneri sorunu çözmüyor: ikisi de izinde, sonraki cümle ("Dan is er de hele zomer iemand…") ona uymuyor → işlev yerine gelmedi (puanlama bilgisi nb).',
+  },
+  {
+    id: 'w21-4-anders-goed',
+    taskId: 'sw_b2_2021_04',
+    text: 'er op de terugweg vaak files rond Utrecht staan.',
+    expect: { adequaatheid: 1, grammatica: 1 },
+    checks: 'Model cevaptan farklı ama bağlama uyan toegeving ("hoewel" + yan cümle, fiil sonda): uygunluk 1, dilbilgisi 1 (fazla sıkılığa karşı).',
+  },
+  {
+    id: 'w21-7-dt',
+    taskId: 'sw_b2_2021_07',
+    text: 'We verplaatst het concert daarom naar een andere datum.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"We verplaatst": fiil çoğul özneye uymuyor ("verplaatsen") → 1–7\'de dilbilgisi 0 (rubrik §3).',
+  },
+  {
+    id: 'w21-8-aandachtspunten-missen',
+    taskId: 'sw_b2_2021_08',
+    text: [
+      'Ik stuur jullie deze e-mail om te vertellen wie wat doet op de sportdag. De kinderen kijken er het hele jaar naar uit, dus het moet een mooie dag worden.',
+      'Bas begeleidt de estafette op het grasveld. Let goed op dat niemand valt op het natte gras. Fatima en Johan doen het touwtrekken en zaklopen op het schoolplein. Linda zit bij de EHBO-post in de gymzaal. Mehmet deelt water en fruit uit, en Joyce doet de prijsuitreiking.',
+      'Wil je liever een andere taak? Stuur me dan voor woensdag een berichtje.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 2] },
+    error: true,
+    checks: 'Beş onun yalnızca birinde dikkat noktası var ("bij elk onderdeel minimaal één"): bölüm yarım → uygunluk en çok 2 (rubrik §6).',
+  },
+  {
+    id: 'w21-9-een-argument',
+    taskId: 'sw_b2_2021_09',
+    text: [
+      'In mei heb ik met mijn vriendin vijf dagen langs de Maas gefietst. We hadden deze reis van Fietsreizen Maaskant gekozen, omdat een collega er heel enthousiast over was.',
+      'We sliepen in kleine hotels in de dorpen langs de rivier. De kamers waren klein maar gezellig, en het eten was lekker. Onze koffers werden elke dag naar het volgende hotel gebracht, en we kregen een kaart en een app met de route. De route ging over dijken en door natuurgebieden, en was elke dag ongeveer zestig kilometer.',
+      'Ik vond het een geweldige reis, want de organisatie was echt perfect. Ik zou hem zeker nog een keer boeken.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 3] },
+    error: true,
+    checks: '2. bölümde yalnızca bir argüman var (organizasyon); "minimaal twee" isteniyor → bölüm yarım → uygunluk en çok 3 (rubrik §6).',
+  },
+  {
+    id: 'w21-10-model',
+    taskId: 'sw_b2_2021_10',
+    text: model('sw_b2_2021_10'),
+    expect: { adequaatheid: [3, 5], grammatica: 2, spelling: 2, samenhang: 2, opbouw: 2, tekstverzorging: 2 },
+    checks: '2021 model cevap: giriş, neden önemli ve neden zor, resmin dört adımı sırasıyla.',
+  },
+  {
+    id: 'w21-10-stap-mist',
+    taskId: 'sw_b2_2021_10',
+    text: [
+      'Deze tekst gaat over het zoeken van een stageplek. Een goede stage is heel belangrijk, omdat je daar laat zien wat je kunt. Maar het is ook moeilijk, want veel studenten willen bij dezelfde instellingen stage lopen.',
+      'Wat moet je doen? Bedenk eerst wat je in je stage wilt leren en wat je leuk vindt, bijvoorbeeld werken met kinderen of met ouderen. Zoek daarna in de stagebank van school en op websites van zorginstellingen naar plekken. Vraag ook aan ouderejaars waar zij goede ervaringen hebben gehad. Heb je een plek gevonden? Dan teken je samen met school en de instelling een stageovereenkomst. Succes!',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 3] },
+    error: true,
+    checks: 'Resmin 3. adımı ("Maak kennis": görüşme, gezi) yok; "bij elke stap" isteniyor → bölüm yarım → uygunluk en çok 3 (rubrik §6).',
   },
   {
     id: 'w-leeg',

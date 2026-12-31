@@ -1303,5 +1303,322 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "nb": "Folder voor scholieren: de schrijver mag de lezers met je of met u aanspreken. De voorbeelden in deel 2 (diploma, duur, lessen) zijn voorbeelden: niet alle drie hoeven erin."
     },
     "scoringApproved": true
+  },
+  "sw_b2_2021_01": {
+    "setKey": "schrijven-examen-2021",
+    "nr": 1,
+    "type": "aanvullen",
+    "title": "Zomertoernooi",
+    "situationNl": "U zit in de toernooicommissie van tennisvereniging De Lobspeler in Amersfoort. U schrijft een bericht voor de nieuwsbrief die alle leden per e-mail krijgen.",
+    "mail": null,
+    "heading": "Doe mee aan het zomertoernooi!",
+    "greeting": null,
+    "closing": null,
+    "before": "Van 20 tot en met 22 juni houden we weer ons zomertoernooi, voor beginners én gevorderden. Wie mee wil doen, meldt zich uiterlijk 1 juni aan via de clubapp. Vergeet bij je aanmelding niet om",
+    "after": "Een week voor het toernooi zie je in de app wanneer en tegen wie je speelt.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een instructie: zeggen wat leden bij het aanmelden voor het toernooi moeten doen (bijvoorbeeld hun niveau invullen of het inschrijfgeld betalen).",
+      "constructie": "te-infinitief",
+      "nb": "Het antwoord maakt de zin na \"Vergeet … niet om\" af met \"te\" + infinitief."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2021_02": {
+    "setKey": "schrijven-examen-2021",
+    "nr": 2,
+    "type": "aanvullen",
+    "title": "Kok gezocht",
+    "situationNl": "U werkt bij Brasserie Het Kookeiland in Deventer. De brasserie zoekt een nieuwe kok. U schrijft de vacaturetekst voor de website.",
+    "mail": null,
+    "heading": "Zelfstandig werkend kok (32 uur)",
+    "greeting": null,
+    "closing": null,
+    "before": "Brasserie Het Kookeiland aan de IJsselkade zoekt per 1 april een nieuwe collega voor de keuken.\nWat vragen wij? Een afgeronde koksopleiding en minimaal drie jaar ervaring in een drukke keuken. Daarnaast",
+    "after": "Meer weten? Bel chef-kok Ramon, van dinsdag tot en met vrijdag tussen 14.00 en 16.00 uur.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Nog een eis noemen die de brasserie aan de nieuwe kok stelt (een vaardigheid, een eigenschap of wanneer de kok kan werken).",
+      "constructie": "inversie",
+      "nb": "Na \"Daarnaast\" volgt direct de persoonsvorm."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2021_03": {
+    "setKey": "schrijven-examen-2021",
+    "nr": 3,
+    "type": "aanvullen",
+    "title": "Vakantie in juli",
+    "situationNl": "U werkt op de tuinafdeling van een bouwmarkt. U wilt deze zomer op vakantie, maar dat geeft een probleem in de planning. U stuurt een e-mail naar uw leidinggevende.",
+    "mail": {
+      "from": "kandidaat@mail.nl",
+      "to": "r.dijkman@mail.nl",
+      "subject": "Vakantie in juli"
+    },
+    "heading": null,
+    "greeting": "Beste meneer Dijkman,",
+    "closing": "Met vriendelijke groet,",
+    "before": "Op onze afdeling moet er in de zomer altijd een van ons tweeën zijn. Sanne heeft al vrij gevraagd voor de laatste twee weken van juli, en ik zou in die weken ook graag op vakantie gaan. Ik wil voorstellen dat",
+    "after": "Dan is er de hele zomer iemand van ons op de afdeling.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een voorstel doen waarmee de schrijver en Sanne allebei vakantie kunnen hebben, terwijl er toch altijd een van hen op de afdeling is (bijvoorbeeld elk één van de twee weken).",
+      "constructie": "bijzin",
+      "nb": "Na \"Ik wil voorstellen dat\": persoonsvorm achteraan. De zin erna (\"Dan is er de hele zomer iemand van ons op de afdeling\") laat zien dat het voorstel het probleem van de planning oplost; een voorstel waarbij niemand op de afdeling is, past niet."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2021_04": {
+    "setKey": "schrijven-examen-2021",
+    "nr": 4,
+    "type": "aanvullen",
+    "title": "Naar de vakbeurs",
+    "situationNl": "U werkt bij installatiebedrijf Veldhoen Techniek. Morgen gaat uw afdeling met een bus naar een vakbeurs. U stuurt uw collega's een e-mail.",
+    "mail": {
+      "from": "kandidaat@veldhoentechniek.nl",
+      "to": "verkoop@veldhoentechniek.nl",
+      "subject": "Morgen naar de vakbeurs"
+    },
+    "heading": null,
+    "greeting": "Hoi allemaal,",
+    "closing": "Tot morgen,",
+    "before": "Morgen gaan we met de hele afdeling naar de vakbeurs voor installateurs in Utrecht. De bus vertrekt om 8.30 uur vanaf ons kantoor. We willen om 18.00 uur weer terug zijn, hoewel",
+    "after": "Moet je op tijd thuis zijn? Vanaf de beurs ben je met de trein in een halfuur in Amersfoort.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een toegeving: zeggen waarom de bus misschien pas na 18.00 uur terug is (bijvoorbeeld door de drukte op de weg).",
+      "constructie": "bijzin",
+      "nb": "Na \"hoewel\": persoonsvorm achteraan. De zinnen erna (met de trein naar huis) laten zien dat het later kan worden. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2021_05": {
+    "setKey": "schrijven-examen-2021",
+    "nr": 5,
+    "type": "tussenvoegen",
+    "title": "Reparatiemiddag",
+    "situationNl": "U bent vrijwilliger bij buurthuis De Sleutelbos. U organiseert een middag waarop buurtbewoners kapotte spullen kunnen laten repareren. U stuurt een e-mail naar uw buurman.",
+    "mail": {
+      "from": "kandidaat@mail.nl",
+      "to": "ahmed.elamrani@mail.nl",
+      "subject": "Reparatiemiddag"
+    },
+    "heading": null,
+    "greeting": "Beste Ahmed,",
+    "closing": "Hartelijke groet,",
+    "before": "In De Sleutelbos kunnen buurtbewoners op zaterdag 15 maart voor het eerst gratis hun kapotte fietsen, kleren en apparaten laten repareren. Voor de fietsen en de kleren hebben we al genoeg vrijwilligers, maar voor elektrische apparaten nog niet. En jij weet na veertig jaar als elektricien alles van stroom en apparaten.",
+    "after": "Laat je het me voor 1 maart weten? Dan zet ik je naam op de flyer.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een verzoek: Ahmed vragen om op de reparatiemiddag elektrische apparaten te repareren.",
+      "constructie": null,
+      "nb": "De zin erna (\"Laat je het me voor 1 maart weten?\") laat zien dat hier een vraag of verzoek staat. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2021_06": {
+    "setKey": "schrijven-examen-2021",
+    "nr": 6,
+    "type": "tussenvoegen",
+    "title": "Lopend naar school",
+    "situationNl": "U zit in een werkgroep van ouders op de basisschool van uw kinderen. De werkgroep wil dat minder ouders hun kinderen met de auto brengen. U schrijft een tekst voor een flyer voor alle ouders.",
+    "mail": null,
+    "heading": "Kom lopend of op de fiets!",
+    "greeting": null,
+    "closing": null,
+    "before": "Elke ochtend stoppen er tientallen auto's voor de deur van onze school. Daarom vragen we u: laat de auto vaker thuis. Dat is goed voor iedereen.",
+    "after": "Bovendien is het rond de school een stuk veiliger als er minder auto's rijden.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een reden geven waarom kinderen beter lopend of op de fiets naar school kunnen komen.",
+      "constructie": null,
+      "nb": "\"Bovendien\" in de volgende zin laat zien dat hier al een reden staat. Het moet een andere reden zijn dan de veiligheid rond de school (die staat in de volgende zin)."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2021_07": {
+    "setKey": "schrijven-examen-2021",
+    "nr": 7,
+    "type": "tussenvoegen",
+    "title": "Voorjaarsconcert",
+    "situationNl": "U bent secretaris van koor Lindenklank. Het koor zou over twee weken een concert geven. U stuurt alle leden een e-mail.",
+    "mail": {
+      "from": "kandidaat@lindenklank.nl",
+      "to": "leden@lindenklank.nl",
+      "subject": "Voorjaarsconcert"
+    },
+    "heading": null,
+    "greeting": "Beste zangers,",
+    "closing": "Namens het bestuur,",
+    "before": "Gisteren hoorden we dat het dak van wijkcentrum De Kroonsteen lekt. De zaal blijft daardoor tot eind april dicht, en ons voorjaarsconcert van 5 april kan daar dus niet plaatsvinden.",
+    "after": "Zodra we een nieuwe datum hebben, krijg je van ons bericht. De repetities gaan gewoon door, voorlopig in de kantine van de voetbalclub.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Meedelen wat er met het concert gebeurt: het wordt verplaatst naar een andere datum (en eventueel naar een andere zaal).",
+      "constructie": null,
+      "nb": "De zin erna (\"Zodra we een nieuwe datum hebben…\") verwijst naar deze mededeling. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2021_08": {
+    "setKey": "schrijven-examen-2021",
+    "nr": 8,
+    "type": "korte-tekst",
+    "title": "Taakverdeling sportdag",
+    "situationNl": "Op basisschool De Speelboog in Zwolle is op vrijdag 6 juni de jaarlijkse sportdag. Dit jaar hebt u de organisatie op u genomen. U laat uw collega's per e-mail weten wie wat doet.",
+    "mail": {
+      "from": "kandidaat@despeelboog.nl",
+      "to": "team@despeelboog.nl",
+      "subject": "Taakverdeling sportdag"
+    },
+    "heading": null,
+    "greeting": "Beste collega's,",
+    "closing": "Groeten,",
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf uw collega's een e-mail. Zet in de e-mail:",
+      "- de reden van uw e-mail;",
+      "- __minimaal één__ reden waarom de sportdag veel betekent voor de school, zodat iedereen zich er goed voor inzet. Dit mag u bedenken;",
+      "- de onderdelen uit de tabel en de collega's die ze begeleiden, met bij elk onderdeel __minimaal één__ punt waar extra op gelet moet worden. Dit mag u bedenken;",
+      "- wat een collega kan doen als hij of zij liever een andere taak heeft. Dit mag u bedenken.",
+      "Met de e-mail informeert u uw collega's over de taakverdeling op de sportdag.",
+      "Uw collega's zien de tabel onder uw e-mail. Uw tekst moet er dus bij aansluiten."
+    ],
+    "material": {
+      "kind": "table",
+      "caption": "Tabel: Taakverdeling sportdag vrijdag 6 juni",
+      "head": [
+        "Onderdeel",
+        "Plek",
+        "Wie"
+      ],
+      "rows": [
+        [
+          "Estafette groep 3 tot en met 5",
+          "Grasveld achter de school",
+          "Bas"
+        ],
+        [
+          "Touwtrekken en zaklopen",
+          "Schoolplein",
+          "Fatima, Johan"
+        ],
+        [
+          "EHBO-post",
+          "Gymzaal",
+          "Linda"
+        ],
+        [
+          "Water en fruit uitdelen",
+          "Kantine",
+          "Mehmet"
+        ],
+        [
+          "Prijsuitreiking",
+          "Podium bij de hoofdingang",
+          "Joyce"
+        ]
+      ]
+    },
+    "words": null,
+    "scoring": {
+      "doel": "De collega's informeren over de taakverdeling op de sportdag.",
+      "onderdelen": [
+        "De reden van de e-mail.",
+        "Minimaal één reden waarom de sportdag veel betekent voor de school, zodat iedereen zich er goed voor inzet (mag verzonnen zijn).",
+        "De onderdelen uit de tabel en wie elk onderdeel begeleidt, met bij elk onderdeel minimaal één punt om extra op te letten (mag verzonnen zijn).",
+        "Wat een collega kan doen als hij of zij liever een andere taak heeft (mag verzonnen zijn)."
+      ],
+      "materiaal": "Tabel met vijf onderdelen: estafette groep 3 tot en met 5 (grasveld achter de school, Bas); touwtrekken en zaklopen (schoolplein, Fatima en Johan); EHBO-post (gymzaal, Linda); water en fruit uitdelen (kantine, Mehmet); prijsuitreiking (podium bij de hoofdingang, Joyce). De tabel staat onder de e-mail: de plekken hoeven niet in de tekst, maar elk onderdeel, wie het begeleidt en minimaal één aandachtspunt per onderdeel wel.",
+      "nb": "E-mail aan collega's: je of u mogen allebei. De opdracht noemt geen aantal woorden."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2021_09": {
+    "setKey": "schrijven-examen-2021",
+    "nr": 9,
+    "type": "middellange-tekst",
+    "title": "Recensie fietsvakantie",
+    "situationNl": "Op de website Trapverslag.nl vertellen fietsers elkaar welke fietsreizen de moeite waard zijn. Vorige maand bent u vijf dagen langs de Maas gefietst, met een reis van Fietsreizen Maaskant. Nu schrijft u er voor de website een recensie over.",
+    "mail": null,
+    "heading": "Mijn fietsreis langs de Maas",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf een recensie van ongeveer 100 tot 150 woorden. Langer mag ook. Met de recensie informeert u andere fietsers over uw ervaringen.",
+      "De recensie heeft twee delen:",
+      "- Deel 1: waarom koos u voor deze reis? Beschrijf ook de hotels, de service van Fietsreizen Maaskant (bijvoorbeeld het vervoer van de bagage) en de route.",
+      "- Deel 2: wat vindt u van de reis? Probeer de lezers van uw oordeel te overtuigen met __minimaal twee__ argumenten voor of tegen deze reis.",
+      "Alle informatie mag verzonnen zijn."
+    ],
+    "material": null,
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "Andere fietsers informeren over de fietsreis en hen overtuigen van het oordeel van de schrijver.",
+      "onderdelen": [
+        "Deel 1: waarom de schrijver voor deze reis koos, en een beschrijving van de hotels, de service van de reisorganisatie en de route (mag verzonnen zijn).",
+        "Deel 2: het oordeel van de schrijver over de reis, met minimaal twee argumenten voor of tegen de reis (mag verzonnen zijn)."
+      ],
+      "nb": "De argumenten mogen voor, tegen of gemengd zijn. Recensie op een website: je of u mogen allebei."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_2021_10": {
+    "setKey": "schrijven-examen-2021",
+    "nr": 10,
+    "type": "middellange-tekst",
+    "title": "Op zoek naar een stageplek",
+    "situationNl": "U volgt de mbo-opleiding Verzorgende IG aan ROC Lindewaard. Alle tweedejaars moeten zelf een stageplek zoeken, en dat vinden veel studenten lastig. Daarom maakt de opleiding een stagegids, en als ouderejaars schrijft u daarvoor een tekst met advies. Bekijk de afbeelding.",
+    "mail": null,
+    "heading": "Zo vind je een stageplek",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf een tekst van ongeveer 100 tot 150 woorden voor de stagegids. Langer mag ook. Met de tekst geeft u de tweedejaars advies over hoe ze het best een stageplek kunnen zoeken.",
+      "De tekst heeft twee delen:",
+      "- Deel 1: een inleiding: wat vinden de lezers in uw tekst? Waarom doet een goede stageplek ertoe, en wat maakt het zoeken soms lastig? Dit mag u bedenken.",
+      "- Deel 2: loop met de lezers de stappen van de afbeelding door, in de goede volgorde. Vertel bij elke stap wat een student dan moet doen.",
+      "In de gids staat de afbeelding naast uw tekst. Uw tekst moet er dus bij aansluiten."
+    ],
+    "material": {
+      "kind": "image",
+      "label": "Afbeelding: vier stappen naar een stageplek, met pijlen ertussen: 1 \"Wat wil je leren?\" (leerdoelen, interesses); 2 \"Zoek plekken\" (stagebank, zorginstellingen, tips van ouderejaars); 3 \"Maak kennis\" (kennismakingsgesprek, rondleiding); 4 \"Leg het vast!\" (stageovereenkomst)."
+    },
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "Tweedejaars studenten advies geven over hoe ze het best een stageplek kunnen zoeken.",
+      "onderdelen": [
+        "Deel 1: een inleiding (waar de tekst over gaat), waarom een goede stageplek belangrijk is, en waarom het zoeken soms lastig is (mag verzonnen zijn).",
+        "Deel 2: de stappen van de afbeelding in de goede volgorde, met bij elke stap wat een student moet doen."
+      ],
+      "materiaal": "Afbeelding met vier stappen: 1 \"Wat wil je leren?\" (leerdoelen, interesses); 2 \"Zoek plekken\" (stagebank, zorginstellingen, tips van ouderejaars); 3 \"Maak kennis\" (kennismakingsgesprek, rondleiding); 4 \"Leg het vast!\" (stageovereenkomst). De afbeelding staat naast de tekst: de tekst moet erbij aansluiten, en elke stap staat in de tekst, met wat de student bij die stap doet.",
+      "nb": "Gids voor studenten: de schrijver mag de lezers met je of met u aanspreken."
+    },
+    "scoringApproved": true
   }
 };
