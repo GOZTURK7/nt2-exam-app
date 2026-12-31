@@ -91,24 +91,24 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
         </div>
         {switcher}
         <section className="flex flex-col gap-2.5">
-          <h3 className="text-sm font-bold text-cyber-text px-1">{tr ? 'Sınav yıllarına göre' : 'By exam year'}</h3>
+          <h3 className="text-sm font-bold text-cyber-text px-1">{tr ? 'Deneme sınavları' : 'Practice exams'}</h3>
           <div className="grid grid-cols-2 gap-3">
             {SETS.map((s) => {
               const a = attempts[s.key];
               const done = s.tasks.filter((t) => answered(a, t.id)).length;
-              const year = s.title.replace(/\D/g, '');
+              const year = s.basedOnYear;
               const est = latestEstimate(results, s.key);
               return (
                 <button
                   key={s.key}
                   onClick={() => { setSet(s); toIntro(); }}
-                  className={`${CARD} p-4 text-left hover:border-cyber-blue/50 transition-all active:scale-[0.98] flex flex-col gap-1.5`}
+                  className={`${CARD} p-3.5 min-[360px]:p-4 text-left hover:border-cyber-blue/50 transition-all active:scale-[0.98] flex flex-col gap-1.5`}
                 >
                   <div className="flex items-center gap-2">
                     <Calendar size={12} className="text-cyber-muted shrink-0" />
                     <span className="text-[11px] text-cyber-muted">{tr ? `${year} sınavı tarzında` : `Modelled on ${year}`}</span>
                   </div>
-                  <p className="text-base font-bold text-cyber-text leading-tight">{s.title}</p>
+                  <p className="text-sm min-[360px]:text-base font-bold text-cyber-text leading-tight whitespace-nowrap">{s.title}</p>
                   <p className="tabular-nums text-[11px] text-cyber-muted">
                     {tr ? `${s.tasks.length} görev · ${s.minutes} dk` : `${s.tasks.length} tasks · ${s.minutes} min`}
                     {a && (

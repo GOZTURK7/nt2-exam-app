@@ -535,7 +535,7 @@ const oefenexamen2Tasks: ExamSimTask[] = [
 // ─── Export ────────────────────────────────────────────────────────────────────
 
 export const b2SprekenSimSets: SimSet[] = [
-  { key: 'oefenexamen-1', kind: 'oefenexamen', title: 'Oefenexamen 1', tasks: oefenexamen1Tasks },
-  { key: 'oefenexamen-2', kind: 'oefenexamen', title: 'Oefenexamen 2', tasks: oefenexamen2Tasks },
+  { key: 'oefenexamen-1', kind: 'oefenexamen', title: 'Proefexamen 6', tasks: oefenexamen1Tasks },
+  { key: 'oefenexamen-2', kind: 'oefenexamen', title: 'Proefexamen 7', tasks: oefenexamen2Tasks },
   { key: 'training-deel-3', kind: 'training', title: 'Training Deel 3', tasks: trainingDeel3Tasks },
 ];

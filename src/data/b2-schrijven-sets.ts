@@ -6,13 +6,14 @@ import { schrijvenExamen2023 } from './b2-schrijven-examen-2023.ts';
 import { schrijvenExamen2022 } from './b2-schrijven-examen-2022.ts';
 import { schrijvenExamen2021 } from './b2-schrijven-examen-2021.ts';
 
-// Schrijven II (B2) practice exams, in display order (newest first). Each is our own version of
-// one exam year, in the current format: 10 tasks, one 100-minute timer (CLAUDE.md, 2026-12-24).
+// Schrijven II (B2) practice exams, in display order (by number). Each is our own version of one
+// exam year, in the current format: 10 tasks, one 100-minute timer (CLAUDE.md, 2026-12-24). The
+// number is fixed for good and matches the spreken set of the same year (CLAUDE.md, 2026-12-31).
 // Keys start with "schrijven-": the spreken sets already use "examen-2025".
 export const b2SchrijvenSets: SchrijfSet[] = [
-  { key: 'schrijven-examen-2025', kind: 'examen', title: 'Examen 2025', minutes: 100, tasks: schrijvenExamen2025 },
-  { key: 'schrijven-examen-2024', kind: 'examen', title: 'Examen 2024', minutes: 100, tasks: schrijvenExamen2024 },
-  { key: 'schrijven-examen-2023', kind: 'examen', title: 'Examen 2023', minutes: 100, tasks: schrijvenExamen2023 },
-  { key: 'schrijven-examen-2022', kind: 'examen', title: 'Examen 2022', minutes: 100, tasks: schrijvenExamen2022 },
-  { key: 'schrijven-examen-2021', kind: 'examen', title: 'Examen 2021', minutes: 100, tasks: schrijvenExamen2021 },
+  { key: 'schrijven-examen-2025', kind: 'examen', title: 'Proefexamen 1', basedOnYear: 2025, minutes: 100, tasks: schrijvenExamen2025 },
+  { key: 'schrijven-examen-2024', kind: 'examen', title: 'Proefexamen 2', basedOnYear: 2024, minutes: 100, tasks: schrijvenExamen2024 },
+  { key: 'schrijven-examen-2023', kind: 'examen', title: 'Proefexamen 3', basedOnYear: 2023, minutes: 100, tasks: schrijvenExamen2023 },
+  { key: 'schrijven-examen-2022', kind: 'examen', title: 'Proefexamen 4', basedOnYear: 2022, minutes: 100, tasks: schrijvenExamen2022 },
+  { key: 'schrijven-examen-2021', kind: 'examen', title: 'Proefexamen 5', basedOnYear: 2021, minutes: 100, tasks: schrijvenExamen2021 },
 ];

@@ -120,8 +120,8 @@ export default function SchrijfEvalTestPanel({ lang }: { lang: Lang }) {
           <p className="text-sm font-semibold text-cyber-text">{tr ? 'Yazma puanlama test seti' : 'Writing scoring test set'}</p>
           <p className="text-xs text-cyber-muted leading-relaxed">
             {tr
-              ? `Beklenen puanı bilinen ${SCHRIJF_TEST_SET.length} sabit cevap (Examen 2025 ve 2024 görevleri). Kabul: vakaların en az %90'ı uyumlu ve bilerek konan hataların hepsi yakalanmış.`
-              : `${SCHRIJF_TEST_SET.length} fixed answers with known expected scores (Examen 2025 and 2024 tasks). Accepted: at least 90% of cases match and every deliberate error is caught.`}
+              ? `Beklenen puanı bilinen ${SCHRIJF_TEST_SET.length} sabit cevap (bütün yazma setlerinin görevleri). Kabul: vakaların en az %90'ı uyumlu ve bilerek konan hataların hepsi yakalanmış.`
+              : `${SCHRIJF_TEST_SET.length} fixed answers with known expected scores (tasks from every writing set). Accepted: at least 90% of cases match and every deliberate error is caught.`}
           </p>
         </div>
       </div>

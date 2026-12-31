@@ -132,14 +132,17 @@ export interface ExamSimTask {
   audioPromptUrl?: string;  // the other person's line (generated TTS)
 }
 
-// Set naming standard (CLAUDE.md): title is Dutch and the same in every UI language
-// ('Examen 2025', 'Oefenexamen 1', 'Training Deel 3'); the kind label/heading is translated.
+// Set naming standard (CLAUDE.md, 2026-12-31): title is Dutch and the same in every UI language
+// ('Proefexamen 1', 'Training Deel 3'). A full exam is a numbered Proefexamen; the number is fixed
+// for good (a new set takes the next number). The exam year it follows is a translated line under
+// the title, never part of it: the sets are our own versions, not the official exams.
 export type SimSetKind = 'examen' | 'oefenexamen' | 'training';
 
 export interface SimSet {
   key: string;        // stable: progress, media scripts, URLs — 'examen-2025', 'oefenexamen-1', 'training-deel-3'
   kind: SimSetKind;
   title: string;
+  basedOnYear?: number; // the exam year whose format and tasks the set follows ('examen' sets)
   tasks: ExamSimTask[];
 }
 
@@ -191,7 +194,8 @@ export interface SchrijfTask {
 export interface SchrijfSet {
   key: string;        // stable; 'schrijven-examen-2025' (spreken uses 'examen-2025')
   kind: SimSetKind;
-  title: string;      // same naming standard as spreken: 'Examen 2025'
+  title: string;      // same naming standard as spreken: 'Proefexamen 1'
+  basedOnYear: number; // the exam year this set is our own version of
   minutes: number;    // one timer for the whole exam, as in the real exam
   tasks: SchrijfTask[];
 }

@@ -81,9 +81,12 @@ seviyenin kendi resmî belgesinden çıkarılır. Ek dosyalardaki B2 sayıları 
   - Değişenler: somut durum, adlar, kurumlar, yerler, rakamlar, tablo verisi ve bütün cümleler.
   - B2 Spreken'deki Examen 2021–2025 setleri gerçek sınav metinleriyle yazıldı. Bunlar yayından önce
     yeniden yazılacak. Yeni bölümlerde baştan kendi versiyonumuz yazılır.
-- **Set adları:** Felemenkçedir ve her arayüz dilinde aynı kalır: `Examen {yıl}`, `Oefenexamen {n}`,
-  `Training Deel {n}`. Her setin sabit bir `key`'i vardır. Sınav seçim ekranında yalnızca tam
-  sınavlar görünür.
+- **Set adları** (kullanıcı kararı, 2026-12-31): Felemenkçedir ve her arayüz dilinde aynı kalır.
+  Tam sınav `Proefexamen {n}`, bölüm alıştırması `Training Deel {n}`. Dayandığı sınav yılı adın
+  içinde değil, altında çevrilen bir satırdır ("2025 sınavı tarzında"; veride `basedOnYear`).
+  Numara kalıcıdır: yeni set sıradaki numarayı alır, aynı yıl her beceride aynı numarayı taşır.
+  Resmî set adları (openbaar examen, voorbeeldexamen, oefenexamen) kullanılmaz. Her setin sabit bir
+  `key`'i vardır; ad değişse de anahtar değişmez. Sınav seçim ekranında yalnızca tam sınavlar görünür.
 - **Model cevap:** süreye ya da istenen uzunluğa sığar ve seviyeye uygundur.
 - **Puanlama bilgisi:** her görev için taslağı Claude yazar (`status: 'draft'`), kullanıcı bir kez
   onaylar (`'approved'`). Tam puan için talimatın istediği aranır; talimat "iki gerekçe" diyorsa

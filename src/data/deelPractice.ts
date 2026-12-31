@@ -23,7 +23,7 @@ for (const set of [...b2SprekenSets, ...b2SprekenTrainingSets]) {
   });
 }
 
-/** Where a task comes from, e.g. "Examen 2025 · 3" (set title and task number in the set). */
+/** Where a task comes from, e.g. "Proefexamen 1 · 3" (set title and task number in the set). */
 export const taskSource = (taskId: string): string => SOURCE[taskId] ?? '';
 
 /** The tasks of a Deel in exam order (newest exam first, training sets last). */

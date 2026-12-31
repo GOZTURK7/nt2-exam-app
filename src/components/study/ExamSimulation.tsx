@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft, Mic, Square, ChevronRight, CheckCircle2,
-  AlertCircle, Eye, EyeOff, Calendar, ChevronDown, ChevronUp, ClipboardCheck, Target,
+  AlertCircle, Eye, EyeOff, Calendar, ChevronDown, ChevronUp, ClipboardCheck,
   Image as ImageIcon, Play, Volume2, SkipForward, MessageSquare, Maximize2, X, Save, Loader2, Flag,
 } from 'lucide-react';
 import { b2SprekenSets } from '../../data/b2-spreken-sets';
@@ -18,8 +18,7 @@ import ProgressCard, { HistoryList } from './ProgressCard';
 import { useSetEval, type SetEval } from '../../hooks/useSetEval';
 import { useProgressStore } from '../../store/useProgressStore';
 import { saveSimRecording, listSimRecordings } from '../../services/simRecordingService';
-import type { LucideIcon } from 'lucide-react';
-import type { ExamSimTask, SetEvalResult, SetEvalTask, SimDeel, SimRecording, SimSet, SimSetKind } from '../../types';
+import type { ExamSimTask, SetEvalResult, SetEvalTask, SimDeel, SimRecording, SimSet } from '../../types';
 import ScreenHeader from '../ui/ScreenHeader';
 import { useBackHandler } from '../../hooks/useBackLayers';
 
@@ -48,12 +47,6 @@ const DEEL_COLOR: Record<SimDeel, string> = {
 const CIRCUMFERENCE = 2 * Math.PI * 40;
 
 const SETS: SimSet[] = b2SprekenSets.map((s) => ({ ...s, tasks: s.tasks.map(withMedia) }));
-const KINDS: SimSetKind[] = ['examen', 'oefenexamen']; // training sets are not exams (see b2-spreken-sets.ts)
-const KIND_ICON: Record<SimSetKind, LucideIcon> = {
-  examen: Calendar,
-  oefenexamen: ClipboardCheck,
-  training: Target,
-};
 
 export default function ExamSimulation({ onClose, embedded = false, onImmersiveChange, practice, switcher }: Props) {
   const { t, i18n } = useTranslation();
@@ -365,33 +358,29 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
 
         <ProgressCard lang={lang} sets={SETS} onOpen={(set, r) => openResult('year-select', { set, result: r })} />
 
-        {KINDS.map((kind) => {
-          const sets = SETS.filter((s) => s.kind === kind);
-          if (!sets.length) return null;
-          const KindIcon = KIND_ICON[kind];
-          return (
-            <section key={kind} className="flex flex-col gap-2.5">
+        <section className="flex flex-col gap-2.5">
               <h3 className="text-sm font-bold text-cyber-text px-1">
-                {t(`simulation.groups.${kind}`)}
+                {t('simulation.practiceExams')}
               </h3>
               <div className="grid grid-cols-2 gap-3">
-                {sets.map((set) => {
+                {SETS.map((set) => {
                   const done = simProgress[set.key] ?? 0;
+                  const KindIcon = set.basedOnYear ? Calendar : ClipboardCheck;
                   return (
                     <button
                       key={set.key}
                       onClick={() => handleSetSelect(set)}
-                      className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card p-4
+                      className="bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card p-3.5 min-[360px]:p-4
                         text-left hover:border-cyber-purple/50 transition-all active:scale-[0.98]
                         flex flex-col gap-1.5"
                     >
                       <div className="flex items-center gap-2">
                         <KindIcon size={12} className="text-cyber-muted shrink-0" />
                         <span className="tabular-nums text-[11px] text-cyber-muted">
-                          {t(`simulation.kind.${kind}`)}
+                          {set.basedOnYear ? t('simulation.basedOn', { year: set.basedOnYear }) : t('simulation.extraExam')}
                         </span>
                       </div>
-                      <p className="text-base font-bold text-cyber-text leading-tight">{set.title}</p>
+                      <p className="text-sm min-[360px]:text-base font-bold text-cyber-text leading-tight whitespace-nowrap">{set.title}</p>
                       <p className="tabular-nums text-[11px] text-cyber-muted">
                         {t('simulation.tasks', { count: set.tasks.length })}
                         {done > 0 && (
@@ -404,9 +393,7 @@ export default function ExamSimulation({ onClose, embedded = false, onImmersiveC
                   );
                 })}
               </div>
-            </section>
-          );
-        })}
+        </section>
       </div>
     );
   }
