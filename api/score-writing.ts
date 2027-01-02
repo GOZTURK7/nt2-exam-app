@@ -45,6 +45,14 @@ const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).le
 /** Claude quotes the sentence tasks with the inline <answer> tag at times; the learner must not see it. */
 const untag = (s: string) => s.replace(/<\/?answer[^>]*>/g, '').trim();
 const short = (s: string) => (s.length > 80 ? `${s.slice(0, 77)}…` : s);
+
+/**
+ * Words a main clause cannot have straight after a sentence-opening adverb ("Daarom", "Toch"):
+ * a subject pronoun, "er" or an article means the subject came first, so the inversion is missing.
+ * A finite verb never has these forms ("zijn" is left out on purpose).
+ */
+const SUBJECT_FIRST = new Set(['ik', 'jij', 'je', 'u', 'hij', 'zij', 'ze', 'het', 'we', 'wij', 'jullie', 'men', 'er', 'de', 'een']);
+const firstWord = (s: string) => (s.trim().replace(/^[^\p{L}]+/u, '').split(/[^\p{L}']+/u)[0] ?? '').toLowerCase();
 const round = (n: number, digits = 1) => Math.round(n * 10 ** digits) / 10 ** digits;
 
 // ── Request ──────────────────────────────────────────────────────────────────
@@ -215,7 +223,8 @@ interface Criterion {
  * Applies the rules of the common model that follow from Claude's own findings, so a score
  * cannot contradict its evidence (docs/schrijven-rubric.md §2–§5):
  * - adequaatheid 0 → every other criterion 0;
- * - a sentence task without the construction it asks for → grammatica 0;
+ * - a sentence task without the construction it asks for → grammatica 0; an inversion task whose
+ *   answer starts with a subject pronoun or an article (no inversion, whatever Claude wrote) → 0;
  * - a sentence task whose answer, by Claude's own evidence, neither does the function asked nor
  *   fits the text around it → adequaatheid 0 (§3: a creative answer that fits keeps 1);
  * - a sentence task with a verb error in Claude's own clause check (finite verb not in the
@@ -225,7 +234,7 @@ interface Criterion {
  * - a text task read differently from what was meant → adequaatheid at most 2 / 4.
  * Each change is named in `adjusted` and in the criterion's reason.
  */
-function applyRules(task: ServerSchrijfTask, a: ClaudeAnswer, tr: boolean): { criteria: Criterion[]; adjusted: string[] } {
+function applyRules(task: ServerSchrijfTask, a: ClaudeAnswer, text: string, tr: boolean): { criteria: Criterion[]; adjusted: string[] } {
   const kind = kindOf(task);
   const adjusted: string[] = [];
   const criteria: Criterion[] = SCHRIJF_CRITERIA[kind].map(({ key, max }) => ({
@@ -255,6 +264,15 @@ function applyRules(task: ServerSchrijfTask, a: ClaudeAnswer, tr: boolean): { cr
           : '(The answer does not do what was asked and does not fit the text around it: 0.)');
     }
     const gram = get('grammatica');
+    // The gap follows straight after the adverb that asks for the inversion, so the answer must
+    // start with the finite verb. A check that needs no judgement: Haiku once wrote the clause
+    // "Daarna we gaan …" down as "Daarna gaan we …" and missed it (talimat 2027-01-02.2).
+    const w = firstWord(text);
+    if (asked === 'inversie' && /\p{L}$/u.test((task.before ?? '').trim()) && SUBJECT_FIRST.has(w)) {
+      lower(gram, 0, 'inversion-missing',
+        tr ? `(Bu kelimeden sonra önce çekimli fiil gelir, cevap "${w}" ile başlıyor: devrik cümle yok, dilbilgisi 0.)`
+          : `(After this word the finite verb comes first; the answer starts with "${w}": no inversion, grammar 0.)`);
+    }
     for (const c of a.clauses ?? []) {
       if (!c.finiteVerb.trim()) continue;
       const clause = short(untag(c.text));
@@ -350,7 +368,7 @@ export async function POST(request: Request): Promise<Response> {
   // 4. Claude.
   try {
     const { answer, usage, servedBy } = await askClaude(task, req, apiKey);
-    const { criteria, adjusted } = applyRules(task, answer, tr);
+    const { criteria, adjusted } = applyRules(task, answer, req.text, tr);
     const langWrong = wrongLanguage(answer.feedback, criteria.map((c) => c.reason), req.lang);
     log('ok', { ...usage, ...(adjusted.length ? { adjusted } : {}), ...(langWrong ? { wrongLanguage: true } : {}) });
     return reply(200, {

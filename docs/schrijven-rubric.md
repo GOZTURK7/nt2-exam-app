@@ -352,6 +352,14 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
 
   Sunucu resmî modelin sabit kurallarını bu bulgulara uygular:
   - 1–4'te istenen yapı yoksa `grammatica` 0 (§3);
+  - 1–4'te devrik cümle istenen görevde boşluk doğrudan ipucu kelimenin (*Daarom, Toch, Hierdoor* …)
+    arkasındaysa cevap çekimli fiille başlamalı; özne zamiri, *er* ya da tanımlıkla (*ik, je, we, ze, het,
+    er, de, een* …) başlıyorsa devrik cümle yok: `grammatica` 0 (2027-01-02.2'den beri). *ik* + *-dt* gibi
+    yargı gerektirmeyen bir kontrol: çekimli fiil bu biçimlerden hiçbirini almaz (*zijn* bilerek listede
+    yok). Gerekçe: `w22-2-geen-inversie`'de Haiku adayın "Daarna we gaan …" cümlesini fiil kontrolüne
+    "Daarna gaan we …" diye yazdı ve hatayı kaçırdı (talimat "yazıldığı gibi değerlendir" diyor). Bütün
+    test vakalarında, hazır cevaplarda ve model cevaplarda denendi: devrik cümlesi olmayan 6 cevabı
+    yakalıyor, doğru cevapların hiçbirinde alarm vermiyor.
   - 1–7'de cevap istenen işlevi yapmıyorsa **ve** önceki ya da sonraki metne uymuyorsa `adequaatheid` 0
     (2027-01-02.1'den beri; sonra "adequaatheid 0 → hepsi 0"). Claude iki kanıt verir: bölüm (işlev)
     "yes / partly / no" ve bağlam (`context.fits`: sonraki metin bu cevabın arkasından gelebiliyor mu,
@@ -501,6 +509,12 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
     test setindeki cümlelerden değil. Masraf: birkaç çıktı token'ı. Aynı turda Proefexamen 7-9'un model
     cevabında "De tweede oplossing is de zakken elke ochtend ophalen" (doğru, ama Haiku iki turda hata
     saydı) "… is dat de gemeente de zakken elke ochtend ophaalt" oldu.
+    2027-01-02.1 sonucu (Haiku 1×): 75/80, `w22-5` ve `w7-9-model` düzeldi; hazır denemeler P7 52/58, P6 51/58
+    (10/10). Bilerek hatalı `w22-2-geen-inversie` bu kez yukarı kaçtı (dört turda geçmişti): Claude cümleyi
+    kafasında düzeltip yazdı → 2027-01-02.2: sunucuda devrik cümle kontrolü (yukarıda). Kalan dört sapma
+    aşağı yönde (`w9-dt`, `w10-model`, `w21-10-model` yazımda "hata yok" derken 1; `w10-U`
+    `tekstverzorging` 1, eksik iki nokta). Bunları düzeltmek (ör. "yazım hatası listelenmediyse tam puan")
+    puanı yukarı iterdi; Claude listeyi eksik verirse fazla hoşgörülü olur, o yüzden yapılmadı.
 - Değerlendirici talimatı (`api/_lib/schrijfRubric.ts`) bu dokümanın kendi cümlelerimizle
   İngilizcesidir; resmî modelin cümleleri kopyalanmaz. Biri değişirse öbürü de değişir.
 
