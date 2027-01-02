@@ -106,7 +106,7 @@ interface Clause {
 interface ClaudeAnswer {
   parts: { part: string; done: Done; note: string }[];
   /** Sentence tasks only. */
-  context?: { fits: boolean; note: string };
+  context?: { after: string; found: boolean; note: string };
   /** Sentence tasks only. */
   clauses?: Clause[];
   construction: { asked: 'bijzin' | 'inversie' | 'te-infinitief' | 'none'; used: boolean; note: string };
@@ -146,7 +146,7 @@ function validAnswer(a: unknown, task: ServerSchrijfTask): a is ClaudeAnswer {
   if (!x || typeof x.feedback !== 'string' || typeof x.misread !== 'boolean') return false;
   if (!Array.isArray(x.parts) || !Array.isArray(x.errors) || !Array.isArray(x.copied) || !x.criteria || !x.construction) return false;
   if (!x.parts.every((p) => p && DONE.includes(p.done))) return false;
-  if (x.context !== undefined && (!x.context || typeof x.context.fits !== 'boolean' || typeof x.context.note !== 'string')) return false;
+  if (x.context !== undefined && (!x.context || typeof x.context.after !== 'string' || typeof x.context.found !== 'boolean' || typeof x.context.note !== 'string')) return false;
   if (x.clauses !== undefined) {
     if (!Array.isArray(x.clauses)) return false;
     const ok = (c: Clause) =>
@@ -225,8 +225,9 @@ interface Criterion {
  * - adequaatheid 0 → every other criterion 0;
  * - a sentence task without the construction it asks for → grammatica 0; an inversion task whose
  *   answer starts with a subject pronoun or an article (no inversion, whatever Claude wrote) → 0;
- * - a sentence task whose answer, by Claude's own evidence, neither does the function asked nor
- *   fits the text around it → adequaatheid 0 (§3: a creative answer that fits keeps 1);
+ * - a sentence task whose answer, by Claude's own evidence, does not do (a piece of) the function
+ *   asked and leaves a pointing word after it without its referent → adequaatheid 0 (§3: a
+ *   creative answer that fits keeps 1);
  * - a sentence task with a verb error in Claude's own clause check (finite verb not in the
  *   closing group of a subordinate clause, an ending that does not fit the subject, a tense that
  *   does not fit) → grammatica 0 (§3: word order always right, one grammar error gives 0; §9 4b);
@@ -256,12 +257,14 @@ function applyRules(task: ServerSchrijfTask, a: ClaudeAnswer, text: string, tr: 
         tr ? `(İstenen yapı (${asked}) yok: dilbilgisi 0.)` : `(The construction asked (${asked}) is missing: grammar 0.)`);
     }
     // Official model: 1 = the function is performed; an answer that does something else but fits
-    // the situation also gets 1. So 0 needs both: the function is not there and the answer does
-    // not fit the text around it (Claude's own evidence; talimat 2027-01-02.1).
-    if (a.context && !a.context.fits && a.parts.length > 0 && a.parts.every((p) => p.done === 'no')) {
+    // the situation also gets 1. So 0 needs both: the function (or a piece of it) is not there,
+    // and a word after the answer points to something the answer does not give (Claude's own
+    // evidence; talimat 2027-01-02.3).
+    if (a.context && !a.context.found && a.parts.some((p) => p.done === 'no')) {
+      const after = short(untag(a.context.after));
       lower(adeq, 0, 'no-function',
-        tr ? '(Cevap istenen işi yapmıyor ve önceki ya da sonraki metne uymuyor: 0.)'
-          : '(The answer does not do what was asked and does not fit the text around it: 0.)');
+        tr ? `(Cevap istenen işi yapmıyor ve sonraki metindeki "${after}" cevapta bir şeye bağlanmıyor: 0.)`
+          : `(The answer does not do what was asked, and "${after}" after it points to nothing in it: 0.)`);
     }
     const gram = get('grammatica');
     // The gap follows straight after the adverb that asks for the inversion, so the answer must
@@ -381,7 +384,7 @@ export async function POST(request: Request): Promise<Response> {
       construction: answer.construction,
       ...(kind === 'zin' ? {
         clauses: (answer.clauses ?? []).map((c) => ({ ...c, text: untag(c.text) })),
-        ...(answer.context ? { context: { fits: answer.context.fits, note: untag(answer.context.note) } } : {}),
+        ...(answer.context ? { context: { after: untag(answer.context.after), found: answer.context.found, note: untag(answer.context.note) } } : {}),
       } : {}),
       misread: answer.misread,
       copied: answer.copied.slice(0, 5).map(untag),

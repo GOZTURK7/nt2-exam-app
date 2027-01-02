@@ -360,14 +360,17 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
     "Daarna gaan we …" diye yazdı ve hatayı kaçırdı (talimat "yazıldığı gibi değerlendir" diyor). Bütün
     test vakalarında, hazır cevaplarda ve model cevaplarda denendi: devrik cümlesi olmayan 6 cevabı
     yakalıyor, doğru cevapların hiçbirinde alarm vermiyor.
-  - 1–7'de cevap istenen işlevi yapmıyorsa **ve** önceki ya da sonraki metne uymuyorsa `adequaatheid` 0
-    (2027-01-02.1'den beri; sonra "adequaatheid 0 → hepsi 0"). Claude iki kanıt verir: bölüm (işlev)
-    "yes / partly / no" ve bağlam (`context.fits`: sonraki metin bu cevabın arkasından gelebiliyor mu,
-    oradaki geri gösteren kelimeler (*bovendien, daarom, dan, dat* …) cevapta bir şey buluyor mu).
-    Yeni kural değil, §3'ün uygulaması: 1 = işlev yerine geldi; işlevden başka bir şey yapıp duruma
-    uyan cevap da 1 alır. Bu yüzden 0 için ikisi birden gerekir; yalnızca işlevin olmaması ya da
-    yalnızca "partly" puanı düşürmez. Gerekçe: `w22-5-geen-informatie`'de Claude bölümü "no" yazıp
-    sonraki cümlenin bağlanacak bir şey bulamadığını da söylediği halde 1 verdi (son beş turun ikisinde).
+  - 1–7'de cevap istenen işlevi (ya da bir parçasını) yapmıyorsa **ve** sonraki metindeki geri gösteren
+    bir kelime cevapta karşılığını bulmuyorsa `adequaatheid` 0 (2027-01-02.1'den beri, biçimi .3'te;
+    sonra "adequaatheid 0 → hepsi 0"). Claude iki kanıt verir: bölüm (işlev) "yes / partly / no" ve
+    bağlam (`context.after`: cevabın hemen arkasındaki metinde geri gösteren kelimeler (*bovendien,
+    daarom, dan, daarna, dat, die, het, ook, zo* …), alıntı; `context.found`: cevap hepsinin gösterdiği
+    şeyi veriyor mu; kelime yoksa `true`). Yeni kural değil, §3'ün uygulaması: 1 = işlev yerine geldi;
+    işlevden başka bir şey yapıp duruma uyan cevap da 1 alır. Bu yüzden 0 için ikisi birden gerekir;
+    yalnızca işlevin olmaması ya da yalnızca "partly" puanı düşürmez. Gerekçe: `w22-5-geen-informatie`'de
+    Claude bölümü "no" yazıp sonraki cümlenin bağlanacak bir şey bulamadığını da söylediği halde 1 verdi
+    (son beş turun ikisinde). İlk biçim (.1–.2: "cevap önceki ve sonraki metne uyuyor mu", tek evet/hayır)
+    fazla genişti: Claude bir turda "uyuyor" yazıp notunda "bağlantı zayıf" dedi.
   - 1–7'de fiil kontrolünde bir hata varsa `grammatica` 0 (2026-12-28.4'ten beri). Claude cevabın
     ait olduğu cümleyi cümleciklere ayırır; her biri için yan cümle mi, öznesi, çekimli fiili,
     fiilin yeri (birinci / ikinci / sondaki fiil grubu / başka), fiil sonu özneye uyuyor mu, zamanı
@@ -515,6 +518,11 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
     aşağı yönde (`w9-dt`, `w10-model`, `w21-10-model` yazımda "hata yok" derken 1; `w10-U`
     `tekstverzorging` 1, eksik iki nokta). Bunları düzeltmek (ör. "yazım hatası listelenmediyse tam puan")
     puanı yukarı iterdi; Claude listeyi eksik verirse fazla hoşgörülü olur, o yüzden yapılmadı.
+    2027-01-02.2 sonucu (Haiku 1×): 76/80; `w22-2` yakalandı. `w22-5` yine kaçtı (bağlam "uyuyor", notu
+    "bağlantı zayıf"), `w7-5-geen-keuze` yeni kaçtı (Claude tek satır yerine iki bölüm yazdı, `partly` +
+    `no`, bağlam doğru "uymuyor"; kural "bütün bölümler no" istediği için tetiklenmedi). → 2027-01-02.3:
+    soru daraltıldı (geri gösteren kelimeleri alıntıla, hepsi cevapta karşılığını buluyor mu) ve kural
+    "herhangi bir bölüm no".
 - Değerlendirici talimatı (`api/_lib/schrijfRubric.ts`) bu dokümanın kendi cümlelerimizle
   İngilizcesidir; resmî modelin cümleleri kopyalanmaz. Biri değişirse öbürü de değişir.
 

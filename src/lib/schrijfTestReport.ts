@@ -96,7 +96,7 @@ export function reportText(run: TestRun, modelLabel: string): string {
       if (errs && !seen.has(errs)) { seen.add(errs); lines.push(`   hatalar: ${errs}`); }
       const parts = r.result.parts.map((p) => `${p.done}: ${p.part}`).join(' | ');
       if (parts && !seen.has(parts)) { seen.add(parts); lines.push(`   bölümler: ${parts}`); }
-      const ctx = r.result.context ? `${r.result.context.fits ? 'uyuyor' : 'uymuyor'}${r.result.context.note ? `: ${r.result.context.note}` : ''}` : '';
+      const ctx = r.result.context ? `"${r.result.context.after}" ${r.result.context.found ? 'bulundu' : 'bulunmadı'}${r.result.context.note ? `: ${r.result.context.note}` : ''}` : '';
       if (ctx && !seen.has(ctx)) { seen.add(ctx); lines.push(`   bağlam: ${ctx}`); }
       const clauses = (r.result.clauses ?? []).map((c) => `${c.text} [${c.subordinate ? 'bijzin' : 'hoofdzin'} · ${c.subject || '–'} + ${c.finiteVerb || '–'} · ${c.verbPlace}${c.agrees ? '' : ' · vorm ✗'}${c.tenseFits ? '' : ' · tijd ✗'}]`).join(' | ');
       if (clauses && !seen.has(clauses)) { seen.add(clauses); lines.push(`   cümlecikler: ${clauses}`); }
