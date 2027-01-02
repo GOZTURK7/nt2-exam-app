@@ -6,7 +6,8 @@ import { estimatedScore, type ScoreEstimate } from '../../services/setEvalServic
 
 // Progress over set evaluations: a line of the estimated vaardigheidsscore per evaluation (the
 // scale of the real exam) with the B2 pass mark at 500, and the list of evaluations under it
-// (the chart's table view; a row opens the result as it was then).
+// (the chart's table view; a row opens the result as it was then). The chart itself is shared:
+// the writing card (schrijven/SchrijfProgressCard.tsx) draws its exams with it.
 
 type Lang = 'tr' | 'en';
 
@@ -15,11 +16,23 @@ const PASS = 500;
 const LO = 250;
 const HI = 750;
 const TICKS = [300, 400, 500, 600, 700];
-const CHART_POINTS = 12;
 
 interface Point { r: SetEvalResult; est: ScoreEstimate }
+/** One evaluation on the chart, whatever the skill. */
+export interface ChartPoint {
+  id: string;
+  at: number;
+  /** The estimated vaardigheidsscore. */
+  score: number;
+  total: number;
+  max: number;
+  /** Tasks counted as 0 because they have no score; more than 0 draws a hollow dot. */
+  zeroed: number;
+  title: string;
+}
+export const CHART_POINTS = 12;
 const isFull = (r: SetEvalResult) => r.scored === r.tasks.length;
-const dateText = (ms: number, lang: Lang, time = false) =>
+export const dateText = (ms: number, lang: Lang, time = false) =>
   new Date(ms).toLocaleString(lang === 'tr' ? 'tr-TR' : 'en-GB', {
     day: 'numeric', month: 'short', ...(time ? { hour: '2-digit', minute: '2-digit' } : {}),
   });
@@ -29,13 +42,20 @@ const dateText = (ms: number, lang: Lang, time = false) =>
 const PAD = { left: 30, right: 10, top: 18, bottom: 20 };
 const PLOT_H = 140;
 const HEIGHT = PAD.top + PLOT_H + PAD.bottom;
-const SERIES = 'rgb(var(--c-chart))';
-const SURFACE = 'rgb(var(--c-card))';
+/** The series color of a skill: speaking violet, writing the skill's blue (both ≥ 3:1 on the card). */
+export const SERIES_COLOR = { spreken: 'rgb(var(--c-chart))', schrijven: 'rgb(var(--c-blue))' } as const;
+const SERIES = SERIES_COLOR.spreken;
+export const SURFACE = 'rgb(var(--c-card))';
 
 interface Box { x0: number; x1: number; y0: number; y1: number }
 const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 
-function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; titles: Map<string, string> }) {
+export function ProgressChart({ points, lang, color, ariaLabel }: {
+  points: ChartPoint[];
+  lang: Lang;
+  color: string;
+  ariaLabel: string;
+}) {
   const tr = lang === 'tr';
   const boxRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(320);
@@ -55,7 +75,7 @@ function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; 
   const right = width - PAD.right - 8;
   const x = (i: number) => (n === 1 ? (left + right) / 2 : left + ((right - left) * i) / (n - 1));
   const y = (v: number) => PAD.top + PLOT_H * (1 - (v - LO) / (HI - LO));
-  const pts = points.map(({ r, est }, i) => ({ r, est, x: x(i), y: y(est.score), p: est.score }));
+  const pts = points.map((pt, i) => ({ pt, x: x(i), y: y(pt.score), p: pt.score }));
   const yPass = y(PASS);
   const last = pts[n - 1];
 
@@ -113,9 +133,7 @@ function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; 
         width={width}
         height={HEIGHT}
         role="img"
-        aria-label={tr
-          ? `Son ${n} set değerlendirmesinin tahmini yetkinlik puanı; son değer ${last.p}, B2 sınırı ${PASS}`
-          : `Estimated skill score of the last ${n} set evaluations; latest ${last.p}, B2 mark ${PASS}`}
+        aria-label={ariaLabel}
         className="block select-none"
       >
         {/* Grid and y axis */}
@@ -144,15 +162,15 @@ function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; 
         {a && <line x1={a.x} x2={a.x} y1={PAD.top} y2={PAD.top + PLOT_H} strokeWidth={1} style={{ stroke: 'rgb(var(--c-muted) / 0.5)' }} />}
 
         {/* Series */}
-        {n > 1 && <path d={linePath} fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" style={{ stroke: SERIES }} />}
+        {n > 1 && <path d={linePath} fill="none" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" style={{ stroke: color }} />}
         {pts.map((q, i) => {
           const big = i === active;
           return (
-            <g key={q.r.id}>
+            <g key={q.pt.id}>
               <circle cx={q.x} cy={q.y} r={big ? 7 : 6} style={{ fill: SURFACE }} />
-              {q.est.zeroed === 0
-                ? <circle cx={q.x} cy={q.y} r={big ? 5 : 4} style={{ fill: SERIES }} />
-                : <circle cx={q.x} cy={q.y} r={big ? 4 : 3} strokeWidth={2} style={{ fill: SURFACE, stroke: SERIES }} />}
+              {q.pt.zeroed === 0
+                ? <circle cx={q.x} cy={q.y} r={big ? 5 : 4} style={{ fill: color }} />
+                : <circle cx={q.x} cy={q.y} r={big ? 4 : 3} strokeWidth={2} style={{ fill: SURFACE, stroke: color }} />}
             </g>
           );
         })}
@@ -172,11 +190,11 @@ function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; 
 
         {/* X axis: first and last date */}
         <text x={n === 1 ? pts[0].x : pts[0].x - 4} y={HEIGHT - 4} textAnchor={n === 1 ? 'middle' : 'start'} fontSize={9} className="tabular-nums" style={{ fill: 'rgb(var(--c-muted))' }}>
-          {dateText(pts[0].r.createdAt, lang)}
+          {dateText(pts[0].pt.at, lang)}
         </text>
         {n > 1 && (
           <text x={last.x + 4} y={HEIGHT - 4} textAnchor="end" fontSize={9} className="tabular-nums" style={{ fill: 'rgb(var(--c-muted))' }}>
-            {dateText(last.r.createdAt, lang)}
+            {dateText(last.pt.at, lang)}
           </text>
         )}
 
@@ -186,14 +204,14 @@ function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; 
           const to = i === n - 1 ? width - PAD.right : (q.x + pts[i + 1].x) / 2;
           return (
             <rect
-              key={q.r.id}
+              key={q.pt.id}
               x={from}
               y={0}
               width={Math.max(to - from, 24)}
               height={PAD.top + PLOT_H + 6}
               fill="transparent"
               tabIndex={0}
-              aria-label={`${titles.get(q.r.setKey) ?? q.r.setKey}, ${dateText(q.r.createdAt, lang)}: ≈ ${q.p}`}
+              aria-label={`${q.pt.title}, ${dateText(q.pt.at, lang)}: ≈ ${q.p}`}
               onPointerEnter={(e) => { if (e.pointerType === 'mouse') setActive(i); }}
               onClick={() => setActive(i)}
               onFocus={() => setActive(i)}
@@ -211,13 +229,13 @@ function ProgressChart({ points, lang, titles }: { points: Point[]; lang: Lang; 
         >
           <p className="tabular-nums text-sm font-bold text-cyber-text">
             ≈ {a.p}
-            <span className="text-[10px] font-normal text-cyber-muted"> · {a.r.total} / {a.r.fullMax} {tr ? 'puan' : 'points'}</span>
+            <span className="text-[10px] font-normal text-cyber-muted"> · {a.pt.total} / {a.pt.max} {tr ? 'puan' : 'points'}</span>
           </p>
-          <p className="text-xs text-cyber-text/90 truncate">{titles.get(a.r.setKey) ?? a.r.setKey}</p>
-          <p className="tabular-nums text-[11px] text-cyber-muted">{dateText(a.r.createdAt, lang, true)}</p>
+          <p className="text-xs text-cyber-text/90 truncate">{a.pt.title}</p>
+          <p className="tabular-nums text-[11px] text-cyber-muted">{dateText(a.pt.at, lang, true)}</p>
           <p className="tabular-nums text-[11px] text-cyber-muted">
-            {a.est.zeroed > 0
-              ? (tr ? `${a.est.zeroed} görev 0 sayıldı` : `${a.est.zeroed} task(s) counted as 0`)
+            {a.pt.zeroed > 0
+              ? (tr ? `${a.pt.zeroed} görev 0 sayıldı` : `${a.pt.zeroed} task(s) counted as 0`)
               : (tr ? 'bütün görevler' : 'every task')}
           </p>
         </div>
@@ -307,8 +325,12 @@ export default function ProgressCard({
   const plotted = results
     .map((r) => ({ r, est: estimatedScore(r) }))
     .filter((q): q is Point => q.est !== null);
-  const chart = plotted.slice(-CHART_POINTS);
-  const anyZeroed = chart.some((q) => q.est.zeroed > 0);
+  const chart: ChartPoint[] = plotted.slice(-CHART_POINTS).map(({ r, est }) => ({
+    id: r.id, at: r.createdAt, score: est.score, total: r.total, max: r.fullMax, zeroed: est.zeroed,
+    title: titles.get(r.setKey) ?? r.setKey,
+  }));
+  const anyZeroed = chart.some((q) => q.zeroed > 0);
+  const lastScore = chart.length ? chart[chart.length - 1].score : 0;
   const open = (r: SetEvalResult) => {
     const set = sets.find((s) => s.key === r.setKey);
     if (set) onOpen(set, r);
@@ -328,7 +350,14 @@ export default function ProgressCard({
       </div>
 
       {chart.length > 0 ? (
-        <ProgressChart points={chart} lang={lang} titles={titles} />
+        <ProgressChart
+          points={chart}
+          lang={lang}
+          color={SERIES}
+          ariaLabel={tr
+            ? `Son ${chart.length} set değerlendirmesinin tahmini yetkinlik puanı; son değer ${lastScore}, B2 sınırı ${PASS}`
+            : `Estimated skill score of the last ${chart.length} set evaluations; latest ${lastScore}, B2 mark ${PASS}`}
+        />
       ) : (
         <p className="text-xs text-cyber-muted leading-relaxed">
           {tr

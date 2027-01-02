@@ -51,6 +51,7 @@ gerekir. Maliyet koruması kontrol listesi: SKILL.md §5.
 | `study/SetEvalCard.tsx`, `services/setEvalService.ts` | `vaardigheidsscoreTable`, 74/132 geçme çizgisi, Deel'e göre en çok puan (3/13/16) |
 | `study/SetResultScreen.tsx` | Sonuç ekranı; "B2 Spreken" başlığı |
 | `study/ProgressCard.tsx` | Gelişim grafiği; 250–750 ölçeği, 500 çizgisi |
+| `schrijven/SchrijfProgressCard.tsx` | Yazma gelişim kartı: ortak `ProgressChart` + liste; tahmin `summarizeSchrijf`'ten (B2 tablosu), renk `SERIES_COLOR` |
 | `home/HomeScreen.tsx` | Konuşma kartı (son tahmin); öteki beceriler "yakında" |
 | `dashboard/Dashboard.tsx` | Çalış sekmesi; `currentLevel === 'B2'` dalı, Deel alıştırması |
 | `study/VocabDictionary.tsx` | Sözlük doğrudan `b2SprekenWords` okuyor |

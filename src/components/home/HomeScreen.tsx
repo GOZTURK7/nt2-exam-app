@@ -7,6 +7,8 @@ import { listSetResults } from '../../services/evalService';
 import { estimatedScore, type ScoreEstimate } from '../../services/setEvalService';
 import { b2SprekenSets } from '../../data/b2-spreken-sets';
 import { b2SchrijvenSets } from '../../data/b2-schrijven-sets';
+import { useSchrijfEvalStore } from '../../store/useSchrijfEvalStore';
+import { summarizeSchrijf } from '../../services/schrijfEvalService';
 import { ScoreBar } from '../study/SetEvalCard';
 import { SKILLS, SKILL_STYLE } from '../../lib/skills';
 import { buildLessonPlan, fmtHours, type Pace } from '../../lib/lessonPlan';
@@ -63,6 +65,15 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
   const getExamSchedule = useProgressStore((s) => s.getExamSchedule);
   const getDays         = useContentStore((s) => s.getDays);
   const latest = useLatestEstimate();
+  // Writing: the newest evaluated exam's estimate, the last point of its progress chart.
+  const writingResults = useSchrijfEvalStore((s) => s.results);
+  const writingLatest = useMemo(() => {
+    const keys = new Set(b2SchrijvenSets.map((s) => s.key));
+    const r = writingResults
+      .filter((x) => keys.has(x.setKey) && summarizeSchrijf(x).scored > 0)
+      .sort((a, b) => b.handedInAt - a.handedInAt)[0];
+    return r ? summarizeSchrijf(r).estimate : null;
+  }, [writingResults]);
 
   const dueCount = getDueCards().length;
 
@@ -273,6 +284,12 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
                 <p className="text-[11px] text-cyber-muted">
                   {tr ? `${n} deneme sınavı · 100 dk` : `${n} practice ${n === 1 ? 'exam' : 'exams'} · 100 min`}
                 </p>
+                {writingLatest !== null && (
+                  <p className="tabular-nums text-[11px] text-cyber-muted -mt-1.5">
+                    {tr ? 'Son tahmin' : 'Latest estimate'}{' '}
+                    <span className={`font-bold ${writingLatest >= 500 ? 'text-cyber-green' : 'text-cyber-warn'}`}>≈ {writingLatest}</span>
+                  </p>
+                )}
               </button>
             );
           }

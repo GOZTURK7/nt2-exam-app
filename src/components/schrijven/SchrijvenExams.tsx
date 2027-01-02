@@ -20,6 +20,7 @@ import { TYPE_HINT, TaskView, paragraphs } from './TaskView';
 import { useSchrijfEvalStore } from '../../store/useSchrijfEvalStore';
 import { resultId, writingTasksToDo } from '../../services/schrijfEvalService';
 import { CriteriaCard, ExamEvalCard, ResultHistory, TaskScoreBadge, TaskScorePanel, attemptOf, latestEstimate, resultLabel } from './SchrijfEval';
+import SchrijfProgressCard from './SchrijfProgressCard';
 import { getAccessCode } from '../../services/evalService';
 import { isAdminState, useEvalAccess } from '../../hooks/useEvalAccess';
 
@@ -59,6 +60,8 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
   const startWith = useSchrijvenStore((s) => s.startWith);
   const results = useSchrijfEvalStore((s) => s.results);
   const [historyId, setHistoryId] = useState<string | null>(null);
+  /** An exam opened from the progress card goes back to the list, not to its set's intro. */
+  const [historyFromList, setHistoryFromList] = useState(false);
 
   useEffect(() => { onImmersiveChange(phase !== 'list'); }, [phase, onImmersiveChange]);
   useEffect(() => () => onImmersiveChange(false), [onImmersiveChange]);
@@ -68,6 +71,7 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
 
   // The phone's back gesture goes one screen back, as the back buttons do (useBackLayers).
   useBackHandler(() => {
+    if (phase === 'history' && historyFromList) { toList(); return true; }
     if (phase === 'exam' || phase === 'review' || phase === 'history') { toIntro(); return true; }
     if (phase === 'intro') { toList(); return true; }
     return false;
@@ -83,6 +87,11 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
           </p>
         </div>
         {switcher}
+        <SchrijfProgressCard
+          lang={lang}
+          sets={SETS}
+          onOpen={(s, r) => { setSet(s); setHistoryId(r.id); setHistoryFromList(true); setPhase('history'); window.scrollTo(0, 0); }}
+        />
         <section className="flex flex-col gap-2.5">
           <h3 className="text-sm font-bold text-cyber-text px-1">{tr ? 'Deneme sınavları' : 'Practice exams'}</h3>
           <div className="grid grid-cols-2 gap-3">
@@ -167,7 +176,7 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
         set={set}
         attempt={attemptOf(old)}
         lang={lang}
-        onBack={toIntro}
+        onBack={historyFromList ? toList : toIntro}
         historical={!isCurrent}
         onRestart={isCurrent ? () => { start(set.key); begin(0); } : undefined}
       />
@@ -184,7 +193,7 @@ export default function SchrijvenExams({ lang, switcher, onImmersiveChange }: Pr
       onFill={(answers) => { startWith(set.key, answers); begin(0); }}
       onContinue={() => begin(Math.max(0, set.tasks.findIndex((t) => !answered(attempt, t.id))))}
       onReview={() => { setPhase('review'); window.scrollTo(0, 0); }}
-      onOpenResult={(id) => { setHistoryId(id); setPhase('history'); window.scrollTo(0, 0); }}
+      onOpenResult={(id) => { setHistoryId(id); setHistoryFromList(false); setPhase('history'); window.scrollTo(0, 0); }}
     />
   );
 }
