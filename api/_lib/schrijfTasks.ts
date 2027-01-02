@@ -2239,5 +2239,460 @@ export const SCHRIJF_TASKS: Record<string, ServerSchrijfTask> = {
       "nb": "Folder voor iedereen: je of u mogen allebei."
     },
     "scoringApproved": true
+  },
+  "sw_b2_ot_01": {
+    "setKey": "schrijven-oefentaken",
+    "nr": 1,
+    "type": "aanvullen",
+    "title": "Straatfeest",
+    "situationNl": "U organiseert samen met uw buurvrouw Ineke het straatfeest van zaterdag. Vanavond hoort u dat u morgen voor uw werk naar het buitenland moet. U stuurt Ineke een e-mail.",
+    "mail": {
+      "from": "kandidaat@mail.nl",
+      "to": "ineke@mail.nl",
+      "subject": "Straatfeest zaterdag"
+    },
+    "heading": null,
+    "greeting": "Hoi Ineke,",
+    "closing": "Groetjes,",
+    "before": "Ik moet morgen onverwacht voor mijn werk naar Polen, en ik kom pas zondag terug. Voor het feest zijn de tenten al gehuurd en de buren nemen allemaal iets te eten mee, maar",
+    "after": "Kun jij daar deze week voor zorgen? Je mag mijn lijst met de telefoonnummers van de buren gebruiken.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een tegenstelling: noemen wat er voor het straatfeest nog niet geregeld is (bijvoorbeeld tafels en stoelen, muziek of versiering).",
+      "constructie": null,
+      "nb": "Na \"maar\" volgt een hoofdzin: het onderwerp vooraan (\"maar ik heb nog …\"), of inversie na een woord als \"nu\" (\"maar nu moet ik nog …\"); allebei goed. \"Daar … voor\" in de zin erna verwijst naar wat nog niet geregeld is: het antwoord moet iets noemen wat Ineke deze week kan regelen. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_ot_02": {
+    "setKey": "schrijven-oefentaken",
+    "nr": 2,
+    "type": "aanvullen",
+    "title": "Parkeervergunning",
+    "situationNl": "U werkt bij de gemeente. Voor de gemeentepagina in het huis-aan-huisblad schrijft u een kort bericht voor de bewoners van het centrum.",
+    "mail": null,
+    "heading": "Nieuwe parkeervergunning aanvragen",
+    "greeting": null,
+    "closing": null,
+    "before": "Alle parkeervergunningen voor het centrum verlopen op 31 december. Bewoners moeten daarom zelf een nieuwe vergunning aanvragen. Dat kan tot 1 december via de website van de gemeente. Let op: als u uw aanvraag te laat indient,",
+    "after": "Hebt u geen computer? Dan kunt u ook in het gemeentehuis een formulier invullen.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een gevolg: zeggen wat er gebeurt als een bewoner de nieuwe vergunning te laat aanvraagt (bijvoorbeeld dat hij in januari geen vergunning heeft, niet in zijn straat mag parkeren of een boete kan krijgen).",
+      "constructie": "inversie",
+      "nb": "Na de bijzin met \"als\" begint de hoofdzin met de persoonsvorm: \"…, kunt u …\". Met \"dan\" ervoor mag ook: \"…, dan kunt u …\"."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_ot_03": {
+    "setKey": "schrijven-oefentaken",
+    "nr": 3,
+    "type": "aanvullen",
+    "title": "Overleg over de planning",
+    "situationNl": "U werkt bij een bouwbedrijf. Uw collega Sander vraagt in een e-mail of jullie deze week samen de planning van een nieuw bouwproject kunnen bespreken. U antwoordt hem.",
+    "mail": {
+      "from": "kandidaat@mail.nl",
+      "to": "sander@mail.nl",
+      "subject": "Re: Planning nieuwbouw Zuidpark"
+    },
+    "heading": null,
+    "greeting": "Hoi Sander,",
+    "closing": "Groet,",
+    "before": "Goed idee om de planning samen door te nemen. Alleen werk ik tot en met donderdag op een bouwplaats in Zeeland, en daar is het erg druk. Daardoor",
+    "after": "Vrijdag ben ik weer op kantoor. Zullen we dan om tien uur afspreken?",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een gevolg: zeggen wat het drukke werk in Zeeland betekent voor het overleg (bijvoorbeeld dat de schrijver tot donderdag geen tijd heeft om af te spreken).",
+      "constructie": "inversie",
+      "nb": "Na \"Daardoor\" volgt direct de persoonsvorm. De zinnen erna (\"Vrijdag ben ik weer op kantoor. Zullen we dan …?\") laten zien dat het gevolg over het moment van het overleg gaat. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_ot_04": {
+    "setKey": "schrijven-oefentaken",
+    "nr": 4,
+    "type": "aanvullen",
+    "title": "Nieuwe penningmeester",
+    "situationNl": "U zit in het bestuur van een toneelvereniging. U schrijft een kort bericht voor de nieuwsbrief van de vereniging.",
+    "mail": null,
+    "heading": "Wie wordt onze nieuwe penningmeester?",
+    "greeting": null,
+    "closing": null,
+    "before": "Op de ledenvergadering in april kiezen we een nieuwe penningmeester. Ruud Verbeek houdt al acht jaar onze financiën bij, maar hij stopt na dit seizoen met deze taak, aangezien",
+    "after": "Wil jij zijn taak overnemen? Laat het dan voor 1 april aan het bestuur weten.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een reden: zeggen waarom Ruud na dit seizoen stopt als penningmeester (bijvoorbeeld een verhuizing, te weinig tijd door zijn werk of zijn gezondheid).",
+      "constructie": "bijzin",
+      "nb": "Na \"aangezien\": persoonsvorm achteraan."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_ot_05": {
+    "setKey": "schrijven-oefentaken",
+    "nr": 1,
+    "type": "aanvullen",
+    "title": "Op zondag dicht",
+    "situationNl": "U werkt bij een bakkerij met drie winkels. U schrijft een kort bericht voor de nieuwsbrief aan de klanten.",
+    "mail": null,
+    "heading": "Op zondag gesloten",
+    "greeting": null,
+    "closing": null,
+    "before": "Vanaf 1 april zijn onze drie winkels op zondag gesloten. Tot nu toe waren we ook op zondagochtend open. De reden hiervoor is dat",
+    "after": "Op zaterdag zijn we voortaan wel een uur langer open, tot 18.00 uur.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een reden: zeggen waarom de winkels op zondag dichtgaan (bijvoorbeeld te weinig klanten, te weinig personeel of een vrije dag voor de medewerkers).",
+      "constructie": "bijzin",
+      "nb": "Na \"De reden hiervoor is dat\": persoonsvorm achteraan."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_ot_06": {
+    "setKey": "schrijven-oefentaken",
+    "nr": 2,
+    "type": "aanvullen",
+    "title": "Pasje voor de parkeergarage",
+    "situationNl": "U werkt sinds kort in een ziekenhuis. U schrijft een e-mail aan de facilitaire dienst van het ziekenhuis.",
+    "mail": {
+      "from": "kandidaat@mail.nl",
+      "to": "facilitairedienst@mail.nl",
+      "subject": "Pasje parkeergarage"
+    },
+    "heading": null,
+    "greeting": "Geachte heer, mevrouw,",
+    "closing": "Met vriendelijke groet,",
+    "before": "Sinds 1 september werk ik als secretaresse op de afdeling cardiologie. Het toegangspasje voor het gebouw werkt prima. Voor de parkeergarage van het personeel moet ik nog een apart pasje krijgen. Ik hoop dat ik dat pasje snel krijg, aangezien",
+    "after": "Zou u het pasje bij de receptie voor mij klaar willen leggen?",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een reden: zeggen waarom de schrijver het pasje voor de parkeergarage snel nodig heeft (bijvoorbeeld dat ze nu duur moet parkeren of geen plek vindt).",
+      "constructie": "bijzin",
+      "nb": "Na \"aangezien\": persoonsvorm achteraan. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_ot_07": {
+    "setKey": "schrijven-oefentaken",
+    "nr": 3,
+    "type": "aanvullen",
+    "title": "Warm op kantoor",
+    "situationNl": "U werkt op de afdeling facilitaire zaken van een groot kantoor. U schrijft alle medewerkers een e-mail.",
+    "mail": {
+      "from": "facilitairezaken@mail.nl",
+      "to": "medewerkers@mail.nl",
+      "subject": "Warmte op de vierde verdieping"
+    },
+    "heading": null,
+    "greeting": "Beste collega's,",
+    "closing": "Met vriendelijke groet,",
+    "before": "Sinds we in maart naar het nieuwe gebouw aan de Havenweg zijn verhuisd, klagen veel collega's dat het 's middags op de vierde verdieping veel te warm is, dus",
+    "after": "Tot die tijd mag iedereen van die verdieping op warme dagen thuiswerken, als de leidinggevende het goedvindt.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een gevolg: een maatregel tegen de warmte op de vierde verdieping (bijvoorbeeld zonneschermen, airconditioning of een ventilatiesysteem).",
+      "constructie": null,
+      "nb": "Na \"dus\" mag een zin met het onderwerp vooraan (\"dus we laten …\") en ook een zin met inversie (\"dus laten we …\"): allebei goed. \"Tot die tijd\" in de zin erna laat zien dat de maatregel niet meteen klaar is: het gaat om iets wat later komt. Thuiswerken staat al in de zin erna en is hier dus geen antwoord. De e-mail hoeft niet ondertekend te zijn."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_ot_08": {
+    "setKey": "schrijven-oefentaken",
+    "nr": 5,
+    "type": "tussenvoegen",
+    "title": "Trainer van Heren 1",
+    "situationNl": "U schrijft voor de website van uw hockeyclub een kort bericht over het eerste herenteam.",
+    "mail": null,
+    "heading": "Nieuws over Heren 1",
+    "greeting": null,
+    "closing": null,
+    "before": "Heren 1 heeft dit seizoen nog geen enkele wedstrijd gewonnen en staat onderaan in de competitie. Na de nederlaag van afgelopen zondag lieten de spelers het bestuur weten dat ze niet meer met hun trainer verder willen.",
+    "after": "Tot het einde van het seizoen neemt de assistent-trainer de trainingen over.",
+    "assignment": [],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "functie": "Een gevolg: zeggen wat er met de trainer gebeurt nu de spelers niet meer met hem verder willen (bijvoorbeeld dat het bestuur afscheid van hem neemt of dat hij zelf stopt).",
+      "constructie": null,
+      "nb": "De zin erna (de assistent-trainer neemt tot het einde van het seizoen de trainingen over) laat zien dat de trainer niet meer traint. Alleen zeggen dat het bestuur met de trainer gaat praten, past niet bij die zin."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_ot_09": {
+    "setKey": "schrijven-oefentaken",
+    "nr": 8,
+    "type": "korte-tekst",
+    "title": "Nieuwe cursussen",
+    "situationNl": "U werkt bij het sportcentrum in uw wijk. Dit najaar begint het sportcentrum met drie nieuwe cursussen. U schrijft de tekst voor een folder over deze cursussen. In de tabel ziet u de gegevens.",
+    "mail": null,
+    "heading": "Sporten in het najaar? Doe mee!",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf de tekst voor de folder. Zet in uw tekst:",
+      "- wat deelnemers bij elk van de drie cursussen gaan doen;",
+      "- __minimaal twee__ redenen om een cursus bij het sportcentrum te volgen. Die mag u zelf bedenken.",
+      "Met de folder wilt u vaste klanten en nieuwe klanten overhalen om zich voor een cursus in te schrijven.",
+      "De tabel staat ook in de folder. Alle gegevens uit de tabel hoeven dus niet in uw tekst."
+    ],
+    "material": {
+      "kind": "table",
+      "caption": "Tabel: Nieuwe cursussen dit najaar",
+      "head": [
+        "",
+        "Nordic walking",
+        "Aquafit",
+        "Dansfit 50+"
+      ],
+      "rows": [
+        [
+          "Wat",
+          "wandelen met stokken in het park",
+          "sporten in het water, op muziek",
+          "dansen op oude hits"
+        ],
+        [
+          "Start",
+          "za 6 sept.",
+          "di 9 sept.",
+          "do 11 sept."
+        ],
+        [
+          "Tijd",
+          "9.30 uur",
+          "19.30 uur",
+          "14.00 uur"
+        ],
+        [
+          "Lessen",
+          "8",
+          "10",
+          "10"
+        ],
+        [
+          "Groep",
+          "max. 15",
+          "max. 20",
+          "max. 12"
+        ],
+        [
+          "Prijs",
+          "€ 60",
+          "€ 85",
+          "€ 75"
+        ]
+      ]
+    },
+    "words": null,
+    "scoring": {
+      "doel": "Vaste en nieuwe klanten overhalen om zich in te schrijven voor een van de drie nieuwe cursussen.",
+      "onderdelen": [
+        "Wat deelnemers bij elk van de drie cursussen gaan doen (Nordic walking, Aquafit en Dansfit 50+).",
+        "Minimaal twee redenen om een cursus bij het sportcentrum te volgen (mag verzonnen zijn)."
+      ],
+      "materiaal": "Tabel met drie nieuwe cursussen. Nordic walking: wandelen met stokken in het park; start zaterdag 6 september, 9.30 uur; 8 lessen; groep maximaal 15; € 60. Aquafit: sporten in het water, op muziek; start dinsdag 9 september, 19.30 uur; 10 lessen; maximaal 20; € 85. Dansfit 50+: dansen op oude hits; start donderdag 11 september, 14.00 uur; 10 lessen; maximaal 12; € 75. De tabel staat ook in de folder: de tekst hoeft de gegevens niet te herhalen, maar moet wel voor elke cursus zeggen wat deelnemers gaan doen.",
+      "nb": "De opdracht noemt geen aantal woorden. Folder: je of u mogen allebei. Het eerste onderdeel vraagt alle drie de cursussen: ontbreekt er een, dan is dat onderdeel half gedaan."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_ot_10": {
+    "setKey": "schrijven-oefentaken",
+    "nr": 8,
+    "type": "korte-tekst",
+    "title": "Werken als dierenartsassistent",
+    "situationNl": "U werkt als dierenartsassistent in een dierenkliniek. Een middelbare school organiseert een beroepenavond en vraagt u om daar over uw werk te vertellen. Voor die avond maakt u ook een folder. Op de afbeelding ziet u drie momenten uit uw werkdag.",
+    "mail": null,
+    "heading": "Werken met dieren: dierenartsassistent",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf de tekst voor de folder. Vertel in de folder:",
+      "- welke opleiding je moet volgen om dierenartsassistent te worden, en hoe lang die duurt (dit mag u bedenken);",
+      "- hoe een werkdag eruitziet. Gebruik daarvoor de drie plaatjes;",
+      "- __twee__ dingen die u leuk vindt aan het werk (dit mag u bedenken);",
+      "- __twee__ dingen die minder leuk zijn (dit mag u bedenken).",
+      "De afbeelding komt niet in de folder. Vertel dus in woorden wat er op de plaatjes gebeurt.",
+      "Met de folder geeft u scholieren informatie over het beroep van dierenartsassistent."
+    ],
+    "material": {
+      "kind": "image",
+      "label": "Afbeelding: drie genummerde plaatjes. 1: bij de balie van de dierenkliniek maakt de assistent een afspraak voor een man met een hond. 2: in de behandelkamer houdt de assistent een kat vast op de tafel, terwijl de dierenarts naar het hart van de kat luistert. 3: aan het eind van de dag maakt de assistent de behandeltafel en de vloer schoon."
+    },
+    "words": null,
+    "scoring": {
+      "doel": "Scholieren informeren over het beroep van dierenartsassistent.",
+      "onderdelen": [
+        "Welke opleiding je moet volgen om dierenartsassistent te worden, en hoe lang die duurt (mag verzonnen zijn).",
+        "Hoe een werkdag eruitziet, met de drie plaatjes.",
+        "Twee dingen die leuk zijn aan het werk (mag verzonnen zijn).",
+        "Twee dingen die minder leuk zijn aan het werk (mag verzonnen zijn)."
+      ],
+      "materiaal": "Afbeelding met drie genummerde plaatjes van een werkdag: 1 bij de balie een afspraak maken voor een man met een hond; 2 in de behandelkamer een kat vasthouden terwijl de dierenarts naar het hart van de kat luistert; 3 aan het eind van de dag de behandeltafel en de vloer schoonmaken. De afbeelding komt niet in de folder: de tekst moet in woorden zeggen wat er op elk plaatje gebeurt. De nummers hoeven niet in de tekst.",
+      "nb": "De opdracht noemt geen aantal woorden. Folder voor scholieren: je of u mogen allebei. Het eerste onderdeel vraagt twee dingen (de opleiding en hoe lang die duurt): staat er maar één, dan is dat onderdeel half gedaan."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_ot_11": {
+    "setKey": "schrijven-oefentaken",
+    "nr": 8,
+    "type": "korte-tekst",
+    "title": "Plan voor een documentaire",
+    "situationNl": "Uw regionale omroep zoekt nieuw talent. Voor een wedstrijd kunnen jonge filmmakers een plan sturen voor een korte documentaire over een bekende persoon uit de provincie. Met het winnende plan maakt de omroep echt een film. Die wordt eerst op de regionale televisie uitgezonden en daarna op een landelijk filmfestival vertoond. Sinds een jaar maakt u zelf korte films, en u wilt graag meedoen.",
+    "mail": null,
+    "heading": "Plan voor een documentaire",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf voor de jury uw plan voor de documentaire. Vertel in uw plan:",
+      "- over welke bekende persoon uit de provincie de documentaire gaat, en waarom u deze persoon kiest (de persoon mag ook verzonnen zijn);",
+      "- op welke manier u het verhaal vertelt, bijvoorbeeld met gesprekken met familie en vrienden of met oude foto's, en waarom die manier bij uw documentaire past;",
+      "- waarom kijkers in de provincie naar uw documentaire willen kijken;",
+      "- waarom uw documentaire ook interessant is voor mensen in de rest van het land.",
+      "Met uw plan wilt u de jury ervan overtuigen dat uw documentaire moet winnen."
+    ],
+    "material": null,
+    "words": null,
+    "scoring": {
+      "doel": "De jury overtuigen dat het plan voor de documentaire moet winnen.",
+      "onderdelen": [
+        "Over welke bekende persoon uit de provincie de documentaire gaat, en waarom de schrijver deze persoon kiest (de persoon mag verzonnen zijn).",
+        "Op welke manier de schrijver het verhaal vertelt (bijvoorbeeld gesprekken, oude foto's of filmbeelden), en waarom die manier past.",
+        "Waarom kijkers in de provincie de documentaire willen zien.",
+        "Waarom de documentaire ook interessant is voor mensen in de rest van het land."
+      ],
+      "nb": "De opdracht noemt geen aantal woorden. De eerste twee onderdelen vragen elk twee dingen (wat, en waarom): staat er maar één, dan is dat onderdeel half gedaan. Een bestaande en een verzonnen persoon zijn allebei goed."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_ot_12": {
+    "setKey": "schrijven-oefentaken",
+    "nr": 9,
+    "type": "middellange-tekst",
+    "title": "Kinderen in vlogs",
+    "situationNl": "U studeert pedagogiek aan een hogeschool. In het tijdschrift van de hogeschool schrijven studenten elke maand hun mening over een actueel onderwerp. Deze maand is het onderwerp: familievlogs.",
+    "mail": null,
+    "heading": "Kinderen voor de camera",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf voor het tijdschrift een tekst van ongeveer 100 tot 150 woorden. Langer mag ook.",
+      "Uw tekst heeft twee delen:",
+      "- Deel 1: leg uit wat familievlogs zijn. Geef __minimaal één__ voorbeeld. Dat voorbeeld mag u bedenken.",
+      "- Deel 2: geef uw mening over familievlogs en leg uit waarom u dat vindt. U kunt bijvoorbeeld schrijven over de privacy van de kinderen, over het geld dat ouders ermee verdienen, of over wat kijkers eraan hebben.",
+      "Met uw tekst wilt u de lezers laten zien wat u van familievlogs vindt."
+    ],
+    "material": null,
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "De lezers van het tijdschrift vertellen wat de schrijver van familievlogs vindt, en waarom.",
+      "onderdelen": [
+        "Deel 1: uitleg wat familievlogs zijn, met minimaal één voorbeeld (mag verzonnen zijn).",
+        "Deel 2: de mening van de schrijver over familievlogs, met uitleg waarom. De onderwerpen in de opdracht (privacy, geld, wat kijkers eraan hebben) zijn voorbeelden; ze hoeven er niet in."
+      ],
+      "nb": "Tijdschrift voor studenten: je of u mogen allebei, of geen aanspreekvorm. Een mening zonder uitleg waarom, is een half gedaan deel 2."
+    },
+    "scoringApproved": true
+  },
+  "sw_b2_ot_13": {
+    "setKey": "schrijven-oefentaken",
+    "nr": 10,
+    "type": "middellange-tekst",
+    "title": "Minder bezoekers in het dierenpark",
+    "situationNl": "U werkt op de afdeling marketing van een dierenpark. Sinds 2022 komen er steeds minder bezoekers. Daarom heeft uw afdeling de bezoekers drie jaar lang gevraagd hoe tevreden ze over het park zijn. De directie wil weten wat er aan de hand is.",
+    "mail": null,
+    "heading": "Rapport voor de directie: minder bezoekers",
+    "greeting": null,
+    "closing": null,
+    "before": null,
+    "after": null,
+    "assignment": [
+      "Schrijf een rapport voor de directie van ongeveer 100 tot 150 woorden. Langer mag ook. Zet in uw rapport:",
+      "- hoe het onderzoek is gedaan (dit mag u bedenken) en wat de belangrijkste uitkomsten zijn;",
+      "- __minimaal twee__ maatregelen waarmee het dierenpark weer meer bezoekers kan trekken.",
+      "Met het rapport wilt u de directie overtuigen om deze maatregelen te nemen.",
+      "U stuurt de tabel niet mee. Uw rapport moet dus ook zonder de tabel duidelijk zijn."
+    ],
+    "material": {
+      "kind": "table",
+      "caption": "Tabel: Bezoekers en tevredenheid",
+      "head": [
+        "",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "rows": [
+        [
+          "Bezoekers (× 1.000)",
+          "412",
+          "361",
+          "297"
+        ],
+        [
+          "Tevreden: dieren",
+          "91%",
+          "90%",
+          "92%"
+        ],
+        [
+          "Tevreden: prijs",
+          "72%",
+          "58%",
+          "46%"
+        ],
+        [
+          "Tevreden: eten en drinken",
+          "69%",
+          "54%",
+          "40%"
+        ],
+        [
+          "Tevreden: speeltuinen",
+          "65%",
+          "63%",
+          "64%"
+        ]
+      ],
+      "note": "Tevreden = het percentage bezoekers dat een 7 of hoger gaf."
+    },
+    "words": {
+      "min": 100,
+      "max": 150
+    },
+    "scoring": {
+      "doel": "De directie informeren over het onderzoek en de uitkomsten, en overtuigen om minimaal twee maatregelen te nemen.",
+      "onderdelen": [
+        "Hoe het onderzoek is gedaan (mag verzonnen zijn) en de belangrijkste uitkomsten uit de tabel.",
+        "Minimaal twee maatregelen waarmee het dierenpark weer meer bezoekers kan trekken."
+      ],
+      "materiaal": "Tabel met cijfers over 2022, 2023 en 2024. Aantal bezoekers (× 1.000): 412, 361, 297 (daalt). Percentage bezoekers dat een 7 of hoger gaf: dieren 91%, 90%, 92% (gelijk, hoog); prijs 72%, 58%, 46% (daalt sterk); eten en drinken 69%, 54%, 40% (daalt sterk); speeltuinen 65%, 63%, 64% (gelijk). De tabel gaat niet mee: de tekst moet in woorden zeggen wat er gebeurt (dalend, gelijk). Alle cijfers overnemen hoeft niet.",
+      "nb": "De maatregelen hoeven niet uit de tabel te volgen; ze moeten wel helpen om meer bezoekers te trekken."
+    },
+    "scoringApproved": true
   }
 };

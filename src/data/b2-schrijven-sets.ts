@@ -7,6 +7,7 @@ import { schrijvenExamen2022 } from './b2-schrijven-examen-2022.ts';
 import { schrijvenExamen2021 } from './b2-schrijven-examen-2021.ts';
 import { schrijvenProefexamen6 } from './b2-schrijven-proefexamen-6.ts';
 import { schrijvenProefexamen7 } from './b2-schrijven-proefexamen-7.ts';
+import { schrijvenOefentaken } from './b2-schrijven-oefentaken.ts';
 
 // Schrijven II (B2) practice exams, in display order (by number). Each is our own version of one
 // exam year, in the current format: 10 tasks, one 100-minute timer (CLAUDE.md, 2026-12-24). The
@@ -23,3 +24,13 @@ export const b2SchrijvenSets: SchrijfSet[] = [
   { key: 'schrijven-proefexamen-6', kind: 'oefenexamen', title: 'Proefexamen 6', minutes: 100, tasks: schrijvenProefexamen6 },
   { key: 'schrijven-proefexamen-7', kind: 'oefenexamen', title: 'Proefexamen 7', minutes: 100, tasks: schrijvenProefexamen7 },
 ];
+
+/** The extra tasks of the writing task practice (b2-schrijven-oefentaken.ts) as a set, for the
+ *  scripts (server data, pictures) and the practice screen. Not an exam: not on the exam screen,
+ *  no timer, no hand-in of the whole set. */
+export const b2SchrijvenOefenSet: SchrijfSet = {
+  key: 'schrijven-oefentaken', kind: 'training', title: 'Oefentaken', minutes: 0, tasks: schrijvenOefentaken,
+};
+
+/** Every set of writing tasks: the exams, then the extra tasks (for the scripts). */
+export const b2SchrijvenTaskSets: SchrijfSet[] = [...b2SchrijvenSets, b2SchrijvenOefenSet];

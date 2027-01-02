@@ -35,12 +35,13 @@ export async function loadWordTaskSet() {
   };
 }
 
-/** Schrijven sets (src/data/b2-schrijven-sets.ts) for the picture scripts: only text tasks with a
+/** Schrijven sets (src/data/b2-schrijven-sets.ts; the exams and the extra tasks of the task
+ *  practice, key 'schrijven-oefentaken') for the picture scripts: only text tasks with a
  *  picture have one. Their picture prompt is written in the data (`imagePrompt`), because a
  *  process diagram does not fit the one-scene style of the spreken pictures. */
 export async function loadSchrijvenSets() {
-  const { b2SchrijvenSets } = await import(dataUrl('b2-schrijven-sets.ts'));
-  return b2SchrijvenSets.map((s) => ({
+  const { b2SchrijvenTaskSets } = await import(dataUrl('b2-schrijven-sets.ts'));
+  return b2SchrijvenTaskSets.map((s) => ({
     key: s.key,
     label: `Schrijven ${s.title}`,
     tasks: s.tasks.map((t) => {

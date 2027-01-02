@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { RotateCcw, BookMarked, ChevronRight, Layers, ArrowRight, CheckCircle2, CalendarDays, AlertCircle } from 'lucide-react';
 import { PRACTICE_DEELS, practiceKey, practicePool } from '../../data/deelPractice';
+import { PRACTICE_GROUP, PRACTICE_TYPES, schrijfPracticePool } from '../../data/schrijfPractice';
+import { doneInRound, useSchrijfOefenStore } from '../../store/useSchrijfOefenStore';
 import { useProgressStore, buildDayId } from '../../store/useProgressStore';
 import { useContentStore } from '../../store/useContentStore';
-import type { ProgramDay, SimDeel, Skill } from '../../types';
+import type { ProgramDay, SchrijfTaskType, SimDeel, Skill } from '../../types';
 import { SKILLS, SKILL_STYLE } from '../../lib/skills';
 import { buildLessonPlan, lessonDateLabel, LESSON_TONE } from '../../lib/lessonPlan';
 
@@ -15,6 +17,7 @@ interface DashboardProps {
   onReviewOpen: () => void;
   onDictionaryOpen: () => void;
   onPracticeOpen: (deel: SimDeel) => void;
+  onWritingPracticeOpen: (type: SchrijfTaskType) => void;
 }
 
 const CARD = 'bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-card';
@@ -24,9 +27,10 @@ const dur = (s: number, tr: boolean) => (s < 60 ? `${s} ${tr ? 'sn' : 's'}` : `$
 
 /**
  * The "Study" tab, one thing per block: the next lesson of the day program (all days behind
- * one row), practice per Deel (0d), then the word tools. Every row opens one screen.
+ * one row), practice per Deel (0d), the writing task practice, then the word tools. Every row
+ * opens one screen.
  */
-export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onAllDaysOpen, onReviewOpen, onDictionaryOpen, onPracticeOpen }: DashboardProps) {
+export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onAllDaysOpen, onReviewOpen, onDictionaryOpen, onPracticeOpen, onWritingPracticeOpen }: DashboardProps) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as 'tr' | 'en';
   const tr = lang === 'tr';
@@ -37,6 +41,8 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onA
   const getDueCards     = useProgressStore((s) => s.getDueCards);
   const getExamSchedule = useProgressStore((s) => s.getExamSchedule);
   const getDays         = useContentStore((s) => s.getDays);
+  const writingTasks    = useSchrijfOefenStore((s) => s.tasks);
+  const writingRound    = useSchrijfOefenStore((s) => s.round);
 
   const dueCount = getDueCards().length;
   // Only skills that have a program are offered; the others come with their content.
@@ -211,6 +217,46 @@ export default function Dashboard({ activeSkill, onSkillChange, onDaySelect, onA
           </div>
         )}
       </section>
+
+      {/* ── Writing task practice (B2 only: the writing exams are B2) ── */}
+      {currentLevel === 'B2' && (
+        <section className="flex flex-col gap-2">
+          <h3 className="text-sm font-bold text-cyber-text px-1">{tr ? 'Yazma alıştırması' : 'Writing practice'}</h3>
+          <p className="text-xs text-cyber-muted px-1">
+            {tr
+              ? 'Bir görev türünün bütün deneme sınavlarındaki görevleri, karışık sırayla, tek tek; süre yok. Sınavlardaki cevaplarını etkilemez.'
+              : 'All tasks of one type from every practice exam, shuffled, one by one; no timer. Does not change your exam answers.'}
+          </p>
+          <ul className={`${CARD} divide-y divide-cyber-border/70`}>
+            {PRACTICE_TYPES.map((type) => {
+              const pool = schrijfPracticePool(type);
+              const g = PRACTICE_GROUP[type];
+              const done = pool.filter((t) => doneInRound(writingTasks[t.id], writingRound[type] ?? 0)).length;
+              return (
+                <li key={type}>
+                  <button onClick={() => onWritingPracticeOpen(type)} className="w-full flex items-center gap-3 px-4 py-3.5 text-left hover:bg-cyber-dark/50 transition-colors">
+                    <span className="w-9 h-9 rounded-xl bg-cyber-blue/10 text-cyber-blue flex items-center justify-center shrink-0 text-[11px] font-bold tabular-nums">
+                      {g.nrs}
+                    </span>
+                    <span className="flex-1 min-w-0">
+                      <span className="block text-sm font-semibold text-cyber-text">{g[lang]}</span>
+                      <span className="block text-[11px] text-cyber-muted tabular-nums">
+                        {tr ? `${g.nrs}. görevler · ${pool.length} görev` : `Tasks ${g.nrs} · ${pool.length} tasks`}
+                        {done > 0 && (
+                          <span className={done >= pool.length ? 'text-cyber-green' : 'text-cyber-yellow'}>
+                            {' · '}{done}/{pool.length}
+                          </span>
+                        )}
+                      </span>
+                    </span>
+                    <ChevronRight size={16} className="text-cyber-muted shrink-0" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       {/* ── Words ── */}
       <section className="flex flex-col gap-2">

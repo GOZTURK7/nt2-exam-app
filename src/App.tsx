@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { ProgramDay, SimDeel, Skill } from './types';
+import type { ProgramDay, SchrijfTaskType, SimDeel, Skill } from './types';
 import AppBar from './components/layout/AppBar';
 import BottomNav from './components/layout/BottomNav';
 import type { MainTab } from './components/layout/BottomNav';
@@ -13,6 +13,7 @@ import ReviewSession from './components/study/ReviewSession';
 import VocabDictionary from './components/study/VocabDictionary';
 import ExamSimulation from './components/study/ExamSimulation';
 import SchrijvenExams from './components/schrijven/SchrijvenExams';
+import SchrijfPractice from './components/schrijven/SchrijfPractice';
 import ExamSkillSwitch from './components/ui/ExamSkillSwitch';
 import ScreenHeader from './components/ui/ScreenHeader';
 import { useBackLayers } from './hooks/useBackLayers';
@@ -31,6 +32,8 @@ export default function App() {
   const [dictOpen,    setDictOpen]    = useState(false);
   // Practice per Deel (0d), opened from Study; shown over the tabs like the review
   const [practiceDeel, setPracticeDeel] = useState<SimDeel | null>(null);
+  // Writing task practice (one task type), opened from Study like the practice per Deel
+  const [practiceType, setPracticeType] = useState<SchrijfTaskType | null>(null);
   // True while an exam set is open in the Exams tab: the tab bar is hidden, as in an overlay.
   const [inExam,      setInExam]      = useState(false);
   // Exams tab: which skill's exams are listed (Speaking or Writing).
@@ -56,20 +59,21 @@ export default function App() {
   };
   const onImmersiveChange = useCallback((v: boolean) => setInExam(v), []);
 
-  const isOverlay = !!selectedDay || allDaysOpen || reviewOpen || dictOpen || !!practiceDeel;
+  const isOverlay = !!selectedDay || allDaysOpen || reviewOpen || dictOpen || !!practiceDeel || !!practiceType;
   // Screens over the tabs have their own sticky header with a back button: no app bar, no tab bar.
   const showChrome = !isOverlay && !inExam;
 
   // The phone's back gesture closes the top screen (useBackLayers). The order of closeTop is
   // the order in which the screens are drawn below. An open exam set closes itself
   // (ExamSimulation handles the back gesture), so it has nothing to do here.
-  const depth = [selectedDay, allDaysOpen, reviewOpen, dictOpen, practiceDeel, inExam].filter(Boolean).length;
+  const depth = [selectedDay, allDaysOpen, reviewOpen, dictOpen, practiceDeel, practiceType, inExam].filter(Boolean).length;
   useBackLayers(depth, () => {
     if (selectedDay) setSelectedDay(null);
     else if (allDaysOpen) setAllDaysOpen(false);
     else if (reviewOpen) setReviewOpen(false);
     else if (dictOpen) setDictOpen(false);
     else if (practiceDeel) setPracticeDeel(null);
+    else if (practiceType) setPracticeType(null);
   });
 
   const open = (fn: () => void) => { fn(); window.scrollTo(0, 0); };
@@ -113,6 +117,12 @@ export default function App() {
             practice={practiceDeel}
             onClose={() => { setPracticeDeel(null); window.scrollTo(0, 0); }}
           />
+        ) : practiceType ? (
+          <SchrijfPractice
+            type={practiceType}
+            lang={lang}
+            onClose={() => { setPracticeType(null); window.scrollTo(0, 0); }}
+          />
         ) : activeTab === 'home' ? (
           <HomeScreen
             lang={lang}
@@ -131,6 +141,7 @@ export default function App() {
             onReviewOpen={() => open(() => setReviewOpen(true))}
             onDictionaryOpen={() => open(() => setDictOpen(true))}
             onPracticeOpen={(deel) => open(() => setPracticeDeel(deel))}
+            onWritingPracticeOpen={(type) => open(() => setPracticeType(type))}
           />
         ) : activeTab === 'exams' ? (
           examSkill === 'schrijven' ? (

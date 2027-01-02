@@ -554,6 +554,108 @@ export const b2SchrijvenScoring: Record<string, SchrijfScoring> = {
     nb: 'Folder voor iedereen: je of u mogen allebei.',
     status: 'approved',
   },
+
+  // ── Extra tasks of the writing task practice (old voorbeeldexamens 2012–2017, 2027-01-02) ──
+  sw_b2_ot_01: {
+    functie: 'Een tegenstelling: noemen wat er voor het straatfeest nog niet geregeld is (bijvoorbeeld tafels en stoelen, muziek of versiering).',
+    constructie: null,
+    nb: 'Na "maar" volgt een hoofdzin: het onderwerp vooraan ("maar ik heb nog …"), of inversie na een woord als "nu" ("maar nu moet ik nog …"); allebei goed. "Daar … voor" in de zin erna verwijst naar wat nog niet geregeld is: het antwoord moet iets noemen wat Ineke deze week kan regelen. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_ot_02: {
+    functie: 'Een gevolg: zeggen wat er gebeurt als een bewoner de nieuwe vergunning te laat aanvraagt (bijvoorbeeld dat hij in januari geen vergunning heeft, niet in zijn straat mag parkeren of een boete kan krijgen).',
+    constructie: 'inversie',
+    nb: 'Na de bijzin met "als" begint de hoofdzin met de persoonsvorm: "…, kunt u …". Met "dan" ervoor mag ook: "…, dan kunt u …".',
+    status: 'approved',
+  },
+  sw_b2_ot_03: {
+    functie: 'Een gevolg: zeggen wat het drukke werk in Zeeland betekent voor het overleg (bijvoorbeeld dat de schrijver tot donderdag geen tijd heeft om af te spreken).',
+    constructie: 'inversie',
+    nb: 'Na "Daardoor" volgt direct de persoonsvorm. De zinnen erna ("Vrijdag ben ik weer op kantoor. Zullen we dan …?") laten zien dat het gevolg over het moment van het overleg gaat. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_ot_04: {
+    functie: 'Een reden: zeggen waarom Ruud na dit seizoen stopt als penningmeester (bijvoorbeeld een verhuizing, te weinig tijd door zijn werk of zijn gezondheid).',
+    constructie: 'bijzin',
+    nb: 'Na "aangezien": persoonsvorm achteraan.',
+    status: 'approved',
+  },
+  sw_b2_ot_05: {
+    functie: 'Een reden: zeggen waarom de winkels op zondag dichtgaan (bijvoorbeeld te weinig klanten, te weinig personeel of een vrije dag voor de medewerkers).',
+    constructie: 'bijzin',
+    nb: 'Na "De reden hiervoor is dat": persoonsvorm achteraan.',
+    status: 'approved',
+  },
+  sw_b2_ot_06: {
+    functie: 'Een reden: zeggen waarom de schrijver het pasje voor de parkeergarage snel nodig heeft (bijvoorbeeld dat ze nu duur moet parkeren of geen plek vindt).',
+    constructie: 'bijzin',
+    nb: 'Na "aangezien": persoonsvorm achteraan. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_ot_07: {
+    functie: 'Een gevolg: een maatregel tegen de warmte op de vierde verdieping (bijvoorbeeld zonneschermen, airconditioning of een ventilatiesysteem).',
+    constructie: null,
+    nb: 'Na "dus" mag een zin met het onderwerp vooraan ("dus we laten …") en ook een zin met inversie ("dus laten we …"): allebei goed. "Tot die tijd" in de zin erna laat zien dat de maatregel niet meteen klaar is: het gaat om iets wat later komt. Thuiswerken staat al in de zin erna en is hier dus geen antwoord. De e-mail hoeft niet ondertekend te zijn.',
+    status: 'approved',
+  },
+  sw_b2_ot_08: {
+    functie: 'Een gevolg: zeggen wat er met de trainer gebeurt nu de spelers niet meer met hem verder willen (bijvoorbeeld dat het bestuur afscheid van hem neemt of dat hij zelf stopt).',
+    constructie: null,
+    nb: 'De zin erna (de assistent-trainer neemt tot het einde van het seizoen de trainingen over) laat zien dat de trainer niet meer traint. Alleen zeggen dat het bestuur met de trainer gaat praten, past niet bij die zin.',
+    status: 'approved',
+  },
+  sw_b2_ot_09: {
+    doel: 'Vaste en nieuwe klanten overhalen om zich in te schrijven voor een van de drie nieuwe cursussen.',
+    onderdelen: [
+      'Wat deelnemers bij elk van de drie cursussen gaan doen (Nordic walking, Aquafit en Dansfit 50+).',
+      'Minimaal twee redenen om een cursus bij het sportcentrum te volgen (mag verzonnen zijn).',
+    ],
+    materiaal: 'Tabel met drie nieuwe cursussen. Nordic walking: wandelen met stokken in het park; start zaterdag 6 september, 9.30 uur; 8 lessen; groep maximaal 15; € 60. Aquafit: sporten in het water, op muziek; start dinsdag 9 september, 19.30 uur; 10 lessen; maximaal 20; € 85. Dansfit 50+: dansen op oude hits; start donderdag 11 september, 14.00 uur; 10 lessen; maximaal 12; € 75. De tabel staat ook in de folder: de tekst hoeft de gegevens niet te herhalen, maar moet wel voor elke cursus zeggen wat deelnemers gaan doen.',
+    nb: 'De opdracht noemt geen aantal woorden. Folder: je of u mogen allebei. Het eerste onderdeel vraagt alle drie de cursussen: ontbreekt er een, dan is dat onderdeel half gedaan.',
+    status: 'approved',
+  },
+  sw_b2_ot_10: {
+    doel: 'Scholieren informeren over het beroep van dierenartsassistent.',
+    onderdelen: [
+      'Welke opleiding je moet volgen om dierenartsassistent te worden, en hoe lang die duurt (mag verzonnen zijn).',
+      'Hoe een werkdag eruitziet, met de drie plaatjes.',
+      'Twee dingen die leuk zijn aan het werk (mag verzonnen zijn).',
+      'Twee dingen die minder leuk zijn aan het werk (mag verzonnen zijn).',
+    ],
+    materiaal: 'Afbeelding met drie genummerde plaatjes van een werkdag: 1 bij de balie een afspraak maken voor een man met een hond; 2 in de behandelkamer een kat vasthouden terwijl de dierenarts naar het hart van de kat luistert; 3 aan het eind van de dag de behandeltafel en de vloer schoonmaken. De afbeelding komt niet in de folder: de tekst moet in woorden zeggen wat er op elk plaatje gebeurt. De nummers hoeven niet in de tekst.',
+    nb: 'De opdracht noemt geen aantal woorden. Folder voor scholieren: je of u mogen allebei. Het eerste onderdeel vraagt twee dingen (de opleiding en hoe lang die duurt): staat er maar één, dan is dat onderdeel half gedaan.',
+    status: 'approved',
+  },
+  sw_b2_ot_11: {
+    doel: 'De jury overtuigen dat het plan voor de documentaire moet winnen.',
+    onderdelen: [
+      'Over welke bekende persoon uit de provincie de documentaire gaat, en waarom de schrijver deze persoon kiest (de persoon mag verzonnen zijn).',
+      'Op welke manier de schrijver het verhaal vertelt (bijvoorbeeld gesprekken, oude foto\'s of filmbeelden), en waarom die manier past.',
+      'Waarom kijkers in de provincie de documentaire willen zien.',
+      'Waarom de documentaire ook interessant is voor mensen in de rest van het land.',
+    ],
+    nb: 'De opdracht noemt geen aantal woorden. De eerste twee onderdelen vragen elk twee dingen (wat, en waarom): staat er maar één, dan is dat onderdeel half gedaan. Een bestaande en een verzonnen persoon zijn allebei goed.',
+    status: 'approved',
+  },
+  sw_b2_ot_12: {
+    doel: 'De lezers van het tijdschrift vertellen wat de schrijver van familievlogs vindt, en waarom.',
+    onderdelen: [
+      'Deel 1: uitleg wat familievlogs zijn, met minimaal één voorbeeld (mag verzonnen zijn).',
+      'Deel 2: de mening van de schrijver over familievlogs, met uitleg waarom. De onderwerpen in de opdracht (privacy, geld, wat kijkers eraan hebben) zijn voorbeelden; ze hoeven er niet in.',
+    ],
+    nb: 'Tijdschrift voor studenten: je of u mogen allebei, of geen aanspreekvorm. Een mening zonder uitleg waarom, is een half gedaan deel 2.',
+    status: 'approved',
+  },
+  sw_b2_ot_13: {
+    doel: 'De directie informeren over het onderzoek en de uitkomsten, en overtuigen om minimaal twee maatregelen te nemen.',
+    onderdelen: [
+      'Hoe het onderzoek is gedaan (mag verzonnen zijn) en de belangrijkste uitkomsten uit de tabel.',
+      'Minimaal twee maatregelen waarmee het dierenpark weer meer bezoekers kan trekken.',
+    ],
+    materiaal: 'Tabel met cijfers over 2022, 2023 en 2024. Aantal bezoekers (× 1.000): 412, 361, 297 (daalt). Percentage bezoekers dat een 7 of hoger gaf: dieren 91%, 90%, 92% (gelijk, hoog); prijs 72%, 58%, 46% (daalt sterk); eten en drinken 69%, 54%, 40% (daalt sterk); speeltuinen 65%, 63%, 64% (gelijk). De tabel gaat niet mee: de tekst moet in woorden zeggen wat er gebeurt (dalend, gelijk). Alle cijfers overnemen hoeft niet.',
+    nb: 'De maatregelen hoeven niet uit de tabel te volgen; ze moeten wel helpen om meer bezoekers te trekken.',
+    status: 'approved',
+  },
 };
 
 /**

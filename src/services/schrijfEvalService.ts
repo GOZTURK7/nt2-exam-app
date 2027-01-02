@@ -135,6 +135,40 @@ export function startSchrijfEval(set: SchrijfSet, attempt: SchrijfAttempt, lang:
   })();
 }
 
+// ── Task practice: one task at a time ────────────────────────────────────────
+
+/** The run key of a practice task in useSchrijfEvalStore.runs (apart from the exam runs). */
+export const practiceRunKey = (taskId: string) => `oefenen|${taskId}`;
+
+/** The stored score of a practice answer (the shared cache: an exam answer with the same text counts too). */
+export const practiceScore = (taskId: string, text: string): SchrijfScore | undefined =>
+  useSchrijfEvalStore.getState().scores[scoreKey(taskId, DEFAULT_SCORE_MODEL, text)];
+
+/**
+ * Scores one handed-in practice answer with the default model, on a tap. The same cost rules as
+ * the exam: an answer with a score is not sent again (only the admin sends an answer scored
+ * under older instructions again), a call in progress is not started twice, no automatic retry.
+ * The score is stored here, not in the screen, so leaving the screen loses nothing.
+ */
+export function scorePracticeTask(taskId: string, text: string, lang: 'tr' | 'en', rescoreOutdated = false): void {
+  const store = useSchrijfEvalStore.getState();
+  const runKey = practiceRunKey(taskId);
+  if (store.runs[runKey]?.running || !text.trim()) return;
+  const key = scoreKey(taskId, DEFAULT_SCORE_MODEL, text);
+  const cached = store.scores[key];
+  if (cached && (isCurrentSchrijf(cached) || !rescoreOutdated)) return;
+  store.setRun(runKey, { running: true, planned: 1, finished: 0, error: null });
+  scoreWriting(taskId, text, DEFAULT_SCORE_MODEL, lang)
+    .then((s) => {
+      useSchrijfEvalStore.getState().putScore(key, s);
+      useSchrijfEvalStore.getState().setRun(runKey, { running: false, finished: 1, error: null });
+    })
+    .catch((e: unknown) => {
+      const code = e instanceof EvalError ? e.code : 'server';
+      useSchrijfEvalStore.getState().setRun(runKey, { running: false, error: code });
+    });
+}
+
 // ── Totals ───────────────────────────────────────────────────────────────────
 
 export interface SchrijfSummary {

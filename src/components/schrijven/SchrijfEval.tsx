@@ -19,7 +19,7 @@ const CARD = 'bg-cyber-card border border-cyber-border/70 rounded-2xl shadow-car
 const ACCENT = 'w-full flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-cyber-accent text-cyber-onaccent text-sm font-bold hover:opacity-90 transition-all active:scale-[0.99] disabled:opacity-40';
 const SECONDARY = 'w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border border-cyber-border text-cyber-text text-sm font-semibold hover:border-cyber-muted transition-all active:scale-[0.99]';
 
-const ERROR_TEXT: Partial<Record<EvalErrorCode, Record<Lang, string>>> = {
+export const ERROR_TEXT: Partial<Record<EvalErrorCode, Record<Lang, string>>> = {
   'no-code': { tr: 'Önce erişim kodunu gir.', en: 'Enter your access code first.' },
   'bad-code': { tr: 'Erişim kodu geçersiz.', en: 'The access code is not valid.' },
   'not-configured': { tr: 'Sunucu ayarı eksik.', en: 'Server settings are missing.' },

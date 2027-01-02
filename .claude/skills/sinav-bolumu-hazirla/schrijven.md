@@ -164,6 +164,7 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
   - Adayın yazdığı mavi (kalem rengi), görevin verdiği metin siyah. Kâğıt iki temada da beyaz.
 - Cümle içi boşluk satır içi bir `contentEditable` alan. Tarayıcı, sona yazılan boşluğu bölünmez boşluk (U+00A0) olarak yazar. Karşılaştırmadan önce normalleştir, yoksa her boşlukta imleç başa atlar.
 - Ek deneme (2026-12-31, Proefexamen 6–7): eski kitapçıkların (2012–2017) görevlerinden bugünkü biçimde kurulan set. `basedOnYear` yok (kartta "Ek deneme"); her görevin `basedOn`'u eski görev (ör. `2012B-4`). Görev türü yerine göre seçilir (1–4 tamamlama, 5–7 araya ekleme, 8 kısa metin, 9–10 orta metin), 1–4 kuralı (yan cümle + devrik + *om … te*) yine geçerli. Dağılım `docs/schrijven-opgaven-analyse.md` §11.
+- Görev alıştırması (2027-01-02; Çalış → Yazma alıştırması): bütün setlerin görevleri + bir sınava ait olmayan ek görevler, türe göre dört grupta, karışık sırayla. Ek görevler `src/data/b2-schrijven-oefentaken.ts`'te (`sw_b2_ot_NN`, set anahtarı `schrijven-oefentaken`, `b2SchrijvenOefenSet`). Ek görevin `nr`'ı o türün bugünkü sınavdaki yeri, çünkü puanlayıcı görevi "task N of 10" diye okur. Script'ler (sunucu verisi, resimler) `b2SchrijvenTaskSets`'i okur: ek görev de `npm run score:data` ve `images:* schrijven-oefentaken` ile çalışır. Kurallar setlerdekiyle aynı (kendi versiyonumuz, puanlama bilgisi, test vakası). Sınavın 1–4 kuralı (yan cümle + devrik + *om … te*) ek görevlerde yok: bir set değiller.
 
 ## Yaşanan tuzaklar
 

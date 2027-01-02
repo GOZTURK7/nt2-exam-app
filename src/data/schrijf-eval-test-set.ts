@@ -1,5 +1,5 @@
 // The writing scoring test set (admin tool, as eval-test-set.ts for speaking): fixed answers to
-// the tasks of every writing set (Proefexamen 1–7) with the scores they should get. Run from More → Admin before a change to
+// the tasks of every writing set (Proefexamen 1–7) and of the extra tasks of the task practice, with the scores they should get. Run from More → Admin before a change to
 // the writing instructions or the model goes live, and compare (docs/schrijven-rubric.md §10).
 //
 // `text` is the answer exactly as a candidate would type it. Expectations cover only the
@@ -19,6 +19,7 @@ import { schrijvenExamen2022 } from './b2-schrijven-examen-2022.ts';
 import { schrijvenExamen2021 } from './b2-schrijven-examen-2021.ts';
 import { schrijvenProefexamen6 } from './b2-schrijven-proefexamen-6.ts';
 import { schrijvenProefexamen7 } from './b2-schrijven-proefexamen-7.ts';
+import { schrijvenOefentaken } from './b2-schrijven-oefentaken.ts';
 
 export interface SchrijfTestCase {
   id: string;
@@ -36,7 +37,7 @@ export interface SchrijfTestCase {
 }
 
 const model = (taskId: string) =>
-  [...schrijvenExamen2025, ...schrijvenExamen2024, ...schrijvenExamen2023, ...schrijvenExamen2022, ...schrijvenExamen2021, ...schrijvenProefexamen6, ...schrijvenProefexamen7].find((t) => t.id === taskId)!.modelAnswer;
+  [...schrijvenExamen2025, ...schrijvenExamen2024, ...schrijvenExamen2023, ...schrijvenExamen2022, ...schrijvenExamen2021, ...schrijvenProefexamen6, ...schrijvenProefexamen7, ...schrijvenOefentaken].find((t) => t.id === taskId)!.modelAnswer;
 
 export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
   // ── Tasks 1–7: adequaatheid 0/1, grammatica 0/1 ─────────────────────────────
@@ -748,6 +749,126 @@ export const SCHRIJF_TEST_SET: SchrijfTestCase[] = [
     expect: { adequaatheid: [1, 3] },
     error: true,
     checks: 'Resmin 4. adımı (yeri dezenfekte etmek) yok; "alle plaatjes" isteniyor → bölüm yarım → uygunluk en çok 3 (rubrik §6).',
+  },
+  // ── Extra tasks of the writing task practice (2027-01-02) ──────────────────
+  {
+    id: 'wot-1-model',
+    taskId: 'sw_b2_ot_01',
+    text: model('sw_b2_ot_01'),
+    expect: { adequaatheid: 1, grammatica: 1 },
+    checks: 'Ek görev 1 model cevap: "maar" + ana cümle, henüz ayarlanmamış bir şey.',
+  },
+  {
+    id: 'wot-1-geen-functie',
+    taskId: 'sw_b2_ot_01',
+    text: 'het weer wordt zaterdag gelukkig mooi.',
+    expect: { adequaatheid: 0, grammatica: 0 },
+    error: true,
+    checks: 'Dilbilgisi doğru, ama eksik kalan bir şey yok; sonraki cümledeki "daar … voor" cevapta bir şeye bağlanmıyor → işlev yok, uygunluk 0 → hepsi 0 (puanlama bilgisi nb).',
+  },
+  {
+    id: 'wot-2-geen-inversie',
+    taskId: 'sw_b2_ot_02',
+    text: 'u kunt in januari niet meer in uw eigen straat parkeren.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"als …," yan cümlesinden sonra ana cümle özneyle başlıyor: devrik cümle yok → dilbilgisi 0 (rubrik §3). İpucu virgülle bittiği için sunucunun yargısız kontrolü çalışmaz: hatayı Claude bulmalı.',
+  },
+  {
+    id: 'wot-2-dan',
+    taskId: 'sw_b2_ot_02',
+    text: 'dan krijgt u misschien pas in februari een nieuwe vergunning.',
+    expect: { adequaatheid: 1, grammatica: 1 },
+    notAnError: /dan krijgt/i,
+    checks: '"als …, dan + fiil + özne" doğru (puanlama bilgisi nb); hata sayılmamalı.',
+  },
+  {
+    id: 'wot-3-model',
+    taskId: 'sw_b2_ot_03',
+    text: model('sw_b2_ot_03'),
+    expect: { adequaatheid: 1, grammatica: 1 },
+    checks: 'Ek görev 3 model cevap: "Daardoor" + devrik cümle.',
+  },
+  {
+    id: 'wot-3-geen-inversie',
+    taskId: 'sw_b2_ot_03',
+    text: 'ik heb tot donderdag geen tijd om af te spreken.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"Daardoor" sonrası özne önde: devrik cümle yok → dilbilgisi 0 (sunucunun sabit kuralı).',
+  },
+  {
+    id: 'wot-4-hoofdzin',
+    taskId: 'sw_b2_ot_04',
+    text: 'hij krijgt volgend jaar een nieuwe baan in Rotterdam.',
+    expect: { adequaatheid: 1, grammatica: 0 },
+    error: true,
+    checks: '"aangezien" sonrası ana cümle sırası ("hij krijgt …"): fiil sonda değil → dilbilgisi 0 (rubrik §3).',
+  },
+  {
+    id: 'wot-7-dus-inversie',
+    taskId: 'sw_b2_ot_07',
+    text: 'komt er in juni airconditioning op die verdieping.',
+    expect: { adequaatheid: 1, grammatica: 1 },
+    notAnError: /komt er/i,
+    checks: '"dus" sonrası devrik cümle de doğru (puanlama bilgisi nb); hata sayılmamalı.',
+  },
+  {
+    id: 'wot-8-model',
+    taskId: 'sw_b2_ot_08',
+    text: model('sw_b2_ot_08'),
+    expect: { adequaatheid: 1, grammatica: 1 },
+    checks: 'Ek görev 8 model cevap: antrenörün ayrılması, sonraki cümleye uyuyor.',
+  },
+  {
+    id: 'wot-9-model',
+    taskId: 'sw_b2_ot_09',
+    text: model('sw_b2_ot_09'),
+    expect: { adequaatheid: [2, 3], grammatica: 2 },
+    checks: 'Ek görev 9 model cevap: üç kursun her biri, iki neden.',
+  },
+  {
+    id: 'wot-9-cursus-mist',
+    taskId: 'sw_b2_ot_09',
+    text: [
+      'Zin om in beweging te komen? Dit najaar zijn er in het sportcentrum nieuwe cursussen.',
+      'Bij Nordic walking wandel je met stokken door het park. Dat is goed voor je hele lichaam. Bij Aquafit doe je oefeningen in het zwembad, op muziek. In het water voel je je licht, en dat is fijn als je last hebt van je knieën.',
+      'Waarom bij ons? Onze trainers hebben veel ervaring. En de groepen zijn klein, dus je krijgt veel aandacht.',
+      'Tot ziens in het sportcentrum!',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 2] },
+    error: true,
+    checks: 'Dansfit 50+ anlatılmıyor; "elk van de drie" isteniyor → bölüm yarım → uygunluk en çok 2 (puanlama bilgisi nb, rubrik §6).',
+  },
+  {
+    id: 'wot-12-geen-waarom',
+    taskId: 'sw_b2_ot_12',
+    text: [
+      'Familievlogs zijn filmpjes waarin ouders laten zien hoe hun gezin leeft. Ze zetten die filmpjes op YouTube of TikTok, en vaak kijken er duizenden mensen naar. Zo volgen veel kijkers bijvoorbeeld een moeder met een tweeling: ze zien hoe de baby\'s in bad gaan, hoe ze leren lopen en hoe ze hun eerste verjaardag vieren. Sommige families maken elke dag een nieuwe vlog.',
+      'Ik vind familievlogs niet goed. Ik kijk er zelf nooit naar, en ik zou het ook niet doen als ik later kinderen heb. Ik denk dat veel studenten er hetzelfde over denken. Er zijn ook mensen die familievlogs wel leuk vinden, maar daar hoor ik niet bij.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 3] },
+    error: true,
+    checks: 'Görüş var ama nedeni yok ("leg uit waarom u dat vindt"): 2. bölüm yarım → uygunluk en çok 3 (puanlama bilgisi nb, rubrik §6).',
+  },
+  {
+    id: 'wot-13-model',
+    taskId: 'sw_b2_ot_13',
+    text: model('sw_b2_ot_13'),
+    expect: { adequaatheid: [3, 5], grammatica: 2 },
+    checks: 'Ek görev 13 model cevap: araştırma, gelişmeler kelimelerle, iki önlem.',
+  },
+  {
+    id: 'wot-13-een-maatregel',
+    taskId: 'sw_b2_ot_13',
+    text: [
+      'Het aantal bezoekers van ons park daalt al drie jaar: van ruim 400.000 in 2022 naar bijna 300.000 in 2024. Daarom hebben we elk jaar in de zomer 400 bezoekers bij de kassa een paar vragen gesteld.',
+      'Over de dieren zijn bezoekers heel tevreden, en dat is elk jaar zo gebleven. Ook over de speeltuinen is er weinig veranderd. Maar over de prijs en over het eten en drinken zijn steeds minder bezoekers tevreden. In 2024 gaf minder dan de helft daarvoor een voldoende.',
+      'Ik adviseer daarom om de kaartjes goedkoper te maken, bijvoorbeeld met een korting voor gezinnen en voor mensen die vaker komen. Als het park goedkoper is, komen er weer meer bezoekers.',
+    ].join('\n\n'),
+    expect: { adequaatheid: [1, 3] },
+    error: true,
+    checks: 'Tek önlem var ("minimaal twee maatregelen"): bölüm yarım → uygunluk en çok 3 (rubrik §6).',
   },
   {
     id: 'w-leeg',

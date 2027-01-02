@@ -106,11 +106,12 @@ export const LEARNER_PHRASES: string[] = ${JSON.stringify(phrases, null, 2)};
 }
 
 export async function buildSchrijfScoreData() {
-  const { b2SchrijvenSets } = await import(dataUrl('b2-schrijven-sets.ts'));
+  // The exams and the extra tasks of the writing task practice: every task the app can score.
+  const { b2SchrijvenTaskSets } = await import(dataUrl('b2-schrijven-sets.ts'));
   const { b2SchrijvenScoring } = await import(dataUrl('b2-schrijven-scoring.ts'));
   const tasks = {};
   const missing = [];
-  for (const set of b2SchrijvenSets) {
+  for (const set of b2SchrijvenTaskSets) {
     for (const t of set.tasks) {
       const sc = b2SchrijvenScoring[t.id];
       if (!sc) {

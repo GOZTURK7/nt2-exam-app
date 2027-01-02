@@ -293,3 +293,32 @@ havuzuna girecek (sonraki iş).
 - Havuzda kalanlar: tamamlama 2012A-1, 2012A-3, 2012B-1, 2012B-2, 2014B-2, 2017A-1, 2017B-1;
   araya ekleme 2012A-4; kısa metin 2012A-5, 2017A-5, 2017B-5; orta metin 2012B-6, 2014B-6.
   Tekrarlar (2014A-1 = 2012A-3, 2014A-3 = 2012B-3, 2014B-5 = 2012A-5) bir kez sayıldı.
+
+### Havuzdaki 13 görev (2027-01-02)
+
+Yazma görev alıştırması için bu 13 görevin de kendi versiyonu yazıldı (dal `schrijven-oefenen`):
+`src/data/b2-schrijven-oefentaken.ts`, kimlikler `sw_b2_ot_01`–`13`. Bir sınava ait değiller;
+alıştırmada "Ek görev" diye çıkarlar. Kurallar setlerdekiyle aynı (kitapçıkla cümle cümle
+karşılaştırma, olay başka, adlar web'de arandı, tablolar başka dağılımla ve 320 px'e sığıyor).
+
+| Bizim | Eski görev | Tür | Yapı / işlev | Olay |
+|---|---|---|---|---|
+| ot_01 | 2012A-1 | tamamlama | *maar* (karşıtlık) | sokak şenliği, komşuya e-posta |
+| ot_02 | 2012A-3 | tamamlama | *als …,* + devrik (sonuç) | belediyenin park izni duyurusu |
+| ot_03 | 2012B-1 | tamamlama | *Daardoor* + devrik (sonuç) | inşaat şirketinde planlama toplantısı |
+| ot_04 | 2012B-2 | tamamlama | *aangezien* + yan cümle (neden) | tiyatro derneğinin saymanı |
+| ot_05 | 2014B-2 | tamamlama | *De reden hiervoor is dat* + yan cümle (neden) | fırın pazar günleri kapanıyor |
+| ot_06 | 2017A-1 | tamamlama | *aangezien* + yan cümle (neden) | hastanede otopark kartı |
+| ot_07 | 2017B-1 | tamamlama | *dus* (sonuç) | yeni binada öğleden sonra sıcak |
+| ot_08 | 2012A-4 | araya ekleme | sonuç | hokey takımının antrenörü |
+| ot_09 | 2012A-5 | kısa metin | broşür; üç kurs tablosu → tek tablo | spor merkezinin yeni kursları |
+| ot_10 | 2017A-5 | kısa metin | meslek broşürü; üç resim | veteriner asistanı (resim `10a`) |
+| ot_11 | 2017B-5 | kısa metin | jüriye öneri; dört madde | bölgesel yayın kuruluşunun belgesel yarışması |
+| ot_12 | 2012B-6 | orta metin | görüş yazısı; iki bölüm | aile vlogları |
+| ot_13 | 2014B-6 | orta metin | yönetime rapor; grafik + tablo → tek tablo | hayvanat bahçesinin ziyaretçileri |
+
+- 2014B-6'nın grafiği (ziyaretçi sayısı) ve tablosu (gelme nedenleri) tek tabloda: yıllar sütunda,
+  ziyaretçi sayısı ve memnuniyet yüzdeleri satırda (2012A-6'daki gibi). Kitapçığın "neden geliyorum"
+  anketi yerine yıllara göre memnuniyet: düşen iki satır önlemlere yol gösteriyor.
+- 2017A-5'in resmi gibi bizim resim de yalnızca numaralı üç kare (resim yazısı kuralı).
+- 8. görevlerde kelime aralığı yok (eski kitapçıklardaki gibi).
