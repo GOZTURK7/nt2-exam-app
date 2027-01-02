@@ -3,7 +3,8 @@
 Bu doküman uygulamadaki okuma denemelerinin nasıl puanlanacağını yazar. Resmî cümleler kopyalanmadı,
 hepsi bizim özetimiz. Resmî metinde yazmayan okumalar **bizim çıkarımımız** diye işaretli.
 
-Durum: **taslak (2027-01-02)**, §7'deki kararlar bekleniyor. Onaydan önce kod yazılmaz.
+Durum: **onaylı (2027-01-02)**. §7'deki beş noktada önerilen seçenek seçildi (kullanıcı, 2027-01-02):
+ortak tablo ve 36 soru, başka konu, telefonda sekmeler, sonuçta açıklama.
 
 ## 1. Kaynaklar
 
@@ -132,7 +133,7 @@ kalıyor, çünkü 35 soruluk. Yöntem konuşma (74/132) ve yazma (32/58) ile ay
 - Sözlük kuralı değişti (bkz. §2).
 - Senaryolu sorular artıyor: 2022'de 9, 2025'te 12.
 
-## 7. Kullanıcı kararı bekleyen noktalar
+## 7. Kararlar (önce açık sorulardı; hepsinde öneri seçildi, 2027-01-02)
 
 **a. Puan tablosu**
 - **A (öneri):** bütün setlerde §4'teki ortak tablo, 36 soru, geçme 23. Konuşma ve yazmadaki kural:
