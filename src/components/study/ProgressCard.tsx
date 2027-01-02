@@ -29,6 +29,8 @@ export interface ChartPoint {
   /** Tasks counted as 0 because they have no score; more than 0 draws a hollow dot. */
   zeroed: number;
   title: string;
+  /** The tooltip's last line in place of the tasks line (reading: no task is counted as 0). */
+  detail?: string;
 }
 export const CHART_POINTS = 12;
 const isFull = (r: SetEvalResult) => r.scored === r.tasks.length;
@@ -42,8 +44,8 @@ export const dateText = (ms: number, lang: Lang, time = false) =>
 const PAD = { left: 30, right: 10, top: 18, bottom: 20 };
 const PLOT_H = 140;
 const HEIGHT = PAD.top + PLOT_H + PAD.bottom;
-/** The series color of a skill: speaking violet, writing the skill's blue (both ≥ 3:1 on the card). */
-export const SERIES_COLOR = { spreken: 'rgb(var(--c-chart))', schrijven: 'rgb(var(--c-blue))' } as const;
+/** The series color of a skill: speaking violet, writing blue, reading green (all ≥ 3:1 on the card). */
+export const SERIES_COLOR = { spreken: 'rgb(var(--c-chart))', schrijven: 'rgb(var(--c-blue))', lezen: 'rgb(var(--c-green))' } as const;
 const SERIES = SERIES_COLOR.spreken;
 export const SURFACE = 'rgb(var(--c-card))';
 
@@ -74,7 +76,8 @@ export function ProgressChart({ points, lang, color, ariaLabel }: {
   const left = PAD.left + 8;
   const right = width - PAD.right - 8;
   const x = (i: number) => (n === 1 ? (left + right) / 2 : left + ((right - left) * i) / (n - 1));
-  const y = (v: number) => PAD.top + PLOT_H * (1 - (v - LO) / (HI - LO));
+  // A score outside the scale (reading runs 222–766) sits on its edge; its label keeps the value.
+  const y = (v: number) => PAD.top + PLOT_H * (1 - (Math.min(HI, Math.max(LO, v)) - LO) / (HI - LO));
   const pts = points.map((pt, i) => ({ pt, x: x(i), y: y(pt.score), p: pt.score }));
   const yPass = y(PASS);
   const last = pts[n - 1];
@@ -234,9 +237,9 @@ export function ProgressChart({ points, lang, color, ariaLabel }: {
           <p className="text-xs text-cyber-text/90 truncate">{a.pt.title}</p>
           <p className="tabular-nums text-[11px] text-cyber-muted">{dateText(a.pt.at, lang, true)}</p>
           <p className="tabular-nums text-[11px] text-cyber-muted">
-            {a.pt.zeroed > 0
+            {a.pt.detail ?? (a.pt.zeroed > 0
               ? (tr ? `${a.pt.zeroed} görev 0 sayıldı` : `${a.pt.zeroed} task(s) counted as 0`)
-              : (tr ? 'bütün görevler' : 'every task')}
+              : (tr ? 'bütün görevler' : 'every task'))}
           </p>
         </div>
       )}

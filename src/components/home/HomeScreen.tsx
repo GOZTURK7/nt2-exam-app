@@ -8,6 +8,8 @@ import { estimatedScore, type ScoreEstimate } from '../../services/setEvalServic
 import { b2SprekenSets } from '../../data/b2-spreken-sets';
 import { b2SchrijvenSets } from '../../data/b2-schrijven-sets';
 import { useSchrijfEvalStore } from '../../store/useSchrijfEvalStore';
+import { b2LezenSets } from '../../data/b2-lezen-sets';
+import { lezenEstimate, useLezenStore } from '../../store/useLezenStore';
 import { summarizeSchrijf } from '../../services/schrijfEvalService';
 import { ScoreBar } from '../study/SetEvalCard';
 import { SKILLS, SKILL_STYLE } from '../../lib/skills';
@@ -74,6 +76,14 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
       .sort((a, b) => b.handedInAt - a.handedInAt)[0];
     return r ? summarizeSchrijf(r).estimate : null;
   }, [writingResults]);
+
+  // Reading: the newest exam handed in, the last point of its progress chart.
+  const readingResults = useLezenStore((s) => s.results);
+  const readingLatest = useMemo(() => {
+    const keys = new Set(b2LezenSets.map((s) => s.key));
+    const r = readingResults.filter((x) => keys.has(x.setKey)).sort((a, b) => b.handedInAt - a.handedInAt)[0];
+    return r ? lezenEstimate(r.correct) : null;
+  }, [readingResults]);
 
   const dueCount = getDueCards().length;
 
@@ -288,6 +298,28 @@ export default function HomeScreen({ lang, onReviewOpen, onDaySelect, onGoToExam
                   <p className="tabular-nums text-[11px] text-cyber-muted -mt-1.5">
                     {tr ? 'Son tahmin' : 'Latest estimate'}{' '}
                     <span className={`font-bold ${writingLatest >= 500 ? 'text-cyber-green' : 'text-cyber-warn'}`}>≈ {writingLatest}</span>
+                  </p>
+                )}
+              </button>
+            );
+          }
+          // Reading has no lessons yet, only exams: the box opens them.
+          if (total === 0 && skill === 'lezen' && b2LezenSets.length > 0) {
+            const n = b2LezenSets.length;
+            return (
+              <button
+                key={skill}
+                onClick={() => onGoToExams('lezen')}
+                className={`${CARD} p-3.5 flex flex-col gap-2.5 text-left active:scale-[0.98] transition-transform`}
+              >
+                {head}
+                <p className="text-[11px] text-cyber-muted">
+                  {tr ? `${n} deneme sınavı · 100 dk` : `${n} practice ${n === 1 ? 'exam' : 'exams'} · 100 min`}
+                </p>
+                {readingLatest !== null && (
+                  <p className="tabular-nums text-[11px] text-cyber-muted -mt-1.5">
+                    {tr ? 'Son tahmin' : 'Latest estimate'}{' '}
+                    <span className={`font-bold ${readingLatest >= 500 ? 'text-cyber-green' : 'text-cyber-warn'}`}>≈ {readingLatest}</span>
                   </p>
                 )}
               </button>

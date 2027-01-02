@@ -14,6 +14,7 @@ import VocabDictionary from './components/study/VocabDictionary';
 import ExamSimulation from './components/study/ExamSimulation';
 import SchrijvenExams from './components/schrijven/SchrijvenExams';
 import SchrijfPractice from './components/schrijven/SchrijfPractice';
+import LezenExams from './components/lezen/LezenExams';
 import ExamSkillSwitch from './components/ui/ExamSkillSwitch';
 import ScreenHeader from './components/ui/ScreenHeader';
 import { useBackLayers } from './hooks/useBackLayers';
@@ -36,7 +37,7 @@ export default function App() {
   const [practiceType, setPracticeType] = useState<SchrijfTaskType | null>(null);
   // True while an exam set is open in the Exams tab: the tab bar is hidden, as in an overlay.
   const [inExam,      setInExam]      = useState(false);
-  // Exams tab: which skill's exams are listed (Speaking or Writing).
+  // Exams tab: which skill's exams are listed (Speaking, Writing or Reading).
   const [examSkill,   setExamSkill]   = useState<Skill>('spreken');
   const isDark = useThemeStore((s) => s.isDark);
 
@@ -144,7 +145,13 @@ export default function App() {
             onWritingPracticeOpen={(type) => open(() => setPracticeType(type))}
           />
         ) : activeTab === 'exams' ? (
-          examSkill === 'schrijven' ? (
+          examSkill === 'lezen' ? (
+            <LezenExams
+              lang={lang}
+              switcher={<ExamSkillSwitch value={examSkill} onChange={setExamSkill} lang={lang} />}
+              onImmersiveChange={onImmersiveChange}
+            />
+          ) : examSkill === 'schrijven' ? (
             <SchrijvenExams
               lang={lang}
               switcher={<ExamSkillSwitch value={examSkill} onChange={setExamSkill} lang={lang} />}

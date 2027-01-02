@@ -427,7 +427,7 @@ function ExamScreen({ set, idx, setIdx, lang, onLeave, onFinished }: {
                   aria-label={`${tr ? 'Görev' : 'Task'} ${t.nr}${has ? (tr ? ', yazıldı' : ', written') : ''}`}
                   onClick={() => setIdx(i)}
                   className={`h-8 rounded-lg text-xs font-bold tabular-nums transition-all ${
-                    cur ? 'bg-cyber-brand text-white'
+                    cur ? 'bg-cyber-brand text-cyber-card'
                       : has ? 'bg-cyber-brandsoft text-cyber-brand'
                       : 'border border-cyber-border text-cyber-muted'}`}
                 >
