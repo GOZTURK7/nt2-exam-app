@@ -523,6 +523,17 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
     `no`, bağlam doğru "uymuyor"; kural "bütün bölümler no" istediği için tetiklenmedi). → 2027-01-02.3:
     soru daraltıldı (geri gösteren kelimeleri alıntıla, hepsi cevapta karşılığını buluyor mu) ve kural
     "herhangi bir bölüm no".
+    2027-01-02.3 sonucu (Haiku 1×): 76/80 (%95; 10 vaka bu bilgisayarın bağlantısı koptuğu için
+    puanlanmadı ve `--cases` ile ayrıca gönderildi). Bilerek konan hataların hepsi yakalandı, yukarı yönde
+    sapma yok: `w22-5`, `w7-5` ve `w22-2` bu kez doğru; bütün "başka ama uyan" vakalar 1 aldı. Kalan dört
+    sapma aşağı yönde ve bilinen kusurlar (`w9-dt` yazım 1; `w10-U` yazım ve `tekstverzorging` 1;
+    `w23-10-model` doğru "die 412 leden hebben ingevuld" hata sayıldı; `w21-10-model` gerekçe "hata yok"
+    derken 1'ler). Hazır denemeler: Proefexamen 6 ve 7 ikisi de 52/58 ≈ 584, 10/10 görev aralıkta. Kabul
+    eşiği geçildi. Üç turun masrafı ≈ 0,35 $.
+    Ders: kanıt sorusu fiil kontrolündeki kadar dar olmalı. "Uyuyor mu?" gibi geniş bir evet/hayır Claude'un
+    kendi notuyla çelişebiliyor; "geri gösteren kelimeleri alıntıla, karşılığı cevapta var mı" daha küçük
+    bir karar. Bir kural Claude'un biçimine dayanıyorsa (1–7'de tek bölüm satırı) Claude'un bu biçimden
+    sapabileceği hesaba katılır ("bütün bölümler" değil "herhangi bir bölüm").
 - Değerlendirici talimatı (`api/_lib/schrijfRubric.ts`) bu dokümanın kendi cümlelerimizle
   İngilizcesidir; resmî modelin cümleleri kopyalanmaz. Biri değişirse öbürü de değişir.
 

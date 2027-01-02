@@ -13,7 +13,8 @@
 //     bypass=<Vercel → Deployment Protection → Protection Bypass for Automation>
 //
 // Usage: npm run eval:preview -- [testset|fill|all] [--branch <git branch>] [--host <preview host>]
-//          [--set <schrijf set key>] [--attempt errors|model] [--repeats 1|3] [--yes]
+//          [--set <schrijf set key>] [--attempt errors|model] [--repeats 1|3] [--cases id,id] [--yes]
+//        --cases runs only these test-set cases (e.g. the ones a network error left unscored).
 // Reports are printed and kept in content-pipeline/eval-runs/ (not in git).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -55,6 +56,7 @@ function parseArgs(argv) {
     else if (v === '--set') a.set = next();
     else if (v === '--attempt') a.attempt = next();
     else if (v === '--repeats') a.repeats = Number(next());
+    else if (v === '--cases') a.cases = next().split(',').map((s) => s.trim()).filter(Boolean);
     else if (v === '--yes') a.yes = true;
     else throw new Error(`bilinmeyen argüman: ${v}`);
   }
@@ -228,8 +230,11 @@ async function main() {
   const { b2SchrijvenSets } = await load('src/data/b2-schrijven-sets.ts');
   const { sampleAttempts } = await load('src/data/schrijf-sample-attempts.ts');
   const { schrijfVaardigheidsTable } = await load('src/data/b2-schrijven-scoring.ts');
+  const unknown = (args.cases ?? []).filter((id) => !SCHRIJF_TEST_SET.some((c) => c.id === id));
+  if (unknown.length) throw new Error(`bilinmeyen vaka: ${unknown.join(', ')}`);
+  const CASES = args.cases ? SCHRIJF_TEST_SET.filter((c) => args.cases.includes(c.id)) : SCHRIJF_TEST_SET;
   const plans = [];
-  if (args.what !== 'fill') plans.push({ kind: 'testset', calls: SCHRIJF_TEST_SET.length * args.repeats, paid: SCHRIJF_TEST_SET.filter((c) => c.text.trim()).length * args.repeats });
+  if (args.what !== 'fill') plans.push({ kind: 'testset', calls: CASES.length * args.repeats, paid: CASES.filter((c) => c.text.trim()).length * args.repeats });
   if (args.what !== 'testset') {
     const sets = b2SchrijvenSets.filter((s) => (args.set ? s.key === args.set : true));
     if (args.set && !sets.length) throw new Error(`bilinmeyen set: ${args.set}`);
@@ -244,7 +249,7 @@ async function main() {
   const estimate = plans.reduce((s, p) => s + p.paid * COST[p.kind], 0);
   for (const p of plans) {
     console.log(p.kind === 'testset'
-      ? `Plan: test seti · ${SCHRIJF_TEST_SET.length} vaka × ${args.repeats} · ${PARALLEL.testset} paralel`
+      ? `Plan: test seti · ${CASES.length}${args.cases ? ` / ${SCHRIJF_TEST_SET.length}` : ''} vaka × ${args.repeats} · ${PARALLEL.testset} paralel`
       : `Plan: ${p.set.title} · ${p.attempt.label.tr} · ${p.calls} görev · ${PARALLEL.fill} paralel`);
   }
   console.log(`Toplam ${calls} çağrı · ${MODEL_LABEL} · ≈ $${estimate.toFixed(2)}`);
@@ -260,7 +265,7 @@ async function main() {
     if (p.kind === 'testset') {
       const { reportText } = await load('src/lib/schrijfTestReport.ts');
       const run = { model: MODEL, repeats: args.repeats, host, startedAt: Date.now(), results: [] };
-      const jobs = Array.from({ length: args.repeats }, (_, rep) => SCHRIJF_TEST_SET.map((c) => async () => {
+      const jobs = Array.from({ length: args.repeats }, (_, rep) => CASES.map((c) => async () => {
         try {
           const result = await call(base, secrets, 'POST', '/api/score-writing', { taskId: c.taskId, model: MODEL, lang: LANG, text: c.text, test: true });
           run.results.push({ id: c.id, rep, result });
