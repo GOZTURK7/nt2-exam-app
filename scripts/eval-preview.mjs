@@ -180,6 +180,7 @@ function fillReport(set, attempt, run, table) {
     for (const c of sc.criteria) body.push(`   ${c.key} ${c.score}/${c.max}: ${c.reason}`);
     if (sc.errors.length) body.push(`   hatalar: ${sc.errors.map((e) => `"${e.fragment}" → "${e.correction}" (${e.kind})`).join('; ')}`);
     if (sc.parts.length) body.push(`   bölümler: ${sc.parts.map((p) => `${p.done}: ${p.part}`).join(' | ')}`);
+    if (sc.context) body.push(`   bağlam: ${sc.context.fits ? 'uyuyor' : 'uymuyor'}${sc.context.note ? `: ${sc.context.note}` : ''}`);
     if (sc.clauses?.length) body.push(`   cümlecikler: ${sc.clauses.map((c) => `${c.text} [${c.subordinate ? 'bijzin' : 'hoofdzin'} · ${c.subject || '–'} + ${c.finiteVerb || '–'} · ${c.verbPlace}${c.agrees ? '' : ' · vorm ✗'}${c.tenseFits ? '' : ' · tijd ✗'}]`).join(' | ')}`);
     if (sc.adjusted.length) body.push(`   sunucu kuralı: ${sc.adjusted.join(', ')}`);
   }

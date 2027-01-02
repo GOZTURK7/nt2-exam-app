@@ -155,7 +155,7 @@ export const schrijvenProefexamen7: SchrijfTask[] = [
     words: { min: 100, max: 150 },
     modelAnswer: [
       'In de binnenstad zetten bewoners hun vuilniszakken op de stoep. Meeuwen en katten scheuren de zakken vaak open, zodat er afval op straat ligt. Daarom zijn er twee oplossingen onderzocht.',
-      'De eerste oplossing is twaalf ondergrondse containers. Een voordeel is dat er geen zakken meer op straat staan. Een nadeel is dat het € 240.000 kost en pas over een jaar klaar is. De tweede oplossing is de zakken elke ochtend ophalen. Dat kan al over een maand, en bewoners hoeven niet te lopen. Maar het kost elk jaar € 90.000, en er rijdt elke ochtend een vuilniswagen door de smalle straten.',
+      'De eerste oplossing is twaalf ondergrondse containers. Een voordeel is dat er geen zakken meer op straat staan. Een nadeel is dat het € 240.000 kost en pas over een jaar klaar is. De tweede oplossing is dat de gemeente de zakken elke ochtend ophaalt. Dat kan al over een maand, en bewoners hoeven niet te lopen. Maar het kost elk jaar € 90.000, en er rijdt elke ochtend een vuilniswagen door de smalle straten.',
       'Ik adviseer de ondergrondse containers. Na drie jaar zijn ze al goedkoper dan elke dag ophalen. Bovendien blijft de binnenstad zo schoon en rustig.',
     ].join('\n\n'),
     basedOn: '2012A-6',

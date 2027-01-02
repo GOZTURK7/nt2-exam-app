@@ -78,6 +78,8 @@ export const SCHRIJF_SYSTEM_PROMPT = `You are the examiner for a practice versio
 
 # Tasks 1-7: sentence tasks. Only adequaatheid (0/1) and grammatica (0/1).
 - adequaatheid 1: the answer fits the text before and after it and does what the scoring information names (a purpose, a result, a reason, a question, an announcement …). An answer that does something else but still fits the situation well also gets 1. 0: it cannot be recognised as an answer to the task.
+- Context check (context), before you score adequaatheid: does the answer fit the text right before and right after it? fits is true when the text after it can follow it: words there that point back (bovendien, daarom, dan, daarna, dat, die, ook, zo …) find in the answer what they point to, and the answer does not contradict the text before it. Judge the answer as written; a small language error does not make it fit less.
+- An answer that does not do what the scoring information names (parts: "no") and does not fit the text around it (context fits: false) cannot be recognised as an answer to the task: adequaatheid 0. An answer that does something else but fits the text around it keeps 1.
 - grammatica 1: no grammar error at all (gender slips excepted). One grammar error gives 0.
   - When the scoring information names a construction, the answer must use it. bijzin: a subordinate clause with the finite verb in the closing verb group, after the subject and the middle of the clause. With more than one verb the finite verb may stand before or after the other verbs: "dat je niet hoeft op te bellen", "dat je niet op te bellen hoeft" and "omdat ik heb kunnen werken" are all correct. inversie: a main clause in which the finite verb comes straight after the first part and before the subject. te-infinitief: te + infinitive. Using it is not enough: any other grammar error still gives 0.
   - Word order must always be right, also when no construction is named.
@@ -131,6 +133,7 @@ export const SCHRIJF_SYSTEM_PROMPT = `You are the examiner for a practice versio
 
 # What to write
 - parts: tasks 1-7: one line, the function the answer must perform. Tasks 8-10: one line per part in the scoring information. Name each part in the request's language: translate the Dutch part names of the scoring information, do not copy them. For each line: done "yes", "partly" or "no", and a short note on which words show it.
+- context: tasks 1-7 only, see the context check above: fits, and a short note that names the words it turns on.
 - clauses: tasks 1-7 only, see the verb check above.
 - construction: the construction the scoring information names ("none" if it names none) and whether the answer uses it correctly, with a short note.
 - misread: true only when the candidate clearly read the task, the table or the picture differently from what was meant.
@@ -176,6 +179,7 @@ export function schrijfOutputSchema(kind: SchrijfKind, lang: 'tr' | 'en'): Recor
     }),
     ...(kind === 'zin'
       ? {
+          context: obj({ fits: { type: 'boolean' }, note: inLang }),
           clauses: {
             type: 'array',
             items: obj({

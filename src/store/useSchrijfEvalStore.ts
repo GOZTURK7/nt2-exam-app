@@ -38,6 +38,8 @@ export interface SchrijfScore {
   max: number;
   parts: { part: string; done: 'yes' | 'partly' | 'no'; note: string }[];
   construction: { asked: 'bijzin' | 'inversie' | 'te-infinitief' | 'none'; used: boolean; note: string } | null;
+  /** Sentence tasks, from talimat 2027-01-02.1 on: does the answer fit the text before and after it. */
+  context?: { fits: boolean; note: string };
   /** Sentence tasks, from talimat 2026-12-28.4 on: Claude's verb check, clause by clause. */
   clauses?: SchrijfClause[];
   misread: boolean;

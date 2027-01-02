@@ -78,6 +78,8 @@ Açıklama bölümü üç tür sayıyor: bir cümleyi tamamlamak (*zin aanvullen
 - 0 = görevin cevabı olarak tanınmıyor.
 - Tamamlama ve ekleme görevlerinde aday, görev bilgisindeki işlevden başka bir şey yazıp yine de
   duruma uygun bir cevap verdiyse 1 alır (resmî kural: yaratıcı ama uygun cevap).
+- Buradan (bizim okumamız, 2027-01-02): cevap ne işlevi yapıyor ne önceki ve sonraki metne uyuyorsa
+  görevin cevabı olarak tanınmaz: 0. Sunucu bunu Claude'un iki kanıtıyla uygular (§10).
 - E-postanın imzalı olması gerekmez.
 
 **`grammaticale correctheid` (0/1)**
@@ -350,6 +352,14 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
 
   Sunucu resmî modelin sabit kurallarını bu bulgulara uygular:
   - 1–4'te istenen yapı yoksa `grammatica` 0 (§3);
+  - 1–7'de cevap istenen işlevi yapmıyorsa **ve** önceki ya da sonraki metne uymuyorsa `adequaatheid` 0
+    (2027-01-02.1'den beri; sonra "adequaatheid 0 → hepsi 0"). Claude iki kanıt verir: bölüm (işlev)
+    "yes / partly / no" ve bağlam (`context.fits`: sonraki metin bu cevabın arkasından gelebiliyor mu,
+    oradaki geri gösteren kelimeler (*bovendien, daarom, dan, dat* …) cevapta bir şey buluyor mu).
+    Yeni kural değil, §3'ün uygulaması: 1 = işlev yerine geldi; işlevden başka bir şey yapıp duruma
+    uyan cevap da 1 alır. Bu yüzden 0 için ikisi birden gerekir; yalnızca işlevin olmaması ya da
+    yalnızca "partly" puanı düşürmez. Gerekçe: `w22-5-geen-informatie`'de Claude bölümü "no" yazıp
+    sonraki cümlenin bağlanacak bir şey bulamadığını da söylediği halde 1 verdi (son beş turun ikisinde).
   - 1–7'de fiil kontrolünde bir hata varsa `grammatica` 0 (2026-12-28.4'ten beri). Claude cevabın
     ait olduğu cümleyi cümleciklere ayırır; her biri için yan cümle mi, öznesi, çekimli fiili,
     fiilin yeri (birinci / ikinci / sondaki fiil grubu / başka), fiil sonu özneye uyuyor mu, zamanı
@@ -480,6 +490,17 @@ taslağını Claude yazar, kullanıcı bir kez onaylar.
     (puanı beklenen aralıktan çıkarmıyor): 10. görevde `adequaatheid` 4, gerekçe "bilgi eksiksiz"
     derken (aşağı yönde, puan ile gerekçe uyuşmuyor; önceki turda aynı metin 5 almıştı); 7. görevde
     tam puana rağmen geri bildirim "puanını artırmak için" diyor ve "siz" yerine "sen" kullanıyor.
+  - 2027-01-02.1 (bağlam kontrolü): Proefexamen 6–7 turunda (2026-12-31) test seti 78/80; bilerek hatalı
+    `w22-5-geen-informatie` yine yukarı yönde kaçtı (bilgi vermeyen cümleye `adequaatheid` 1; aynı vaka
+    2021'in ilk turunda da kaçmıştı). Claude'un kendi kanıtı doğruydu (bölüm "no", gerekçede "sonraki
+    *Bovendien … daarna* bir şeye bağlanmıyor"), puanı kanıtıyla çelişiyordu. Kullanıcı: "test turunun
+    değerlendirmesini iyileştirebileceğimiz bir durum varsa onu yapalım … elimizden birşey gelmiyorsa da
+    o zaman geçmiş sayabilirsin". Fiil kontrolündeki düzen (2026-12-28.4): 1–7'de Claude'a dar bir soru
+    daha (`context`: cevap önceki ve sonraki metne uyuyor mu, kısa notla), kuralı sunucu uygular
+    (yukarıda). Talimattaki örnek kelimeler genel (*bovendien, daarom, dan, daarna, dat, die, ook, zo*),
+    test setindeki cümlelerden değil. Masraf: birkaç çıktı token'ı. Aynı turda Proefexamen 7-9'un model
+    cevabında "De tweede oplossing is de zakken elke ochtend ophalen" (doğru, ama Haiku iki turda hata
+    saydı) "… is dat de gemeente de zakken elke ochtend ophaalt" oldu.
 - Değerlendirici talimatı (`api/_lib/schrijfRubric.ts`) bu dokümanın kendi cümlelerimizle
   İngilizcesidir; resmî modelin cümleleri kopyalanmaz. Biri değişirse öbürü de değişir.
 

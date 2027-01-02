@@ -98,6 +98,8 @@ interface Clause {
 interface ClaudeAnswer {
   parts: { part: string; done: Done; note: string }[];
   /** Sentence tasks only. */
+  context?: { fits: boolean; note: string };
+  /** Sentence tasks only. */
   clauses?: Clause[];
   construction: { asked: 'bijzin' | 'inversie' | 'te-infinitief' | 'none'; used: boolean; note: string };
   misread: boolean;
@@ -136,6 +138,7 @@ function validAnswer(a: unknown, task: ServerSchrijfTask): a is ClaudeAnswer {
   if (!x || typeof x.feedback !== 'string' || typeof x.misread !== 'boolean') return false;
   if (!Array.isArray(x.parts) || !Array.isArray(x.errors) || !Array.isArray(x.copied) || !x.criteria || !x.construction) return false;
   if (!x.parts.every((p) => p && DONE.includes(p.done))) return false;
+  if (x.context !== undefined && (!x.context || typeof x.context.fits !== 'boolean' || typeof x.context.note !== 'string')) return false;
   if (x.clauses !== undefined) {
     if (!Array.isArray(x.clauses)) return false;
     const ok = (c: Clause) =>
@@ -213,6 +216,8 @@ interface Criterion {
  * cannot contradict its evidence (docs/schrijven-rubric.md §2–§5):
  * - adequaatheid 0 → every other criterion 0;
  * - a sentence task without the construction it asks for → grammatica 0;
+ * - a sentence task whose answer, by Claude's own evidence, neither does the function asked nor
+ *   fits the text around it → adequaatheid 0 (§3: a creative answer that fits keeps 1);
  * - a sentence task with a verb error in Claude's own clause check (finite verb not in the
  *   closing group of a subordinate clause, an ending that does not fit the subject, a tense that
  *   does not fit) → grammatica 0 (§3: word order always right, one grammar error gives 0; §9 4b);
@@ -240,6 +245,14 @@ function applyRules(task: ServerSchrijfTask, a: ClaudeAnswer, tr: boolean): { cr
     if (asked && !a.construction.used) {
       lower(get('grammatica'), 0, 'construction-missing',
         tr ? `(İstenen yapı (${asked}) yok: dilbilgisi 0.)` : `(The construction asked (${asked}) is missing: grammar 0.)`);
+    }
+    // Official model: 1 = the function is performed; an answer that does something else but fits
+    // the situation also gets 1. So 0 needs both: the function is not there and the answer does
+    // not fit the text around it (Claude's own evidence; talimat 2027-01-02.1).
+    if (a.context && !a.context.fits && a.parts.length > 0 && a.parts.every((p) => p.done === 'no')) {
+      lower(adeq, 0, 'no-function',
+        tr ? '(Cevap istenen işi yapmıyor ve önceki ya da sonraki metne uymuyor: 0.)'
+          : '(The answer does not do what was asked and does not fit the text around it: 0.)');
     }
     const gram = get('grammatica');
     for (const c of a.clauses ?? []) {
@@ -348,7 +361,10 @@ export async function POST(request: Request): Promise<Response> {
       max: criteria.reduce((s, c) => s + c.max, 0),
       parts: answer.parts.map((p) => ({ ...p, note: untag(p.note) })),
       construction: answer.construction,
-      ...(kind === 'zin' ? { clauses: (answer.clauses ?? []).map((c) => ({ ...c, text: untag(c.text) })) } : {}),
+      ...(kind === 'zin' ? {
+        clauses: (answer.clauses ?? []).map((c) => ({ ...c, text: untag(c.text) })),
+        ...(answer.context ? { context: { fits: answer.context.fits, note: untag(answer.context.note) } } : {}),
+      } : {}),
       misread: answer.misread,
       copied: answer.copied.slice(0, 5).map(untag),
       errors: answer.errors.slice(0, 10).map((e) => ({ ...e, fragment: untag(e.fragment), correction: untag(e.correction) })),
