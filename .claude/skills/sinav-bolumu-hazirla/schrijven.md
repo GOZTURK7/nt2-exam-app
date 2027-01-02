@@ -182,6 +182,7 @@ Her deneme seti bir yılın **kendi versiyonumuz**dur (karar 2026-12-24).
 | Model cevap görevin bir maddesini karşılamıyordu (2023 #10: her sonuca kısa açıklama yok) ve kelime sınırını aşıyordu (2023 #8: 105/100) (2026-12-30) | Model cevap görevin her maddesiyle tek tek karşılaştırılır; kelime sayısı script'le sayılır |
 | Tablo 320 px'te sağdan taşıyordu (2021-8; Proefexamen 7-9'da *ondergrondse*, *Vuilniswagen* sütunları genişletti) (2026-12-31) | Kitapçık tablosunda yatay kaydırma yok. Hücrelerde uzun bileşik kelimeden kaçınılır, satır adı kısa tutulur; tarayıcı testi her tabloyu 320 px'te ölçer |
 | Resim prompt'u "siyah-beyaz çizim" diyordu ama kadına yeşil tişört giydiriyordu (2026-12-31) | Stil cümlesi öteki yazma resimleriyle aynı: düz renkler, koyu çizgiler, sade açık zemin |
+| Claude'un kanıtı doğru, puanı kanıtıyla çelişiyordu (bölüm "no", sonraki cümle bağlanamıyor, ama `adequaatheid` 1) ve cümleyi kafasında düzeltip yazıyordu ("Daarna we gaan" → "Daarna gaan we") (2027-01-02) | Kuralı sunucu uygular: dar bir kanıt sorusu (geri gösteren kelimeleri alıntıla, karşılığı cevapta var mı) ya da yargısız bir kontrol (devrik cümle isteyen görevde cevap özne zamiri ya da tanımlıkla başlamaz). Geniş evet/hayır ("uyuyor mu?") gürültülü; Claude'un biçimine dayanan kural biçimden sapmaya dayanıklı olmalı ("bütün bölümler" değil "herhangi bir bölüm") |
 
 ## Bir set için "bitti" kontrol listesi (taslak)
 
