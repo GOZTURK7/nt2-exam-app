@@ -8,6 +8,7 @@
     "build": "tsc && tsc -p api --noEmit && vite build && node scripts/check-dist-secrets.mjs",
     "preview": "vite preview",
     "content:check": "node --no-warnings scripts/content-check.mjs",
+    "lezen:check": "node --no-warnings scripts/lezen-check.mjs",
     "images:prompts": "node --no-warnings scripts/media/export-image-prompts.mjs",
     "images:import": "node --no-warnings scripts/media/import-images.mjs",
     "images:review": "node --no-warnings scripts/media/review-images.mjs",

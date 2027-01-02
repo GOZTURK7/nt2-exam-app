@@ -200,6 +200,60 @@ export interface SchrijfSet {
   tasks: SchrijfTask[];
 }
 
+// ── Lezen (B2 Lezen II; docs/lezen-rubric.md) ───────────────────────────────
+// Our own reading exams: six texts, 36 multiple-choice questions, one 100-minute timer. Each text
+// keeps the format of one booklet text (domain, text type, source type, length, layout, question
+// types and order) on another topic (CLAUDE.md, 2027-01-02).
+
+export type LezenDomain = 'werk' | 'educatie' | 'overig';
+export type LezenTextKind = 'descriptief' | 'persuasief' | 'beschouwend' | 'instructief';
+
+/** Our question types (docs/lezen-opgaven-analyse.md §3); not official. */
+export type LezenQuestionType =
+  | 'toepassing' | 'reden' | 'detail' | 'functie' | 'standpunt' | 'betekenis'
+  | 'samenvatting' | 'doel' | 'relatie' | 'vindplaats' | 'conclusie' | 'bron' | 'publiek';
+
+/** One block of a text, in reading order. */
+export type LezenBlock =
+  | { kind: 'h'; text: string; sub?: boolean }        // a heading (kopje); sub = a numbered subsection ("3.1 …")
+  | { kind: 'p'; text: string; nr?: number }          // a paragraph; nr = paragraph number in the margin
+  | { kind: 'list'; items: string[] }                 // a bulleted list
+  | { kind: 'figure'; figure: string; title: string; labels: Record<string, string> }; // drawn by the app
+
+export interface LezenQuestion {
+  id: string;            // 'lz_b2_25_01'
+  nr: number;            // 1–36, across the set
+  stem: string;          // Dutch, as in the exam
+  options: string[];     // 3 or 4 (shown as A–D)
+  answer: number;        // index of the right option
+  type: LezenQuestionType;
+  scenario?: boolean;    // the stem introduces a person and a situation
+  evidence: string;      // where the answer is, in the exam's own terms: "alinea 3", "kopje ‘…’"
+  explanation: { tr: string; en: string };
+}
+
+export interface LezenText {
+  id: string;            // 'lz_b2_25_t1'
+  intro: string;         // the italic line above the text (source, sometimes a hard word)
+  title: string;
+  domain: LezenDomain;
+  kind: LezenTextKind;
+  zoektekst?: boolean;   // read the question first, then look up the answer
+  blocks: LezenBlock[];
+  questions: LezenQuestion[];
+  /** The booklet text whose format this follows ("2025-1"); never its text or topic. */
+  basedOn: string;
+}
+
+export interface LezenSet {
+  key: string;           // stable; 'lezen-examen-2025'
+  kind: SimSetKind;
+  title: string;         // 'Proefexamen 1' (same number as the other skills' set of that year)
+  basedOnYear?: number;
+  minutes: number;       // 100
+  texts: LezenText[];
+}
+
 // ── Set evaluation (FAZ 0c) ─────────────────────────────────────────────────
 // The score of a set: each task's newest recording, scored by the default model. Kept on the
 // device with copied numbers, so a result outlives the recordings it came from (only the

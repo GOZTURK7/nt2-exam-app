@@ -36,7 +36,10 @@ Her metin ve sorusu kitapçıktaki karşılığını örnek alır:
   - Paragraf sırası içerikçe aynı mı?
   - Şıkların sözleri benziyor mu?
 
-  Benzeyen yeniden yazılır.
+  Benzeyen yeniden yazılır. Kitapçıkla altı kelimelik ortak parçalar `lezen:check` dışında ayrıca
+  aranır. Standart soru kalıpları ("Wat is het doel van deze tekst?", "Welke zin vat alinea N het
+  beste samen?", kaynak satırı "Deze tekst komt van …", zoektekst talimatı) biçimdir, kalır; metin
+  gövdesinde ve soruya özgü cümlelerde ortak parça kalmaz.
 
 ## 3. Metin yazma
 
@@ -64,7 +67,9 @@ Her metin ve sorusu kitapçıktaki karşılığını örnek alır:
   - makul bir yanlış okumadır: metinde geçen ama soruya cevap olmayan bir bilgi, fazla genelleme, ters
     yön, başka bir kişinin görüşü;
   - metinle açıkça çelişir ya da metinde dayanağı yoktur;
-  - doğru şıktan uzunlukça belirgin ayrılmaz.
+  - doğru şıktan uzunlukça belirgin ayrılmaz. Doğru şık sette şansın çok üstünde en uzun şık olursa
+    aday okumadan tahmin eder (Proefexamen 1'in ilk taslağında 36'da 19). Sınır: 36'da en çok ≈ 12
+    (`npm run lezen:check`, bizim önerimiz).
 - Doğru şıkkın harfi set içinde dengeli dağılır (bizim önerimiz).
 - **Açıklama** (kullanıcı kararı, 2027-01-02): her sorunun yanında kanıt yeri ve bir iki cümle, tr + en.
   Neden doğru olduğunu ve en çekici yanlış şıkkın neden yanlış olduğunu söyler.
@@ -75,7 +80,9 @@ Her metin ve sorusu kitapçıktaki karşılığını örnek alır:
 2. Her metin: alan, tür, kaynak türü, uzunluk, düzen kitapçıktakiyle uyuşuyor; konu başka.
 3. Her soru: tür, sıra, şık sayısı, senaryo biçimi kitapçıktakiyle uyuşuyor.
 4. Her sorunun tek bir savunulabilir doğru şıkkı var. Script ile değil, şıklar tek tek okunarak kontrol edilir.
-5. Anahtar harfleri dengeli; şık sayısının içinde (script).
+5. `npm run lezen:check -- <yıl>` sorunsuz: soru sırası, şık sayısı, cevap aralığı, anahtar dağılımı,
+   kanıttaki alinea ve kopje'ler metinde, alıntı şıklar metinde birebir, doğru şık çok sık en uzun değil,
+   kelime sayısı kitapçığın ± %15'i.
 6. Açıklama tr + en, kanıt yeriyle.
 7. Ad araması yapıldı; gerçek ad yok.
 8. Kitapçıkla yan yana karşılaştırma yapıldı.
